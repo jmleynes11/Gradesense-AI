@@ -1,0 +1,11 @@
+{
+  "id": "BROWSER-DATABASE",
+  "status": "PASS",
+  "assessmentScore": 5,
+  "assessmentPercentage": 100,
+  "submissionCount": 1,
+  "gameAttemptCount": 1,
+  "gameStatus": "completed",
+  "gameAnswers": 1,
+  "persistedAfterRestart": true
+}

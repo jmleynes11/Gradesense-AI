@@ -306,13 +306,13 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
               nextChoices[choiceIndex] = e.target.value;
               onPatch({ choices: nextChoices, answerKey: question.answerKey === previous ? e.target.value : question.answerKey });
             }} placeholder={`Choice ${choiceIndex + 1}`} />
-            <button className="rounded border px-2 py-1 text-xs" onClick={() => {
+            <button className="btn-neutral px-3 py-2 text-xs" onClick={() => {
               const nextChoices = choices.filter((_, index) => index !== choiceIndex);
               onPatch({ choices: nextChoices, answerKey: question.answerKey === choice ? "" : question.answerKey });
             }} disabled={choices.length <= 4} type="button">Delete</button>
           </div>
         ))}
-        <button className="rounded border px-2 py-1 text-xs" disabled={choices.length >= 4} onClick={() => onPatch({ choices: [...choices, ""] })} type="button">Add Choice</button>
+        <button className="btn-neutral px-3 py-2 text-xs" disabled={choices.length >= 4} onClick={() => onPatch({ choices: [...choices, ""] })} type="button">Add Choice</button>
       </div>
     );
   }
@@ -453,7 +453,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
               <p>Subject: {review.subject}</p>
               <p>Due Date: {confirm.dueDate ? new Date(confirm.dueDate).toLocaleDateString() : "None"}</p>
             </div>
-            <button className="mt-3 rounded bg-slate-900 px-3 py-2 text-sm text-white" disabled={publishing} onClick={publish} type="button">{publishing ? "Publishing…" : "Confirm Publish"}</button>
+            <button className="btn-primary mt-3 px-4 py-2 text-sm" disabled={publishing} onClick={publish} type="button">{publishing ? "Publishing…" : "Confirm Publish"}</button>
           </div>
         )}
         <div className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 md:grid-cols-2">
@@ -490,18 +490,18 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
               <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm" key={question._id}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#D94F00]">Question {index + 1}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-700">Question {index + 1}</p>
                     <p className="text-sm text-slate-500">{draft.points || 1} point(s)</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                  <button className="rounded border px-2 py-1 text-xs" onClick={() => moveQuestion(index, -1)} type="button">Up</button>
-                  <button className="rounded border px-2 py-1 text-xs" onClick={() => moveQuestion(index, 1)} type="button">Down</button>
-                  <button className="rounded border px-2 py-1 text-xs" onClick={() => duplicateQuestion(question._id)} type="button">Duplicate</button>
-                  <button className="rounded border px-2 py-1 text-xs" disabled={regeneratingId === question._id || draft.type !== "multiple_choice"} onClick={() => regenerateQuestion(question._id)} type="button">
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => moveQuestion(index, -1)} type="button">Up</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => moveQuestion(index, 1)} type="button">Down</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => duplicateQuestion(question._id)} type="button">Duplicate</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" disabled={regeneratingId === question._id || draft.type !== "multiple_choice"} onClick={() => regenerateQuestion(question._id)} type="button">
                     {regeneratingId === question._id ? "Regenerating..." : "Regenerate Question"}
                   </button>
-                  <button className="rounded border px-2 py-1 text-xs" onClick={() => saveQuestion(question)} type="button">Save</button>
-                  <button className="rounded border px-2 py-1 text-xs" onClick={() => deleteQuestion(question._id)} type="button">Delete</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => saveQuestion(question)} type="button">Save</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => deleteQuestion(question._id)} type="button">Delete</button>
                   </div>
                 </div>
                 <div className="grid gap-2 md:grid-cols-4">
@@ -547,28 +547,28 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
           </div>
         </div>
       </div>}
-      <form className="mb-4 grid gap-3 md:grid-cols-3" onSubmit={create}>
-        <input className="field" placeholder="Title" value={form.title} onKeyDown={keepTextEntryLocal} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
-        <select className="field" value={form.assessmentType} onChange={(e) => setForm({ ...form, assessmentType: e.target.value })}>
+      <form className="mb-6 grid items-end gap-4 md:grid-cols-2 xl:grid-cols-3" onSubmit={create}>
+        <label className="label">Title<input className="field" placeholder="Title" value={form.title} onKeyDown={keepTextEntryLocal} onChange={(e) => setForm({ ...form, title: e.target.value })} required /></label>
+        <label className="label">Assessment Type<select className="field" value={form.assessmentType} onChange={(e) => setForm({ ...form, assessmentType: e.target.value })}>
           <option value="quiz">Quiz</option>
           <option value="seatwork">Seatwork</option>
           <option value="assignment">Assignment</option>
           <option value="exam">Exam</option>
           <option value="activity">Activity</option>
           <option value="programming">Programming</option>
-        </select>
-        <select className="field" value={form.subjectRef} onChange={(e) => setForm({ ...form, subjectRef: e.target.value })} required>
+        </select></label>
+        <label className="label">Subject<select className="field" value={form.subjectRef} onChange={(e) => setForm({ ...form, subjectRef: e.target.value })} required>
           <option value="">Select existing subject</option>
           {(subjects.data || []).map((subject) => <option key={subject._id} value={subject._id}>{subject.name}</option>)}
-        </select>
+        </select></label>
         <label className="label">Submission Date<input className="field" type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} required /></label>
-        <input className="field" min="1" type="number" value={form.durationMinutes} onChange={(e) => setForm({ ...form, durationMinutes: Number(e.target.value) })} />
-        <select className="field" value={form.attemptLimit} onChange={(e) => setForm({ ...form, attemptLimit: Number(e.target.value) })}>
+        <label className="label">Duration (minutes)<input className="field" min="1" type="number" value={form.durationMinutes} onChange={(e) => setForm({ ...form, durationMinutes: Number(e.target.value) })} /></label>
+        <label className="label">Attempt Limit<select className="field" value={form.attemptLimit} onChange={(e) => setForm({ ...form, attemptLimit: Number(e.target.value) })}>
           <option value="1">One Attempt</option>
           <option value="2">Two Attempts</option>
           <option value="3">Three Attempts</option>
           <option value="0">Unlimited</option>
-        </select>
+        </select></label>
         <label className="flex items-center gap-2 rounded border px-3 py-2 text-sm">
           <input checked={form.lockPreviousQuestions} onChange={(e) => setForm({ ...form, lockPreviousQuestions: e.target.checked })} type="checkbox" />
           Lock Previous
@@ -585,9 +585,9 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       </form>
       {message && <p className={`mb-4 rounded border p-2 text-sm ${message === "Assessment created successfully." ? "border-green-200 bg-green-50 text-green-800" : "border-slate-200 bg-slate-100"}`} role="status">{message}</p>}
       <div className="mb-4 flex flex-wrap gap-2">
-        {[ ["all", "All"], ["published", "Published"], ["draft", "Drafts"], ["ai_review", "AI Review"] ].map(([value, label]) => <button className={`rounded-lg border px-3 py-2 text-sm font-bold ${assessmentFilter === value ? "border-[#FF6B00] bg-[#FFF3E8] text-[#D94F00]" : "border-slate-200 text-slate-600"}`} key={value} onClick={() => { setPage(1); setAssessmentFilter(value); }} type="button">{label}</button>)}
+        {[ ["all", "All"], ["published", "Published"], ["draft", "Drafts"], ["ai_review", "AI Review"] ].map(([value, label]) => <button className={`rounded-lg border px-3 py-2 text-sm font-bold ${assessmentFilter === value ? "border-[#FF6B00] bg-[#FFF3E8] text-brand-700" : "border-slate-200 text-slate-600"}`} key={value} onClick={() => { setPage(1); setAssessmentFilter(value); }} type="button">{label}</button>)}
       </div>
-      <select className="field mb-4 max-w-sm" value={subjectFilter} onChange={(e) => { setPage(1); setSubjectFilter(e.target.value); }}>
+      <select aria-label="Filter assessments by subject" className="field mb-4 max-w-sm" value={subjectFilter} onChange={(e) => { setPage(1); setSubjectFilter(e.target.value); }}>
         <option value="">All subjects</option>
         {(subjects.data || []).map((subject) => <option key={subject._id} value={subject._id}>{subject.name}</option>)}
       </select>

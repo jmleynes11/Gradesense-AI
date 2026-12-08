@@ -1,3 +1,4 @@
+const { normalizeAnswer } = require("./gradingService");
 const STOP_WORDS = new Set([
   "about",
   "according",
@@ -50,7 +51,7 @@ function uniqueStrings(values = []) {
   const result = [];
   values.forEach((value) => {
     const cleaned = cleanValue(value);
-    const key = normalizeKey(cleaned);
+    const key = normalizeAnswer(cleaned);
     if (!cleaned || !key || seen.has(key)) return;
     seen.add(key);
     result.push(cleaned);
@@ -73,12 +74,12 @@ function inferDistractors(question = {}) {
   const explicit = Array.isArray(question.distractors) ? question.distractors : [];
   const answer = cleanValue(question.correctAnswer || question.answerKey);
   const choices = Array.isArray(question.choices) ? question.choices : [];
-  return explicit.length ? explicit : choices.filter((choice) => normalizeKey(choice) !== normalizeKey(answer));
+  return explicit.length ? explicit : choices.filter((choice) => normalizeAnswer(choice) !== normalizeAnswer(answer));
 }
 
 function choiceSetSignature(question = {}) {
   return uniqueStrings(question.choices || [])
-    .map(normalizeKey)
+    .map(normalizeAnswer)
     .sort()
     .join("|");
 }
@@ -102,9 +103,13 @@ function optionTouchesQuestionDomain(option, question) {
 function normalizeMultipleChoiceQuestion(question = {}, index = 0, unsupportedRequests = []) {
   const answer = cleanValue(question.correctAnswer || question.answerKey);
   const distractors = uniqueStrings(inferDistractors(question)).filter(
-    (choice) => normalizeKey(choice) !== normalizeKey(answer),
+    (choice) => normalizeAnswer(choice) !== normalizeAnswer(answer),
   );
   const rawChoices = uniqueStrings([answer, ...distractors]);
+  if (rawChoices.some((choice) => /^(?:all|none)\s+of\s+the\s+above[.!]?$/i.test(choice.trim()))) {
+    unsupportedRequests.push("Multiple choice question removed because all/none-of-the-above choices are not allowed.");
+    return null;
+  }
 
   if (!answer) {
     unsupportedRequests.push(`Multiple choice question has no answer value: ${question.text || question.question || "Untitled question"}`);
@@ -156,6 +161,13 @@ function normalizeQuestion(question = {}, index = 0, unsupportedRequests = []) {
   }
   const text = cleanQuestionText(question.text || question.question);
   const answerKey = cleanValue(question.answerKey || question.correctAnswer);
+  if (type === "identification" && answerKey) {
+    const escaped = normalizeAnswer(answerKey).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u").test(normalizeAnswer(text))) {
+      unsupportedRequests.push("Identification question removed because its expected term is already given in the question.");
+      return null;
+    }
+  }
   if (!QUESTION_TYPES_FOR_VALIDATION.has(type) || !text || (type === "identification" && !answerKey)) {
     unsupportedRequests.push(`Question is invalid or has an unsupported type: ${text || "Untitled question"}`);
     return null;
@@ -194,6 +206,9 @@ function normalizeEssayRubric(rubric, suggestedAnswer = "") {
 }
 
 function validateMultipleChoicePayload(body = {}) {
+  if (!Array.isArray(body.choices) || body.choices.some((choice) => typeof choice !== "string")) {
+    throw Object.assign(new Error("Choices must be a list of answer text values."), { status: 400 });
+  }
   const choices = uniqueStrings(body.choices || []);
   if (choices.length !== 4) {
     const error = new Error("Multiple choice questions need exactly four unique choices.");
@@ -206,7 +221,7 @@ function validateMultipleChoicePayload(body = {}) {
     error.status = 400;
     throw error;
   }
-  if (!choices.some((choice) => normalizeKey(choice) === normalizeKey(answerKey))) {
+  if (!choices.some((choice) => normalizeAnswer(choice) === normalizeAnswer(answerKey))) {
     const error = new Error("Answer key must match one of the answer choices.");
     error.status = 400;
     throw error;
@@ -214,7 +229,7 @@ function validateMultipleChoicePayload(body = {}) {
   return {
     ...body,
     choices,
-    answerKey: choices.find((choice) => normalizeKey(choice) === normalizeKey(answerKey)) || answerKey,
+    answerKey: choices.find((choice) => normalizeAnswer(choice) === normalizeAnswer(answerKey)) || answerKey,
   };
 }
 
@@ -234,10 +249,17 @@ function validateQuestionPayload(body = {}) {
     error.status = 400;
     throw error;
   }
+  if (body.points !== undefined && (!["number", "string"].includes(typeof body.points) || !String(body.points).trim()
+    || !Number.isFinite(Number(body.points)) || Number(body.points) <= 0)) {
+    throw Object.assign(new Error("Question points must be a positive number."), { status: 400 });
+  }
   if (cleaned.type === "multiple_choice") return validateMultipleChoicePayload(cleaned);
   if (cleaned.type === "true_false") {
+    if (typeof cleaned.answerKey !== "string" || !/^(true|false)$/i.test(cleaned.answerKey.trim())) {
+      throw Object.assign(new Error("True/False answer key must be True or False."), { status: 400 });
+    }
     cleaned.choices = ["True", "False"];
-    cleaned.answerKey = /^false$/i.test(cleaned.answerKey) ? "False" : "True";
+    cleaned.answerKey = /^false$/i.test(cleaned.answerKey.trim()) ? "False" : "True";
   }
   if (cleaned.type === "identification") {
     if (!cleaned.answerKey) {

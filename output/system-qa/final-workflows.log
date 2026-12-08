@@ -1,0 +1,80 @@
+AUTH-admin PASS Password login admin
+AUTH-teacher PASS Password login teacher
+AUTH-student PASS Password login student
+AUTH-otherTeacher PASS Password login otherTeacher
+AUTH-otherStudent PASS Password login otherStudent
+AUTH-06 PASS Wrong password rejected
+AUTH-07 PASS Missing fields rejected
+AUTH-08 PASS Object email cannot inject a query
+AUTH-09 PASS Password stored as bcrypt hash
+AUTH-10 PASS Unauthenticated API rejected
+AUTH-11 PASS Student cannot use admin endpoint
+AUTH-12 PASS Teacher cannot use student endpoint
+AUTH-13 PASS Inactive account cannot authenticate
+AUTH-14 PASS Registration cannot escalate role
+AUTH-15 PASS Public registration required fields validated
+ADMIN-01 PASS Counts equal actual database counts
+ADMIN-02 PASS Invalid user role rejected
+ADMIN-03 PASS Invalid admin-created email rejected
+ADMIN-04 PASS Short admin-created password rejected
+ADMIN-05 PASS Missing user delete returns 404
+SUB-01 PASS Create subject and database persistence
+SUB-02 PASS Duplicate subject rejected
+SUB-03 PASS Enrollment is idempotent
+SUB-04 PASS Foreign teacher denied subject edits
+SUB-05 PASS Unenrolled student denied subject details
+SUB-06 PASS Teacher dashboard reflects fixture
+API-01 PASS Malformed record ID returns 400
+API-02 PASS Invalid schema enum returns 400
+ASM-00 PASS Multiple manual assessments can be created without content hashes
+ASM-01 PASS Create draft; add MC and True/False; calculate totals
+ASM-02 PASS Missing due date rejected
+ASM-03 PASS Teacher cannot use another subject
+ASM-04 PASS Foreign teacher cannot fetch assessment
+ASM-05 PASS Draft absent from student list
+QUESTION-01 PASS Invalid True/False answer key rejected
+QUESTION-02 PASS Negative points rejected
+QUESTION-03 PASS Duplicate choices rejected
+QUESTION-04 PASS Missing answer choice rejected
+QUESTION-05 PASS Foreign question cannot be injected through reorder
+QUESTION-06 PASS Question update cannot transfer ownership or assessment
+QUESTION-07 PASS Reorder cannot silently remove questions
+ASM-06 PASS Create cannot reference another teacher question
+ASM-07 PASS Publish actual valid questions
+ASM-08 PASS Students receive no answer keys before submission
+ASM-09 PASS Unenrolled student cannot start
+ASM-10 PASS Published questions cannot be edited
+ASM-11 PASS Published assessment cannot be edited through close payload
+GRADING-01 PASS Cannot submit without server start session
+GRADING-02 PASS Start and resume preserve original timer
+GRADING-03 PASS Empty and partial submissions rejected
+GRADING-04 PASS C# must not match C++ answer key
+GRADING-05 PASS Second submission rejected and database uniqueness enforced
+GRADING-06 PASS Other student cannot read saved result
+GRADING-07 PASS Other teacher cannot read saved result
+GRADING-08 PASS Saved result survives a fresh query
+GRADING-09 PASS Teacher override respects configured 90% passing mark
+GRADING-10 PASS Missing total override score rejected
+ANALYTICS-01 PASS Student dashboard matches saved overridden points
+ANALYTICS-02 PASS PDF report is downloadable and private
+ANALYTICS-03 PASS Excel report is a ZIP workbook
+ANALYTICS-04 PASS Foreign teacher report access rejected
+UPLOAD-01 PASS BUG-004 unsupported file returns explicit 400
+UPLOAD-pdf PASS Empty pdf returns readable-content validation
+UPLOAD-docx PASS Empty docx returns readable-content validation
+UPLOAD-pptx PASS Empty pptx returns readable-content validation
+UPLOAD-txt PASS Empty txt returns readable-content validation
+UPLOAD-07 PASS Generation rate limit returns 429
+GAME-01 PASS Create game, manual four choices, publish
+GAME-02 PASS Student starts; answer key absent
+GAME-03 PASS Foreign student denied leaderboard
+GAME-04 PASS Server grades choice and persists points
+GAME-05 PASS Cannot change locked answer
+GAME-06 PASS Complete game and enforce one attempt
+GAME-07 PASS Hidden leaderboard cannot be fetched by student
+GAME-08 PASS Game update cannot transfer owner or use foreign subject
+GAME-09 PASS Game reorder requires full unique permutation
+DB-01 PASS Assessment cascade removes server session
+DB-02 PASS Subject with quiz games cannot be deleted
+AUTH-16 PASS Logout revokes actual saved session
+{"PASS":79}

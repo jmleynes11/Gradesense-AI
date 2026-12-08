@@ -92,7 +92,7 @@ const assessmentSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-assessmentSchema.index({ teacher: 1, pdfHash: 1 }, { unique: true, sparse: true });
+assessmentSchema.index({ teacher: 1, pdfHash: 1 }, { name: "teacher_pdfHash_present_unique", unique: true, partialFilterExpression: { pdfHash: { $type: "string" } } });
 assessmentSchema.index({ teacher: 1, status: 1, updatedAt: -1, _id: -1 });
 assessmentSchema.index({ subjectRef: 1, status: 1, publishedAt: -1 });
 

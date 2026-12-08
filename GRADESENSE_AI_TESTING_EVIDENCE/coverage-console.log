@@ -1,0 +1,23 @@
+TC-F-047 PASS {"http":200,"response":{"user":{"id":"6aefd0a71fbed94b94552a6e","name":"QA Updated teacher","firstName":"QA Updated","lastName":"teacher","email":"qa-1794101415359-teacher@example.invalid","role":"teacher","studentNumber
+TC-F-054 PASS {"http":200,"response":{"message":"Password changed successfully."},"elapsedMs":400.09}
+DB-018 PASS {"newCredentialMatches":true,"previousCredentialMatches":false,"hashAlgorithmPrefix":"[REDACTED]"}
+TC-F-055 PASS {"http":200,"response":{"user":{"id":"6aefd0a71fbed94b94552a6e","name":"QA Updated teacher","firstName":"QA Updated","lastName":"teacher","email":"qa-1794101415359-teacher@example.invalid","role":"teacher","studentNumber
+TC-F-056 PASS {"http":200,"response":{"user":{"id":"6aefd0a71fbed94b94552a6e","name":"QA Updated teacher","firstName":"QA Updated","lastName":"teacher","email":"qa-1794101415359-teacher@example.invalid","role":"teacher","studentNumber
+DB-017 PASS {"storedPhotoPath":"","generatedFileExists":false}
+IV-020 PASS {"http":400,"response":{"message":"The uploaded file is not a valid image."},"elapsedMs":55.56}
+TC-F-048 PASS {"http":201,"response":{"teacher":"6aefd0a71fbed94b94552a6e","subject":"6aefd0aa5cd3d2fd2995f268","students":["6aefd0a81fbed94b94552a6f"],"title":"QA announcement","message":"Disposable announcement delivery check.","_id
+API-007 PASS {"eventTitle":"QA announcement","student":"6aefd0a81fbed94b94552a6f","eventType":"announcements"}
+SEC-021 PASS {"successfulConnections":2}
+SEC-020 PASS {"message":"Not authorized"}
+DB-016 PASS {"announcementId":"6aefd0ab5cd3d2fd2995f269","recipients":["6aefd0a81fbed94b94552a6f"],"notificationId":"6aefd0ab19e2969791146468","title":"QA announcement"}
+TC-F-057 PASS {"http":200,"response":{"notifications":[{"_id":"6aefd0ab19e2969791146468","eventKey":"announcement:6aefd0ab5cd3d2fd2995f269","student":"6aefd0a81fbed94b94552a6f","__v":0,"createdAt":"2026-11-08T01:30:19.922Z","isRead":f
+TC-F-058 PASS {"http":200,"response":{"notification":{"_id":"6aefd0ab19e2969791146468","eventKey":"announcement:6aefd0ab5cd3d2fd2995f269","student":"6aefd0a81fbed94b94552a6f","__v":0,"createdAt":"2026-11-08T01:30:19.922Z","isRead":tru
+TC-F-041 PASS {"http":200,"response":{"message":"Quiz game deleted"},"elapsedMs":202.8}
+DB-010 PASS {"gameQuestionAttemptCounts":[0,0,0]}
+TC-F-046 PASS {"http":201,"score":10,"status":"graded","aiGradingStatus":"completed","answerStatus":"graded","feedback":"Excellent, the answer fully satisfies all required key points.","waitUntilObservedMs":2098,"summary":"Submission 
+IV-019 PASS {"http":400,"response":{"message":"INVALID_ESSAY_MAX_SCORE","code":"INVALID_ESSAY_MAX_SCORE"},"elapsedMs":52.17}
+TC-F-059 FAIL {"http":201,"status":"graded","score":0,"answerStatus":"not_applicable","feedback":"Coding submission saved for teacher review.","summary":"Stored status=graded, score=0/5; Coding submission saved for teacher review."}
+TC-F-060 PASS {"http":200,"response":{"overallFeedback":{"strengths":[],"weaknesses":[],"recommendations":[]},"_id":"6aefd0b35cd3d2fd2995f287","assessment":{"_id":"6aefd0b25cd3d2fd2995f281","title":"qa-1794101415359 Coding Review","su
+TC-F-061 PASS {"http":200,"overallFeedback":{"status":"completed","summary":"The student demonstrated full understanding of Ohm’s law by accurately describing the relationship between voltage, current, and resistance and explaining ho
+TC-F-062 NOT TESTED No independently scored human reference or actual evaluator rating was supplied; a live AI result does not establish agreement with human graders.
+COUNTS {"PASS":134,"FAIL":8,"NOT TESTED":11}

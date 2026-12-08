@@ -30,7 +30,7 @@ async function performRequest(path, options = {}) {
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ message: "Request failed" }));
-    throw Object.assign(new Error(error.message || "Request failed"), { status: response.status, submissionId: error.submissionId });
+    throw Object.assign(new Error(error.message || "Request failed"), { status: response.status, code: error.code, submissionId: error.submissionId, retryAfter: error.retryAfter || Number(response.headers.get("Retry-After")) || 0 });
   }
 
   const contentType = response.headers.get("content-type") || "";
@@ -40,9 +40,14 @@ async function performRequest(path, options = {}) {
 
 export const api = {
   me: () => request("/auth/me"),
+  logout: () => request("/auth/logout", { method: "POST", signal: AbortSignal.timeout(15000) }),
   teacherDashboard: () => request("/assessments/dashboard"),
-  login: (data) => request("/auth/login", { method: "POST", body: JSON.stringify(data) }),
-  register: (data) => request("/auth/register", { method: "POST", body: JSON.stringify(data) }),
+  login: (data) => request("/auth/login", { method: "POST", body: JSON.stringify(data), signal: AbortSignal.timeout(30000) }),
+  sendRegistrationOtp: (pendingToken) => request("/auth/otp/send", { method: "POST", headers: { Authorization: `Bearer ${pendingToken}` }, signal: AbortSignal.timeout(30000) }),
+  verifyRegistrationOtp: (pendingToken, code) => request("/auth/otp/verify", { method: "POST", headers: { Authorization: `Bearer ${pendingToken}` }, body: JSON.stringify({ code }), signal: AbortSignal.timeout(30000) }),
+  register: (data) => request("/auth/register", { method: "POST", body: JSON.stringify(data), signal: AbortSignal.timeout(45000) }),
+  verifyEmail: (token) => request("/auth/verify-email", { method: "POST", body: JSON.stringify({ token }), signal: AbortSignal.timeout(30000) }),
+  resendVerification: (email) => request("/auth/resend-verification", { method: "POST", body: JSON.stringify({ email }), signal: AbortSignal.timeout(30000) }),
   updateProfile: (data) => request("/auth/profile", { method: "PUT", body: JSON.stringify(data) }),
   changePassword: (data) => request("/auth/password", { method: "PUT", body: JSON.stringify(data) }),
   updateProfileImage: (file) => {
@@ -87,6 +92,9 @@ export const api = {
   studentAssessment: (id) => request(`/student/assessments/${encodeURIComponent(id)}`),
   assessmentInstructions: (id) => request(`/student/assessments/${encodeURIComponent(id)}?view=instructions`),
   startAssessment: (id) => request(`/student/assessments/${encodeURIComponent(id)}/start`, { method: "POST" }),
+  assessmentAttempt: (id) => request(`/student/assessments/${encodeURIComponent(id)}/attempt`, { signal: AbortSignal.timeout(15000) }),
+  saveAssessmentDraft: (id, data) => request(`/student/assessments/${encodeURIComponent(id)}/attempt/draft`, { method: "PUT", body: JSON.stringify(data), signal: AbortSignal.timeout(15000) }),
+  recordAssessmentViolation: (id, data) => request(`/student/assessments/${encodeURIComponent(id)}/attempt/violations`, { method: "POST", keepalive: true, body: JSON.stringify(data), signal: AbortSignal.timeout(15000) }),
   studentHistory: () => request("/student/history"),
   submitAssessment: (id, formData) => request(`/submissions/${id}`, { method: "POST", body: formData }),
   overrideSubmission: (id, data) => request(`/submissions/${id}/override`, { method: "PATCH", body: JSON.stringify(data) }),
@@ -119,6 +127,8 @@ export const api = {
   quizGameStudentDashboard: () => request("/quiz-games/student"),
   quizGameStudentResult: (id) => request(`/quiz-games/${encodeURIComponent(id)}/my-result`),
   startQuizGame: (id) => request(`/quiz-games/${id}/start`, { method: "POST" }),
+  answerQuizGameQuestion: (attemptId, data) => request(`/quiz-games/attempts/${attemptId}/answers`, { method: "POST", body: JSON.stringify(data) }),
+  advanceQuizGameQuestion: (attemptId, questionId) => request(`/quiz-games/attempts/${attemptId}/next`, { method: "POST", body: JSON.stringify({ questionId }) }),
   submitQuizGameAttempt: (attemptId, data) => request(`/quiz-games/attempts/${attemptId}/submit`, { method: "POST", body: JSON.stringify(data) }),
   quizGameLeaderboard: (id) => request(`/quiz-games/${id}/leaderboard`),
   quizGameTeacherLeaderboard: (id) => request(`/quiz-games/${encodeURIComponent(id)}/teacher-leaderboard`),

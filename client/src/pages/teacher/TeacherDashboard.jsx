@@ -35,7 +35,7 @@ export default function TeacherDashboard({ onNavigate }) {
     <div className="space-y-6">
       <PageHeader eyebrow="Teacher Dashboard" title={fullName ? `Welcome back, ${fullName}.` : "Welcome back!"} description="Here's what's happening across your subjects today." />
       {error && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">Unable to load dashboard data. {error}</div>}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatCard icon={Users} label="Students" value={data?.summary?.students ?? "--"} helper="Enrolled across subjects" />
         <StatCard icon={GraduationCap} label="Active Subjects" value={data?.summary?.subjects ?? "--"} helper="Current teaching load" />
         <StatCard icon={ClipboardCheck} label="Assessments" value={data?.summary?.assessments ?? "--"} helper="Drafts and published work" tone="ai" />
@@ -56,7 +56,7 @@ export default function TeacherDashboard({ onNavigate }) {
       </div>
 
       <Panel title="At-Risk Students" eyebrow="Needs attention">
-        <div className="overflow-x-auto"><table className="w-full min-w-[480px] text-left text-sm"><thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-3 py-3">Student</th><th className="px-3 py-3">Average</th><th className="px-3 py-3">Status</th></tr></thead><tbody className="divide-y divide-slate-100">{(risks.atRisk || []).slice(0, 6).map((student) => <tr key={student._id}><td className="px-3 py-3 font-semibold text-slate-950">{student.name}</td><td className="px-3 py-3 font-bold text-slate-950">{student.average}%</td><td className="px-3 py-3"><StatusBadge value="At Risk" /></td></tr>)}</tbody></table>{!(risks.atRisk || []).length && <div className="py-8 text-center text-sm text-slate-500">No at-risk students currently flagged.</div>}</div>
+        <div className="overflow-x-auto"><table className="data-table w-full min-w-[480px] text-left text-sm"><thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-3 py-3">Student</th><th className="px-3 py-3">Average</th><th className="px-3 py-3">Status</th></tr></thead><tbody className="divide-y divide-slate-100">{(risks.atRisk || []).slice(0, 6).map((student) => <tr key={student._id}><td className="px-3 py-3 font-semibold text-slate-950">{student.name}</td><td className="px-3 py-3 font-bold text-slate-950">{student.average}%</td><td className="px-3 py-3"><StatusBadge value="At Risk" /></td></tr>)}</tbody></table>{!(risks.atRisk || []).length && <div className="py-8 text-center text-sm text-slate-500">No at-risk students currently flagged.</div>}</div>
       </Panel>
 
       <Panel title="Student Risk Categories" eyebrow="Distribution"><div className="grid gap-4 md:grid-cols-3">{[["At Risk", risks.atRisk || [], "border-red-200 bg-red-50"], ["Average", risks.average || [], "border-amber-200 bg-amber-50"], ["Excellent", risks.excellent || [], "border-green-200 bg-green-50"]].map(([label, students, style]) => <div className={`rounded-lg border p-4 ${style}`} key={label}><div className="mb-2 flex items-center justify-between"><h3 className="font-semibold">{label}</h3><span className="text-sm">{students.length}</span></div></div>)}</div></Panel>

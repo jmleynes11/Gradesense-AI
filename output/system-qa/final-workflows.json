@@ -1,0 +1,480 @@
+{
+  "at": "2026-11-10T22:14:47.756Z",
+  "database": "gradesense_qa_00202b442682acbb",
+  "results": [
+    {
+      "id": "AUTH-admin",
+      "module": "Authentication",
+      "title": "Password login admin",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-teacher",
+      "module": "Authentication",
+      "title": "Password login teacher",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-student",
+      "module": "Authentication",
+      "title": "Password login student",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-otherTeacher",
+      "module": "Authentication",
+      "title": "Password login otherTeacher",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-otherStudent",
+      "module": "Authentication",
+      "title": "Password login otherStudent",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-06",
+      "module": "Authentication",
+      "title": "Wrong password rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-07",
+      "module": "Authentication",
+      "title": "Missing fields rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-08",
+      "module": "Authentication",
+      "title": "Object email cannot inject a query",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-09",
+      "module": "Authentication",
+      "title": "Password stored as bcrypt hash",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-10",
+      "module": "Authentication",
+      "title": "Unauthenticated API rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-11",
+      "module": "Authentication",
+      "title": "Student cannot use admin endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-12",
+      "module": "Authentication",
+      "title": "Teacher cannot use student endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-13",
+      "module": "Authentication",
+      "title": "Inactive account cannot authenticate",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-14",
+      "module": "Registration",
+      "title": "Registration cannot escalate role",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-15",
+      "module": "Registration",
+      "title": "Public registration required fields validated",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-01",
+      "module": "Admin",
+      "title": "Counts equal actual database counts",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-02",
+      "module": "Admin",
+      "title": "Invalid user role rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-03",
+      "module": "Admin",
+      "title": "Invalid admin-created email rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-04",
+      "module": "Admin",
+      "title": "Short admin-created password rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-05",
+      "module": "Admin",
+      "title": "Missing user delete returns 404",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-01",
+      "module": "Subjects",
+      "title": "Create subject and database persistence",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-02",
+      "module": "Subjects",
+      "title": "Duplicate subject rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-03",
+      "module": "Subjects",
+      "title": "Enrollment is idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-04",
+      "module": "Subjects",
+      "title": "Foreign teacher denied subject edits",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-05",
+      "module": "Subjects",
+      "title": "Unenrolled student denied subject details",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-06",
+      "module": "Subjects",
+      "title": "Teacher dashboard reflects fixture",
+      "status": "PASS"
+    },
+    {
+      "id": "API-01",
+      "module": "API",
+      "title": "Malformed record ID returns 400",
+      "status": "PASS"
+    },
+    {
+      "id": "API-02",
+      "module": "API",
+      "title": "Invalid schema enum returns 400",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-00",
+      "module": "Assessment",
+      "title": "Multiple manual assessments can be created without content hashes",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-01",
+      "module": "Assessment",
+      "title": "Create draft; add MC and True/False; calculate totals",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-02",
+      "module": "Assessment",
+      "title": "Missing due date rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-03",
+      "module": "Assessment",
+      "title": "Teacher cannot use another subject",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-04",
+      "module": "Assessment",
+      "title": "Foreign teacher cannot fetch assessment",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-05",
+      "module": "Assessment",
+      "title": "Draft absent from student list",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-01",
+      "module": "Questions",
+      "title": "Invalid True/False answer key rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-02",
+      "module": "Questions",
+      "title": "Negative points rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-03",
+      "module": "Questions",
+      "title": "Duplicate choices rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-04",
+      "module": "Questions",
+      "title": "Missing answer choice rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-05",
+      "module": "Questions",
+      "title": "Foreign question cannot be injected through reorder",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-06",
+      "module": "Questions",
+      "title": "Question update cannot transfer ownership or assessment",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-07",
+      "module": "Questions",
+      "title": "Reorder cannot silently remove questions",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-06",
+      "module": "Assessment",
+      "title": "Create cannot reference another teacher question",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-07",
+      "module": "Assessment",
+      "title": "Publish actual valid questions",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-08",
+      "module": "Assessment",
+      "title": "Students receive no answer keys before submission",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-09",
+      "module": "Assessment",
+      "title": "Unenrolled student cannot start",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-10",
+      "module": "Assessment",
+      "title": "Published questions cannot be edited",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-11",
+      "module": "Assessment",
+      "title": "Published assessment cannot be edited through close payload",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-01",
+      "module": "Submission",
+      "title": "Cannot submit without server start session",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-02",
+      "module": "Submission",
+      "title": "Start and resume preserve original timer",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-03",
+      "module": "Submission",
+      "title": "Empty and partial submissions rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-04",
+      "module": "Grading",
+      "title": "C# must not match C++ answer key",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-05",
+      "module": "Submission",
+      "title": "Second submission rejected and database uniqueness enforced",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-06",
+      "module": "Security",
+      "title": "Other student cannot read saved result",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-07",
+      "module": "Security",
+      "title": "Other teacher cannot read saved result",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-08",
+      "module": "Results",
+      "title": "Saved result survives a fresh query",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-09",
+      "module": "Grading",
+      "title": "Teacher override respects configured 90% passing mark",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-10",
+      "module": "Grading",
+      "title": "Missing total override score rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-01",
+      "module": "Analytics",
+      "title": "Student dashboard matches saved overridden points",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-02",
+      "module": "Reports",
+      "title": "PDF report is downloadable and private",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-03",
+      "module": "Reports",
+      "title": "Excel report is a ZIP workbook",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-04",
+      "module": "Reports",
+      "title": "Foreign teacher report access rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-01",
+      "module": "AI upload",
+      "title": "BUG-004 unsupported file returns explicit 400",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-pdf",
+      "module": "AI upload",
+      "title": "Empty pdf returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-docx",
+      "module": "AI upload",
+      "title": "Empty docx returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-pptx",
+      "module": "AI upload",
+      "title": "Empty pptx returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-txt",
+      "module": "AI upload",
+      "title": "Empty txt returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-07",
+      "module": "AI upload",
+      "title": "Generation rate limit returns 429",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-01",
+      "module": "Quiz Game",
+      "title": "Create game, manual four choices, publish",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-02",
+      "module": "Quiz Game",
+      "title": "Student starts; answer key absent",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-03",
+      "module": "Quiz Game",
+      "title": "Foreign student denied leaderboard",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-04",
+      "module": "Quiz Game",
+      "title": "Server grades choice and persists points",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-05",
+      "module": "Quiz Game",
+      "title": "Cannot change locked answer",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-06",
+      "module": "Quiz Game",
+      "title": "Complete game and enforce one attempt",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-07",
+      "module": "Quiz Game",
+      "title": "Hidden leaderboard cannot be fetched by student",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-08",
+      "module": "Quiz Game",
+      "title": "Game update cannot transfer owner or use foreign subject",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-09",
+      "module": "Quiz Game",
+      "title": "Game reorder requires full unique permutation",
+      "status": "PASS"
+    },
+    {
+      "id": "DB-01",
+      "module": "Database",
+      "title": "Assessment cascade removes server session",
+      "status": "PASS"
+    },
+    {
+      "id": "DB-02",
+      "module": "Database",
+      "title": "Subject with quiz games cannot be deleted",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-16",
+      "module": "Authentication",
+      "title": "Logout revokes actual saved session",
+      "status": "PASS"
+    }
+  ]
+}

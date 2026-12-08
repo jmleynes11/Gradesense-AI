@@ -1,10 +1,17 @@
-const { test, afterEach, mock } = require("node:test");
+const { test, beforeEach, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const AuditLog = require("../models/AuditLog");
 const auth = require("../controllers/authController");
 const admin = require("../controllers/adminController");
+const emailService = require("../services/emailService");
+
+beforeEach(() => {
+  require("./helpers/registration").mockRegistrationChallenge();
+  mock.method(emailService, "assertConfigured", () => {});
+  mock.method(emailService, "sendVerificationEmail", async () => {});
+});
 
 const account = { firstName: "Mary Jane", lastName: "de la Cruz", email: "names@example.test", password: "password123", confirmPassword: "password123", role: "teacher", agreementAccepted: true };
 function response() {
@@ -46,11 +53,11 @@ test("teacher and student signup persist separate trimmed names, full display na
     assert.equal(stored.isActive, true);
     assert.equal(await User.hydrate(stored).matchPassword(account.password), true);
     assert.equal(stored.studentNumber, role === "student" ? "S-123" : "");
-    assert.equal(res.body.user.name, stored.name);
-    assert.equal(res.body.user.firstName, stored.firstName);
-    assert.equal(res.body.user.lastName, stored.lastName);
-    assert.equal(res.body.user.password, undefined);
-    assert.equal(jwt.verify(res.body.token, process.env.JWT_SECRET || "dev_secret").id, String(stored._id));
+    assert.equal(stored.emailVerificationRequired, true);
+    assert.equal(stored.emailVerified, false);
+    assert.equal(res.body.verificationRequired, true);
+    assert.equal(res.body.user, undefined);
+    assert.equal(res.body.token, undefined);
   }
 });
 
@@ -76,7 +83,7 @@ test("schema requires both name parts for new accounts and rejects clearing eith
   await assert.rejects(user.validate(), /lastName/);
 });
 
-test("login and session reads retain full names for new and legacy accounts", async () => {
+test("completed OTP login and session reads retain full names for new and legacy accounts", async () => {
   const { inserted, updated } = mockWrites();
   const created = await User.create(account);
   const stored = inserted.mock.calls[0].arguments[0];
@@ -86,7 +93,7 @@ test("login and session reads retain full names for new and legacy accounts", as
     const user = User.hydrate(data);
     mock.method(User, "findOne", () => ({ select: async () => user }));
     const res = response();
-    await auth.login({ body: { email: account.email, password: account.password } }, res);
+    await auth.completeLogin({ user }, res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.user.name, created.name);
     assert.equal(res.body.user.firstName, legacy ? "" : account.firstName);

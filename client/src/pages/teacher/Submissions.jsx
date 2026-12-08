@@ -135,7 +135,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
     return (
       <Panel title="Submission Review">
         <div className="mb-4 flex flex-wrap gap-2">
-          <button className="rounded border px-3 py-2 text-sm" onClick={() => { setSelected(null); loadSubmissions(); }} type="button">Back to Submissions</button>
+          <button className="btn-neutral px-3 py-2 text-sm" onClick={() => { setSelected(null); loadSubmissions(); }} type="button">Back to Submissions</button>
         </div>
         {message && <p className="mb-4 rounded bg-slate-100 p-2 text-sm">{message}</p>}
         <div className="mb-4 grid gap-3 rounded border border-slate-200 bg-slate-50 p-4 text-sm md:grid-cols-4">
@@ -145,6 +145,8 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
           <div><p className="text-slate-500">Assessment</p><p className="font-medium">{selected.assessment?.title || "Assessment"}</p></div>
           <div><p className="text-slate-500">Submitted</p><p className="font-medium">{formatDate(selected.submittedAt || selected.createdAt)}</p></div>
           <div><p className="text-slate-500">Status</p><p className="font-medium">{formatStatus(selected.status)}</p></div>
+          <div><p className="text-slate-500">Tab-switch violations</p><p className="font-medium">{selected.violationCount || 0}</p></div>
+          <div><p className="text-slate-500">Submission reason</p><p className="font-medium">{selected.submissionReason === "tab_switch_limit" ? "Automatically Submitted – Tab-Switch Limit Reached" : selected.submissionReason === "time_expired" || selected.timeExpired ? "Automatically Submitted – Time Expired" : "Normal Submission"}</p></div>
           <div><p className="text-slate-500">Score</p><p className="font-medium">{displayScore(selected)}</p></div>
           <div><p className="text-slate-500">Percentage</p><p className="font-medium">{displayPercentage(selected)}</p></div>
           <div><p className="text-slate-500">Pass/Fail</p><p className="font-medium">{formatStatus(selected.passStatus)}</p></div>
@@ -305,16 +307,16 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
     <Panel title="Student Submission Management">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
-          <button className="rounded border px-3 py-2 text-sm" onClick={loadSubmissions} type="button">Refresh</button>
-          {assessmentId && <button className="rounded border px-3 py-2 text-sm" onClick={onClearAssessment} type="button">Show All Submissions</button>}
+          <button className="btn-neutral px-3 py-2 text-sm" onClick={loadSubmissions} type="button">Refresh</button>
+          {assessmentId && <button className="btn-neutral px-3 py-2 text-sm" onClick={onClearAssessment} type="button">Show All Submissions</button>}
         </div>
-        <div className="flex gap-2">
-          <button className="rounded border px-3 py-2 text-sm" disabled={downloading} onClick={() => download("pdf")} type="button">{downloading ? "Preparing report…" : "PDF Report"}</button>
-          <button className="rounded border px-3 py-2 text-sm" disabled={downloading} onClick={() => download("excel")} type="button">{downloading ? "Preparing report…" : "Excel Report"}</button>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-neutral px-3 py-2 text-sm" disabled={downloading} onClick={() => download("pdf")} type="button">{downloading ? "Preparing report…" : "PDF Report"}</button>
+          <button className="btn-neutral px-3 py-2 text-sm" disabled={downloading} onClick={() => download("excel")} type="button">{downloading ? "Preparing report…" : "Excel Report"}</button>
         </div>
       </div>
       {message && <p className="mb-4 rounded bg-slate-100 p-2 text-sm">{message}</p>}
-      {!assessmentId && <select className="field mb-4 max-w-sm" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)}>
+      {!assessmentId && <select aria-label="Filter submissions by subject" className="field mb-4 max-w-sm" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)}>
         <option value="">All subjects</option>
         {(subjects.data || []).map((subject) => <option key={subject._id} value={subject.name}>{subject.name}</option>)}
       </select>}
@@ -339,7 +341,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
           { key: "status", label: "Status", render: (row) => formatStatus(row.status) },
           { key: "score", label: "Total Score", render: (row) => row.status === "not_submitted" ? "Not submitted" : displayScore(row) },
           { key: "percentage", label: "Percentage", render: (row) => row.status === "not_submitted" ? "Not submitted" : displayPercentage(row) },
-          { key: "action", label: "Action", render: (row) => row.status === "not_submitted" ? "" : <button className="rounded border px-2 py-1 text-xs" onClick={() => openSubmission(row._id)} type="button">Review Submission</button> }
+          { key: "action", label: "Action", render: (row) => row.status === "not_submitted" ? "" : <button className="btn-neutral px-3 py-2 text-xs" onClick={() => openSubmission(row._id)} type="button">Review Submission</button> }
         ]} rows={rows.filter((row) => !subjectFilter || row.assessment?.subject === subjectFilter)} />
       )}
     </Panel>

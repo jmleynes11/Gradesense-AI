@@ -30,8 +30,8 @@ function submissionResult(submission, assessment, role = "student") {
 async function refreshSavedTotals(submission) {
   if (!["submitted", "graded"].includes(submission.status) || !submission.answers?.length
     || submission.teacherOverrideScore != null) return true;
-  const candidate = summarizeFinalSubmission({ answers: submission.answers });
-  const { answers, ...totals } = candidate;
+  const candidate = summarizeFinalSubmission({ answers: submission.answers, passingMark: submission.passingMark ?? submission.assessment?.passingMark });
+  const { answers, passingMark, ...totals } = candidate;
   if (Object.entries(totals).every(([key, value]) => Object.is(submission[key], value))) return true;
   const updatedAt = new Date();
   const changes = { ...totals, updatedAt,

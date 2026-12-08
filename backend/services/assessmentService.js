@@ -3,6 +3,7 @@ const Question = require("../models/Question");
 const Submission = require("../models/Submission");
 const Feedback = require("../models/Feedback");
 const Notification = require("../models/Notification");
+const AssessmentSession = require("../models/AssessmentSession");
 
 async function deleteAssessmentCascade(assessmentId, teacherId) {
   const assessment = await Assessment.findOne({ _id: assessmentId, teacher: teacherId });
@@ -21,6 +22,7 @@ async function deleteAssessmentCascade(assessmentId, teacherId) {
     }),
     Submission.deleteMany({ assessment: assessment._id }),
     Notification.deleteMany({ assessment: assessment._id }),
+    AssessmentSession.deleteMany({ assessment: assessment._id }),
   ]);
 
   await Assessment.deleteOne({ _id: assessment._id, teacher: teacherId });

@@ -8,17 +8,30 @@ const connectDB = require("./config/db");
 const { initNotifications } = require("./services/notificationService");
 const { startNotificationReminders } = require("./services/notificationReminders");
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, ".env") });
+require("./config/otp").assertOtpConfigured();
 const { startSubmissionGrading } = require("./services/submissionGrading");
 
-connectDB().then(() => { if (process.env.MONGO_URI) { startSubmissionGrading(); startNotificationReminders(); } });
+const databaseReady = connectDB().then(async () => {
+  // Ensure shared limiter and expiry indexes also exist when autoIndex is disabled.
+  await require("./models/Otp").createIndexes();
+  await require("./models/PendingAuth").createIndexes();
+  await require("./models/OtpRateLimit").createIndexes();
+  await require("./models/RevokedToken").createIndexes();
+  startSubmissionGrading();
+  await require("./models/AssessmentSession").createIndexes();
+  await require("./models/Submission").createIndexes();
+  require("./services/assessmentAttemptService").startAssessmentAttemptRecovery();
+  startNotificationReminders();
+});
 
 const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "5mb" }));
 app.use(express.urlencoded({ extended: true }));
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use((req, res, next) => { req.body ??= {}; next(); });
+app.use("/uploads", require("./routes/publicUploadRoutes"));
 
 app.get("/", (req, res) => {
   res.send("GradeSense AI API is running");
@@ -36,26 +49,7 @@ app.use("/api/reports", require("./routes/reportRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/quiz-games", require("./routes/quizGameRoutes"));
 
-app.use((error, req, res, next) => {
-  if (res.headersSent) return next(error);
-
-  if (error.name === "CastError") {
-    console.error("Invalid database identifier:", error);
-    return res.status(400).json({
-      message: "An invalid record identifier was provided.",
-      code: "INVALID_ID",
-    });
-  }
-
-  const status = error.status || (error.code === "LIMIT_FILE_SIZE" ? 413 : 500);
-  return res.status(status).json({
-    message:
-      error.code === "LIMIT_FILE_SIZE"
-        ? "Uploaded file is too large."
-        : error.message || "Request failed",
-    code: error.code,
-  });
-});
+app.use(require("./middleware/errorHandler"));
 
 const PORT = process.env.PORT || 5000;
 
@@ -65,6 +59,9 @@ const io = new Server(server, {
 });
 initNotifications(io);
 
-server.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
+databaseReady.then(() => {
+  server.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+}).catch(() => {
+  console.error("Database index initialization failed. Check MongoDB access and index permissions.");
+  process.exit(1);
 });

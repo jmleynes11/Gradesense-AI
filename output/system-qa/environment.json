@@ -1,0 +1,17 @@
+{
+  "node": "v24.14.0",
+  "configuration": {
+    "MONGO_URI": true,
+    "JWT_SECRET": true,
+    "OTP_SECRET": true,
+    "RESEND_API_KEY": true,
+    "EMAIL_FROM": true,
+    "FRONTEND_URL": false,
+    "GROQ_API_KEY": true,
+    "OPENAI_API_KEY": true,
+    "NODE_ENV": false
+  },
+  "frontendBuildHasApiOverride": false,
+  "startupConfiguration": "valid",
+  "database": "connected; ping verified; no user documents read"
+}

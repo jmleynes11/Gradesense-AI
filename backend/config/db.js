@@ -9,11 +9,12 @@ async function connectDB() {
     }
 
     await mongoose.connect(process.env.MONGO_URI);
+    await require("../utils/assessmentHashIndex").ensureAssessmentHashIndex(mongoose.connection);
 
     console.log("MongoDB connected successfully.");
   } catch (error) {
     console.error("MongoDB connection failed:");
-    console.error(error.message);
+    console.error("Check database connectivity, credentials, and index permissions.");
     process.exit(1);
   }
 }

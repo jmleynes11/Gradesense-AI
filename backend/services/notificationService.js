@@ -1,5 +1,5 @@
 const { randomUUID } = require("node:crypto");
-const jwt = require("jsonwebtoken");
+const { verifySessionToken } = require("./sessionRevocation");
 const Notification = require("../models/Notification");
 const User = require("../models/User");
 
@@ -9,7 +9,7 @@ function initNotifications(socketServer) {
   io = socketServer;
   io.use(async (socket, next) => {
     try {
-      const decoded = jwt.verify(socket.handshake.auth?.token || "", process.env.JWT_SECRET || "dev_secret");
+      const decoded = await verifySessionToken(socket.handshake.auth?.token || "");
       const user = await User.findById(decoded.id).select("role isActive").lean();
       if (!user || !user.isActive || user.role !== "student") return next(new Error("Not authorized"));
       socket.data.studentId = String(user._id);
@@ -45,7 +45,7 @@ async function notifyStudents(students, payload) {
           submission: payload.submission, quizGame: payload.quizGame, action: payload.action,
           title: payload.title, message: payload.message, type: payload.type, isRead: false,
         },
-      }, { upsert: true, new: true, includeResultMetadata: true, runValidators: true });
+      }, { upsert: true, returnDocument: 'after', includeResultMetadata: true, runValidators: true });
       if (!result.lastErrorObject.updatedExisting) {
         rows.push(result.value);
         io?.to(`student:${student._id}`).emit("notification:new", result.value);

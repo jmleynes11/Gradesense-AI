@@ -1,3 +1,4 @@
+const { mockAssessmentSession } = require("./helpers/assessmentSession");
 const { mockNotificationWrites } = require("./helpers/notifications");
 const { test, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
@@ -123,7 +124,7 @@ test("assessment submission lookup isolates both the assessment and authenticate
 });
 
 test("submission before deadline persists Completed and blocks a second submission", async () => {
-  mock.method(AssessmentSession, "findOne", async () => ({ startedAt: before, expiresAt: after }));
+  mockAssessmentSession(mock, () => ({ startedAt: before, expiresAt: after }));
   mock.timers.enable({ apis: ["Date"], now: before.getTime() });
   const question = { _id: "507f1f77bcf86cd799439014", type: "true_false", text: "Water is a liquid.", answerKey: "True", points: 1 };
   const item = { ...assessment, questions: [question], totalPoints: 1 };
@@ -156,6 +157,7 @@ test("submission before deadline persists Completed and blocks a second submissi
 });
 
 test("server rejects unavailable submissions regardless of the student's supplied clock", async () => {
+  mock.method(AssessmentSession, "exists", async () => false);
   mock.timers.enable({ apis: ["Date"], now: after.getTime() });
   let item = assessment;
   mock.method(Assessment, "findById", () => query(item));
@@ -173,7 +175,7 @@ test("server rejects unavailable submissions regardless of the student's supplie
 });
 
 test("concurrent duplicate submissions remain rejected by the existing unique index", async () => {
-  mock.method(AssessmentSession, "findOne", async () => ({ startedAt: before, expiresAt: after }));
+  mockAssessmentSession(mock, () => ({ startedAt: before, expiresAt: after }));
   mock.timers.enable({ apis: ["Date"], now: before.getTime() });
   mock.method(Assessment, "findById", () => query(assessment));
   mock.method(Subject, "exists", async () => true);

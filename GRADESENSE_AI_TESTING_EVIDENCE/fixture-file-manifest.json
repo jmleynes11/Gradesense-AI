@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "filename": "lesson.docx",
+      "sha256": "6ca368ab6edd196baaee8b5a7f38d8e17d19130f8f7419b0df1f80d9b80b6e07",
+      "bytes": 36789
+    },
+    {
+      "filename": "lesson.pdf",
+      "sha256": "ab60e1187d4768134b1b10be4d4fb6aa14a4b4e35ab69c493c138932030902d6",
+      "bytes": 1595
+    },
+    {
+      "filename": "lesson.pptx",
+      "sha256": "b8ee376b3e601a3220eba84a56947938ff80486c2434ca405d7b47cc5e6020fd",
+      "bytes": 667
+    }
+  ],
+  "pptxScope": "Minimal slide XML ZIP fixture accepted by current extractor; PowerPoint package conformance and presentation rendering not evaluated."
+}

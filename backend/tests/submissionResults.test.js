@@ -1,3 +1,4 @@
+const { mockAssessmentSession } = require("./helpers/assessmentSession");
 const { mockNotificationWrites } = require("./helpers/notifications");
 const { test, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
@@ -36,7 +37,7 @@ afterEach(() => {
 });
 
 test("submission responds with persisted metadata before any essay provider call", async () => {
-  mock.method(AssessmentSession, "findOne", async () => ({ startedAt: new Date(), expiresAt: new Date(Date.now() + 1800000) }));
+  mockAssessmentSession(mock, () => ({ startedAt: new Date(), expiresAt: new Date(Date.now() + 1800000) }));
   mock.method(Assessment, "findById", () => query(assessment));
   mock.method(Subject, "exists", async () => true);
   mock.method(Submission, "findOne", async () => null);

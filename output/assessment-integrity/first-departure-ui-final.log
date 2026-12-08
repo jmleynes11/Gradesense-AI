@@ -1,0 +1,32 @@
+✔ monitor starts only when attached to a started attempt and removes every listener on stop (8.7059ms)
+✔ lost responses retry the same draft and departure IDs without duplicates (1.993ms)
+✔ overlapping retries share one in-flight request and still save edits made during synchronization (1.2649ms)
+✔ background throttling does not pause the countdown and expiry skips departure recording (0.4934ms)
+✔ first hidden transition finalizes current answers without waiting for return (0.899ms)
+✔ page navigation sends an authenticated atomic departure snapshot (0.4479ms)
+✔ submission labels distinguish missing, incomplete, pending and finalized records, including zero grades (7.0434ms)
+✔ subject assessment table preserves its columns and opens pending as well as finalized results (176.8209ms)
+✔ embedded successful submission updates the assessment table immediately without a database refresh (5.8791ms)
+✔ standalone submission blocks double clicks and opens the saved results immediately during grading (11.9646ms)
+✔ first inactivity event opens automatic submission results (10.4813ms)
+✔ saved automatic submission results display the required notification and time-expiry reason (11.3603ms)
+✔ results poll through grading and overall feedback without hiding available scores or questions (5.5652ms)
+✔ partial results survive page refresh, poll teacher review, and refresh as final results (12.7833ms)
+✔ pending results with answer review disabled still show saved partial totals (4.1392ms)
+✔ failed feedback offers a retry while scores remain visible and resumes automatic polling (4.8044ms)
+✔ results preserve saved data during read failures and stop polling on unmount (4.5362ms)
+✔ a saved submission recovered after a lost response opens results without submitting twice (8.14ms)
+✔ opening and leaving instructions never starts an attempt, fetches questions, or runs a countdown (5.5006ms)
+✔ Start blocks duplicate clicks and the timer catches up after skipped background ticks (9.4066ms)
+✔ leaving an active assessment submits instead of returning to an editable attempt (6.3547ms)
+✔ instructions reflect configured windows, multiple attempts and navigation rules (25.0851ms)
+✔ unavailable cards still open instructions with a disabled Start button and a clear reason (5.2015ms)
+✔ a deadline passing while instructions are open is rechecked at Start without exposing questions (4.7644ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 440.6385

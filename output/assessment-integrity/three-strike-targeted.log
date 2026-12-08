@@ -1,0 +1,43 @@
+✔ request is synchronous with Start; focus layout begins only with an active attempt (9.5909ms)
+✔ fullscreen exit and back events share one departure and successful cleanup cannot submit (0.6907ms)
+✔ exiting while the start API is pending is enforced only after activation (1.5176ms)
+✔ denied or unsupported fullscreen retains focus layout without recording a departure (0.7979ms)
+✔ a failed Start restores presentation and pending fullscreen does not trigger submission (0.2635ms)
+✔ duplicate fullscreen exit events count once until fullscreen is entered again (0.3615ms)
+✔ fullscreen strikes persist independently, retry idempotently and submit saved answers only on strike three (21.0402ms)
+✔ tab departure still submits immediately following a fullscreen warning (8.6155ms)
+✔ first departure atomically saves current answers and submits only once (2.7656ms)
+✔ stale drafts and unknown or duplicate question IDs are rejected (1.1113ms)
+✔ automatic expiry grades the saved snapshot, permits unanswered items, and cannot be forged by the client (2.4577ms)
+✔ submitted attempts ignore further drafts and departures and return one existing submission (2.3098ms)
+✔ a network/database failure after the first departure retains a frozen attempt and retries safely (2.885ms)
+✔ expired attempts finalize without recording additional violations (2.5455ms)
+✔ backend recovery submits expired attempts without a connected browser and does not submit open attempts (3.9666ms)
+✔ attempt endpoints bind all mutations to the authenticated enrolled student and exact attempt (1.2237ms)
+✔ submission labels distinguish missing, incomplete, pending and finalized records, including zero grades (10.4992ms)
+✔ subject assessment table preserves its columns and opens pending as well as finalized results (397.5163ms)
+✔ embedded successful submission updates the assessment table immediately without a database refresh (5.3814ms)
+✔ standalone submission blocks double clicks and opens the saved results immediately during grading (14.5815ms)
+✔ first inactivity event opens automatic submission results (11.2052ms)
+✔ fullscreen mode hides active assessment navigation and restores layout after exit submits (8.0352ms)
+✔ saved automatic submission results display the required notification and time-expiry reason (8.7551ms)
+✔ results poll through grading and overall feedback without hiding available scores or questions (6.1815ms)
+✔ partial results survive page refresh, poll teacher review, and refresh as final results (14.5257ms)
+✔ pending results with answer review disabled still show saved partial totals (5.7414ms)
+✔ failed feedback offers a retry while scores remain visible and resumes automatic polling (5.0066ms)
+✔ results preserve saved data during read failures and stop polling on unmount (3.4819ms)
+✔ a saved submission recovered after a lost response opens results without submitting twice (6.5482ms)
+✔ opening and leaving instructions never starts an attempt, fetches questions, or runs a countdown (4.7665ms)
+✔ Start blocks duplicate clicks and the timer catches up after skipped background ticks (6.3614ms)
+✔ leaving an active assessment submits instead of returning to an editable attempt (5.5134ms)
+✔ instructions reflect configured windows, multiple attempts and navigation rules (70.4632ms)
+✔ unavailable cards still open instructions with a disabled Start button and a clear reason (5.2236ms)
+✔ a deadline passing while instructions are open is rechecked at Start without exposing questions (4.6084ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1745.0936

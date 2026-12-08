@@ -1,5 +1,57 @@
 # GradeSense AI
 
+## Registration email verification through Brevo
+
+Student and teacher registration use the existing shared OTP flow. The backend sends HTML and plain text through the Brevo Transactional Email API using Node's built-in fetch (Node 18 or later). No frontend credentials or UI changes are required. The Resend dependency and active configuration have been removed. The legacy Nodemailer fallback for verification links remains available when no Brevo settings are present; application startup requires Brevo for registration OTP.
+
+Required backend environment settings:
+
+```dotenv
+BREVO_API_KEY=your_brevo_api_key
+BREVO_SENDER_EMAIL=your_verified_sender_email
+BREVO_SENDER_NAME=GradeSense AI
+FRONTEND_URL=http://localhost:5173/
+OTP_SECRET=your_existing_hex_secret
+```
+
+Keep the existing MONGO_URI and JWT_SECRET. OTP_SECRET must contain at least 32 random bytes encoded as hex; generate it once with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Keep credentials only in backend/.env locally and Render's backend environment settings in production. Never use VITE_* variables for secrets. Restart the backend after environment changes. Production requires NODE_ENV=production and FRONTEND_URL set to the Netlify HTTPS URL. No public localhost backend URL or tunnel is required for outbound email delivery.
+
+The existing OTP generation, HMAC storage, single-use validation, five-minute expiry, five-attempt limit, 60-second resend cooldown, rate limits, and 15-minute pending registration remain unchanged. The same registration email also contains the existing one-use verification link, valid for 30 minutes. Pending users cannot log in until verified. Existing password-only login and admin-created account behavior remain unchanged. Startup initializes the existing MongoDB expiry indexes; its database account needs index permissions.
+
+The professional email template in backend/templates/otpEmail.js includes GradeSense AI branding, a prominent six-digit code, shared expiration, security guidance, an automated-message footer, HTML escaping, and a plain-text alternative. It uses inline styles without external resources.
+
+### Localhost email delivery test
+
+1. In backend, run `npm install`, then `npm run diagnose:email`. This validates local settings only; it does not authenticate with Brevo or send email. Keep the existing backend/.env; do not overwrite it with the example.
+2. Start MongoDB as configured, run `npm run dev` in backend, and run `npm run dev` in client in separate terminals. Set FRONTEND_URL to the actual Vite port and retain the client's existing API URL configuration.
+3. Register a new student using a mailbox you control and a unique student number. Confirm one GradeSense AI email arrives, including the OTP and verification link. Check spam and Brevo transactional logs if it does not arrive.
+4. Enter the OTP within five minutes. Confirm verification completes, then log in with the registered password. Reusing that code must fail.
+5. Repeat with a new teacher registration and a different available mailbox. Confirm both roles receive and verify their codes.
+6. With another pending signup, enter an incorrect six-digit code and confirm rejection. Confirm five incorrect attempts invalidate the code. Wait 60 seconds, resend, and confirm the replacement code works while the old code fails. With a separate fresh signup, wait at least five minutes before entry and confirm expiry; resend to recover. The pending challenge lasts 15 minutes, so complete recovery within that window.
+7. On a separate pending signup, verify the email link still works once. Confirm login remains unavailable before verification and succeeds afterward.
+
+Run `npm test` in backend and `npm run build` in client for automated regression checks. Provider tests mock Brevo; role-specific HTTP tests exercise registration, the Brevo request payload, OTP verification, and password login with database doubles. A separate legacy SMTP test uses a controlled TLS server and skips if OpenSSL is unavailable. Automated checks do not prove real MongoDB behavior or mailbox delivery. Brevo API acceptance and a messageId do not prove inbox receipt; confirm the mailbox and provider delivery/bounce logs.
+
+### Delivery errors
+
+Brevo sends use HTTPS with a 15-second timeout and require a non-empty messageId. Sends are not automatically retried, avoiding duplicate OTP messages after an uncertain response. Missing/partial Brevo settings fail validation without silently falling back to SMTP.
+
+| Error code | Meaning |
+| --- | --- |
+| EMAIL_CONFIG_MISSING / EMAIL_CONFIG_INVALID | Correct the named backend setting; logs list variable names without values. Production also requires a public HTTPS FRONTEND_URL. |
+| EMAIL_BREVO_AUTH_FAILED | Brevo rejected the API key (401). |
+| EMAIL_BREVO_FORBIDDEN | Check API permissions, verified sender, account validation and Brevo access restrictions. |
+| EMAIL_BREVO_RATE_LIMITED | Rate limit or insufficient email credits; check quota and retry later. |
+| EMAIL_BREVO_CONNECTION_FAILED | Network failure or timeout. Check backend outbound HTTPS access. |
+| EMAIL_DELIVERY_FAILED | Rejected request, provider failure, or malformed acceptance. Check Brevo transactional logs. |
+| EMAIL_SMTP_AUTH_FAILED / EMAIL_SMTP_CONNECTION_FAILED | Legacy SMTP authentication or transport failure. |
+
+Logs preserve only safe error categories, configuration field names, allowlisted provider codes and HTTP/SMTP status numbers. Raw provider responses, email addresses, API keys, message bodies, OTPs and tokens are omitted. Existing endpoint response behavior and failed-issuance cleanup remain intact. Correct configuration and use the existing resend flow to recover an unverified account.
+
+On Render, set BREVO_API_KEY, BREVO_SENDER_EMAIL, BREVO_SENDER_NAME, the existing OTP_SECRET/JWT_SECRET/MONGO_URI, NODE_ENV=production, and FRONTEND_URL=https://your-netlify-site/. Redeploy and repeat delivery checks against production. Backend environment variables are not uploaded from local .env automatically.
+
+API reference: [Brevo transactional email endpoint](https://developers.brevo.com/reference/send-transac-email).
+
 ## Assessment loading and draft workflow
 
 Assessment creation, including AI generation, always saves `status=draft` and `isPublished=false`. Only the dedicated publish action publishes an assessment. The Drafts filter includes AI-generated drafts. Students can load only published/closed assessments in subjects they are enrolled in.

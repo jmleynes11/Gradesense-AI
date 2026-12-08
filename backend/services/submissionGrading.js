@@ -12,11 +12,11 @@ const leaseMs = 120000;
 async function publishResult(submission, assessment) {
   const pending = submission.status === "submitted";
   const feedback = pending
-    ? { strengths: [], weaknesses: [], recommendations: [], summary: "Essay evaluation is pending teacher review." }
+    ? { strengths: [], weaknesses: [], recommendations: [], summary: "Submission is pending teacher review." }
     : await generateFeedback(submission.score, submission.percentage, submission.answers);
   await Feedback.findOneAndUpdate({ submission: submission._id }, {
     ...feedback, submission: submission._id, student: submission.student, assessment: assessment._id,
-  }, { upsert: true, new: true });
+  }, { upsert: true, returnDocument: 'after' });
   await notifyStudents([submission.student], {
     subject: assessment.subjectRef, assessment: assessment._id, submission: submission._id,
     eventKey: `submission:${pending ? "submitted" : "graded"}:${submission._id}`,
@@ -33,7 +33,7 @@ async function processSubmission(id) {
   const submission = await Submission.findOneAndUpdate({
     _id: id, status: "submitted", aiGradingStatus: "processing",
     $or: [{ gradingLeaseUntil: null }, { gradingLeaseUntil: { $lt: new Date() } }],
-  }, { $set: { gradingLeaseUntil: new Date(Date.now() + leaseMs), gradingLeaseOwner: leaseOwner } }, { new: true });
+  }, { $set: { gradingLeaseUntil: new Date(Date.now() + leaseMs), gradingLeaseOwner: leaseOwner } }, { returnDocument: 'after' });
   if (!submission) return;
   const assessment = await Assessment.findById(submission.assessment).populate("questions");
   if (!assessment) return;

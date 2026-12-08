@@ -1,0 +1,69 @@
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (1.0425ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.3869ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (0.8114ms)
+✔ QA: generated all/none-of-the-above choices are rejected (0.5378ms)
+✔ QA: configured passing marks are used for initial and recalculated submission totals (0.3815ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.3733ms)
+✖ QA: malformed cached authentication data cannot crash the application (238.5037ms)
+✖ QA: cached users without a session token cannot enter the dashboard (6.0914ms)
+✖ QA: rejected saved sessions clear cached identity and return to login (1.6819ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 537.8709
+
+✖ failing tests:
+
+test at tests\systemQaRegression.test.js:77:1
+✖ QA: malformed cached authentication data cannot crash the application (238.5037ms)
+  SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+      at JSON.parse (<anonymous>)
+      at eval (eval at authHarness (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:73:20), <anonymous>:5:46)
+      at useState (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:68:51)
+      at AuthProvider (eval at authHarness (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:73:20), <anonymous>:5:26)
+      at Object.render (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:74:26)
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:79:22)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\systemQaRegression.test.js:82:1
+✖ QA: cached users without a session token cannot enter the dashboard (6.0914ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   role: 'teacher'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:84:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { role: 'teacher' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\systemQaRegression.test.js:87:1
+✖ QA: rejected saved sessions clear cached identity and return to login (1.6819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:91:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

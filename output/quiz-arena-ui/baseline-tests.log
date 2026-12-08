@@ -1,0 +1,45 @@
+✔ completed cards link above Completed to their own leaderboard and retain ranking card styling (316.8891ms)
+✔ reopened completed games display their rankings above the unchanged completion panel (6.1961ms)
+✔ the Leaderboard navigation loads a game and selection replaces its rankings (4.1459ms)
+✔ late responses from another game cannot overwrite the selected leaderboard (5.6955ms)
+✔ empty and failed leaderboards clear the previous game's players (5.1994ms)
+✔ interrupted game resumes at the next unanswered question with saved score and combo (11.2324ms)
+✔ fully answered interrupted games resume locked feedback and finalize without a second answer (5.4342ms)
+✔ student completes key-free questions using server feedback, retaining points, combos, sounds and review (5.4558ms)
+✔ answer requests block duplicate clicks and retry the original choice after a lost response (3.0392ms)
+✔ timeout is saved server-side, supports retry, and completes without exposing a hidden key (3.4473ms)
+✖ each card retains VIEW GAME styling and destination while results and leaderboard load their selected games (312.5775ms)
+✔ a completed teacher game places its leaderboard above its existing status (6.4369ms)
+✔ opening a completed teacher game shows its existing leaderboard table above the status (6.7305ms)
+✔ an unavailable inline leaderboard does not block the completed game or show another game's players (2.869ms)
+✔ switching games replaces old results and shows explicit empty result and leaderboard states (5.7913ms)
+✔ result and leaderboard read failures show the server error and leave loading cleared so teachers can retry (3.6939ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.2292
+
+✖ failing tests:
+
+test at tests\teacherQuizGameResultsUi.test.js:47:1
+✖ each card retains VIEW GAME styling and destination while results and leaderboard load their selected games (312.5775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-black text-white hover:bg-brand-700'
+  - 'rounded-xl bg-[#FF6B00] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D94F00]'
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\teacherQuizGameResultsUi.test.js:50:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-black text-white hover:bg-brand-700',
+    expected: 'rounded-xl bg-[#FF6B00] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D94F00]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,50 @@
+✔ student attempt start allowlists questions and choices without leaking any answer metadata (8.7901ms)
+✔ edit returns the schema's subject relationship after saving the owned game (0.5743ms)
+✔ close and archive populate subjectRef and apply their expected persisted fields (1.2785ms)
+✔ delivery is student-only, deduplicates recipients and retries, and preserves read state (2.412ms)
+✔ concurrent duplicate inserts are ignored while real database failures propagate (0.9295ms)
+✔ the deduplication index is scoped to each student and leaves legacy notifications valid (4.6762ms)
+✔ socket authentication rejects missing tokens, teachers and disabled users and binds the authenticated room (4.1524ms)
+✔ read and bulk-read operations cannot read another student's notifications (1.0861ms)
+✔ notification routes keep teacher and admin accounts outside student reads (0.274ms)
+✔ listing stays recipient-scoped, newest first, with a global unread count (0.6744ms)
+✔ deadline reminders use real unsubmitted work, availability windows, and one event per deadline (1.3522ms)
+✔ assignment and removal retries do not notify twice; reassignment creates a new event (0.9457ms)
+✔ publication retries notify each enrolled student only once (1.1596ms)
+✔ visible assessment edits and quiz availability are deduplicated, while drafts stay silent (0.5013ms)
+✔ releasing a zero grade and teacher feedback sends separate notifications without no-op duplicates (0.8049ms)
+✔ saved quiz results are scoped to the signed-in student and do not create or start attempts (0.3078ms)
+✔ publishing a quiz game delivers availability notifications once to its actual roster (0.6894ms)
+✔ finishing a quiz creates one results notification and does not change attempt restrictions (5.3107ms)
+✔ notification links choose the specific record, preserve old assessment links and handle removal (3.6368ms)
+✔ teacher results include unfinished participants and genuine zero scores without ranking unfinished attempts (4.8802ms)
+✔ teacher leaderboard uses fresh scores, existing tie breakers, and deterministic ordering instead of stale ranks (1.0938ms)
+✔ foreign or missing games cannot expose attempts through either teacher read or the existing leaderboard (0.7875ms)
+✔ empty games and recorded zero completion times produce finite result summaries (0.6457ms)
+✖ student leaderboard derives ranks from the selected game's sorted results (0.6959ms)
+✔ both leaderboards isolate every metric and rank when the same students complete another game (1.4227ms)
+✔ teacher result routes reject student and admin roles before invoking their handlers (188.616ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 846.8638
+
+✖ failing tests:
+
+test at tests\teacherQuizGameResults.test.js:103:1
+✖ student leaderboard derives ranks from the selected game's sorted results (0.6959ms)
+  Error: Student flow changed
+      at model.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\teacherQuizGameResults.test.js:104:67)
+      at Object.apply (node:internal/test_runner/mock/mock:757:20)
+      at model.findById (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\model.js:2168:15)
+      at Object.leaderboard (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\quizGameController.js:503:33)
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\teacherQuizGameResults.test.js:107:20)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)

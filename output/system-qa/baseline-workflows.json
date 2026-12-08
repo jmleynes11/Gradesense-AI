@@ -1,0 +1,263 @@
+{
+  "at": "2026-11-10T21:36:27.902Z",
+  "database": "gradesense_qa_164e29b1222d0aec",
+  "results": [
+    {
+      "id": "AUTH-admin",
+      "module": "Authentication",
+      "title": "Password login admin",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-teacher",
+      "module": "Authentication",
+      "title": "Password login teacher",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-student",
+      "module": "Authentication",
+      "title": "Password login student",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-otherTeacher",
+      "module": "Authentication",
+      "title": "Password login otherTeacher",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-otherStudent",
+      "module": "Authentication",
+      "title": "Password login otherStudent",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-06",
+      "module": "Authentication",
+      "title": "Wrong password rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-07",
+      "module": "Authentication",
+      "title": "Missing fields rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-08",
+      "module": "Authentication",
+      "title": "Object email cannot inject a query",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-09",
+      "module": "Authentication",
+      "title": "Password stored as bcrypt hash",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-10",
+      "module": "Authentication",
+      "title": "Unauthenticated API rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-11",
+      "module": "Authentication",
+      "title": "Student cannot use admin endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-12",
+      "module": "Authentication",
+      "title": "Teacher cannot use student endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-13",
+      "module": "Authentication",
+      "title": "Inactive account cannot authenticate",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-14",
+      "module": "Registration",
+      "title": "Registration cannot escalate role",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-15",
+      "module": "Registration",
+      "title": "Public registration required fields validated",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-01",
+      "module": "Admin",
+      "title": "Counts equal actual database counts",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-02",
+      "module": "Admin",
+      "title": "Invalid user role rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-03",
+      "module": "Admin",
+      "title": "Invalid admin-created email rejected",
+      "status": "FAIL",
+      "error": "POST /api/admin/users: HTTP 201, expected 400; \n\n201 !== 400\n"
+    },
+    {
+      "id": "ADMIN-04",
+      "module": "Admin",
+      "title": "Short admin-created password rejected",
+      "status": "FAIL",
+      "error": "POST /api/admin/users: HTTP 201, expected 400; \n\n201 !== 400\n"
+    },
+    {
+      "id": "ADMIN-05",
+      "module": "Admin",
+      "title": "Missing user delete returns 404",
+      "status": "FAIL",
+      "error": "DELETE /api/admin/users/6af38e562dbd83f70dec559f: HTTP 200, expected 404; User deleted\n\n200 !== 404\n"
+    },
+    {
+      "id": "SUB-01",
+      "module": "Subjects",
+      "title": "Create subject and database persistence",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-02",
+      "module": "Subjects",
+      "title": "Duplicate subject rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-03",
+      "module": "Subjects",
+      "title": "Enrollment is idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-04",
+      "module": "Subjects",
+      "title": "Foreign teacher denied subject edits",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-05",
+      "module": "Subjects",
+      "title": "Unenrolled student denied subject details",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-06",
+      "module": "Subjects",
+      "title": "Teacher dashboard reflects fixture",
+      "status": "PASS"
+    },
+    {
+      "id": "API-01",
+      "module": "API",
+      "title": "Malformed record ID returns 400",
+      "status": "PASS"
+    },
+    {
+      "id": "API-02",
+      "module": "API",
+      "title": "Invalid schema enum returns 400",
+      "status": "FAIL",
+      "error": "POST /api/assessments: HTTP 500, expected 400; Assessment validation failed: difficulty: `impossible` is not a valid enum value for path `difficulty`.\n\n500 !== 400\n"
+    },
+    {
+      "id": "ASM-01",
+      "module": "Assessment",
+      "title": "Create draft; add MC and True/False; calculate totals",
+      "status": "FAIL",
+      "error": "POST /api/questions: HTTP 400, expected 201; Multiple choice questions need exactly four unique choices.\n\n400 !== 201\n"
+    },
+    {
+      "id": "ASM-02",
+      "module": "Assessment",
+      "title": "Missing due date rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-03",
+      "module": "Assessment",
+      "title": "Teacher cannot use another subject",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-04",
+      "module": "Assessment",
+      "title": "Foreign teacher cannot fetch assessment",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-05",
+      "module": "Assessment",
+      "title": "Draft absent from student list",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-01",
+      "module": "Questions",
+      "title": "Invalid True/False answer key rejected",
+      "status": "FAIL",
+      "error": "POST /api/questions: HTTP 201, expected 400; \n\n201 !== 400\n"
+    },
+    {
+      "id": "QUESTION-02",
+      "module": "Questions",
+      "title": "Negative points rejected",
+      "status": "FAIL",
+      "error": "POST /api/questions: HTTP 201, expected 400; \n\n201 !== 400\n"
+    },
+    {
+      "id": "QUESTION-03",
+      "module": "Questions",
+      "title": "Duplicate choices rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-04",
+      "module": "Questions",
+      "title": "Missing answer choice rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-05",
+      "module": "Questions",
+      "title": "Foreign question cannot be injected through reorder",
+      "status": "FAIL",
+      "error": "foreign ID accepted with HTTP 200"
+    },
+    {
+      "id": "QUESTION-06",
+      "module": "Questions",
+      "title": "Question update cannot transfer ownership or assessment",
+      "status": "FAIL",
+      "error": "POST /api/assessments: HTTP 500, expected 201; E11000 duplicate key error collection: gradesense_qa_164e29b1222d0aec.assessments index: teacher_1_pdfHash_1 dup key: { teacher: ObjectId('6af38db21ac5922190e09857'), pdfHash: null }\n\n500 !== 201\n"
+    },
+    {
+      "id": "QUESTION-07",
+      "module": "Questions",
+      "title": "Reorder cannot silently remove questions",
+      "status": "FAIL",
+      "error": "POST /api/assessments: HTTP 500, expected 201; E11000 duplicate key error collection: gradesense_qa_164e29b1222d0aec.assessments index: teacher_1_pdfHash_1 dup key: { teacher: ObjectId('6af38db21ac5922190e09857'), pdfHash: null }\n\n500 !== 201\n"
+    },
+    {
+      "id": "ASM-06",
+      "module": "Assessment",
+      "title": "Create cannot reference another teacher question",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok([400,403,404].includes(r.status))\n"
+    }
+  ]
+}

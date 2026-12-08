@@ -3,6 +3,7 @@ import { Archive, ArrowLeft, BarChart3, Edit3, Eye, Gamepad2, Medal, Plus, Save,
 import { api } from "../../services/api";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import BrandLogo from "../../components/BrandLogo";
+import "../../styles/quiz-arena.css";
 
 const labels = ["A", "B", "C", "D"];
 
@@ -11,12 +12,6 @@ const blankGame = {
   subject: "",
   instructions: "Answer each multiple-choice question as quickly and accurately as you can.",
   timePerQuestion: 15,
-  randomizeQuestions: true,
-  randomizeChoices: true,
-  enablePoints: true,
-  enableStreak: true,
-  showCorrectAnswer: true,
-  showLeaderboard: true,
   allowReplay: false,
   status: "draft",
 };
@@ -72,11 +67,11 @@ function ArenaLoading({ label = "Loading Quiz Arena..." }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center overflow-hidden bg-[#050505] text-white">
+    <div className="quiz-arena arena-loading fixed inset-0 z-[80] grid place-items-center overflow-hidden bg-[#050505] text-white" role="status" aria-live="polite" aria-busy="true">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,107,0,0.18),transparent_28%),radial-gradient(circle_at_70%_80%,rgba(255,107,0,0.12),transparent_30%)]" />
       {Array.from({ length: 18 }).map((_, dot) => (
         <span
-          className="absolute h-1 w-1 rounded-full bg-[#FF6B00] opacity-60"
+          className="arena-loading-particle absolute h-1 w-1 rounded-full bg-[#FF6B00] opacity-60"
           key={dot}
           style={{
             left: `${(dot * 37) % 100}%`,
@@ -86,7 +81,7 @@ function ArenaLoading({ label = "Loading Quiz Arena..." }) {
           }}
         />
       ))}
-      <div className="relative w-[min(92vw,520px)] text-center">
+      <div className="arena-loading-content relative w-[min(92vw,520px)] text-center">
         <BrandLogo variant="icon" className="mx-auto mb-6 h-16 w-16 rounded-2xl bg-white object-contain p-1 shadow-[0_0_40px_rgba(255,107,0,0.4)]" />
         <h1 className="mt-2 text-4xl font-black tracking-wide md:text-6xl">QUIZ ARENA</h1>
         <div className="mx-auto mt-8 grid h-32 w-32 place-items-center rounded-full border border-[#FF6B00]/40 bg-[#111]/80 shadow-[0_0_50px_rgba(255,107,0,0.25)]">
@@ -117,7 +112,7 @@ function ArenaLoading({ label = "Loading Quiz Arena..." }) {
 
 function ArenaStat({ label, value, icon: Icon, hot = false }) {
   return (
-    <div className={`rounded-2xl border p-5 shadow-xl ${hot ? "border-[#FF6B00]/35 bg-[#FF6B00]/12" : "border-white/10 bg-white/[0.05]"}`}>
+    <div className={`arena-stat rounded-2xl border p-5 shadow-xl ${hot ? "border-[#FF6B00]/35 bg-[#FF6B00]/12" : "border-white/10 bg-white/[0.05]"}`}>
       <Icon className={hot ? "text-[#FFB36B]" : "text-slate-300"} size={26} />
       <p className="mt-5 text-4xl font-black text-white">{value ?? 0}</p>
       <p className="mt-1 text-xs font-black uppercase tracking-[0.18em] text-slate-400">{label}</p>
@@ -370,7 +365,7 @@ export default function TeacherQuizGame({ onExit }) {
 
   function renderLeaderboard() {
     return (
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#101010] p-4">
+      <div className="arena-table-wrap overflow-x-auto rounded-2xl border border-white/10 bg-[#101010] p-4" role="region" aria-label="Quiz game leaderboard table" tabIndex={0}>
         <table className="w-full min-w-[500px] text-left text-sm">
           <thead className="text-xs uppercase text-slate-400"><tr>{["Rank", "Student", "Score", "Accuracy", "Time"].map((head) => <th className="border-b border-white/10 p-3" key={head}>{head}</th>)}</tr></thead>
           <tbody>
@@ -406,7 +401,7 @@ export default function TeacherQuizGame({ onExit }) {
               {labels.map((label) => <option className="bg-[#111]" key={label} value={label}>{label}</option>)}
             </select>
           </label>
-          <button className="flex w-fit items-center gap-2 rounded-xl bg-[#FF6B00] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D94F00]" type="submit"><Plus size={16} />{submitLabel}</button>
+          <button className="flex w-fit items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-black text-white hover:bg-brand-700" type="submit"><Plus size={16} />{submitLabel}</button>
         </div>
       </form>
     );
@@ -416,28 +411,28 @@ export default function TeacherQuizGame({ onExit }) {
   const games = dashboard.games || [];
 
   return (
-    <div className="fixed inset-0 z-[70] overflow-y-auto bg-[#060606] text-white">
+    <div className="quiz-arena quiz-arena--teacher fixed inset-0 z-[70] overflow-y-auto bg-[#060606] text-white" data-arena-view={view}>
       {loading && <ArenaLoading label={loadingLabel} />}
-      <div className="min-h-screen bg-[radial-gradient(circle_at_20%_10%,rgba(255,107,0,0.17),transparent_28%),linear-gradient(180deg,#090909,#151515_48%,#090909)]">
-        <header className="sticky top-0 z-30 border-b border-white/10 bg-black/80 px-4 py-3 backdrop-blur md:px-8">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+      <div className="arena-canvas min-h-screen">
+        <header className="arena-header sticky top-0 z-30 border-b border-white/10 bg-black/80 px-4 py-3 backdrop-blur md:px-8">
+          <div className="arena-header-inner mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+            <div className="arena-brand flex items-center gap-3">
               <BrandLogo variant="icon" className="h-11 w-11 rounded-xl bg-white object-contain p-1 shadow-[0_0_26px_rgba(255,107,0,0.45)]" />
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FFB36B]">GradeSense</p>
                 <h1 className="text-xl font-black tracking-wide">TEACHER QUIZ ARENA</h1>
               </div>
             </div>
-            <nav className="flex flex-wrap gap-2">
-              <button className={`rounded-lg px-3 py-2 text-sm font-bold ${view === "lobby" ? "bg-[#FF6B00] text-white" : "bg-white/10 text-slate-200"}`} onClick={() => { setSelected(null); setView("lobby"); }} type="button">Game Lobby</button>
-              <button className={`rounded-lg px-3 py-2 text-sm font-bold ${view === "create" ? "bg-[#FF6B00] text-white" : "bg-white/10 text-slate-200"}`} onClick={() => { setSelected(null); setView("create"); }} type="button">+ Create Quiz Game</button>
-              <button className="rounded-lg border border-white/15 px-3 py-2 text-sm font-bold text-slate-100 hover:bg-white/10" onClick={onExit || (() => setView("lobby"))} type="button"><ArrowLeft className="mr-2 inline" size={16} />Back to GradeSense</button>
+            <nav aria-label="Quiz Arena navigation" className="arena-nav flex flex-wrap gap-2">
+              <button aria-current={view === "lobby" ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm font-bold ${view === "lobby" ? "bg-brand-600 text-white" : "bg-white/10 text-slate-200"}`} onClick={() => { setSelected(null); setView("lobby"); }} type="button">Game Lobby</button>
+              <button aria-current={view === "create" ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm font-bold ${view === "create" ? "bg-brand-600 text-white" : "bg-white/10 text-slate-200"}`} onClick={() => { setSelected(null); setView("create"); }} type="button">+ Create Quiz Game</button>
+              <button aria-label="Back to GradeSense" className="arena-back rounded-lg border border-white/15 px-3 py-2 text-sm font-bold text-slate-100 hover:bg-white/10" onClick={onExit || (() => setView("lobby"))} type="button"><ArrowLeft className="mr-2 inline" size={16} />Back to GradeSense</button>
             </nav>
           </div>
         </header>
 
-        <main className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-          {message && <div className="mb-4 rounded-xl border border-[#FF6B00]/35 bg-[#FF6B00]/10 p-3 text-sm font-black text-[#FFB36B]">{message}</div>}
+        <main className="arena-main mx-auto max-w-7xl px-4 py-6 md:px-8">
+          {message && <div role="status" aria-live="polite" className="arena-message mb-4 rounded-xl border border-[#FF6B00]/35 bg-[#FF6B00]/10 p-3 text-sm font-black text-[#FFB36B]">{message}</div>}
           {deleteTarget && (
             <div className="mb-4 rounded-2xl border border-red-400/30 bg-[#1a0d0d] p-4 shadow-2xl">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -456,14 +451,14 @@ export default function TeacherQuizGame({ onExit }) {
           )}
 
           {view === "lobby" && (
-            <div className="space-y-6">
-              <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl">
+            <div className="arena-screen space-y-6">
+              <section className="arena-hero rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl">
                 <p className="text-xs font-black uppercase tracking-[0.26em] text-[#FFB36B]">Teacher Arena Control</p>
                 <h2 className="mt-2 text-4xl font-black md:text-6xl">QUIZ ARENA</h2>
                 <p className="mt-3 max-w-2xl text-slate-300">Create, publish, monitor, and rank gamified multiple-choice challenges.</p>
               </section>
 
-              <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <section className="arena-stat-grid grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 <ArenaStat label="Quiz Games Created" value={summary.quizGamesCreated || games.length} icon={Gamepad2} hot />
                 <ArenaStat label="Total Players" value={summary.totalParticipants} icon={Users} />
                 <ArenaStat label="Average Score" value={summary.averageScore} icon={BarChart3} />
@@ -473,25 +468,26 @@ export default function TeacherQuizGame({ onExit }) {
               <section>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-2xl font-black">CREATED QUIZ GAMES</h2>
-                  <button className="rounded-xl bg-[#FF6B00] px-4 py-3 text-sm font-black text-white hover:bg-[#D94F00]" onClick={() => setView("create")} type="button"><Plus className="mr-2 inline" size={18} />CREATE QUIZ GAME</button>
+                  <button className="rounded-xl bg-brand-600 px-4 py-3 text-sm font-black text-white hover:bg-brand-700" onClick={() => setView("create")} type="button"><Plus className="mr-2 inline" size={18} />CREATE QUIZ GAME</button>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {games.map((game) => (
-                    <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-xl transition hover:-translate-y-1 hover:border-[#FF6B00]/60 hover:shadow-[0_0_38px_rgba(255,107,0,0.16)]" key={game._id}>
-                      <div className="h-28 bg-[radial-gradient(circle_at_30%_20%,rgba(255,107,0,0.45),transparent_26%),linear-gradient(135deg,#1f1f1f,#090909)] p-4">
+                    <article className="arena-game-card overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-xl transition hover:-translate-y-1 hover:border-[#FF6B00]/60 hover:shadow-[0_0_38px_rgba(255,107,0,0.16)]" key={game._id}>
+                      <div className="arena-card-banner h-28 bg-[radial-gradient(circle_at_30%_20%,rgba(255,107,0,0.45),transparent_26%),linear-gradient(135deg,#1f1f1f,#090909)] p-4">
                         <div className="flex items-start justify-between gap-3">
                           <div className="grid h-14 w-14 place-items-center rounded-2xl bg-black/40 text-[#FFB36B]"><Gamepad2 size={30} /></div>
                           <button
                             className="grid h-10 w-10 place-items-center rounded-xl border border-red-400/30 bg-black/50 text-red-200 hover:bg-red-500/20"
                             onClick={() => setDeleteTarget(game)}
                             title="Delete quiz game"
+                            aria-label={`Delete ${game.title || "quiz game"}`}
                             type="button"
                           >
                             <Trash2 size={17} />
                           </button>
                         </div>
                       </div>
-                      <div className="p-5">
+                      <div className="arena-card-content p-5">
                         {game.status === "completed" && <button className="mb-4 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black text-slate-100 hover:bg-white/10" onClick={() => openLeaderboard(game._id)} type="button">LEADERBOARD</button>}
                         <div className="flex items-start justify-between gap-3">
                           <div>
@@ -523,42 +519,29 @@ export default function TeacherQuizGame({ onExit }) {
           )}
 
           {view === "create" && (
-            <section className="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-[#101010] p-5 shadow-2xl">
+            <section className="arena-screen arena-editor mx-auto max-w-5xl rounded-2xl border border-white/10 bg-[#101010] p-5 shadow-2xl">
               <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FFB36B]">Create Challenge</p>
               <h2 className="mt-2 text-3xl font-black">CREATE QUIZ GAME</h2>
-              <form className="mt-5 grid gap-3 md:grid-cols-3" onSubmit={createGame}>
-                <input className={fieldClass()} placeholder="Quiz Game Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
-                <select className={fieldClass()} value={form.subjectRef || ""} onChange={(e) => {
+              <form className="arena-game-form mt-5 grid gap-3 md:grid-cols-3" onSubmit={createGame}>
+                <label className="arena-field-label">Quiz Game Title<input className={fieldClass()} placeholder="Quiz Game Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required /></label>
+                <label className="arena-field-label">Subject<select className={fieldClass()} value={form.subjectRef || ""} onChange={(e) => {
                   const item = (subjects.data || []).find((entry) => entry._id === e.target.value);
                   setForm({ ...form, subjectRef: e.target.value, subject: item?.name || "" });
                 }} required>
                   <option className="bg-[#111]" value="">Subject</option>
                   {(subjects.data || []).map((item) => <option className="bg-[#111]" key={item._id} value={item._id}>{item.name}</option>)}
-                </select>
-                <input className={fieldClass()} placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required />
-                <select className={fieldClass()} value={form.timePerQuestion} onChange={(e) => setForm({ ...form, timePerQuestion: Number(e.target.value) })}>
+                </select></label>
+                <label className="arena-field-label">Subject name<input className={fieldClass()} placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required /></label>
+                <label className="arena-field-label md:col-span-3">Time per question<select className={fieldClass()} value={form.timePerQuestion} onChange={(e) => setForm({ ...form, timePerQuestion: Number(e.target.value) })}>
                   {[0, 10, 15, 20, 30, 60].map((value) => <option className="bg-[#111]" key={value} value={value}>{secondsLabel(value)}</option>)}
-                </select>
-                {[
-                  ["randomizeQuestions", "Randomize Question Order"],
-                  ["randomizeChoices", "Randomize Answer Choices"],
-                  ["enablePoints", "Enable Points System"],
-                  ["enableStreak", "Enable Combo Bonus"],
-                  ["showCorrectAnswer", "Show Correct Answer After Each Question"],
-                  ["showLeaderboard", "Show Leaderboard After Completion"],
-                ].map(([key, label]) => (
-                  <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-black text-slate-200" key={key}>
-                    <input checked={!!form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.checked })} type="checkbox" />
-                    {label}
-                  </label>
-                ))}
-                <button className="flex items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-4 py-3 text-sm font-black text-white hover:bg-[#D94F00] md:col-span-3" type="submit"><Save size={16} />SAVE QUIZ GAME</button>
+                </select></label>
+                <button className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-black text-white hover:bg-brand-700 md:col-span-3" type="submit"><Save size={16} />SAVE QUIZ GAME</button>
               </form>
             </section>
           )}
 
           {view === "manage" && selected && (
-            <section className="mx-auto max-w-6xl space-y-5">
+            <section className="arena-screen arena-editor mx-auto max-w-6xl space-y-5">
               {selected.status === "completed" && (
                 <section className="space-y-5">
                   <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FFB36B]"><Medal className="mr-2 inline" size={18} />Leaderboard</p>
@@ -576,17 +559,17 @@ export default function TeacherQuizGame({ onExit }) {
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <button className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-black hover:bg-white/10" onClick={() => { setSelected(null); setView("lobby"); }} type="button"><ArrowLeft className="mr-2 inline" size={16} />Lobby</button>
-                  <button className="rounded-xl bg-[#FF6B00] px-3 py-2 text-sm font-black text-white hover:bg-[#D94F00]" onClick={() => publishGame(selected._id)} type="button"><Send className="mr-2 inline" size={16} />Publish Quiz Game</button>
+                  <button className="rounded-xl bg-brand-600 px-3 py-2 text-sm font-black text-white hover:bg-brand-700" onClick={() => publishGame(selected._id)} type="button"><Send className="mr-2 inline" size={16} />Publish Quiz Game</button>
                   <button className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-black hover:bg-white/10" onClick={() => closeGame(selected._id)} type="button"><XCircle className="mr-2 inline" size={16} />Close Game</button>
                   <button className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-black hover:bg-white/10" onClick={() => archiveGame(selected._id)} type="button"><Archive className="mr-2 inline" size={16} />Archive Game</button>
-                  <button className="rounded-xl border border-[#FF6B00]/40 bg-[#FF6B00]/10 px-3 py-2 text-sm font-black text-[#FFB36B] hover:bg-[#FF6B00]/15" onClick={() => openResults(selected._id)} type="button"><Eye className="mr-2 inline" size={16} />View Results</button>
+                  <button className="rounded-xl border border-[#FF6B00]/40 bg-brand-600/10 px-3 py-2 text-sm font-black text-[#FFB36B] hover:bg-brand-600/15" onClick={() => openResults(selected._id)} type="button"><Eye className="mr-2 inline" size={16} />View Results</button>
                 </div>
                 <div className="mt-5 grid gap-3 md:grid-cols-3">
-                  <input className={fieldClass()} value={selected.title} onChange={(e) => saveGame({ title: e.target.value })} placeholder="Quiz Game Title" />
-                  <input className={fieldClass()} value={selected.subject || ""} onChange={(e) => saveGame({ subject: e.target.value })} placeholder="Subject" />
-                  <select className={fieldClass()} value={selected.timePerQuestion} onChange={(e) => saveGame({ timePerQuestion: Number(e.target.value) })}>
+                  <label className="arena-field-label">Quiz Game Title<input className={fieldClass()} value={selected.title} onChange={(e) => saveGame({ title: e.target.value })} placeholder="Quiz Game Title" /></label>
+                  <label className="arena-field-label">Subject<input className={fieldClass()} value={selected.subject || ""} onChange={(e) => saveGame({ subject: e.target.value })} placeholder="Subject" /></label>
+                  <label className="arena-field-label">Time per question<select className={fieldClass()} value={selected.timePerQuestion} onChange={(e) => saveGame({ timePerQuestion: Number(e.target.value) })}>
                     {[0, 10, 15, 20, 30, 60].map((value) => <option className="bg-[#111]" key={value} value={value}>{secondsLabel(value)}</option>)}
-                  </select>
+                  </select></label>
                 </div>
               </div>
 
@@ -602,7 +585,7 @@ export default function TeacherQuizGame({ onExit }) {
                       {questionForm(draft, (next) => updateDraftQuestion(draftIndex, next), "Save Question", (event) => addQuestion(event, draftIndex))}
                     </div>
                   ))}
-                  <button className="rounded-xl border border-[#FF6B00]/40 bg-[#FF6B00]/10 px-4 py-2.5 text-sm font-black text-[#FFB36B] hover:bg-[#FF6B00]/15" onClick={addDraftQuestion} type="button"><Plus className="mr-2 inline" size={16} />Add Question</button>
+                  <button className="rounded-xl border border-[#FF6B00]/40 bg-brand-600/10 px-4 py-2.5 text-sm font-black text-[#FFB36B] hover:bg-brand-600/15" onClick={addDraftQuestion} type="button"><Plus className="mr-2 inline" size={16} />Add Question</button>
                 </div>
                 <div className="mt-5 space-y-3">
                   {(selected.questions || []).map((item, index) => {
@@ -618,8 +601,8 @@ export default function TeacherQuizGame({ onExit }) {
                           <div className="flex flex-wrap gap-2">
                             <button className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs font-black hover:bg-white/10" onClick={() => moveQuestion(index, -1)} type="button">Up</button>
                             <button className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs font-black hover:bg-white/10" onClick={() => moveQuestion(index, 1)} type="button">Down</button>
-                            {!draft && <button className="rounded-lg border border-[#FF6B00]/40 bg-[#FF6B00]/10 px-2 py-1 text-xs font-black text-[#FFB36B]" onClick={() => setEditing({ ...editing, [item._id]: { questionText: item.questionText, choices: displayChoices, correctAnswer: item.correctAnswer } })} type="button"><Edit3 className="mr-1 inline" size={12} />Edit</button>}
-                            <button className="rounded-lg border border-red-400/30 bg-red-500/10 px-2 py-1 text-xs font-black text-red-200" onClick={() => removeQuestion(item._id)} type="button"><Trash2 size={13} /></button>
+                            {!draft && <button className="rounded-lg border border-[#FF6B00]/40 bg-brand-600/10 px-2 py-1 text-xs font-black text-[#FFB36B]" onClick={() => setEditing({ ...editing, [item._id]: { questionText: item.questionText, choices: displayChoices, correctAnswer: item.correctAnswer } })} type="button"><Edit3 className="mr-1 inline" size={12} />Edit</button>}
+                            <button aria-label="Delete question" className="rounded-lg border border-red-400/30 bg-red-500/10 px-2 py-1 text-xs font-black text-red-200" onClick={() => removeQuestion(item._id)} type="button"><Trash2 size={13} /></button>
                           </div>
                         </div>
                         {draft ? (
@@ -649,7 +632,7 @@ export default function TeacherQuizGame({ onExit }) {
           )}
 
           {view === "results" && results && (
-            <section className="space-y-5">
+            <section className="arena-screen space-y-5">
               <div className="rounded-2xl border border-white/10 bg-[#101010] p-5 shadow-2xl">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -658,7 +641,7 @@ export default function TeacherQuizGame({ onExit }) {
                   </div>
                   <button className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-black hover:bg-white/10" onClick={() => setView("lobby")} type="button"><ArrowLeft className="mr-2 inline" size={16} />Lobby</button>
                 </div>
-                <div className="mt-5 grid gap-3 md:grid-cols-4 xl:grid-cols-7">
+                <div className="arena-result-metrics mt-5 grid gap-3 md:grid-cols-4 xl:grid-cols-7">
                   {[
                     ["Total Players", results.summary.totalParticipants || results.summary.participants],
                     ["Average Score", results.summary.averageScore],
@@ -673,7 +656,7 @@ export default function TeacherQuizGame({ onExit }) {
 
               <div className="grid gap-5 xl:grid-cols-[1.3fr_0.7fr]">
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101010] p-4">
-                  <div className="overflow-x-auto">
+                  <div className="arena-table-wrap overflow-x-auto" role="region" aria-label="Quiz game results table" tabIndex={0}>
                     <table className="w-full min-w-[820px] text-left text-sm">
                       <thead className="text-xs uppercase text-slate-400"><tr>{["Rank", "Student", "Status", "Score", "Correct", "Accuracy", "Best Combo", "Time", "Date", "Answers"].map((head) => <th className="border-b border-white/10 p-2" key={head}>{head}</th>)}</tr></thead>
                       <tbody>
@@ -688,7 +671,7 @@ export default function TeacherQuizGame({ onExit }) {
                             <td className="border-b border-white/10 p-2">{row.bestStreak}</td>
                             <td className="border-b border-white/10 p-2">{row.completionTime}s</td>
                             <td className="border-b border-white/10 p-2">{row.completedAt ? new Date(row.completedAt).toLocaleString() : ""}</td>
-                            <td className="border-b border-white/10 p-2">{row.status === "completed" ? <button className="rounded-lg border border-[#FF6B00]/40 bg-[#FF6B00]/10 px-2 py-1 text-xs font-black text-[#FFB36B]" onClick={() => openAttempt(row._id)} type="button">View</button> : "—"}</td>
+                            <td className="border-b border-white/10 p-2">{row.status === "completed" ? <button className="rounded-lg border border-[#FF6B00]/40 bg-brand-600/10 px-2 py-1 text-xs font-black text-[#FFB36B]" onClick={() => openAttempt(row._id)} type="button">View</button> : "—"}</td>
                           </tr>
                         ))}
                         {!results.results?.length && <tr><td className="p-3 text-slate-400" colSpan={10}>No students have participated in this game yet.</td></tr>}
@@ -725,7 +708,7 @@ export default function TeacherQuizGame({ onExit }) {
             </section>
           )}
           {view === "leaderboard" && leaderboardGame && (
-            <section className="space-y-5">
+            <section className="arena-screen space-y-5">
               <div className="rounded-2xl border border-white/10 bg-[#101010] p-5 shadow-2xl">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>

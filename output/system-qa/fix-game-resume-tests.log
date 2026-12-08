@@ -1,0 +1,35 @@
+✔ completed cards link above Completed to their own leaderboard and retain ranking card styling (206.4499ms)
+✔ reopened completed games display their rankings above the unchanged completion panel (6.2443ms)
+✔ the Leaderboard navigation loads a game and selection replaces its rankings (4.2665ms)
+✔ late responses from another game cannot overwrite the selected leaderboard (4.126ms)
+✔ empty and failed leaderboards clear the previous game's players (6.9856ms)
+✔ student completes key-free questions using server feedback, retaining points, combos, sounds and review (5.0626ms)
+✔ answer requests block duplicate clicks and retry the original choice after a lost response (4.2041ms)
+✔ timeout is saved server-side, supports retry, and completes without exposing a hidden key (5.3609ms)
+✔ student attempt start allowlists questions and choices without leaking any answer metadata (9.1261ms)
+✔ edit returns the schema's subject relationship after saving the owned game (0.601ms)
+✔ close and archive populate subjectRef and apply their expected persisted fields (5.9265ms)
+✔ delivery is student-only, deduplicates recipients and retries, and preserves read state (2.6741ms)
+✔ concurrent duplicate inserts are ignored while real database failures propagate (1.1957ms)
+✔ the deduplication index is scoped to each student and leaves legacy notifications valid (4.5215ms)
+✔ socket authentication rejects missing tokens, teachers and disabled users and binds the authenticated room (3.2892ms)
+✔ read and bulk-read operations cannot read another student's notifications (1.056ms)
+✔ notification routes keep teacher and admin accounts outside student reads (0.2826ms)
+✔ listing stays recipient-scoped, newest first, with a global unread count (0.6191ms)
+✔ deadline reminders use real unsubmitted work, availability windows, and one event per deadline (2.3875ms)
+✔ assignment and removal retries do not notify twice; reassignment creates a new event (0.9834ms)
+✔ publication retries notify each enrolled student only once (1.201ms)
+✔ visible assessment edits and quiz availability are deduplicated, while drafts stay silent (0.4754ms)
+✔ releasing a zero grade and teacher feedback sends separate notifications without no-op duplicates (0.7247ms)
+✔ saved quiz results are scoped to the signed-in student and do not create or start attempts (0.3005ms)
+✔ publishing a quiz game delivers availability notifications once to its actual roster (0.6262ms)
+✔ finishing a quiz creates one results notification and does not change attempt restrictions (4.8683ms)
+✔ notification links choose the specific record, preserve old assessment links and handle removal (4.6034ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 743.7219

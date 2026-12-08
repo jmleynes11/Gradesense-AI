@@ -1,0 +1,40 @@
+✔ monitor starts only when attached to a started attempt and removes every listener on stop (10.0661ms)
+✔ lost responses retry the same draft and departure IDs without duplicates (2.1012ms)
+✔ overlapping retries share one in-flight request and still save edits made during synchronization (1.2812ms)
+✔ background throttling does not pause the countdown and expiry skips departure recording (0.5374ms)
+✔ first hidden transition finalizes current answers without waiting for return (0.7524ms)
+✔ page navigation sends an authenticated atomic departure snapshot (0.5544ms)
+✔ first departure atomically saves current answers and submits only once (26.3973ms)
+✔ stale drafts and unknown or duplicate question IDs are rejected (3.3933ms)
+✔ automatic expiry grades the saved snapshot, permits unanswered items, and cannot be forged by the client (9.1123ms)
+✔ submitted attempts ignore further drafts and departures and return one existing submission (3.7562ms)
+✔ a network/database failure after the third departure retains a frozen attempt and retries safely (3.1284ms)
+✔ expired attempts finalize without recording additional violations (4.0672ms)
+✔ backend recovery submits expired attempts without a connected browser and does not submit open attempts (3.6244ms)
+✔ attempt endpoints bind all mutations to the authenticated enrolled student and exact attempt (1.3812ms)
+✔ submission labels distinguish missing, incomplete, pending and finalized records, including zero grades (7.0878ms)
+✔ subject assessment table preserves its columns and opens pending as well as finalized results (200.5748ms)
+✔ embedded successful submission updates the assessment table immediately without a database refresh (4.7312ms)
+✔ standalone submission blocks double clicks and opens the saved results immediately during grading (11.3608ms)
+✔ first inactivity event opens automatic submission results (9.4165ms)
+✔ saved automatic submission results display the required notification and time-expiry reason (6.7174ms)
+✔ results poll through grading and overall feedback without hiding available scores or questions (3.5681ms)
+✔ partial results survive page refresh, poll teacher review, and refresh as final results (9.9931ms)
+✔ pending results with answer review disabled still show saved partial totals (2.8144ms)
+✔ failed feedback offers a retry while scores remain visible and resumes automatic polling (3.1098ms)
+✔ results preserve saved data during read failures and stop polling on unmount (3.1579ms)
+✔ a saved submission recovered after a lost response opens results without submitting twice (5.5837ms)
+✔ opening and leaving instructions never starts an attempt, fetches questions, or runs a countdown (4.2284ms)
+✔ Start blocks duplicate clicks and the timer catches up after skipped background ticks (5.2579ms)
+✔ leaving an active assessment submits instead of returning to an editable attempt (4.5209ms)
+✔ instructions reflect configured windows, multiple attempts and navigation rules (22.2333ms)
+✔ unavailable cards still open instructions with a disabled Start button and a clear reason (4.1379ms)
+✔ a deadline passing while instructions are open is rechecked at Start without exposing questions (5.3421ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1846.4966

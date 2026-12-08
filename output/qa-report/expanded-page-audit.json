@@ -1,0 +1,402 @@
+[
+  {
+    "page": 1,
+    "chars": 1116,
+    "start": "  GRADESENSE AI SYSTEM TESTING REPORT  Actual technical evaluatio"
+  },
+  {
+    "page": 2,
+    "chars": 1209,
+    "start": "  Item Details  Version Backend/client package 1.0.0; current wor"
+  },
+  {
+    "page": 3,
+    "chars": 1287,
+    "start": "  5. Check role, ownership, token, answer-key and exported-file a"
+  },
+  {
+    "page": 4,
+    "chars": 1294,
+    "start": "  3.3 Major System Modules  No. Module/Feature Description  1 Aut"
+  },
+  {
+    "page": 5,
+    "chars": 1791,
+    "start": "    4. Testing Scope  4.1 In-Scope  The executed scope covers the"
+  },
+  {
+    "page": 6,
+    "chars": 1327,
+    "start": "  5. Testing Methodology  The execution combined source inspectio"
+  },
+  {
+    "page": 7,
+    "chars": 1276,
+    "start": "  Testing Type Purpose Performed?  User Acceptance Testing Human "
+  },
+  {
+    "page": 8,
+    "chars": 1509,
+    "start": "  6.2 Software Environment  Software Version / observed configura"
+  },
+  {
+    "page": 9,
+    "chars": 1244,
+    "start": "  Data Category Description Number / scope  Sample Transactions S"
+  },
+  {
+    "page": 10,
+    "chars": 1421,
+    "start": "  Field Details  Expected Result 201 graded score 7/10 = 70% (TF "
+  },
+  {
+    "page": 11,
+    "chars": 1683,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Re"
+  },
+  {
+    "page": 12,
+    "chars": 1737,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Re"
+  },
+  {
+    "page": 13,
+    "chars": 1769,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Re"
+  },
+  {
+    "page": 14,
+    "chars": 1767,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Re"
+  },
+  {
+    "page": 15,
+    "chars": 1882,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Re"
+  },
+  {
+    "page": 16,
+    "chars": 1796,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Re"
+  },
+  {
+    "page": 17,
+    "chars": 1643,
+    "start": "  Test ID Input Area Test Condition Expected Behavior Actual Beha"
+  },
+  {
+    "page": 18,
+    "chars": 1431,
+    "start": "  Test ID Input Area Test Condition Expected Behavior Actual Beha"
+  },
+  {
+    "page": 19,
+    "chars": 1314,
+    "start": "    10. Database Testing  10.1 Database Operations  Test ID Opera"
+  },
+  {
+    "page": 20,
+    "chars": 1677,
+    "start": "  Test ID Operation / Area Test Expected Result Actual Result Sta"
+  },
+  {
+    "page": 21,
+    "chars": 1627,
+    "start": "  Test ID Operation / Area Test Expected Result Actual Result Sta"
+  },
+  {
+    "page": 22,
+    "chars": 1942,
+    "start": "  Test ID API / Service Request Objective Expected Response Actua"
+  },
+  {
+    "page": 23,
+    "chars": 1729,
+    "start": "  Test ID API / Service Request Objective Expected Response Actua"
+  },
+  {
+    "page": 24,
+    "chars": 1570,
+    "start": "  Test ID Metric / Area Test Condition Expected Actual Status  PT"
+  },
+  {
+    "page": 25,
+    "chars": 1204,
+    "start": "    13. Security Testing  Test ID Security Area Test Procedure Ex"
+  },
+  {
+    "page": 26,
+    "chars": 1817,
+    "start": "  Test ID Security Area Test Procedure Expected Result Actual Res"
+  },
+  {
+    "page": 27,
+    "chars": 1099,
+    "start": "  Test ID Security Area Test Procedure Expected Result Actual Res"
+  },
+  {
+    "page": 28,
+    "chars": 1541,
+    "start": "  Device / mode OS Screen / viewport Result  Laptop as separate  "
+  },
+  {
+    "page": 29,
+    "chars": 1860,
+    "start": "  Test ID Usability Criterion Expected Result Actual Result Statu"
+  },
+  {
+    "page": 30,
+    "chars": 1778,
+    "start": "  Quality Characteristic Evaluation Focus Technical result  Inter"
+  },
+  {
+    "page": 31,
+    "chars": 1377,
+    "start": "  Defect ID Module Description Severity Priority Status  BUG-002 "
+  },
+  {
+    "page": 32,
+    "chars": 1835,
+    "start": "  Low Minor defect with limited impact    18. Corrective Action a"
+  },
+  {
+    "page": 33,
+    "chars": 991,
+    "start": "  Defect ID Corrective Action Date Fixed Retest Result Final Stat"
+  },
+  {
+    "page": 34,
+    "chars": 699,
+    "start": "  Category (NOT TESTED) Executed PASS FAIL Pass Rate  Performance"
+  },
+  {
+    "page": 35,
+    "chars": 1899,
+    "start": "  Technical Assessment  Core tested objective/essay grading, subj"
+  },
+  {
+    "page": 36,
+    "chars": 1153,
+    "start": "  23. Testing Approval  Role Name Signature Date  Test Engineer/T"
+  },
+  {
+    "page": 37,
+    "chars": 2616,
+    "start": "  TC-F-002  Authentication  PASS  Objective: Valid password produ"
+  },
+  {
+    "page": 38,
+    "chars": 2868,
+    "start": "  Actual: HTTP 400; First name and last name are required.  Evide"
+  },
+  {
+    "page": 39,
+    "chars": 3198,
+    "start": "  Actual input: {\"method\": \"POST\", \"path\": \"/api/auth/register\", "
+  },
+  {
+    "page": 40,
+    "chars": 2262,
+    "start": "  SEC-001  Authentication  PASS  Objective: Unauthenticated prote"
+  },
+  {
+    "page": 41,
+    "chars": 2461,
+    "start": "  SEC-005  Authorization  PASS  Objective: Student cannot access "
+  },
+  {
+    "page": 42,
+    "chars": 2691,
+    "start": "  TC-F-007  Dashboard  PASS  Objective: Student dashboard loads. "
+  },
+  {
+    "page": 43,
+    "chars": 2692,
+    "start": "  Evidence and remarks: test-results.json Timestamp 2026-11-08T01"
+  },
+  {
+    "page": 44,
+    "chars": 2630,
+    "start": "  Actual: HTTP 200; repeated enrollment returned exactly one stud"
+  },
+  {
+    "page": 45,
+    "chars": 2614,
+    "start": "  Expected: Description stored exactly  Actual: Direct MongoDB re"
+  },
+  {
+    "page": 46,
+    "chars": 2836,
+    "start": "  Actual input: {\"method\": \"GET\", \"path\": \"/api/assessments?view="
+  },
+  {
+    "page": 47,
+    "chars": 2900,
+    "start": "  TC-F-016  Questions  PASS  Objective: Create identification. Pr"
+  },
+  {
+    "page": 48,
+    "chars": 2669,
+    "start": "  Actual: Assessment has three existing question references and t"
+  },
+  {
+    "page": 49,
+    "chars": 2765,
+    "start": "  Expected: 200 questions without answerKey/suggestedAnswer  Actu"
+  },
+  {
+    "page": 50,
+    "chars": 2815,
+    "start": "  Actual steps: 1. Authenticate with the student fixture. 2. Send"
+  },
+  {
+    "page": 51,
+    "chars": 2605,
+    "start": "  Actual input: {\"method\": \"GET\", \"path\": \"/api/student/dashboard"
+  },
+  {
+    "page": 52,
+    "chars": 2974,
+    "start": "  TC-F-028  Quiz Arena  PASS  Objective: Empty game cannot publis"
+  },
+  {
+    "page": 53,
+    "chars": 2787,
+    "start": "  Evidence and remarks: api-transcript.json Timestamp 2026-11-08T"
+  },
+  {
+    "page": 54,
+    "chars": 2690,
+    "start": "  Actual: HTTP 200; correctAnswers=1, accuracy=100, score=150 fro"
+  },
+  {
+    "page": 55,
+    "chars": 2824,
+    "start": "  Actual: HTTP 200; teacher result details contain the disposable"
+  },
+  {
+    "page": 56,
+    "chars": 2540,
+    "start": "  Expected: 200 valid exported file  Actual: HTTP 200; 8,169-byte"
+  },
+  {
+    "page": 57,
+    "chars": 3451,
+    "start": "  Actual steps: 1. Authenticate with the teacher fixture. 2. Send"
+  },
+  {
+    "page": 58,
+    "chars": 2645,
+    "start": "  flow. In a series circuit, components share one path. In a para"
+  },
+  {
+    "page": 59,
+    "chars": 2711,
+    "start": "  SEC-016  Authentication  FAIL  Objective: Logged-out bearer tok"
+  },
+  {
+    "page": 60,
+    "chars": 2821,
+    "start": "  PT-004  MongoDB  PASS  Objective: Measure five direct indexed _"
+  },
+  {
+    "page": 61,
+    "chars": 2559,
+    "start": "  Evidence and remarks: api-transcript.json Timestamp 2026-11-08T"
+  },
+  {
+    "page": 62,
+    "chars": 2799,
+    "start": "  Actual: HTTP 200; User deleted  Evidence and remarks: api-trans"
+  },
+  {
+    "page": 63,
+    "chars": 3304,
+    "start": "  Actual input: {\"method\": \"POST\", \"path\": \"/api/ai/generate-quiz"
+  },
+  {
+    "page": 64,
+    "chars": 2789,
+    "start": "  Evidence and remarks: test-results.json (first recorded navigat"
+  },
+  {
+    "page": 65,
+    "chars": 2844,
+    "start": "  Actual: Assessment Management and Create Assessment Draft appea"
+  },
+  {
+    "page": 66,
+    "chars": 2811,
+    "start": "  Actual: Browser Logout returned to the login screen and removed"
+  },
+  {
+    "page": 67,
+    "chars": 2584,
+    "start": "  Expected: 200 Subject deleted.  Actual: HTTP 200 Subject delete"
+  },
+  {
+    "page": 68,
+    "chars": 2499,
+    "start": "  Evidence and remarks: test-results.json Timestamp 2026-11-08T01"
+  },
+  {
+    "page": 69,
+    "chars": 2789,
+    "start": "  Actual input: No execution input used; the required resource, e"
+  },
+  {
+    "page": 70,
+    "chars": 2890,
+    "start": "  Expected: No loading screen; module controls visible  Actual: A"
+  },
+  {
+    "page": 71,
+    "chars": 2659,
+    "start": "  Actual input: {\"method\": \"PUT\", \"path\": \"/api/auth/profile\", \"b"
+  },
+  {
+    "page": 72,
+    "chars": 2683,
+    "start": "  TC-F-056  Profile  PASS  Objective: Remove disposable profile p"
+  },
+  {
+    "page": 73,
+    "chars": 2773,
+    "start": "  Evidence and remarks: api-transcript.json Timestamp 2026-11-08T"
+  },
+  {
+    "page": 74,
+    "chars": 2657,
+    "start": "  Actual: {\"announcementId\": \"6aefd0ab5cd3d2fd2995f269\", \"recipie"
+  },
+  {
+    "page": 75,
+    "chars": 3000,
+    "start": "  Expected: Deleted game, question and in-progress attempt absent"
+  },
+  {
+    "page": 76,
+    "chars": 2901,
+    "start": "  Actual input: {\"method\": \"PATCH\", \"path\": \"/api/submissions/6ae"
+  },
+  {
+    "page": 77,
+    "chars": 2075,
+    "start": "  \u25cf Quiz Arena: UI-011_Quiz_Arena_Ready.png. The earlier UI-006 c"
+  },
+  {
+    "page": 78,
+    "chars": 3007,
+    "start": "  Observed behavior: HTTP 503 EMAIL_CONFIG_INVALID. Backend log i"
+  },
+  {
+    "page": 79,
+    "chars": 3027,
+    "start": "  BUG-005 Session invalidation  Severity High; priority High; sta"
+  },
+  {
+    "page": 80,
+    "chars": 1188,
+    "start": "  BUG-008 Coding submission grading state  Severity High; priorit"
+  }
+]

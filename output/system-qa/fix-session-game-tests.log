@@ -1,0 +1,67 @@
+✔ fresh login mounts stay empty after an earlier form was filled; visibility preserves manual input (229.4868ms)
+✔ login becomes busy immediately, blocks rapid/repeated submits and stays busy through success (3.9757ms)
+✔ credential, disabled-account, network, server and timeout errors restore the form and allow retry (9.2634ms)
+✖ browser logout sends the stored bearer token before clearing local auth state (8.7016ms)
+✔ browser logout clears local state on failure and reports unsuccessful server revocation (1.5719ms)
+✔ login uses a 30-second timeout and restores the UI when the transport aborts (1.9513ms)
+✖ password login persists JWT and selects each role dashboard without OTP (1.6502ms)
+ℹ Error: Test "browser logout sends the stored bearer token before clearing local auth state" at tests\loginLoading.test.js:147:1 generated asynchronous activity after the test ended. This activity created the error "ReferenceError: window is not defined" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+✔ existing users of every role log in with password alone while email/OTP services are unavailable (6.151ms)
+✔ student attempt start allowlists questions and choices without leaking any answer metadata (8.6489ms)
+✔ edit returns the schema's subject relationship after saving the owned game (0.5874ms)
+✔ close and archive populate subjectRef and apply their expected persisted fields (1.3181ms)
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (1.4298ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.5915ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (1.0955ms)
+✔ QA: generated all/none-of-the-above choices are rejected (0.6023ms)
+✔ QA: configured passing marks are used for initial and recalculated submission totals (0.5136ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.4191ms)
+✔ QA: malformed cached authentication data cannot crash the application (179.235ms)
+✔ QA: cached users without a session token cannot enter the dashboard (5.6678ms)
+✔ QA: rejected saved sessions clear cached identity and return to login (1.9829ms)
+✔ teacher results include unfinished participants and genuine zero scores without ranking unfinished attempts (2.3831ms)
+✔ teacher leaderboard uses fresh scores, existing tie breakers, and deterministic ordering instead of stale ranks (0.7194ms)
+✔ foreign or missing games cannot expose attempts through either teacher read or the existing leaderboard (0.5063ms)
+✔ empty games and recorded zero completion times produce finite result summaries (0.3698ms)
+✔ student leaderboard derives ranks from the selected game's sorted results (0.4862ms)
+✔ both leaderboards isolate every metric and rank when the same students complete another game (0.8613ms)
+✔ teacher result routes reject student and admin roles before invoking their handlers (108.9695ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 868.2586
+
+✖ failing tests:
+
+test at tests\loginLoading.test.js:147:1
+✖ browser logout sends the stored bearer token before clearing local auth state (8.7016ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'copied-test-token'
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\loginLoading.test.js:167:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'copied-test-token',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\loginLoading.test.js:217:1
+✖ password login persists JWT and selects each role dashboard without OTP (1.6502ms)
+  TypeError: localStorage.removeItem is not a function
+      at storedUser (eval at component (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\loginLoading.test.js:15:10), <anonymous>:13:15)
+      at useState (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\loginLoading.test.js:233:46)
+      at AuthProvider (eval at component (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\loginLoading.test.js:15:10), <anonymous>:18:26)
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\loginLoading.test.js:235:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

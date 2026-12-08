@@ -1,0 +1,500 @@
+[
+  {
+    "page": 1,
+    "chars": 1116,
+    "start": " \nGRADESENSE AI SYSTEM TESTING REPORT \nActual technical evaluation \nGroup name: Not supplied \nTechni",
+    "end": "E AI An Intelligent Automated Grading and Feedback System for Modern Education  "
+  },
+  {
+    "page": 2,
+    "chars": 1208,
+    "start": " \nItem Details \nVersion Backend/client package 1.0.0; current working tree at b406a6bc9a32440e0d4a8c",
+    "end": " Exercise available Chrome/Edge environments and one mobile viewport emulation. "
+  },
+  {
+    "page": 3,
+    "chars": 1313,
+    "start": " \n5. Check role, ownership, token, answer-key and exported-file access controls. \n6. Verify persiste",
+    "end": "cations. Student role and enrollment/record ownership \n3.3 Major System Modules "
+  },
+  {
+    "page": 4,
+    "chars": 1390,
+    "start": " \nNo. Module/Feature Description \n1 Authentication and profiles Signup email link, pending OTP login",
+    "end": "nted areas; individual unexecuted cases remain identified in their own records: "
+  },
+  {
+    "page": 5,
+    "chars": 2007,
+    "start": " \n\u25cf Credential validation and pending OTP state; completed mailbox authentication is pending. \n\u25cf API",
+    "end": " fixtures -> complete the report. No product correction/retest stage \noccurred. "
+  },
+  {
+    "page": 6,
+    "chars": 1520,
+    "start": " \nTesting Types \nTesting Type Purpose Performed? \nUnit Testing Existing Node suite; many dependencie",
+    "end": "dology does not identify a verified ISO/IEC 25010 edition. \n6. Test Environment "
+  },
+  {
+    "page": 7,
+    "chars": 1383,
+    "start": " \n6.1 Hardware Environment \nComponent Specification \nProcessor 11th Gen Intel(R) Core(TM) i5-11400H ",
+    "end": "penAI gpt-4o-mini fallback not invoked; Resend configured, mailbox flow pending "
+  },
+  {
+    "page": 8,
+    "chars": 1460,
+    "start": " \nSoftware Version / observed configuration \nOther Dependencies OpenAI SDK 6.44.0; Resend 6.37.0; Mu",
+    "end": "ized TXT. Upload maximum checked at 10 MiB + 1 byte \n \n8. Functional Test Cases "
+  },
+  {
+    "page": 9,
+    "chars": 1246,
+    "start": " \nTest Case Format \nField Details \nTest Case ID TC-F-021 \nModule Grading \nTest Objective Weighted MC",
+    "end": "00; otpRequired=true; pending token returned without a full session token. PASS "
+  },
+  {
+    "page": 10,
+    "chars": 1756,
+    "start": " \nTest Case \nID Module Test Description Expected Result Actual Result Status \nTC-F-003 Authenticatio",
+    "end": "1; requested published state was replaced \nby draft and isPublished=false. PASS "
+  },
+  {
+    "page": 11,
+    "chars": 1696,
+    "start": " \nTest Case \nID Module Test Description Expected Result Actual Result Status \nTC-F-013 Assessments E",
+    "end": ", 70% HTTP 200; student grade history includes the saved 7/10, 70% result. PASS "
+  },
+  {
+    "page": 12,
+    "chars": 1664,
+    "start": " \nTest Case \nID Module Test Description Expected Result Actual Result Status \nTC-F-024 Analytics Stu",
+    "end": "swers=1, accuracy=100, score=150 from 100 base points and 50 speed points. PASS "
+  },
+  {
+    "page": 13,
+    "chars": 1761,
+    "start": " \nTest Case \nID Module Test Description Expected Result Actual Result Status \nTC-F-034 Quiz Arena Se",
+    "end": "1 Admin users Delete disposable managed account 200 HTTP 200; User deleted PASS "
+  },
+  {
+    "page": 14,
+    "chars": 1948,
+    "start": " \nTest Case \nID Module Test Description Expected Result Actual Result Status \nTC-F-042 Assessment De",
+    "end": "tage-source key battery \nmatches A battery provides voltage to a circuit. \nPASS "
+  },
+  {
+    "page": 15,
+    "chars": 1405,
+    "start": " \nTest Case \nID Module Test Description Expected Result Actual Result Status \nTC-F-053 Reports \nExce",
+    "end": " Please agree to the Terms and \nConditions and Privacy Policy to continue. PASS "
+  },
+  {
+    "page": 16,
+    "chars": 1693,
+    "start": " \nTest ID Input Area Test Condition Expected Behavior Actual Behavior Status \nIV-007 Registration On",
+    "end": "ient error 4xx Unsupported upload type. HTTP 500; Unsupported upload type. FAIL "
+  },
+  {
+    "page": 17,
+    "chars": 1364,
+    "start": " \nTest ID Input Area Test Condition Expected Behavior Actual Behavior Status \nIV-018 Uploads Upload ",
+    "end": "s score=7, percentage=70, totalPossiblePoints=10 and three answer records. PASS "
+  },
+  {
+    "page": 18,
+    "chars": 1636,
+    "start": " \nTest ID Operation / Area Test Expected Result Actual Result Status \nDB-007 MongoDB Game result per",
+    "end": "st; no functional backup or recovery mechanism. NOT TESTED \n10.2 Data Integrity "
+  },
+  {
+    "page": 19,
+    "chars": 1699,
+    "start": " \nThe following integrity observations apply only to the disposable records exercised: \n\u25cf MongoDB _i",
+    "end": "es not contain \nenough readable lesson text. \n[DOCUMENT_EMPTY_OR_CORRUPT] \nPASS "
+  },
+  {
+    "page": 20,
+    "chars": 2177,
+    "start": " \nAPI-004 AI Generator \nConfigured provider \ngenerates two lesson-\ngrounded questions \n201 draft wit",
+    "end": "ich electric charge \nflows.\", \"Current is measured in amperes.\", \"Voltage \nPASS "
+  },
+  {
+    "page": 21,
+    "chars": 2117,
+    "start": " \nis the electric potential difference, measured in \nvolts.\", \"Resistance opposes current and is mea",
+    "end": " \"measured\", \"voltage\", \n\"components\", \"flow\", \"path\", \"resistance\", \"amperes\", "
+  },
+  {
+    "page": 22,
+    "chars": 2224,
+    "start": " \n\"battery\"], \"keyConcepts\": [\"An electric circuit is a \nclosed path through which electric charge f",
+    "end": "omplete, organized explanation.\"], \n\"contentAccuracy\": 40, \"understanding\": 30, "
+  },
+  {
+    "page": 23,
+    "chars": 2125,
+    "start": " \n\"organization\": 20, \"grammarClarity\": 10}, \n\"feedbackRules\": [\"Identify weak lesson topics from \ni",
+    "end": "ure electric current in a \ncircuit?\", \"sourceEvidence\": \"Current is measured in "
+  },
+  {
+    "page": 24,
+    "chars": 2120,
+    "start": " \namperes.\", \"explanation\": \"Electric current is defined \nas the flow of electric charge and its sta",
+    "end": "efca6ae8214e2933f370fb\", \"snapshot\": \n{\"generationId\": \"5808f701-0973-46f1-b92a-"
+  },
+  {
+    "page": 25,
+    "chars": 2226,
+    "start": " \n83586babb5de\", \"lessonSummary\": \"An electric \ncircuit is a closed path through which electric char",
+    "end": "he ampere.\"}, {\"number\": 2, \n\"question\": \"Which component provides voltage to a "
+  },
+  {
+    "page": 26,
+    "chars": 2016,
+    "start": " \ncircuit?\", \"answer\": \"battery\", \"explanation\": \"A battery \nsupplies the electrical potential diffe",
+    "end": "difficulty\": \"easy\", \"_id\": \n\"6aefca7c5cd3d2fd2995f244\", \"__v\": 0, \"createdAt\": "
+  },
+  {
+    "page": 27,
+    "chars": 2192,
+    "start": " \n\"2026-11-08T01:03:56.793Z\", \"updatedAt\": \"2026-11-\n08T01:03:56.793Z\"}, {\"teacher\": \n\"6aefca6ae8214",
+    "end": "ure electric current in a \ncircuit?\", \"sourceEvidence\": \"Current is measured in "
+  },
+  {
+    "page": 28,
+    "chars": 2052,
+    "start": " \nTest ID API / Service Request Objective Expected Response Actual Response Status \namperes.\", \"expl",
+    "end": "rtedRequests\": [], \n\"tokenUsage\": \"[REDACTED]\", \"aiStatus\": \n\"groq_generated\"}} "
+  },
+  {
+    "page": 29,
+    "chars": 1886,
+    "start": " \nTest ID API / Service Request Objective Expected Response Actual Response Status \nAPI-EX-\nPDF \nDoc",
+    "end": "ice failure injection: NOT TESTED; no uncontrolled provider traffic was used. \n "
+  },
+  {
+    "page": 30,
+    "chars": 1751,
+    "start": " \n12. Performance Testing \nTest ID Metric / Area Test Condition Expected Actual Status \nPT-001 HTTP ",
+    "end": " Concurrent request level: 1. Distinct concurrent-user capacity was not tested. "
+  },
+  {
+    "page": 31,
+    "chars": 1271,
+    "start": " \n\u25cf Normal endpoint samples: 0 failed HTTP responses / 15 samples. This excludes intentional validat",
+    "end": "her cannot read subject 404 subject not found HTTP 404; Subject not found. PASS "
+  },
+  {
+    "page": 32,
+    "chars": 1661,
+    "start": " \nTest ID Security Area Test Procedure Expected Result Actual Result Status \nSEC-008 Subjects Unenro",
+    "end": "ntication Inactive account cannot log in 401 HTTP 401; Invalid credentials PASS "
+  },
+  {
+    "page": 33,
+    "chars": 1259,
+    "start": " \nTest ID Security Area Test Procedure Expected Result Actual Result Status \nSEC-018 Reports Exporte",
+    "end": "port Chrome/Edge login PASS within browser cases; physical monitor not measured "
+  },
+  {
+    "page": 34,
+    "chars": 1541,
+    "start": " \nDevice / mode OS Screen / viewport Result \nLaptop as separate \ndevice Not tested Not measured NOT ",
+    "end": " document scrollWidth=390 and innerWidth=390; no horizontal page overflow. PASS "
+  },
+  {
+    "page": 35,
+    "chars": 1826,
+    "start": " \nTest ID Usability Criterion Expected Result Actual Result Status \nUI-007 Student dashboard reflect",
+    "end": "irefox, real devices and complete Office-file interoperability not established. "
+  },
+  {
+    "page": 36,
+    "chars": 1777,
+    "start": " \nQuality Characteristic Evaluation Focus Technical result \nInteraction Capability Navigation, reada",
+    "end": " blocked by the current email-link configuration. Cases TC-F-004 High High OPEN "
+  },
+  {
+    "page": 37,
+    "chars": 1217,
+    "start": " \nDefect ID Module Description Severity Priority Status \nBUG-002 Quiz Arena edit and close Game edit",
+    "end": "on works with limitations or workaround \nLow Minor defect with limited impact \n "
+  },
+  {
+    "page": 38,
+    "chars": 1821,
+    "start": " \n18. Corrective Action and Retesting \nDefect ID Corrective Action Date Fixed Retest Result Final St",
+    "end": "t evidence. \nNot fixed No post-correction retest OPEN \n \n19. Regression Testing "
+  },
+  {
+    "page": 39,
+    "chars": 809,
+    "start": " \nNo post-correction regression was conducted because no application source or configuration correct",
+    "end": "lity (0) 10 10 0 100.00% \nRegression (1) 0 0 0 N/A \nTOTAL (15) 121 114 7 94.21% "
+  },
+  {
+    "page": 40,
+    "chars": 1388,
+    "start": " \nPass Rate Formula \nPass rate = PASS / (PASS + FAIL) x 100 = 114 / 121 x 100 = 94.21%. The 15 NOT T",
+    "end": "g after actual corrections. No deployment or human expert approval is recorded. "
+  },
+  {
+    "page": 41,
+    "chars": 1072,
+    "start": " \nHuman IT expert evaluation and authorized sign-off: Pending. The report is an execution record, no",
+    "end": "r    \nDeveloper    \nProject Leader    \nTechnical Adviser    \nProject Adviser    "
+  },
+  {
+    "page": 42,
+    "chars": 2104,
+    "start": " \nApproval is pending actual authorized evaluator input. Names, signatures and approval dates below ",
+    "end": "099816968-teacher@example.invalid\", \"password\": \"[REDACTED]\"}, \n\"role\": \"none\"} "
+  },
+  {
+    "page": 43,
+    "chars": 2766,
+    "start": " \nActual steps: 1. Use the none fixture (or no bearer token for none). 2. Send POST /api/auth/login ",
+    "end": "econditions: P1/P2/P3; role and prerequisite are specified by the input /steps. "
+  },
+  {
+    "page": 44,
+    "chars": 3253,
+    "start": " \nActual input: {\"method\": \"POST\", \"path\": \"/api/auth/register\", \"body\": {\"firstName\": \"QA\", \"las tN",
+    "end": " is allowed \nActual: HTTP 400; Only teacher and student registration is allowed "
+  },
+  {
+    "page": 45,
+    "chars": 2824,
+    "start": " \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:39.886Z \nTC-F-004  Registrati",
+    "end": "ry \nstorage where stated in the actual result. \nExpected: 401 No token provided "
+  },
+  {
+    "page": 46,
+    "chars": 2332,
+    "start": " \nActual: HTTP 401; No token provided \nEvidence and remarks: api-transcript.json Timestamp 2026-11-0",
+    "end": "he actual result. \nExpected: 403 Access denied \nActual: HTTP 403; Access denied "
+  },
+  {
+    "page": 47,
+    "chars": 2707,
+    "start": " \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:40.593Z \nTC-F-005  Authentica",
+    "end": "arks: api-transcript.json; test-results.json Timestamp 2026-11-08T01:03:41.586Z "
+  },
+  {
+    "page": 48,
+    "chars": 2625,
+    "start": " \nTC-F-009  Subjects  PASS \nObjective: Create subject. Preconditions: P1/P2/P3; role and prerequisit",
+    "end": "ate subject \nActual: HTTP 400; A subject with this name or code already exists. "
+  },
+  {
+    "page": 49,
+    "chars": 2767,
+    "start": " \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:41.907Z \nTC-F-010  Subjects  ",
+    "end": "ery storage where stated in the actual result. \nExpected: 404 subject not found "
+  },
+  {
+    "page": 50,
+    "chars": 2783,
+    "start": " \nActual: HTTP 404; Subject not found. \nEvidence and remarks: api-transcript.json Timestamp 2026-11-",
+    "end": "5cd3d2fd2995f1f9\", \"dueDate\": \"2 026-11-\n15T01:03:43.578Z\"}, \"role\": \"teacher\"} "
+  },
+  {
+    "page": 51,
+    "chars": 2634,
+    "start": " \nActual steps: 1. Use the teacher fixture (or no bearer token for none). 2. Send POST /api/assessme",
+    "end": "econditions: P1/P2/P3; role and prerequisite are specified by the input/steps.  "
+  },
+  {
+    "page": 52,
+    "chars": 3043,
+    "start": " \nActual input: {\"method\": \"POST\", \"path\": \"/api/questions\", \"body\": {\"type\": \"multiple_choice\", \"te",
+    "end": "09 duplicate \nActual: HTTP 409; This question already exists in the assessment. "
+  },
+  {
+    "page": 53,
+    "chars": 2751,
+    "start": " \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:46.074Z \nIV-013  Questions  P",
+    "end": "ery storage where stated in the actual result. \nExpected: 200 description saved "
+  },
+  {
+    "page": 54,
+    "chars": 2808,
+    "start": " \nActual: HTTP 200; draft description changed to Disposable assessment edited in QA. \nEvidence and r",
+    "end": "y storage where stated in the actual result. \nExpected: 200 server start/expiry "
+  },
+  {
+    "page": 55,
+    "chars": 3018,
+    "start": " \nActual: HTTP 200; server session started at 01:03:48.130 UTC with expiry 01:33:48.130 UTC on 8 Nov",
+    "end": "question\": \"6aefca715cd3d2fd2995f205\", \"answer\": \"cell\"}]}, \"role\": \n\"student\"} "
+  },
+  {
+    "page": 56,
+    "chars": 2658,
+    "start": " \nActual steps: 1. Use the student fixture (or no bearer token for none). 2. Send POST /api/submissi",
+    "end": "ctual input: {\"method\": \"GET\", \"path\": \"/api/notifications\", \"role\": \"student\"} "
+  },
+  {
+    "page": 57,
+    "chars": 2937,
+    "start": " \nActual steps: 1. Use the student fixture (or no bearer token for none). 2. Send GET /api/notificat",
+    "end": "econditions: P1/P2/P3; role and prerequisite are specified by the input/steps.  "
+  },
+  {
+    "page": 58,
+    "chars": 2763,
+    "start": " \nActual input: {\"method\": \"POST\", \"path\": \"/api/quiz-games/6aefca765cd3d2fd2995f21b/questions\", \"bo",
+    "end": "  \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:52.040Z "
+  },
+  {
+    "page": 59,
+    "chars": 2872,
+    "start": " \nSEC-011  Quiz Arena  FAIL \nObjective: Answer key is withheld until submission. Preconditions: P1/P",
+    "end": ". \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:53.231Z "
+  },
+  {
+    "page": 60,
+    "chars": 2785,
+    "start": " \nTC-F-035  Quiz Arena  PASS \nObjective: Leaderboard returns fixture result. Preconditions: P1/P2/P3",
+    "end": ". \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:53.867Z "
+  },
+  {
+    "page": 61,
+    "chars": 2751,
+    "start": " \nTC-F-038  Reports  PASS \nObjective: Download assessment pdf. Preconditions: P1/P2/P3; role and pre",
+    "end": "nput does not contain enough readable lesson text. [DOCUMENT_EMPTY_OR_CORRUPT]  "
+  },
+  {
+    "page": 62,
+    "chars": 3207,
+    "start": " \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:55.150Z \nIV-016  AI Generator",
+    "end": "ent to protect equipment.\", \"title\": \"qa -1794099816968 AI Quiz\", \"subjectRef\": "
+  },
+  {
+    "page": 63,
+    "chars": 6237,
+    "start": " \n\"6aefca6d5cd3d2fd2995f1f9\", \"dueDate\": \"2026-11-15T01:03:43.578Z\", \"assessmentType\": \"quiz\", \"mult",
+    "end": " [{\"number\": 1, \"question\": \"What is the  unit used to measure electric current "
+  },
+  {
+    "page": 64,
+    "chars": 6672,
+    "start": " \nin a circuit?\", \"answer\": \"amperes\", \"explanation\": \"Electric current is defined as the flow of el",
+    "end": "oints\": 1, \"difficulty\": \"easy\", \"answerKey\": \"battery\", \"choices\": [\"battery\", "
+  },
+  {
+    "page": 65,
+    "chars": 6557,
+    "start": " \n\"capacitor\", \"switch\", \"resistor\"], \"order\": 2}], \"answerKey\": [{\"number\": 1, \"question\": \"What is",
+    "end": "  \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:56.915Z "
+  },
+  {
+    "page": 66,
+    "chars": 3222,
+    "start": " \nTC-F-040  AI Generator  PASS \nObjective: Generated choices and answer keys are internally consiste",
+    "end": ". 3. Inspect the status/body; \nquery storage where stated in the actual result. "
+  },
+  {
+    "page": 67,
+    "chars": 2549,
+    "start": " \nExpected: 200 Logged out \nActual: HTTP 200; Logged out \nEvidence and remarks: api-transcript.json ",
+    "end": "95.281, 182.759, 181.227, 198.984, 176.370; mean 186.924 ms. Zero HTTP errors.  "
+  },
+  {
+    "page": 68,
+    "chars": 2888,
+    "start": " \nEvidence and remarks: api-transcript.json; test-results.json Timestamp 2026-11-08T01:03:59.748Z \nP",
+    "end": "TP 201; QA Managed teacher account created without a password in the response.  "
+  },
+  {
+    "page": 69,
+    "chars": 2623,
+    "start": " \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:07:31.356Z \nTC-F-050  Admin user",
+    "end": "e status/body; query storage where stated in the actual result.  \nExpected: 200 "
+  },
+  {
+    "page": 70,
+    "chars": 2848,
+    "start": " \nActual: HTTP 200; User deleted \nEvidence and remarks: api-transcript.json Timestamp 2026-11-08T01:",
+    "end": "econditions: P1/P2/P3; role and prerequisite are sp ecified by the input/steps. "
+  },
+  {
+    "page": 71,
+    "chars": 3253,
+    "start": " \nActual input: {\"method\": \"POST\", \"path\": \"/api/ai/generate-quiz\", \"body\": {}, \"role\": \"teacher\", \"",
+    "end": "=1247.000 ms; DOMContentLoaded=1244.000 ms. One development navigation sample.  "
+  },
+  {
+    "page": 72,
+    "chars": 2790,
+    "start": " \nEvidence and remarks: test-results.json (first recorded navigation); browser-environment.json (lat",
+    "end": "the DOM and capture the screenshot. \nExpected: Requested module heading visible "
+  },
+  {
+    "page": 73,
+    "chars": 2805,
+    "start": " \nActual: Assessment Management and Create Assessment Draft appeared on navigation; loading skeleton",
+    "end": "observed outcome and evidence. \nExpected: No stored token/user and login screen "
+  },
+  {
+    "page": 74,
+    "chars": 2841,
+    "start": " \nActual: Browser Logout returned to the login screen and removed the local token and cached user. T",
+    "end": ". \n3. Inspect the status/body; query storage where stated in the actual result. "
+  },
+  {
+    "page": 75,
+    "chars": 2323,
+    "start": " \nExpected: 200 Subject deleted. \nActual: HTTP 200 Subject deleted. DB-015 independently verifies it",
+    "end": "ual OTP supplied. Full-session fixtures do not establish completed email login. "
+  },
+  {
+    "page": 76,
+    "chars": 2166,
+    "start": " \nEvidence and remarks: test-results.json Timestamp 2026-11-08T01:10:34.875Z \nTC-F-045  Registration",
+    "end": "ve: Backup/recovery. Preconditions: P1/P2/P3; unexecuted scope as stated below. "
+  },
+  {
+    "page": 77,
+    "chars": 2237,
+    "start": " \nActual input: Disposable record IDs from the preceding creation/update; direct scoped Mongoose que",
+    "end": "g scope or resource is recorded below.  \nExpected: Observe implemented behavior "
+  },
+  {
+    "page": 78,
+    "chars": 2440,
+    "start": " \nActual: Notification reads exercised; sending, marking read and realtime reconnect not executed.  ",
+    "end": "dence and remarks: UI-009_Subjects_Ready.png Timestamp 2026-11-08T01:11:27.116Z "
+  },
+  {
+    "page": 79,
+    "chars": 2945,
+    "start": " \nUI-009  Assessments  PASS \nObjective: Module completes loading and displays usable controls. Preco",
+    "end": "d outc ome and evidence. \nExpected: Two sheets; score 7; percentage numeric 0.7 "
+  },
+  {
+    "page": 80,
+    "chars": 2260,
+    "start": " \nActual: Workbook has Assessment Summary and Student Submissions sheets. Saved numeric score=7 and ",
+    "end": "fest.json records upload sizes/hashes and the \ndeliberately limited PPTX scope. "
+  },
+  {
+    "page": 81,
+    "chars": 2758,
+    "start": " \nAppendix E \u2013 Defect Documentation \nDetailed open defect records follow. No correction date, verifi",
+    "end": "ate or post-correction result. Evidence: api-transcript.json; test-results.json "
+  },
+  {
+    "page": 82,
+    "chars": 2711,
+    "start": " \nBUG-004 Upload validation \nSeverity Medium; priority Medium; status OPEN. Test references: IV-017.",
+    "end": "vidence: api-transcript.json; fixture-assessment-report.pdf; \nbackend/server.js "
+  },
+  {
+    "page": 83,
+    "chars": 1095,
+    "start": " \nBUG-007 Automated OTP rate-limit test \nSeverity Medium; priority Medium; status OPEN. Test referen",
+    "end": "k-retry.log; \nbackend/tests/otp.test.js:349; backend/middleware/otpLimiter.js \n "
+  }
+]

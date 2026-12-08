@@ -1,0 +1,124 @@
+ M .gitignore
+ M README.md
+ M backend/.env.example
+ M backend/config/db.js
+ M backend/controllers/adminController.js
+ M backend/controllers/assessmentController.js
+ M backend/controllers/authController.js
+ M backend/controllers/classController.js
+ M backend/controllers/notificationController.js
+ M backend/controllers/questionController.js
+ M backend/controllers/quizGameController.js
+ M backend/controllers/reportController.js
+ M backend/controllers/studentController.js
+ M backend/controllers/subjectController.js
+ M backend/controllers/submissionController.js
+ M backend/middleware/authMiddleware.js
+ M backend/middleware/profileImageUpload.js
+ M backend/middleware/uploadMiddleware.js
+ M backend/models/Assessment.js
+ M backend/models/QuizGameAttempt.js
+ M backend/models/Submission.js
+ M backend/models/User.js
+ M backend/package-lock.json
+ M backend/package.json
+ M backend/routes/authRoutes.js
+ M backend/routes/quizGameRoutes.js
+ M backend/routes/reportRoutes.js
+ M backend/server.js
+ M backend/services/aiService.js
+ M backend/services/assessmentService.js
+ M backend/services/gradingService.js
+ M backend/services/notificationService.js
+ M backend/services/overallAssessmentFeedback.js
+ M backend/services/questionIntegrityService.js
+ M backend/services/reportService.js
+ M backend/services/submissionGrading.js
+ M backend/services/submissionResults.js
+ M backend/services/submissionService.js
+ M backend/tests/assessmentPartialResults.test.js
+ M backend/tests/assessmentReports.test.js
+ M backend/tests/assessmentStart.test.js
+ M backend/tests/quizGameLeaderboardUi.test.js
+ M backend/tests/signupAgreement.test.js
+ M backend/tests/signupValidation.test.js
+ M backend/tests/studentNotifications.test.js
+ M backend/tests/teacherQuizGameResults.test.js
+ M backend/tests/userNames.test.js
+ M backend/utils/migrateClassesToSubjects.js
+ M client/package-lock.json
+ M client/src/App.jsx
+ M client/src/context/AuthContext.jsx
+ M client/src/pages/auth/Login.jsx
+ M client/src/pages/student/StudentQuizGames.jsx
+ M client/src/pages/teacher/AIGenerator.jsx
+ M client/src/services/api.js
+ M client/src/services/signupValidation.js
+ M client/src/services/socket.js
+?? GRADESENSE_AI_SYSTEM_QA_REPORT.md
+?? GRADESENSE_AI_SYSTEM_TESTING_REPORT.docx
+?? GRADESENSE_AI_TESTING_EVIDENCE/
+?? GRADESENSE_AI_TESTING_SUMMARY.md
+?? GRADESENSE_AI_TEST_EXECUTION_RESULTS.md
+?? backend/config/otp.js
+?? backend/controllers/emailVerificationController.js
+?? backend/controllers/otpController.js
+?? backend/middleware/emailVerificationLimiter.js
+?? backend/middleware/errorHandler.js
+?? backend/middleware/otpLimiter.js
+?? backend/models/Otp.js
+?? backend/models/OtpRateLimit.js
+?? backend/models/PendingAuth.js
+?? backend/models/RevokedToken.js
+?? backend/routes/publicUploadRoutes.js
+?? backend/services/authSession.js
+?? backend/services/emailService.js
+?? backend/services/otpService.js
+?? backend/services/sessionRevocation.js
+?? backend/templates/
+?? backend/tests/emailConfiguration.test.js
+?? backend/tests/emailSmtpTransport.test.js
+?? backend/tests/emailVerification.test.js
+?? backend/tests/emailVerificationUi.test.js
+?? backend/tests/helpers/registration.js
+?? backend/tests/loginLoading.test.js
+?? backend/tests/otp.test.js
+?? backend/tests/otpUi.test.js
+?? backend/tests/passwordLogin.test.js
+?? backend/tests/quizGameFlow.integration.test.js
+?? backend/tests/quizGameSecurity.test.js
+?? backend/tests/sessionReportAccess.test.js
+?? backend/tests/systemQaRegression.test.js
+?? backend/tests/uploadValidation.test.js
+?? backend/utils/assessmentHashIndex.js
+?? backend/utils/diagnoseEmail.js
+?? backend/utils/emailVerification.js
+?? client/src/pages/auth/EmailVerification.jsx
+?? client/src/pages/auth/RegistrationOtp.jsx
+?? client/src/pages/auth/ResendVerification.jsx
+?? output/architecture/
+?? output/backend-auth-audit-baseline.log
+?? output/backend-auth-audit-client-build.log
+?? output/backend-auth-audit-provider.json
+?? output/backend-auth-audit-targeted.log
+?? output/backend-auth-audit-tests.log
+?? output/backend-auth-audit.md
+?? output/bug-004-backend-tests.log
+?? output/bug-004-client-build.log
+?? output/bug-004-verification.md
+?? output/bug-007/
+?? output/context-dfd/
+?? output/data-dictionary/
+?? output/email-verification-diagnosis.md
+?? output/four-fix-verification/
+?? output/logical-dfd/
+?? output/physical-dfd/
+?? output/qa-report/
+?? output/quiz-arena-regression-build.log
+?? output/quiz-arena-regression-suite.log
+?? output/quiz-arena-regression-verification.md
+?? output/system-flowchart/
+?? output/system-implementation-test-results.txt
+?? output/system-implementation/
+?? output/system-qa/
+?? output/top-down-dfd/

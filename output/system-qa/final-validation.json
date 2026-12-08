@@ -1,0 +1,9 @@
+{
+  "reportSectionsVerified": true,
+  "countsReconciled": true,
+  "knownFailureRetained": true,
+  "sourceHashesCurrent": true,
+  "temporaryCredentialManifestRemoved": true,
+  "allThreeQaDatabasesCleanupAcknowledged": true,
+  "configuredSecretsFoundInArtifacts": 0
+}

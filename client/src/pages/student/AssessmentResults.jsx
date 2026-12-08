@@ -54,21 +54,24 @@ export default function AssessmentResults({ submissionId, initialSubmission = nu
   return (
     <div className="mx-auto max-w-5xl space-y-5" aria-live="polite">
       <button className="btn-neutral flex items-center gap-2 px-3 py-2 text-sm" onClick={onBack} type="button"><ArrowLeft size={16} />Back</button>
+      {submission?.submissionReason === "fullscreen_limit" && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-4 text-sm text-brand-700">Your assessment has been automatically submitted because you exited fullscreen mode three times.</p>}
+      {submission?.submissionReason === "tab_switch_limit" && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-4 text-sm text-brand-700">Your assessment has been automatically submitted because you left the assessment page.</p>}
+      {submission?.submissionReason === "time_expired" && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-4 text-sm text-brand-700">Your assessment has been automatically submitted because the assessment time expired.</p>}
       <PageHeader eyebrow="Assessment Results" title={assessment?.title || "Assessment Results"} description={assessment?.subject || assessment?.subjectRef?.name} actions={submission && <StatusBadge value={pending ? "Pending" : "Completed"} label={resultStatus(submission)} />} />
       {error && <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">{error}<button className="ml-3 font-bold underline" onClick={() => setRefreshKey((value) => value + 1)} type="button">Retry loading results</button></div>}
       {!submission ? <LoadingState label="Loading saved results" /> : <>
         <Panel title="Overall AI Feedback">
           {pending ? <div className="flex items-start gap-3 rounded-lg border border-[#FFE4CC] bg-[#FFF3E8] p-4 text-sm leading-6 text-slate-700" role="status">
-            {submission.aiGradingStatus === "processing" && <LoaderCircle className="mt-1 shrink-0 animate-spin text-[#D94F00] motion-reduce:animate-none" size={20} aria-hidden="true" />}
+            {submission.aiGradingStatus === "processing" && <LoaderCircle className="mt-1 shrink-0 animate-spin text-brand-700 motion-reduce:animate-none" size={20} aria-hidden="true" />}
             <p>{resultStatus(submission) !== "Partial Result" && "Grading is in progress; no questions have been graded yet. "}{submission.aiGradingStatus === "processing" ? "Your assessment is being evaluated by GradeSense AI. Available scores are shown below while the remaining questions are graded." : "Some questions are pending teacher review because AI grading could not complete automatically. Available scores are shown below. Your saved answers are preserved, and results and feedback will update automatically when review is complete."}</p>
           </div> : overall?.status === "completed" ? <div className="space-y-4 text-sm leading-6 text-slate-700">
             <div><h2 className="font-bold text-slate-950">Overall Feedback</h2><p className="mt-1 whitespace-pre-wrap">{overall.summary}</p></div>
-            <div className="grid gap-4 md:grid-cols-3">{[["Strengths", overall.strengths], ["Areas for Improvement", overall.weaknesses], ["Recommendations", overall.recommendations]].map(([label, items]) => items?.length > 0 && <div key={label}><h3 className="font-bold text-[#D94F00]">{label}</h3><ul className="mt-2 list-disc space-y-2 pl-5">{items.map((item, index) => <li key={index}>{item}</li>)}</ul></div>)}</div>
+            <div className="grid gap-4 md:grid-cols-3">{[["Strengths", overall.strengths], ["Areas for Improvement", overall.weaknesses], ["Recommendations", overall.recommendations]].map(([label, items]) => items?.length > 0 && <div key={label}><h3 className="font-bold text-brand-700">{label}</h3><ul className="mt-2 list-disc space-y-2 pl-5">{items.map((item, index) => <li key={index}>{item}</li>)}</ul></div>)}</div>
           </div> : overall?.status === "failed" ? <div role="alert" className="space-y-3 text-sm text-amber-800">
             <p>{overall.message || "GradeSense AI could not generate your overall feedback. Your saved results remain available."}</p>
             <button className="btn-secondary px-4 py-2 disabled:opacity-50" disabled={retrying} onClick={retryFeedback} type="button">{retrying ? "Retrying…" : "Retry overall feedback"}</button>
           </div> : overall?.status === "waiting_for_grading" ? <p role="status" className="text-sm text-slate-700">Overall feedback will be prepared after the remaining question evaluations and any required teacher review are complete.</p> : <div className="flex items-start gap-3 text-sm leading-6 text-slate-700" role="status" aria-busy="true">
-            <LoaderCircle className="mt-1 shrink-0 animate-spin text-[#D94F00] motion-reduce:animate-none" size={20} aria-hidden="true" />
+            <LoaderCircle className="mt-1 shrink-0 animate-spin text-brand-700 motion-reduce:animate-none" size={20} aria-hidden="true" />
             <p>GradeSense AI is analyzing your answers and preparing your overall feedback.</p>
           </div>}
           {feedbackError && <p className="mt-3 text-sm text-red-700" role="alert">{feedbackError}</p>}

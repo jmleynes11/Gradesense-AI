@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-08",
+  "localConfiguration": {
+    "status": "passed",
+    "provider": "resend",
+    "frontendSource": "local_default",
+    "startupConfiguration": "passed"
+  },
+  "liveSimulatorSend": {
+    "status": "failed",
+    "providerStatus": 403,
+    "providerError": "validation_error",
+    "diagnosedReason": "sender_domain_not_verified",
+    "humanRecipient": false,
+    "inboxDeliveryVerified": false
+  },
+  "domainLookup": {
+    "status": "denied",
+    "providerStatus": 401,
+    "providerError": "restricted_api_key"
+  }
+}

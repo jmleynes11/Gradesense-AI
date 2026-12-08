@@ -1,0 +1,89 @@
+{
+  "at": "2026-11-10T21:52:57.711Z",
+  "results": [
+    {
+      "id": "LIVE-QUIZ",
+      "status": "REVIEW_REQUIRED",
+      "lesson": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is measured in volts. Resistance opposes current and is measured in ohms. Ohm's law states that voltage equals current multiplied by resistance. A battery supplies voltage. A switch opens or closes the circuit. A fuse interrupts excessive current. In a series circuit components share one path. Parallel circuits have separate branches.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "text": "Which unit measures electric current?",
+          "sourceEvidence": "Current is measured in amperes.",
+          "explanation": "Electric current is expressed in amperes.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "amperes",
+          "choices": [
+            "ohms",
+            "amperes",
+            "volts",
+            "watts"
+          ],
+          "order": 1
+        },
+        {
+          "type": "multiple_choice",
+          "text": "What is the role of a fuse in an electric circuit?",
+          "sourceEvidence": "A fuse interrupts excessive current.",
+          "explanation": "A fuse protects the circuit by breaking the circuit when current is too high.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "interrupts excessive current",
+          "choices": [
+            "creates a closed path",
+            "provides voltage",
+            "stores electric charge",
+            "interrupts excessive current"
+          ],
+          "order": 2
+        },
+        {
+          "type": "multiple_choice",
+          "text": "Which statement best describes a series circuit?",
+          "sourceEvidence": "In a series circuit components share one path.",
+          "explanation": "In a series circuit all components lie on a single continuous path.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "components share one path",
+          "choices": [
+            "current flows in parallel branches",
+            "components have separate branches",
+            "voltage is shared equally among components",
+            "components share one path"
+          ],
+          "order": 3
+        },
+        {
+          "type": "true_false",
+          "text": "A switch can open or close an electric circuit.",
+          "sourceEvidence": "A switch opens or closes the circuit.",
+          "explanation": "Switches control the flow of current by opening or closing the circuit.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "True",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "order": 4
+        },
+        {
+          "type": "identification",
+          "text": "Name the unit used to measure resistance.",
+          "sourceEvidence": "Resistance opposes current and is measured in ohms.",
+          "explanation": "Resistance is measured in ohms.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "ohms",
+          "acceptableAnswers": [
+            "ohm"
+          ],
+          "choices": [],
+          "order": 5
+        }
+      ],
+      "provider": "groq_generated"
+    }
+  ]
+}

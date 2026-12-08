@@ -1,6 +1,6 @@
 import { io } from "socket.io-client";
 
-const API_ROOT = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace("/api", "");
+const API_ROOT = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/api\/?$/, "");
 
 export function connectStudentSocket(studentId, onNotification, onChanged) {
   if (!studentId) return null;

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "client/src/components/NotificationCenter.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/components/PageHeader.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/components/Panel.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/components/StatCard.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/components/SimpleTable.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/admin/AdminDashboard.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/admin/UserManagement.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/teacher/Announcements.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/teacher/Assessments.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/teacher/Subjects.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/teacher/ProfileSettings.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/teacher/TeacherDashboard.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/teacher/TeacherQuizGame.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/student/MySubjects.jsx",
+    "result": "PASS: behavior preserved"
+  },
+  {
+    "file": "client/src/pages/student/StudentDashboard.jsx",
+    "result": "PASS: behavior preserved"
+  }
+]

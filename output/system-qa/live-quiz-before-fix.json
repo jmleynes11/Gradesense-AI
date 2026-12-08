@@ -1,0 +1,87 @@
+{
+  "at": "2026-11-10T21:50:30.798Z",
+  "results": [
+    {
+      "id": "LIVE-QUIZ",
+      "status": "REVIEW_REQUIRED",
+      "lesson": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is measured in volts. Resistance opposes current and is measured in ohms. Ohm's law states that voltage equals current multiplied by resistance. A battery supplies voltage. A switch opens or closes the circuit. A fuse interrupts excessive current. In a series circuit components share one path. Parallel circuits have separate branches.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "text": "Ohm's law relates which three quantities?",
+          "sourceEvidence": "Ohm's law states that voltage equals current multiplied by resistance.",
+          "explanation": "Ohm’s law describes the relationship V = I × R.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "voltage equals current multiplied by resistance",
+          "choices": [
+            "voltage equals current multiplied by resistance",
+            "voltage equals resistance divided by current",
+            "current equals voltage divided by resistance",
+            "resistance equals voltage multiplied by current"
+          ],
+          "order": 1
+        },
+        {
+          "type": "multiple_choice",
+          "text": "What unit is used to measure electric current?",
+          "sourceEvidence": "Current is measured in amperes.",
+          "explanation": "Electric current is measured in amperes.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "amperes",
+          "choices": [
+            "watts",
+            "ohms",
+            "amperes",
+            "volts"
+          ],
+          "order": 2
+        },
+        {
+          "type": "multiple_choice",
+          "text": "Which device interrupts the flow of electricity when current is too high?",
+          "sourceEvidence": "A fuse interrupts excessive current.",
+          "explanation": "A fuse protects a circuit by interrupting excessive current.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "fuse",
+          "choices": [
+            "resistor",
+            "switch",
+            "battery",
+            "fuse"
+          ],
+          "order": 3
+        },
+        {
+          "type": "true_false",
+          "text": "A switch opens a circuit when it is closed.",
+          "sourceEvidence": "A switch opens or closes the circuit.",
+          "explanation": "When a switch is closed the circuit is closed; opening it breaks the circuit.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "False",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "order": 4
+        },
+        {
+          "type": "identification",
+          "text": "Define the term \"voltage.\"",
+          "sourceEvidence": "Voltage is measured in volts.",
+          "explanation": "Voltage is the electrical potential difference measured in volts.",
+          "points": 1,
+          "difficulty": "easy",
+          "answerKey": "voltage",
+          "acceptableAnswers": [],
+          "choices": [],
+          "order": 5
+        }
+      ],
+      "provider": "groq_generated"
+    }
+  ]
+}

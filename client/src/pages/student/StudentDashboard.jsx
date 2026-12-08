@@ -46,7 +46,7 @@ export default function StudentDashboard({ onNavigate }) {
     <div className="space-y-6">
       <PageHeader eyebrow="Student Dashboard" title={fullName ? `Welcome back, ${fullName}.` : "Welcome back!"} description="Here's your learning progress." />
       {error && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">Unable to load dashboard data. {error}</div>}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatCard icon={TrendingUp} label="Overall Average" value={data ? `${data.currentAverage}%` : "--"} helper="Current academic standing" />
         <StatCard icon={CheckCircle2} label="Completed" value={data?.completedAssessments ?? "--"} helper="Submitted assessments" />
         <StatCard icon={ClipboardList} label="Pending" value={data?.pendingAssessments ?? "--"} helper="Assessments to complete" />

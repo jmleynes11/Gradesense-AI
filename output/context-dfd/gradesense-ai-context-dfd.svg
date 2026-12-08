@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1520" viewBox="0 0 2400 1520" role="img" aria-labelledby="title desc"><title id="title">GradeSense AI context data flow diagram</title><desc id="desc">A single GradeSense AI process exchanges labeled data with administrators, teachers, students, Groq, OpenAI, and Resend. Internal data stores and subsystems are inside the system boundary and are omitted.</desc><defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#235cc4"/></marker><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f75"/></marker></defs><g font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="2400" height="1520" rx="0" fill="#f8fafd" stroke="#f8fafd"/>
+<text x="60" y="75" fill="#18283f" font-size="43" font-weight="700">GradeSense AI — Context Data Flow Diagram</text>
+<text x="60" y="120" fill="#56677e" font-size="25" font-weight="400">One system process and its external data exchanges</text>
+<text x="60" y="215" fill="#235cc4" font-size="19" font-weight="700">EXTERNAL USERS</text>
+<text x="1200" y="265" fill="#56677e" font-size="18" font-weight="700" text-anchor="middle">SYSTEM BOUNDARY</text>
+<text x="2010" y="215" fill="#235cc4" font-size="19" font-weight="700">EXTERNAL SERVICES</text>
+<ellipse cx="1200" cy="850" rx="380" ry="380" fill="#edf3ff" stroke="#235cc4" stroke-width="3"/>
+<text x="1200" y="744" fill="#235cc4" font-size="42" font-weight="700" text-anchor="middle">0</text>
+<text x="1200" y="823" fill="#18283f" font-size="44" font-weight="700" text-anchor="middle">GradeSense AI</text>
+<text x="1200" y="876" fill="#18283f" font-size="34" font-weight="700" text-anchor="middle">System</text>
+<text x="1200" y="943" fill="#56677e" font-size="23" font-weight="400" text-anchor="middle">Assessment and grading platform</text>
+<rect x="60" y="480" width="330" height="160" rx="0" fill="#ffffff" stroke="#b8c9df"/>
+<text x="225" y="553" fill="#18283f" font-size="28" font-weight="700" text-anchor="middle">Administrator</text>
+<text x="225" y="592" fill="#56677e" font-size="21" font-weight="400" text-anchor="middle">System administration</text>
+<rect x="60" y="770" width="330" height="160" rx="0" fill="#ffffff" stroke="#b8c9df"/>
+<text x="225" y="843" fill="#18283f" font-size="28" font-weight="700" text-anchor="middle">Teacher</text>
+<text x="225" y="882" fill="#56677e" font-size="21" font-weight="400" text-anchor="middle">Teaching and assessment</text>
+<rect x="60" y="1080" width="330" height="160" rx="0" fill="#ffffff" stroke="#b8c9df"/>
+<text x="225" y="1153" fill="#18283f" font-size="28" font-weight="700" text-anchor="middle">Student</text>
+<text x="225" y="1192" fill="#56677e" font-size="21" font-weight="400" text-anchor="middle">Learning and submissions</text>
+<rect x="2010" y="480" width="330" height="160" rx="0" fill="#ffffff" stroke="#b8c9df"/>
+<text x="2175" y="553" fill="#18283f" font-size="28" font-weight="700" text-anchor="middle">Groq API</text>
+<text x="2175" y="592" fill="#56677e" font-size="21" font-weight="400" text-anchor="middle">Primary AI provider</text>
+<rect x="2010" y="770" width="330" height="160" rx="0" fill="#ffffff" stroke="#b8c9df"/>
+<text x="2175" y="843" fill="#18283f" font-size="28" font-weight="700" text-anchor="middle">OpenAI API</text>
+<text x="2175" y="882" fill="#56677e" font-size="21" font-weight="400" text-anchor="middle">Fallback AI provider</text>
+<rect x="2010" y="1080" width="330" height="160" rx="0" fill="#ffffff" stroke="#b8c9df"/>
+<text x="2175" y="1153" fill="#18283f" font-size="28" font-weight="700" text-anchor="middle">Resend</text>
+<text x="2175" y="1192" fill="#56677e" font-size="21" font-weight="400" text-anchor="middle">Email service</text>
+<path d="M 390 505 H 1040.7046767792601" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="665" y="421" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Credentials / OTP codes; user changes</text>
+<text x="665" y="450" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Monitoring queries; restore data</text>
+<path d="M 901.3781655672178 615 H 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="625" y="656" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Session / OTP email; user records</text>
+<text x="625" y="685" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Audit logs; system status; backups</text>
+<path d="M 390 800 H 823.3038359632528" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="625" y="721" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Signup / login data; OTP / link tokens</text>
+<text x="625" y="750" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Lessons; quiz settings; subject rosters</text>
+<text x="625" y="779" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Publication data; grading overrides</text>
+<path d="M 823.3038359632528 900 H 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="625" y="941" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Auth results; OTP / verification email</text>
+<text x="625" y="970" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Quiz drafts; submissions; analytics</text>
+<text x="625" y="999" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">PDF / XLSX reports; game results</text>
+<path d="M 390 1110 H 922.8718707889795" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="645" y="1036" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Signup / login data; OTP / link tokens</text>
+<text x="645" y="1065" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Assessment answers; quiz attempts</text>
+<text x="645" y="1094" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Assessment and result queries</text>
+<path d="M 1113.3974596215562 1220 H 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="665" y="1271" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Auth results; OTP / verification email</text>
+<text x="665" y="1300" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Available assessments; quiz content</text>
+<text x="665" y="1329" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Grades; feedback; notifications</text>
+<path d="M 1359.2953232207399 505 H 2010" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1720" y="421" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Lesson content; question specifications</text>
+<text x="1720" y="450" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Student answers; rubrics; feedback context</text>
+<path d="M 2010 615 H 1498.6218344327822" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1780" y="656" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Generated questions; rubric evaluations</text>
+<text x="1780" y="685" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Assessment feedback; AI error responses</text>
+<path d="M 1576.6961640367472 800 H 2010" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1800" y="721" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Fallback generation / grading data</text>
+<text x="1800" y="750" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Lesson, answer, rubric and feedback context</text>
+<path d="M 2010 900 H 1576.6961640367472" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1800" y="941" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Generated questions; rubric evaluations</text>
+<text x="1800" y="970" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Assessment feedback; AI error responses</text>
+<path d="M 1477.1281292110205 1110 H 2010" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1750" y="1036" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">Recipient addresses; email content</text>
+<text x="1750" y="1065" fill="#087f75" font-size="21" font-weight="400" text-anchor="middle">OTP codes; signup verification links</text>
+<path d="M 2010 1220 H 1286.6025403784438" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1715" y="1271" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">Email acceptance identifiers</text>
+<text x="1715" y="1300" fill="#235cc4" font-size="21" font-weight="400" text-anchor="middle">or sending errors</text>
+<text x="60" y="1436" fill="#56677e" font-size="22" font-weight="400">Rectangle = external entity     Circle = system process     Arrow = named data flow</text>
+<text x="60" y="1476" fill="#56677e" font-size="21" font-weight="400">Internal databases, files, components, and background jobs are inside the system boundary and are omitted at context level.</text>
+</g></svg>

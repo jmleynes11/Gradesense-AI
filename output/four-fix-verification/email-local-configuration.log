@@ -1,0 +1,1 @@
+{"check":"email_configuration","status":"ok","provider":"resend","production":false,"frontendSource":"local_default","message":"Local Resend key format, sender format, and frontend URL passed validation. API authorization, domain verification, and inbox delivery require a registration email; this command does not test them."}

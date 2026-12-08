@@ -1,7 +1,14 @@
-const { test, afterEach, mock } = require("node:test");
+const { test, beforeEach, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const User = require("../models/User");
 const { register } = require("../controllers/authController");
+const emailService = require("../services/emailService");
+
+beforeEach(() => {
+  require("./helpers/registration").mockRegistrationChallenge();
+  mock.method(emailService, "assertConfigured", () => {});
+  mock.method(emailService, "sendVerificationEmail", async () => {});
+});
 
 const account = { firstName: "Ana", lastName: "Santos", email: "ana@example.test", password: "password123", confirmPassword: "password123", role: "teacher", studentNumber: "", agreementAccepted: true };
 function response() {
@@ -50,8 +57,9 @@ test("signup accepts eight-character passwords without adding composition rules 
     assert.equal(res.statusCode, 201);
     assert.equal(create.mock.calls.at(-1).arguments[0].password, password);
     assert.equal(create.mock.calls.at(-1).arguments[0].confirmPassword, undefined);
-    assert.equal(res.body.user.password, undefined);
-    assert.equal(res.body.user.confirmPassword, undefined);
+    assert.equal(res.body.user, undefined);
+    assert.equal(res.body.token, undefined);
+    assert.equal(res.body.verificationRequired, true);
   }
 });
 

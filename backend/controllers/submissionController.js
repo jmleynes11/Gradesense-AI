@@ -2,14 +2,9 @@ const Assessment = require("../models/Assessment");
 const Submission = require("../models/Submission");
 const AssessmentSession = require("../models/AssessmentSession");
 const Subject = require("../models/Subject");
-const grading = require("../services/submissionGrading");
 const { submissionResult, refreshSavedTotals } = require("../services/submissionResults");
 const {
-  aiGradingStatus,
-  gradeAnswer,
-  pendingEssayAnswer,
   summarizeFinalSubmission,
-  summarizeSubmission,
   isAnswerGraded,
 } = require("../services/submissionService");
 const { notifySubmissionChanges } = require("../services/notificationEvents");
@@ -17,6 +12,7 @@ const logAction = require("../utils/audit");
 const { sortStudents } = require("../utils/studentSort");
 const { objectId } = require("../utils/queryOptions");
 const { studentAssessmentStatus } = require("../services/studentAssessmentStatus");
+const attemptService = require("../services/assessmentAttemptService");
 const { assessmentSubmissionRows } = require("../services/assessmentSubmissionRows");
 const overallFeedback = require("../services/overallAssessmentFeedback");
 
@@ -55,7 +51,7 @@ async function respondWithSubmission(req, res, retryFeedback = false, attempt = 
     .populate("student", "name email studentNumber")
     .populate({
       path: "assessment",
-      select: "title subject teacher subjectRef assessmentType totalPoints instructions allowAnswerReview",
+      select: "title subject teacher subjectRef assessmentType totalPoints instructions allowAnswerReview passingMark",
       populate: { path: "subjectRef", select: "name code" },
     })
     .populate("answers.question")
@@ -95,7 +91,7 @@ async function submitAssessment(req, res) {
   if (!availability.canSubmit && assessment.startDate && now < new Date(assessment.startDate)) {
     return res.status(400).json({ message: "Assessment has not started yet." });
   }
-  if (!availability.canSubmit) {
+  if (!availability.canSubmit && !await AssessmentSession.exists({ assessment: assessment._id, student: req.user._id })) {
     return res.status(400).json({ message: "Assessment is already closed." });
   }
 
@@ -106,105 +102,30 @@ async function submitAssessment(req, res) {
 
   const session = await AssessmentSession.findOne({ assessment: assessment._id, student: req.user._id });
   if (!session) return res.status(403).json({ message: "Start the assessment from its instructions page before submitting." });
-
-  let rawAnswers;
   try {
-    rawAnswers = Array.isArray(req.body.answers) ? req.body.answers : JSON.parse(req.body.answers || "[]");
-  } catch {
-    return res.status(400).json({ message: "Submitted answers are invalid. Please reload the assessment and try again." });
-  }
-  if (!Array.isArray(rawAnswers)) return res.status(400).json({ message: "Submitted answers must be a list." });
-
-  const answerMap = rawAnswers.reduce((map, item) => {
-    if (item?.question) map[String(item.question)] = item.answer;
-    return map;
-  }, {});
-  const missing = assessment.questions.filter((question) => {
-    const value = answerMap[String(question._id)];
-    if (question.type === "coding" && value && typeof value === "object") return !String(value.code || value.answer || "").trim();
-    return !String(value ?? "").trim();
-  });
-  if (missing.length) {
-    return res.status(400).json({ message: `Answer all required questions before submitting. Missing: ${missing.length}` });
-  }
-
-  const answers = [];
-
-  for (const question of assessment.questions) {
-    const answer = answerMap[String(question._id)];
-    answers.push(question.type === "essay" ? pendingEssayAnswer(question, answer) : await gradeAnswer(question, answer, {
-      Submission,
-      assessmentId: assessment._id,
-      studentId: req.user._id,
-      lessonContent: assessment.lessonContent,
-      lessonSummary: assessment.lessonSummary,
-      topicsIdentified: assessment.topicsIdentified,
-      keyConcepts: assessment.keyConcepts,
-    }));
-  }
-
-  const totals = summarizeSubmission(answers, assessment);
-  const numberCorrect = answers.filter((item) => item.isCorrect).length;
-  const numberIncorrect = answers.filter((item) => item.isCorrect === false).length;
-  const aiStatus = aiGradingStatus(answers);
-
-  const submissionData = {
-      ...totals,
-      answers,
-      supportingDocument: req.file?.path,
-      score: totals.score,
-      percentage: totals.percentage,
-      aiScore: aiStatus === "completed" ? totals.score : null,
-      aiPercentage: aiStatus === "completed" ? totals.percentage : null,
-      aiGradingStatus: aiStatus,
-      finalScore: totals.score,
-      finalPercentage: totals.percentage,
-      totalPossiblePoints: totals.totalPossiblePoints,
-      passStatus: totals.passStatus,
-      attemptNumber: 1,
-      questionSequence: rawAnswers.map((item) => String(item.question)),
-      startedAt: session.startedAt,
-      timeExpired: now >= new Date(session.expiresAt),
-      status: totals.finalScore === null ? "submitted" : "graded",
-      submittedAt: new Date(),
-      gradedAt: totals.finalScore === null ? undefined : new Date()
-  };
-
-  let submission;
-  try {
-    submission = await Submission.create({
-      assessment: assessment._id,
-      student: req.user._id,
-      ...submissionData,
-    });
+    const submission = await attemptService.submit(assessment, session, req.body, req.file?.path, true);
+    res.status(201).json({ ...submissionResult(submission, assessment), ...studentAssessmentStatus(assessment, [submission]),
+      totalPoints: submission.totalPossiblePoints,
+      numberCorrect: submission.answers.filter(item => item.isCorrect).length,
+      numberIncorrect: submission.answers.filter(item => item.isCorrect === false).length });
+    require("../services/assessmentAttemptSubmission").publishSubmission(submission, assessment);
   } catch (error) {
-    if (error.code === 11000) {
-      const existing = await Submission.findOne({ assessment: assessment._id, student: req.user._id });
-      return res.status(403).json({ message: "You have already submitted this assessment.", submissionId: existing?._id });
-    }
-    throw error;
+    if (!error.status) throw error;
+    res.status(error.status).json({ message: error.message, code: error.code });
   }
-
-  res.status(201).json({
-    ...submissionResult(submission, assessment),
-    ...studentAssessmentStatus(assessment, [submission]),
-    totalPoints: totals.totalPossiblePoints,
-    numberCorrect,
-    numberIncorrect
-  });
-  if (aiStatus === "processing") grading.queueSubmissionGrading(submission._id);
-  else void grading.publishResult(submission, assessment)
-    .catch((error) => console.error("Submission feedback failed:", error.message));
 }
 
 async function overrideScore(req, res) {
-  const existing = await Submission.findById(req.params.id).populate("assessment", "title subjectRef teacher");
+  const existing = await Submission.findById(req.params.id).populate("assessment", "title subjectRef teacher passingMark");
   if (!existing) return res.status(404).json({ message: "Submission not found" });
   if (String(existing.assessment.teacher) !== String(req.user._id)) {
     return res.status(403).json({ message: "Not authorized to update this submission." });
   }
 
-  const score = Number(req.body.score || 0);
+  if (!["number", "string"].includes(typeof req.body.score) || !String(req.body.score).trim()) {
+    return res.status(400).json({ message: "Enter a valid assessment score." });
+  }
+  const score = Number(req.body.score);
   if (existing.answers?.some((answer) => answer.questionType === "essay") && !Number.isSafeInteger(score)) {
     return res.status(400).json({ message: "Essay assessment scores must be whole numbers." });
   }
@@ -226,7 +147,7 @@ async function overrideScore(req, res) {
       score,
       percentage,
       totalPossiblePoints: possible,
-      passStatus: percentage >= 75 ? "passed" : "failed",
+      passStatus: percentage >= (existing.passingMark ?? existing.assessment.passingMark ?? 75) ? "passed" : "failed",
       overrideReason: req.body.overrideReason,
       teacherComments: req.body.teacherComments,
       modifiedBy: req.user._id,
@@ -236,7 +157,7 @@ async function overrideScore(req, res) {
       status: "graded"
     }, $inc: { __v: 1 }, $unset: { gradingLeaseUntil: 1, gradingLeaseOwner: 1 }
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
   await notifySubmissionChanges(existing, submission, existing.assessment);
   await logAction(req, "override_score", "submissions", `Submission ${req.params.id}`);
@@ -244,7 +165,7 @@ async function overrideScore(req, res) {
 }
 
 async function updateAnswerOverride(req, res, attempt = 0) {
-  const submission = await Submission.findById(req.params.id).populate("assessment", "title subjectRef teacher");
+  const submission = await Submission.findById(req.params.id).populate("assessment", "title subjectRef teacher passingMark");
   if (!submission) return res.status(404).json({ message: "Submission not found" });
   if (String(submission.assessment.teacher) !== String(req.user._id)) {
     return res.status(403).json({ message: "Not authorized to update this submission." });

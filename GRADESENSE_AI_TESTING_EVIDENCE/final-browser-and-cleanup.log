@@ -1,0 +1,108 @@
+UI-003 PASS Dashboard
+Subjects
+Assessments
+AI Quiz Generator
+Quiz Game
+Analytics
+Reports
+Settings
+QT
+
+QA teacher
+
+Teacher
+
+Logout
+
+Dashboard / Subjects
+
+Subjects
+QT
+
+QA tea
+UI-004 PASS Dashboard
+Subjects
+Assessments
+AI Quiz Generator
+Quiz Game
+Analytics
+Reports
+Settings
+QT
+
+QA teacher
+
+Teacher
+
+Logout
+
+Dashboard / Assessments
+
+Assessments
+QT
+
+
+UI-005 PASS Dashboard
+Subjects
+Assessments
+AI Quiz Generator
+Quiz Game
+Analytics
+Reports
+Settings
+QT
+
+QA teacher
+
+Teacher
+
+Logout
+
+Dashboard / Quiz Game
+
+Quiz Game
+QT
+
+QA t
+UI-006 PASS {"viewport":390,"scrollWidth":390}
+UI-007 PASS Dashboard
+My Subjects
+My Assessments
+Quiz Games
+Grades & Feedback
+Leaderboard
+Settings
+QS
+
+QA student
+
+Student
+
+Logout
+
+Dashboard / Dashboard
+
+Dashboard
+Notific
+SEC-019 PASS {"tokenPresent":"[REDACTED]","userPresent":false}
+COMP-002 PASS {"version":"156.0.4314.58","text":"AI-POWERED ACADEMIC ASSESSMENT PLATFORM\n\nAssess faster. Feedback smarter. Improve learning outcomes.\n\nA modern grading and feedback workspace for teachers, students, and academic ad
+TC-F-042 PASS {"http":200,"response":{"message":"Assessment deleted","deleted":{"questions":1,"submissions":1,"feedback":1,"notifications":2}},"elapsedMs":296.6}
+DB-011 PASS {"assessmentQuestionSubmissionCounts":[0,0,0]}
+TC-F-043 PASS {"http":200,"response":{"message":"Subject deleted."},"elapsedMs":182.28}
+DB-015 PASS {"remaining":0}
+TC-F-041 NOT TESTED Original game was removed by fixture cleanup after browser transport failure; DELETE game endpoint was not exercised.
+DB-010 NOT TESTED No DELETE game API call was executed; fixture cleanup used direct scoped deletion.
+TC-F-044 NOT TESTED No controlled mailbox or actual OTP supplied. Full-session fixtures do not establish completed email login.
+TC-F-045 NOT TESTED Signup preflight failed with EMAIL_CONFIG_INVALID; verified mailbox flow unavailable.
+API-005 NOT TESTED No real provider fault injection or uncontrolled rate-limit calls; isolated suite results are separate.
+PT-005 NOT TESTED Sequential single-user measurements only; no isolated load-test database or capacity target.
+PT-006 NOT TESTED Brief test window cannot establish uptime or endurance.
+DB-012 NOT TESTED Only mock endpoints exist; no functional backup or recovery mechanism.
+REG-001 NOT TESTED No application corrections implemented; no post-correction retest executed.
+TC-F-046 NOT TESTED Objective assessment tested; essay and coding workflows not executed live. Automated coverage is separate.
+TC-F-047 NOT TESTED Not exercised in running application; automated coverage is separate.
+TC-F-048 NOT TESTED Notification reads exercised; sending, marking read and realtime reconnect not executed.
+COMP-003 NOT TESTED Firefox not executed in this browser setup.
+COMP-004 NOT TESTED No macOS/iOS Safari environment available.
+COMP-005 NOT TESTED Desktop-hosted browsers and viewport emulation only; no separate physical devices exercised.
+FINAL_COUNTS {"PASS":109,"FAIL":7,"NOT TESTED":15}

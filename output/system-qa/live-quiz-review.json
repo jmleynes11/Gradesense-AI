@@ -1,0 +1,14 @@
+{
+  "id": "LIVE-QUIZ-REVIEW",
+  "status": "PASS",
+  "method": "Reviewed all five generated items against the synthetic lesson and elementary circuit facts",
+  "notes": [
+    "Current unit: amperes",
+    "Fuse: interrupts excessive current",
+    "Series circuit: one path",
+    "Switch can open/close the circuit: True",
+    "Resistance unit: ohms; singular variant accepted",
+    "No duplicate stems/choice strings or all/none-of-the-above choices in this sample"
+  ],
+  "limitation": "One reviewed sample does not establish general semantic accuracy; QA-022 remains open."
+}

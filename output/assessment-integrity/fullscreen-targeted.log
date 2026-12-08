@@ -1,0 +1,31 @@
+✔ request is synchronous with Start; focus layout begins only with an active attempt (15.2791ms)
+✔ fullscreen exit and back events share one departure and successful cleanup cannot submit (0.844ms)
+✔ exiting while the start API is pending is enforced only after activation (1.7856ms)
+✔ denied or unsupported fullscreen retains focus layout without recording a departure (1.4605ms)
+✔ a failed Start restores presentation and pending fullscreen does not trigger submission (0.3511ms)
+✔ submission labels distinguish missing, incomplete, pending and finalized records, including zero grades (10.1327ms)
+✔ subject assessment table preserves its columns and opens pending as well as finalized results (382.5433ms)
+✔ embedded successful submission updates the assessment table immediately without a database refresh (5.7152ms)
+✔ standalone submission blocks double clicks and opens the saved results immediately during grading (21.9434ms)
+✔ first inactivity event opens automatic submission results (14.4411ms)
+✔ saved automatic submission results display the required notification and time-expiry reason (10.2009ms)
+✔ results poll through grading and overall feedback without hiding available scores or questions (4.5717ms)
+✔ partial results survive page refresh, poll teacher review, and refresh as final results (12.7625ms)
+✔ pending results with answer review disabled still show saved partial totals (4.2524ms)
+✔ failed feedback offers a retry while scores remain visible and resumes automatic polling (5.7984ms)
+✔ results preserve saved data during read failures and stop polling on unmount (5.0896ms)
+✔ a saved submission recovered after a lost response opens results without submitting twice (7.2885ms)
+✔ opening and leaving instructions never starts an attempt, fetches questions, or runs a countdown (5.3349ms)
+✔ Start blocks duplicate clicks and the timer catches up after skipped background ticks (8.4562ms)
+✔ leaving an active assessment submits instead of returning to an editable attempt (5.5096ms)
+✔ instructions reflect configured windows, multiple attempts and navigation rules (66.7316ms)
+✔ unavailable cards still open instructions with a disabled Start button and a clear reason (4.4354ms)
+✔ a deadline passing while instructions are open is rechecked at Start without exposing questions (4.4366ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 734.7086

@@ -1,0 +1,18 @@
+✔ completed cards link above Completed to their own leaderboard and retain ranking card styling (200.8268ms)
+✔ reopened completed games display their rankings above the unchanged completion panel (9.6286ms)
+✔ the Leaderboard navigation loads a game and selection replaces its rankings (7.9079ms)
+✔ late responses from another game cannot overwrite the selected leaderboard (5.2593ms)
+✔ empty and failed leaderboards clear the previous game's players (9.4416ms)
+✔ interrupted game resumes at the next unanswered question with saved score and combo (4.8326ms)
+✔ fully answered interrupted games resume locked feedback and finalize without a second answer (3.465ms)
+✔ student completes key-free questions using server feedback, retaining points, combos, sounds and review (8.6934ms)
+✔ answer requests block duplicate clicks and retry the original choice after a lost response (4.1755ms)
+✔ timeout is saved server-side, supports retry, and completes without exposing a hidden key (3.3203ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.9617

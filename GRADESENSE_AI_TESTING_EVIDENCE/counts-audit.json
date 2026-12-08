@@ -1,0 +1,65 @@
+{
+  "Functional": {
+    "pass": 55,
+    "fail": 4,
+    "notTested": 3,
+    "executed": 59,
+    "passRate": 93.22
+  },
+  "Input Validation": {
+    "pass": 19,
+    "fail": 1,
+    "notTested": 0,
+    "executed": 20,
+    "passRate": 95
+  },
+  "API": {
+    "pass": 8,
+    "fail": 0,
+    "notTested": 1,
+    "executed": 8,
+    "passRate": 100
+  },
+  "Security": {
+    "pass": 18,
+    "fail": 3,
+    "notTested": 0,
+    "executed": 21,
+    "passRate": 85.71
+  },
+  "Database": {
+    "pass": 17,
+    "fail": 0,
+    "notTested": 1,
+    "executed": 17,
+    "passRate": 100
+  },
+  "Performance": {
+    "pass": 5,
+    "fail": 0,
+    "notTested": 2,
+    "executed": 5,
+    "passRate": 100
+  },
+  "Compatibility": {
+    "pass": 2,
+    "fail": 0,
+    "notTested": 3,
+    "executed": 2,
+    "passRate": 100
+  },
+  "Usability": {
+    "pass": 10,
+    "fail": 0,
+    "notTested": 0,
+    "executed": 10,
+    "passRate": 100
+  },
+  "Regression": {
+    "pass": 0,
+    "fail": 0,
+    "notTested": 1,
+    "executed": 0,
+    "passRate": null
+  }
+}

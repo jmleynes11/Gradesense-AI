@@ -1,0 +1,73 @@
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (0.9125ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.3406ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (0.7302ms)
+✖ QA: generated all/none-of-the-above choices are rejected (1.8093ms)
+✖ QA: configured passing marks are used for initial and recalculated submission totals (0.4159ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.3761ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 401.7455
+
+✖ failing tests:
+
+test at tests\systemQaRegression.test.js:27:1
+✖ QA: generated all/none-of-the-above choices are rejected (1.8093ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   answerKey: 'Voltage battery',
+  +   choices: [
+  +     'Voltage battery',
+  +     'All of the above',
+  +     'Voltage switch',
+  +     'Voltage resistor'
+  +   ],
+  +   correctAnswer: undefined,
+  +   distractors: undefined,
+  +   explanation: '',
+  +   text: 'Which voltage source?',
+  +   type: 'multiple_choice'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:30:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { type: 'multiple_choice', text: 'Which voltage source?', correctAnswer: undefined, distractors: undefined, explanation: '', choices: [ 'Voltage battery', 'All of the above', 'Voltage switch', 'Voltage resistor' ], answerKey: 'Voltage battery' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\systemQaRegression.test.js:35:1
+✖ QA: configured passing marks are used for initial and recalculated submission totals (0.4159ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'passed' !== 'failed'
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:37:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'passed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

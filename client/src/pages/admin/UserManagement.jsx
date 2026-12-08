@@ -95,8 +95,8 @@ export default function UserManagement() {
     label: "Action",
     render: (row) => (
       <div className="flex gap-2">
-        <button className="rounded border px-2 py-1 text-xs" onClick={() => edit(row)} type="button">Edit</button>
-        <button className="rounded border px-2 py-1 text-xs" onClick={() => toggle(row)} type="button">{row.isActive ? "Disable" : "Enable"}</button>
+        <button className="btn-neutral px-3 py-2 text-xs" onClick={() => edit(row)} type="button">Edit</button>
+        <button className="btn-neutral px-3 py-2 text-xs" onClick={() => toggle(row)} type="button">{row.isActive ? "Disable" : "Enable"}</button>
       </div>
     )
   };
@@ -118,32 +118,32 @@ export default function UserManagement() {
   if (loading || loadError) return <LoadingState label="Loading records" error={loadError} />;
   return (
     <Panel title="User Management">
-      <form className="mb-4 grid gap-3 rounded border border-slate-200 bg-slate-50 p-4 md:grid-cols-3" onSubmit={submit}>
-        <div className="md:col-span-3">
+      <form className="mb-6 grid items-end gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3" onSubmit={submit}>
+        <div className="md:col-span-2 xl:col-span-3">
           <h3 className="text-sm font-semibold">{editingId ? "Edit User" : "Add User"}</h3>
           {message && <p className="mt-2 rounded bg-green-50 p-2 text-sm text-green-700">{message}</p>}
           {error && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-700">{error}</p>}
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <input className="rounded border px-3 py-2 min-w-0" aria-label="First Name" placeholder="First Name" name="firstName" autoComplete="given-name" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} required />
-          <input className="rounded border px-3 py-2 min-w-0" aria-label="Last Name" placeholder="Last Name" name="lastName" autoComplete="family-name" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} required />
+          <label className="label">First Name<input className="field" aria-label="First Name" placeholder="First Name" name="firstName" autoComplete="given-name" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} required /></label>
+          <label className="label">Last Name<input className="field" aria-label="Last Name" placeholder="Last Name" name="lastName" autoComplete="family-name" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} required /></label>
         </div>
-        <input className="rounded border px-3 py-2" placeholder="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-        <input className="rounded border px-3 py-2" placeholder={editingId ? "New password (optional)" : "Password"} type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required={!editingId} />
-        <select className="rounded border px-3 py-2" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value, studentNumber: e.target.value === "student" ? form.studentNumber : "" })}>
+        <label className="label">Email<input className="field" placeholder="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></label>
+        <label className="label">Password<input className="field" placeholder={editingId ? "New password (optional)" : "Password"} type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required={!editingId} /></label>
+        <label className="label">Role<select className="field" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value, studentNumber: e.target.value === "student" ? form.studentNumber : "" })}>
           <option value="admin">Admin</option>
           <option value="teacher">Teacher</option>
           <option value="student">Student</option>
-        </select>
-        {editingId && <input className="rounded border px-3 py-2" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} />}
-        {form.role === "student" && <input className="rounded border px-3 py-2" placeholder="Student Number" value={form.studentNumber} onChange={(e) => setForm({ ...form, studentNumber: e.target.value })} required />}
+        </select></label>
+        {editingId && <label className="label">Subject<input className="field" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} /></label>}
+        {form.role === "student" && <label className="label">Student Number<input className="field" placeholder="Student Number" value={form.studentNumber} onChange={(e) => setForm({ ...form, studentNumber: e.target.value })} required /></label>}
         <label className="flex items-center gap-2 text-sm">
           <input checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} type="checkbox" />
           Active account
         </label>
-        <div className="flex gap-2 md:col-span-2">
-          <button className="rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white" type="submit">{editingId ? "Save Changes" : "Add User"}</button>
-          {editingId && <button className="rounded border px-3 py-2 text-sm" onClick={resetForm} type="button">Cancel Edit</button>}
+        <div className="flex flex-wrap gap-2 md:col-span-2">
+          <button className="btn-primary px-4 py-2 text-sm" type="submit">{editingId ? "Save Changes" : "Add User"}</button>
+          {editingId && <button className="btn-neutral px-3 py-2 text-sm" onClick={resetForm} type="button">Cancel Edit</button>}
         </div>
       </form>
       <div className="space-y-6">

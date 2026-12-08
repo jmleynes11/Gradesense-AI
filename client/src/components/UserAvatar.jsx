@@ -12,5 +12,5 @@ export default function UserAvatar({ user, className = "h-10 w-10", textClassNam
     return <img className={`${className} rounded-full object-cover`} src={mediaUrl(user.profileImage)} alt={alt} />;
   }
 
-  return <div className={`grid ${className} place-items-center rounded-full bg-[#FFF3E8] font-black text-[#D94F00] ${textClassName}`}>{initials}</div>;
+  return <div className={`grid ${className} place-items-center rounded-full bg-[#FFF3E8] font-black text-brand-700 ${textClassName}`}>{initials}</div>;
 }

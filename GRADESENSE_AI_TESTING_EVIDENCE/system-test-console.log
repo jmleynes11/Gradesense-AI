@@ -1,0 +1,96 @@
+TC-F-001 PASS {"http":200,"response":"GradeSense AI API is running","elapsedMs":49.7}
+TC-F-002 PASS {"http":200,"response":{"otpRequired":true,"pendingToken":"[REDACTED]","expiresInMinutes":5,"pendingExpiresInMinutes":15},"elapsedMs":577.15}
+TC-F-003 PASS {"http":401,"response":{"message":"Invalid credentials"},"elapsedMs":114.51}
+IV-001 PASS {"http":401,"response":{"message":"Invalid credentials"},"elapsedMs":3.64}
+IV-002 PASS {"http":400,"response":{"message":"First name and last name are required."},"elapsedMs":8.78}
+IV-003 PASS {"http":400,"response":{"code":"INVALID_EMAIL","message":"Enter a valid email address."},"elapsedMs":5}
+IV-004 PASS {"http":400,"response":{"message":"Password must be at least 8 characters."},"elapsedMs":3.53}
+IV-005 PASS {"http":400,"response":{"message":"Passwords do not match."},"elapsedMs":3.72}
+IV-006 PASS {"http":400,"response":{"message":"Please agree to the Terms and Conditions and Privacy Policy to continue."},"elapsedMs":6.82}
+IV-007 PASS {"http":400,"response":{"message":"Only teacher and student registration is allowed"},"elapsedMs":9.28}
+TC-F-004 FAIL {"http":503,"response":{"message":"The server's email verification settings are invalid. Please contact the administrator.","code":"EMAIL_CONFIG_INVALID"},"elapsedMs":122.59}
+API-001 PASS {"http":400,"response":{"code":"INVALID_VERIFICATION_TOKEN","message":"This verification link is invalid or has already been used. Request a new verification email."},"elapsedMs":8.55}
+SEC-001 PASS {"http":401,"response":{"message":"No token provided"},"elapsedMs":6.28}
+SEC-002 PASS {"http":401,"response":{"message":"No token provided"},"elapsedMs":15.55}
+SEC-003 PASS {"http":401,"response":{"message":"Invalid token"}}
+SEC-004 PASS {"http":401,"response":{"message":"Complete email verification first"},"elapsedMs":4.12}
+SEC-005 PASS {"http":403,"response":{"message":"Access denied"},"elapsedMs":56.37}
+SEC-006 PASS {"http":403,"response":{"message":"Access denied"},"elapsedMs":325.88}
+TC-F-005 PASS {"http":200,"response":{"user":{"id":"6aefca6ae8214e2933f370fb","name":"QA teacher","firstName":"QA","lastName":"teacher","email":"qa-1794099816968-teacher@example.invalid","role":"teacher","studentNumber":"","isActive":
+TC-F-006 PASS {"http":200,"response":{"summary":{"students":0,"subjects":0,"assessments":0},"topStudents":[],"riskCategories":{"atRisk":[],"average":[],"excellent":[]},"insights":null,"lowestQuizSubmissions":[],"highestQuizSubmissions
+TC-F-007 PASS {"http":200,"response":{"currentAverage":0,"completedAssessments":0,"pendingAssessments":0,"academicStatus":"At Risk","performanceTrend":"Not available","recommendations":[],"upcomingAssessments":[],"lowestSubjects":[],"
+TC-F-008 PASS {"http":200,"display":{"users":20,"assessments":30,"subjects":7,"submissions":24},"database":[20,30,7,24]}
+TC-F-009 PASS {"http":201,"response":{"name":"qa-1794099816968 Electricity","code":"QA-1794099816968","description":"","academicYear":"2026-2027","archived":false,"teacher":"6aefca6ae8214e2933f370fb","students":[],"_id":"6aefca6d5cd3d
+DB-001 PASS {"_id":{"buffer":{"0":106,"1":239,"2":202,"3":109,"4":92,"5":211,"6":210,"7":253,"8":41,"9":149,"10":241,"11":249}},"name":"qa-1794099816968 Electricity","code":"QA-1794099816968","description":"","academicYear":"2026-20
+IV-008 PASS {"http":400,"response":{"message":"Subject name and subject code are required."},"elapsedMs":51.43}
+DB-002 PASS {"http":400,"response":{"message":"A subject with this name or code already exists."},"elapsedMs":94.91}
+TC-F-010 PASS {"http":200,"response":{"_id":"6aefca6d5cd3d2fd2995f1f9","name":"qa-1794099816968 Electricity","code":"QA-1794099816968","description":"","academicYear":"2026-2027","archived":false,"teacher":"6aefca6ae8214e2933f370fb","
+DB-003 PASS {"http":200,"response":{"_id":"6aefca6d5cd3d2fd2995f1f9","name":"qa-1794099816968 Electricity","code":"QA-1794099816968","description":"","academicYear":"2026-2027","archived":false,"teacher":"6aefca6ae8214e2933f370fb","
+SEC-007 PASS {"http":404,"response":{"message":"Subject not found."},"elapsedMs":136.41}
+SEC-008 PASS {"http":404,"response":{"message":"Subject not found."},"elapsedMs":403.25}
+TC-F-011 PASS {"http":200,"response":{"_id":"6aefca6d5cd3d2fd2995f1f9","name":"qa-1794099816968 Electricity","code":"QA-1794099816968","description":"QA updated description","academicYear":"","archived":false,"teacher":"6aefca6ae8214e
+DB-004 PASS {"id":"6aefca6d5cd3d2fd2995f1f9","description":"QA updated description"}
+TC-F-012 PASS {"http":201,"response":{"title":"qa-1794099816968 Objective Quiz","subjectRef":"6aefca6d5cd3d2fd2995f1f9","subject":"qa-1794099816968 Electricity","dueDate":"2026-11-15T01:03:43.578Z","instructions":"Read each question c
+IV-009 PASS {"http":400,"response":{"message":"Assessment title is required.","code":"MISSING_TITLE"},"elapsedMs":51.66}
+IV-010 PASS {"http":400,"response":{"message":"Submission date is invalid.","code":"INVALID_DUE_DATE"},"elapsedMs":48.57}
+IV-011 PASS {"http":400,"response":{"message":"Invalid page or limit. Limit must be between 1 and 100.","code":"INVALID_PAGINATION"},"elapsedMs":50.23}
+TC-F-013 PASS {"http":400,"response":{"message":"Assessment must have questions before publishing."},"elapsedMs":418.78}
+TC-F-014 PASS {"http":201,"response":{"teacher":"6aefca6ae8214e2933f370fb","assessment":"6aefca6f5cd3d2fd2995f1fb","type":"multiple_choice","text":"What is the unit of electric current?","choices":["Ampere","Volt","Ohm","Watt"],"answe
+TC-F-015 PASS {"http":201,"response":{"teacher":"6aefca6ae8214e2933f370fb","assessment":"6aefca6f5cd3d2fd2995f1fb","type":"true_false","text":"An electric circuit must be closed for current to flow.","choices":["True","False"],"answer
+TC-F-016 PASS {"http":201,"response":{"teacher":"6aefca6ae8214e2933f370fb","assessment":"6aefca6f5cd3d2fd2995f1fb","type":"identification","text":"What device provides voltage to a circuit?","choices":[],"answerKey":"battery","accepta
+IV-012 PASS {"http":409,"response":{"message":"This question already exists in the assessment."},"elapsedMs":134.46}
+IV-013 PASS {"http":400,"response":{"message":"Multiple choice questions need exactly four unique choices."},"elapsedMs":60.87}
+DB-005 PASS {"questionReferences":[{"buffer":{"0":106,"1":239,"2":202,"3":112,"4":92,"5":211,"6":210,"7":253,"8":41,"9":149,"10":241,"11":253}},{"buffer":{"0":106,"1":239,"2":202,"3":113,"4":92,"5":211,"6":210,"7":253,"8":41,"9":149
+TC-F-017 PASS {"http":404,"response":{"message":"Assessment not found"},"elapsedMs":200.92}
+TC-F-018 PASS {"http":200,"response":{"_id":"6aefca6f5cd3d2fd2995f1fb","title":"qa-1794099816968 Objective Quiz","subjectRef":"6aefca6d5cd3d2fd2995f1f9","subject":"qa-1794099816968 Electricity","dueDate":"2026-11-15T01:03:43.578Z","in
+TC-F-019 PASS {"http":200,"response":{"aiGradingConfig":{"contentAccuracy":40,"understanding":30,"organization":20,"grammarClarity":10},"_id":"6aefca6f5cd3d2fd2995f1fb","title":"qa-1794099816968 Objective Quiz","subjectRef":"6aefca6d5
+SEC-009 PASS {"http":200,"response":{"_id":"6aefca6f5cd3d2fd2995f1fb","title":"qa-1794099816968 Objective Quiz","assessmentType":"quiz","subject":"qa-1794099816968 Electricity","status":"published","dueDate":"2026-11-15T01:03:43.578Z
+SEC-010 PASS {"http":404,"response":{"message":"Assessment not found"},"elapsedMs":370.07}
+TC-F-020 PASS {"http":200,"response":{"_id":"6aefca7419e2969791146383","startedAt":"2026-11-08T01:03:48.130Z","expiresAt":"2026-11-08T01:33:48.130Z","serverNow":"2026-11-08T01:03:48.186Z"},"elapsedMs":244.15}
+IV-014 PASS {"http":400,"response":{"message":"Answer all required questions before submitting. Missing: 3"},"elapsedMs":271.76}
+TC-F-021 PASS {"http":201,"response":{"assessment":{"_id":"6aefca6f5cd3d2fd2995f1fb","title":"qa-1794099816968 Objective Quiz","subject":"qa-1794099816968 Electricity","subjectRef":"6aefca6d5cd3d2fd2995f1f9","assessmentType":"quiz","t
+DB-006 PASS {"id":{"buffer":{"0":106,"1":239,"2":202,"3":116,"4":92,"5":211,"6":210,"7":253,"8":41,"9":149,"10":242,"11":22}},"score":7,"percentage":70,"totalPossiblePoints":10,"answers":[{"question":{"buffer":{"0":106,"1":239,"2":2
+TC-F-022 PASS {"http":403,"response":{"message":"You have already submitted this assessment.","submissionId":"6aefca745cd3d2fd2995f216"},"elapsedMs":278.46}
+TC-F-023 PASS {"http":200,"response":{"submissions":[{"_id":"6aefca745cd3d2fd2995f216","assessment":{"_id":"6aefca6f5cd3d2fd2995f1fb","title":"qa-1794099816968 Objective Quiz","subject":"qa-1794099816968 Electricity"},"score":7,"perce
+TC-F-024 PASS {"http":200,"response":{"currentAverage":70,"completedAssessments":1,"pendingAssessments":0,"academicStatus":"At Risk","performanceTrend":"Not available","recommendations":[],"upcomingAssessments":[],"lowestSubjects":[{"
+TC-F-025 PASS {"http":200,"response":{"assessmentAverage":70,"classAverage":70,"highestScore":70,"lowestScore":70,"passingRate":0,"topStudents":[],"atRiskStudents":[{"_id":"6aefca6ae8214e2933f370fc","email":"qa-1794099816968-student@e
+TC-F-026 PASS {"http":200,"response":{"notifications":[{"_id":"6aefca7419e2969791146385","eventKey":"submission:graded:6aefca745cd3d2fd2995f216","student":"6aefca6ae8214e2933f370fc","__v":0,"assessment":"6aefca6f5cd3d2fd2995f1fb","cre
+TC-F-027 PASS {"http":201,"response":{"scoring":{"correctPoints":100,"speedBonusWithin5":50,"speedBonusWithin10":25,"streakBonus2":20,"streakBonus3":50,"streakBonus5":100},"_id":"6aefca765cd3d2fd2995f21b","title":"qa-1794099816968 Qui
+TC-F-028 PASS {"http":400,"response":{"message":"Add at least one multiple-choice question before publishing."},"elapsedMs":105.14}
+TC-F-029 PASS {"http":201,"response":{"questionText":"Which device provides voltage?","choices":[{"label":"A","value":"Battery","_id":"6aefca765cd3d2fd2995f21d"},{"label":"B","value":"Switch","_id":"6aefca765cd3d2fd2995f21e"},{"label"
+IV-015 PASS {"http":400,"response":{"message":"Duplicate choices are not allowed."},"elapsedMs":97.29}
+TC-F-030 FAIL {"http":500,"response":{"message":"Cannot populate path `class` because it is not in your schema. Set the `strictPopulate` option to false to override."},"elapsedMs":194.86}
+TC-F-031 PASS {"http":200,"response":{"scoring":{"correctPoints":100,"speedBonusWithin5":50,"speedBonusWithin10":25,"streakBonus2":20,"streakBonus3":50,"streakBonus5":100},"_id":"6aefca765cd3d2fd2995f21b","title":"qa-1794099816968 Qui
+TC-F-032 PASS {"http":201,"response":{"attemptId":"6aefca775cd3d2fd2995f22d","game":{"_id":"6aefca765cd3d2fd2995f21b","title":"qa-1794099816968 Quiz Arena","instructions":"Answer each multiple-choice question as quickly and accurately
+SEC-011 FAIL {"correctAnswer":"A","correctAnswerValue":"Battery"}
+TC-F-033 PASS {"http":200,"response":{"_id":"6aefca775cd3d2fd2995f22d","quizGame":{"_id":"6aefca765cd3d2fd2995f21b","title":"qa-1794099816968 Quiz Arena","subject":"qa-1794099816968 Electricity","showLeaderboard":true},"student":"6aef
+DB-007 PASS {"_id":{"buffer":{"0":106,"1":239,"2":202,"3":119,"4":92,"5":211,"6":210,"7":253,"8":41,"9":149,"10":242,"11":45}},"quizGame":{"buffer":{"0":106,"1":239,"2":202,"3":118,"4":92,"5":211,"6":210,"7":253,"8":41,"9":149,"10":
+TC-F-034 PASS {"http":400,"response":{"message":"You have already used your attempt for this Quiz Game."},"elapsedMs":272.49}
+TC-F-035 PASS {"http":200,"response":[{"_id":"6aefca775cd3d2fd2995f22d","rank":1,"student":{"_id":"6aefca6ae8214e2933f370fc","email":"qa-1794099816968-student@example.invalid","name":"QA student"},"score":150,"accuracy":100,"completio
+TC-F-036 PASS {"http":200,"response":{"game":{"scoring":{"correctPoints":100,"speedBonusWithin5":50,"speedBonusWithin10":25,"streakBonus2":20,"streakBonus3":50,"streakBonus5":100},"_id":"6aefca765cd3d2fd2995f21b","title":"qa-179409981
+SEC-012 PASS {"http":404,"response":{"message":"Quiz game not found"},"elapsedMs":91.23}
+TC-F-037 FAIL {"http":500,"response":{"message":"Cannot populate path `class` because it is not in your schema. Set the `strictPopulate` option to false to override."},"elapsedMs":109.04}
+TC-F-038 PASS {"http":200,"response":{"bytes":43904},"elapsedMs":725.24}
+TC-F-039 PASS {"http":200,"response":{"bytes":8169},"elapsedMs":375.96}
+API-002 PASS {"http":400,"response":{"message":"Invalid assessment.","code":"INVALID_QUERY_ID"},"elapsedMs":49.95}
+API-003 PASS {"http":422,"response":{"message":"The uploaded text input does not contain enough readable lesson text.","code":"DOCUMENT_EMPTY_OR_CORRUPT"},"elapsedMs":72.86}
+IV-016 PASS {"http":400,"response":{"message":"Question counts must be non-negative whole numbers.","code":"INVALID_QUESTION_COUNT"},"elapsedMs":118.22}
+IV-017 FAIL {"http":500,"response":{"message":"Unsupported upload type."},"elapsedMs":78.82}
+IV-018 PASS {"http":413,"response":{"message":"Uploaded file is too large.","code":"LIMIT_FILE_SIZE"},"elapsedMs":111.89}
+API-004 PASS {"http":201,"response":{"cached":false,"assessment":{"title":"qa-1794099816968 AI Quiz","description":"AI generated assessment","subjectRef":"6aefca6d5cd3d2fd2995f1f9","subject":"qa-1794099816968 Electricity","dueDate":"
+TC-F-040 PASS {"questions":[{"teacher":"6aefca6ae8214e2933f370fb","assessment":"6aefca7c5cd3d2fd2995f240","type":"multiple_choice","text":"What is the unit used to measure electric current in a circuit?","choices":["amperes","ohms","v
+SEC-013 PASS {"algorithmPrefix":"$2b$10$","equalsPlaintext":false,"correctPasswordMatches":"[REDACTED]","normalQueryExposesPassword":"[REDACTED]"}
+SEC-014 PASS {"http":401,"response":{"message":"Invalid credentials"},"elapsedMs":2.24}
+SEC-015 PASS {"http":200,"response":{"message":"Logged out"},"elapsedMs":49.39}
+SEC-016 FAIL {"http":200,"response":{"user":{"id":"6aefca6ae8214e2933f370fb","name":"QA teacher","firstName":"QA","lastName":"teacher","email":"qa-1794099816968-teacher@example.invalid","role":"teacher","studentNumber":"","isActive":
+PT-001 PASS {"samplesMs":[2.82,2.219,3.286,2.684,3.46],"meanMs":2.8938,"minMs":2.219,"maxMs":3.46,"errors":0}
+PT-002 PASS {"samplesMs":[366.122,237.009,231.843,234.248,253.149],"meanMs":264.4742,"minMs":231.843,"maxMs":366.122,"errors":0}
+PT-003 PASS {"samplesMs":[195.281,182.759,181.227,198.984,176.37],"meanMs":186.92419999999998,"minMs":176.37,"maxMs":198.984,"errors":0}
+PT-004 PASS {"samplesMs":[38.74199999999837,33.23579999999856,35.36570000000211,36.04409999999916,35.299699999999575],"meanMs":35.73745999999956}
+HARNESS_ERROR page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:5173/
+Call log:
+  - navigating to "http://127.0.0.1:5173/", waiting until "networkidle"
+
+    at ui (C:\Users\jmley\Desktop\Gradesense-AI\output\qa-report\run-system-tests.cjs:142:13)
+    at async main (C:\Users\jmley\Desktop\Gradesense-AI\output\qa-report\run-system-tests.cjs:119:2)
+FINAL_COUNTS {"PASS":83,"FAIL":6}

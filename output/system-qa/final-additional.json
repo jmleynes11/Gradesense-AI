@@ -1,0 +1,27 @@
+[
+  {
+    "id": "EXTRA-05",
+    "title": "Interrupted Quiz Game resumes the same attempt",
+    "status": "PASS"
+  },
+  {
+    "id": "EXTRA-04",
+    "title": "Game maximum points include speed and streak bonuses",
+    "status": "PASS"
+  },
+  {
+    "id": "EXTRA-01",
+    "title": "Quiz Game reorder cannot remove all questions",
+    "status": "PASS"
+  },
+  {
+    "id": "EXTRA-02",
+    "title": "Referenced teacher account cannot be deleted",
+    "status": "PASS"
+  },
+  {
+    "id": "EXTRA-03",
+    "title": "Removing a game question cleans its unreferenced document",
+    "status": "PASS"
+  }
+]

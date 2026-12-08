@@ -1,0 +1,19 @@
+
+> gradesense-ai-client@1.0.0 build
+> vite build
+
+vite v8.3.7 building client environment for production...
+transforming...
+✓ 1768 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.31 kB
+dist/assets/index-X0HIlJlp.css   43.46 kB │ gzip:   9.22 kB
+dist/assets/index-DKU1hr2n.js   512.79 kB │ gzip: 137.90 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.42s

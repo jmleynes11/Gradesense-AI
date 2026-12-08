@@ -1,0 +1,15 @@
+{
+  "uniqueCaseIds": 153,
+  "planned": 153,
+  "executed": 142,
+  "pass": 134,
+  "fail": 8,
+  "notTested": 11,
+  "passRate": 94.37,
+  "allPassHaveEvidence": true,
+  "openDefects": 8,
+  "applicationCorrections": 0,
+  "postCorrectionRetests": 0,
+  "humanApprovals": 0,
+  "templateSha256": "be115a845117bbedc250487a21325625f88eeac8d2155ff93eadd6697ead797c"
+}

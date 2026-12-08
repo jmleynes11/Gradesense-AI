@@ -1,0 +1,49 @@
+[Essay AI grading] {"event":"grading_started","requestId":"15833acc-6c93-4020-abbd-0e4fddbc681d","assessmentId":null,"questionId":null,"elapsedMs":1,"maxScore":10,"criteriaCount":3,"answerCharacters":278,"lessonCharacters":278,"contextCompacted":false,"studentAnswer":{"characters":278,"fingerprint":"b6591382d1bf3b3c383786a5de597687cdef993dc424affea3f08d8ba4002ed1","content":"[redacted]"},"referenceAnswer":{"characters":278,"fingerprint":"b6591382d1bf3b3c383786a5de597687cdef993dc424affea3f08d8ba4002ed1","content":"[redacted]"},"criterionMaxScores":[3,3,4],"scorePrecision":0,"contentLogging":"redacted"}
+[Essay AI grading] {"event":"provider_started","requestId":"15833acc-6c93-4020-abbd-0e4fddbc681d","assessmentId":null,"questionId":null,"elapsedMs":3,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"retries":0}
+[Essay AI grading] {"event":"provider_response","requestId":"15833acc-6c93-4020-abbd-0e4fddbc681d","assessmentId":null,"questionId":null,"elapsedMs":1186,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"providerRequestId":"req_01m73q1v29e78855d3zcqpatp9","finishReason":"stop","tokenUsage":{"queue_time":0.284541769,"prompt_tokens":1312,"prompt_time":0.08132009,"completion_tokens":542,"completion_time":0.571999748,"total_tokens":1854,"total_time":0.653319838,"completion_tokens_details":{"reasoning_tokens":333}}}
+[Essay AI grading] {"event":"grading_completed","requestId":"15833acc-6c93-4020-abbd-0e4fddbc681d","assessmentId":null,"questionId":null,"elapsedMs":1188,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"score":10,"maxScore":10,"percentage":100,"feedback":{"characters":72,"fingerprint":"1b65d53ec7a96d862f0713b19fbc8403b72db7d4629b6920c946b6a0e499040a","content":"[redacted]"},"criterionScores":[{"score":3,"maxScore":3},{"score":3,"maxScore":3},{"score":4,"maxScore":4}],"contentLogging":"redacted"}
+[Essay AI grading] {"event":"grading_started","requestId":"f86bb01e-be30-47fc-9591-21e730612ff6","assessmentId":null,"questionId":null,"elapsedMs":0,"maxScore":10,"criteriaCount":3,"answerCharacters":243,"lessonCharacters":278,"contextCompacted":false,"studentAnswer":{"characters":243,"fingerprint":"53a75451a98f30e685c027d3aebc0475d642e334d4e15b69b47c1b6360b0d691","content":"[redacted]"},"referenceAnswer":{"characters":278,"fingerprint":"b6591382d1bf3b3c383786a5de597687cdef993dc424affea3f08d8ba4002ed1","content":"[redacted]"},"criterionMaxScores":[3,3,4],"scorePrecision":0,"contentLogging":"redacted"}
+[Essay AI grading] {"event":"provider_started","requestId":"f86bb01e-be30-47fc-9591-21e730612ff6","assessmentId":null,"questionId":null,"elapsedMs":0,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"retries":0}
+[Essay AI grading] {"event":"provider_retry","requestId":"f86bb01e-be30-47fc-9591-21e730612ff6","assessmentId":null,"questionId":null,"elapsedMs":1605,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"nextAttempt":2,"reason":"json_validate_failed","status":400}
+[Essay AI grading] {"event":"provider_started","requestId":"f86bb01e-be30-47fc-9591-21e730612ff6","assessmentId":null,"questionId":null,"elapsedMs":1605,"provider":"groq","model":"openai/gpt-oss-120b","attempt":2,"retries":1}
+[Essay AI grading] {"event":"provider_response","requestId":"f86bb01e-be30-47fc-9591-21e730612ff6","assessmentId":null,"questionId":null,"elapsedMs":4542,"provider":"groq","model":"openai/gpt-oss-120b","attempt":2,"providerRequestId":"req_01m73q1xqhezvt5jcfgm0etzjy","finishReason":"stop","tokenUsage":{"queue_time":0.156439063,"prompt_tokens":1150,"prompt_time":0.054910886,"completion_tokens":1219,"completion_time":2.548647103,"total_tokens":2369,"total_time":2.603557989,"completion_tokens_details":{"reasoning_tokens":811}}}
+[Essay AI grading] {"event":"grading_completed","requestId":"f86bb01e-be30-47fc-9591-21e730612ff6","assessmentId":null,"questionId":null,"elapsedMs":4542,"provider":"groq","model":"openai/gpt-oss-120b","attempt":2,"score":0,"maxScore":10,"percentage":0,"feedback":{"characters":185,"fingerprint":"28d57de4aa98ac472e8ed30fa852d646a044b6fa5b177f781422bd5b78ab9100","content":"[redacted]"},"criterionScores":[{"score":0,"maxScore":3},{"score":0,"maxScore":3},{"score":0,"maxScore":4}],"contentLogging":"redacted"}
+[Essay AI grading] {"event":"grading_started","requestId":"a0978f0e-da25-41e6-aa98-adcd814a726f","assessmentId":null,"questionId":null,"elapsedMs":0,"maxScore":10,"criteriaCount":3,"answerCharacters":278,"lessonCharacters":278,"contextCompacted":false,"studentAnswer":{"characters":278,"fingerprint":"b6591382d1bf3b3c383786a5de597687cdef993dc424affea3f08d8ba4002ed1","content":"[redacted]"},"referenceAnswer":{"characters":278,"fingerprint":"b6591382d1bf3b3c383786a5de597687cdef993dc424affea3f08d8ba4002ed1","content":"[redacted]"},"criterionMaxScores":[3,3,4],"scorePrecision":0,"contentLogging":"redacted"}
+[Essay AI grading] {"event":"provider_started","requestId":"a0978f0e-da25-41e6-aa98-adcd814a726f","assessmentId":null,"questionId":null,"elapsedMs":0,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"retries":0}
+[Essay AI grading] {"event":"provider_response","requestId":"a0978f0e-da25-41e6-aa98-adcd814a726f","assessmentId":null,"questionId":null,"elapsedMs":1108,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"providerRequestId":"req_01m73q20jgejgs2vnx9nsp8018","finishReason":"stop","tokenUsage":{"queue_time":0.316603184,"prompt_tokens":1312,"prompt_time":0.073864452,"completion_tokens":551,"completion_time":0.579203792,"total_tokens":1863,"total_time":0.653068244,"completion_tokens_details":{"reasoning_tokens":344}}}
+[Essay AI grading] {"event":"grading_completed","requestId":"a0978f0e-da25-41e6-aa98-adcd814a726f","assessmentId":null,"questionId":null,"elapsedMs":1108,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"score":10,"maxScore":10,"percentage":100,"feedback":{"characters":104,"fingerprint":"75940692686066543f24c1474121877b745a021d64c2ab15583e9706a44ebe11","content":"[redacted]"},"criterionScores":[{"score":3,"maxScore":3},{"score":3,"maxScore":3},{"score":4,"maxScore":4}],"contentLogging":"redacted"}
+[
+  {
+    "id": "LIVE-ESSAY-1",
+    "case": "correct",
+    "status": "PASS",
+    "score": 10,
+    "aiStatus": "graded",
+    "expected": [
+      9,
+      10
+    ]
+  },
+  {
+    "id": "LIVE-ESSAY-2",
+    "case": "incorrect",
+    "status": "PASS",
+    "score": 0,
+    "aiStatus": "graded",
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "LIVE-ESSAY-3",
+    "case": "correct",
+    "status": "PASS",
+    "score": 10,
+    "aiStatus": "graded",
+    "expected": [
+      9,
+      10
+    ]
+  }
+]

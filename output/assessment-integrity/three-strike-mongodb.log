@@ -1,0 +1,16 @@
+▶ regular assessment integrity: authenticated HTTP and MongoDB persistence
+  ✔ authentication and enrollment precede all attempt mutations (1288.6298ms)
+  ✔ refresh, draft retries, concurrent events, first-departure grading, teacher visibility and duplicate submission (2462.5101ms)
+  ✔ expiry uses saved answers, grades unanswered items normally, and rejects late replacements (1862.4432ms)
+  ✔ fullscreen strikes survive resume and third exit submits once through authenticated MongoDB routes (3777.9042ms)
+  ✔ normal submission retains scoring and active attempts remain open without a violation (1540.1266ms)
+  ✔ interrupted first-departure finalization persists its lock and safely resumes (1955.7041ms)
+✔ regular assessment integrity: authenticated HTTP and MongoDB persistence (14999.8758ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15674.9585

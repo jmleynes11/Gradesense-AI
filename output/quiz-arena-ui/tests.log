@@ -1,0 +1,34 @@
+✔ completed cards link above Completed to their own leaderboard and retain ranking card styling (319.1049ms)
+✔ reopened completed games display their rankings above the unchanged completion panel (6.0143ms)
+✔ the Leaderboard navigation loads a game and selection replaces its rankings (7.3239ms)
+✔ late responses from another game cannot overwrite the selected leaderboard (3.4306ms)
+✔ empty and failed leaderboards clear the previous game's players (6.6747ms)
+✔ interrupted game resumes at the next unanswered question with saved score and combo (11.4395ms)
+✔ fully answered interrupted games resume locked feedback and finalize without a second answer (4.4396ms)
+✔ student completes key-free questions using server feedback, retaining points, combos, sounds and review (6.2488ms)
+✔ answer requests block duplicate clicks and retry the original choice after a lost response (3.6157ms)
+✔ timeout is saved server-side, supports retry, and completes without exposing a hidden key (3.6075ms)
+✔ student attempt start allowlists questions and choices without leaking any answer metadata (9.765ms)
+✔ edit returns the schema's subject relationship after saving the owned game (0.8544ms)
+✔ close and archive populate subjectRef and apply their expected persisted fields (2.2112ms)
+✔ teacher results include unfinished participants and genuine zero scores without ranking unfinished attempts (2.7422ms)
+✔ teacher leaderboard uses fresh scores, existing tie breakers, and deterministic ordering instead of stale ranks (0.741ms)
+✔ foreign or missing games cannot expose attempts through either teacher read or the existing leaderboard (0.5406ms)
+✔ empty games and recorded zero completion times produce finite result summaries (0.3786ms)
+✔ student leaderboard derives ranks from the selected game's sorted results (0.4951ms)
+✔ both leaderboards isolate every metric and rank when the same students complete another game (0.826ms)
+✔ teacher result routes reject student and admin roles before invoking their handlers (184.5652ms)
+✔ each card retains VIEW GAME styling and destination while results and leaderboard load their selected games (296.8296ms)
+✔ a completed teacher game places its leaderboard above its existing status (6.1296ms)
+✔ opening a completed teacher game shows its existing leaderboard table above the status (5.9606ms)
+✔ an unavailable inline leaderboard does not block the completed game or show another game's players (3.5549ms)
+✔ switching games replaces old results and shows explicit empty result and leaderboard states (4.0151ms)
+✔ result and leaderboard read failures show the server error and leave loading cleared so teachers can retry (4.2063ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1205.8106

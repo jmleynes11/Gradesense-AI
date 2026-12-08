@@ -72,38 +72,39 @@ export default function DashboardLayout({ active, setActive, onNotificationNavig
   }
 
   const sidebar = (
-    <aside className="flex h-full flex-col border-r border-slate-200 bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 p-5">
+    <aside className="workspace-sidebar flex h-full min-h-0 flex-col border-r border-slate-200">
+      <div className="flex min-h-24 items-center justify-between gap-2 border-b border-slate-100 px-5 py-5">
         <div className="min-w-0 flex-1">
-          <BrandLogo variant="compact" className="h-auto w-full max-w-[220px]" />
+          <BrandLogo variant="compact" className="h-auto w-full max-w-[204px]" />
         </div>
-        <button className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 lg:hidden" onClick={() => setOpen(false)} type="button" aria-label="Close navigation">
+        <button className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-600 lg:hidden" onClick={() => setOpen(false)} type="button" aria-label="Close navigation">
           <X size={18} />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-4">
+      <nav aria-label="Primary navigation" className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-6">
         {items.map(([label, Icon]) => {
           const selected = active === label;
           return (
             <button
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-bold transition ${selected ? "bg-[#FFF3E8] text-[#D94F00]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"}`}
+              className={`workspace-nav-item flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-medium transition-colors ${selected ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"}`}
+              aria-current={selected ? "page" : undefined}
               key={label}
               onClick={() => select(label)}
               type="button"
             >
-              <Icon className={selected ? "text-[#FF6B00]" : "text-slate-400"} size={18} />
-              {label}
+              <Icon className={selected ? "text-brand-600" : "text-slate-500"} size={19} aria-hidden="true" />
+              {label === "Settings" ? "My Profile" : label}
             </button>
           );
         })}
       </nav>
 
-      <div className="border-t border-slate-100 p-4">
-        <button className="mb-3 flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-left" onClick={() => select("Profile Settings")} type="button">
+      <div className="shrink-0 border-t border-slate-100 p-4">
+        <button className="mb-3 flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-left transition-colors hover:bg-slate-100" onClick={() => select("Profile Settings")} type="button">
           <UserAvatar user={user} className="h-10 w-10" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-slate-950">{user?.name || user?.email}</p>
+            <p className="truncate text-sm font-semibold text-slate-900">{user?.name || user?.email}</p>
             <p className="text-xs capitalize text-slate-500">{user?.role}</p>
           </div>
         </button>
@@ -116,20 +117,20 @@ export default function DashboardLayout({ active, setActive, onNotificationNavig
   );
 
   return (
-    <div className="app-shell lg:flex">
-      <div className="hidden lg:fixed lg:inset-y-0 lg:block lg:w-72">{sidebar}</div>
-      {open && <div className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden" onClick={() => setOpen(false)} />}
-      <div className={`fixed inset-y-0 left-0 z-50 w-[min(86vw,288px)] transform transition lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}>{sidebar}</div>
+    <div className="app-shell lg:flex" data-student-dashboard={user.role === "student" ? "true" : undefined}>
+      <div data-exam-navigation className="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:block lg:w-64">{sidebar}</div>
+      {open && <div data-exam-navigation className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden" onClick={() => setOpen(false)} />}
+      <div data-exam-navigation className={`fixed inset-y-0 left-0 z-50 w-[min(86vw,288px)] transform transition-[transform,visibility] lg:hidden ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}>{sidebar}</div>
 
-      <div className="min-w-0 flex-1 lg:pl-72">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur md:px-6">
+      <div data-exam-content className="min-w-0 flex-1 lg:pl-64">
+        <header data-exam-navigation className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-6 xl:px-8">
           <div className="flex items-center gap-3">
-            <button className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 lg:hidden" onClick={() => setOpen(true)} type="button" aria-label="Open navigation">
+            <button className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-600 lg:hidden" onClick={() => setOpen(true)} type="button" aria-label="Open navigation" aria-expanded={open}>
               <Menu size={19} />
             </button>
             <div className="min-w-0 flex-1">
-              <p className="hidden text-xs font-semibold text-slate-500 sm:block">Dashboard / <span className="text-[#D94F00]">{active}</span></p>
-              <h2 className="truncate text-lg font-black text-slate-950">{active}</h2>
+              <p className="hidden text-[11px] font-medium text-slate-500 sm:block">GradeSense AI <span aria-hidden="true" className="mx-1.5 text-slate-300">/</span> <span className="text-brand-700">{active}</span></p>
+              <h2 className="truncate text-base font-semibold text-slate-900">{active}</h2>
             </div>
             <NotificationCenter key={user.id} onNavigate={onNotificationNavigate} />
             <div className={`relative ${user.role === "student" ? "block" : "hidden md:block"}`}>
@@ -169,7 +170,7 @@ export default function DashboardLayout({ active, setActive, onNotificationNavig
               </div>
             </div>
         </header>
-        <main className="p-4 md:p-6 xl:p-8">{children}</main>
+        <main className="workspace-content min-w-0 p-4 py-6 md:p-6 xl:p-8">{children}</main>
       </div>
       {user.role === "student" && photoPreviewOpen && <ProfilePhotoPreview key={user.id} onClose={() => setPhotoPreviewOpen(false)} />}
     </div>

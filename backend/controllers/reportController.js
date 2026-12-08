@@ -5,6 +5,24 @@ const { buildPdfReport, buildExcelReport } = require("../services/reportService"
 const { assessmentReportData } = require("../services/assessmentReportData");
 const { objectId } = require("../utils/queryOptions");
 const { httpError } = require("../utils/subjectReference");
+const path = require("node:path");
+
+function sendReport(res, report) {
+  const filePath = path.resolve(report.filePath);
+  const allowedDirectories = ["../private/reports", "../uploads/reports"].map((dir) => path.resolve(__dirname, dir));
+  if (!allowedDirectories.includes(path.dirname(filePath))) {
+    throw httpError("Report not found.", 404, "REPORT_NOT_FOUND");
+  }
+  res.set("Cache-Control", "private, no-store");
+  res.download(filePath, path.basename(report.fileName));
+}
+
+async function downloadReport(req, res) {
+  const reportId = objectId(req.params.id, "report");
+  const report = await Report.findOne({ _id: reportId, teacher: req.user._id });
+  if (!report) throw httpError("Report not found.", 404, "REPORT_NOT_FOUND");
+  sendReport(res, report);
+}
 
 async function dataForAssessment(req) {
   const assessmentId = objectId(req.query.assessmentId, "assessment");
@@ -30,14 +48,14 @@ async function pdfReport(req, res) {
   const data = await dataForAssessment(req);
   const reportFile = await buildPdfReport(data);
   const report = await Report.create({ teacher: req.user._id, type: "pdf", ...reportFile });
-  res.download(report.filePath, report.fileName);
+  sendReport(res, report);
 }
 
 async function excelReport(req, res) {
   const data = await dataForAssessment(req);
   const reportFile = await buildExcelReport(data);
   const report = await Report.create({ teacher: req.user._id, type: "excel", ...reportFile });
-  res.download(report.filePath, report.fileName);
+  sendReport(res, report);
 }
 
-module.exports = { pdfReport, excelReport };
+module.exports = { pdfReport, excelReport, downloadReport };

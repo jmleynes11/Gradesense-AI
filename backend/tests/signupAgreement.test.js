@@ -1,9 +1,16 @@
-const { test, afterEach, mock } = require("node:test");
+const { test, beforeEach, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const User = require("../models/User");
 const { register } = require("../controllers/authController");
+const emailService = require("../services/emailService");
+
+beforeEach(() => {
+  require("./helpers/registration").mockRegistrationChallenge();
+  mock.method(emailService, "assertConfigured", () => {});
+  mock.method(emailService, "sendVerificationEmail", async () => {});
+});
 
 const message = "Please agree to the Terms and Conditions and Privacy Policy to continue.";
 const account = { firstName: "Ana", lastName: "Santos", email: "ana@example.test", password: "password123", confirmPassword: "password123", role: "teacher", studentNumber: "S-123" };
@@ -30,7 +37,7 @@ test("teacher and student signup require explicit boolean agreement before any l
   assert.equal(create.mock.callCount(), 0);
 });
 
-test("accepted signup records a server timestamp when the teacher or student account becomes active", async () => {
+test("accepted signup records a server timestamp while verification is pending", async () => {
   mock.method(User, "findOne", async () => null);
   const create = mock.method(User, "create", async (body) => ({ ...body, _id: "507f1f77bcf86cd799439011", isActive: true }));
   for (const role of ["teacher", "student"]) {
@@ -38,7 +45,8 @@ test("accepted signup records a server timestamp when the teacher or student acc
     const res = response();
     await register({ body: { ...account, role, agreementAccepted: true, agreementAcceptedAt: "2000-01-01" } }, res);
     assert.equal(res.statusCode, 201);
-    assert.equal(res.body.user.isActive, true);
+    assert.equal(res.body.verificationRequired, true);
+    assert.equal(res.body.token, undefined);
     const stored = create.mock.calls.at(-1).arguments[0];
     assert.ok(stored.agreementAcceptedAt instanceof Date);
     assert.ok(stored.agreementAcceptedAt.getTime() >= before);
@@ -65,10 +73,11 @@ async function signupForm(hash = "") {
       if (!(id in states)) states[id] = typeof initial === "function" ? initial() : initial;
       return [states[id], (next) => { states[id] = typeof next === "function" ? next(states[id]) : next; }];
     },
-    useAuth: () => ({ register: async (body) => registrations.push(body), login: async (body) => logins.push(body) }),
+    useRef(initial) { const id = index++; return states[id] || (states[id] = { current: initial }); },
+    useAuth: () => ({ register: async (body) => { registrations.push(body); return { email: body.email, message: "Check your inbox." }; }, login: async (body) => logins.push(body) }),
     signupValidationError, AGREEMENT_REQUIRED_MESSAGE,
     window: { location: { hash } },
-    Bot: "Bot", Eye: "Eye", EyeOff: "EyeOff", GraduationCap: "GraduationCap", ShieldCheck: "ShieldCheck", BrandLogo: "BrandLogo",
+    Bot: "Bot", Eye: "Eye", EyeOff: "EyeOff", GraduationCap: "GraduationCap", LoaderCircle: "LoaderCircle", ShieldCheck: "ShieldCheck", BrandLogo: "BrandLogo", EmailVerification: "EmailVerification", ResendVerification: "ResendVerification",
   };
   const Component = new Function(...Object.keys(dependencies), `${compiled}; return Login;`)(...Object.values(dependencies));
   const render = () => { index = 0; tree = Component(); };
@@ -118,6 +127,8 @@ test("unchecked agreement shows the exact message and blocks registration until 
   const form = await signupForm();
   form.find((node) => node.type === "button" && form.text(node) === "Create teacher or student account").props.onClick();
   form.render();
+  form.find((node) => node.type === "input" && node.props.type === "email").props.onChange({ target: { value: account.email } }); form.render();
+  form.find((node) => node.type === "input" && node.props.type === "password" && !node.props.name).props.onChange({ target: { value: account.password } }); form.render();
   form.change("firstName", "Ana"); form.change("lastName", "Santos"); form.change("confirmPassword", "password123");
   await form.submit();
   assert.equal(form.registrations.length, 0);
@@ -132,7 +143,7 @@ test("unchecked agreement shows the exact message and blocks registration until 
   form.render(); await form.submit();
   assert.equal(form.registrations.length, 1);
   assert.equal(form.registrations[0].agreementAccepted, true);
-  form.find((node) => node.type === "button" && form.text(node) === "Use existing account").props.onClick();
+  assert.ok(form.find((node) => node.type === "button" && form.text(node) === "Login"));
   form.render(); await form.submit();
   assert.equal(form.logins.length, 1);
   assert.equal(form.logins[0].agreementAccepted, undefined);

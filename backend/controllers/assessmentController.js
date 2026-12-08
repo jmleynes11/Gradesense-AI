@@ -29,12 +29,13 @@ async function listAssessments(req, res) {
   const items = (summary ? rows.slice(0, page.limit) : rows).map((item) => ({ ...item, numberOfQuestions: item.questions?.length || 0 }));
   res.json(summary ? { items, page: page.page, limit: page.limit, hasMore: rows.length > page.limit } : items);
 }
-async function createAssessment(req,res){validateAssessmentPayload(req.body);const a=await assigned(req.user._id,req.body);const item=await Assessment.create({...req.body,title:req.body.title.trim(),subjectRef:a.subject._id,subject:a.subject.name,teacher:req.user._id,status:"draft",isPublished:false,publishedAt:undefined});await logAction(req,"create_assessment","assessments",item.title);res.status(201).json(item)}
+async function createAssessment(req,res){validateAssessmentPayload(req.body);const a=await assigned(req.user._id,req.body);const fields=["description","instructions","dueDate","assessmentType","difficulty","passingMark","startDate","endDate","durationMinutes","allowPreviousQuestions","lockPreviousQuestions","randomizeQuestions","randomizeChoices","attemptLimit","allowAnswerReview"];const payload=Object.fromEntries(fields.filter(key=>req.body[key]!==undefined).map(key=>[key,req.body[key]]));const item=await Assessment.create({...payload,title:req.body.title.trim(),subjectRef:a.subject._id,subject:a.subject.name,teacher:req.user._id,status:"draft",isPublished:false});await logAction(req,"create_assessment","assessments",item.title);res.status(201).json(item)}
 async function updateAssessment(req, res) {
   if (req.body.status === "published" || req.body.isPublished === true) throw httpError("Use the Publish Assessment action to publish a draft.", 400, "EXPLICIT_PUBLISH_REQUIRED");
   const item = await Assessment.findOne({ _id: req.params.id, teacher: req.user._id }).select(assessmentDetailExclusions).populate("questions").lean();
   if (!item) return res.status(404).json({ message: "Assessment not found" });
   if (item.status === "published" && !["closed", "archived"].includes(req.body.status)) return res.status(400).json({ message: "Published assessments can only be closed or archived." });
+  if (item.status === "published" && Object.keys(req.body).some((key) => key !== "status")) return res.status(400).json({ message: "Published assessment content cannot be changed while closing or archiving." });
   validateAssessmentPayload(req.body, { partial: true });
   const editable = ["title", "description", "instructions", "subjectRef", "dueDate", "assessmentType", "difficulty", "passingMark", "startDate", "endDate", "durationMinutes", "allowPreviousQuestions", "lockPreviousQuestions", "randomizeQuestions", "randomizeChoices", "attemptLimit", "allowAnswerReview", "status"];
   const changes = Object.fromEntries(editable.filter((key) => req.body[key] !== undefined).map((key) => [key, req.body[key]]));

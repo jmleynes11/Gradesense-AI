@@ -15,11 +15,15 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 10 * 1024 * 1024 },
+  // Preserve the existing exclusive 10 MiB boundary with Multer's inclusive limit.
+  limits: { fileSize: 10 * 1024 * 1024 - 1 },
   fileFilter(req, file, cb) {
     const ext = path.extname(file.originalname).toLowerCase();
     if (!allowedExtensions.has(ext)) {
-      return cb(new Error("Unsupported upload type."));
+      return cb(Object.assign(new Error("Unsupported upload type."), {
+        status: 400,
+        code: "UNSUPPORTED_FILE_TYPE",
+      }));
     }
     return cb(null, true);
   },

@@ -19,6 +19,12 @@ const userSchema = new mongoose.Schema(
     profileImage: { type: String, default: "" },
     isActive: { type: Boolean, default: true },
     agreementAcceptedAt: Date,
+    // No defaults: legacy and administrator-created accounts stay exempt.
+    emailVerificationRequired: { type: Boolean, select: false },
+    emailVerified: { type: Boolean, select: false },
+    emailVerificationTokenHash: { type: String, select: false, index: true, sparse: true },
+    emailVerificationExpires: { type: Date, select: false },
+    emailVerificationSentAt: { type: Date, select: false },
     lastLoginAt: Date
   },
   { timestamps: true }

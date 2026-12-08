@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3800" height="2520" viewBox="0 0 3800 2520" role="img" aria-labelledby="title desc"><title id="title">GradeSense AI top-down data flow diagram</title><desc id="desc">A top-down level-one overview. External users are at the top, six business processes in the center, and logical data stores below. Separate arrows show incoming data and returned results. Email and AI service exchanges and the records used to determine student notifications are shown at the bottom.</desc><defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#235cc4"/></marker><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f75"/></marker><marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7452ac"/></marker></defs><g font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="3800" height="2520" rx="0" fill="#f8fafd" stroke="#f8fafd"/>
+<text x="65" y="78" font-size="48" fill="#18283f" font-weight="700">GradeSense AI — Top-Down Data Flow Diagram</text>
+<text x="65" y="126" font-size="28" fill="#56677e" font-weight="400">Level 1 overview · external users above · business processes at the center · data stores below</text>
+<text x="65" y="190" font-size="21" fill="#235cc4" font-weight="700">EXTERNAL USERS</text>
+<text x="850" y="2130" font-size="21" fill="#7452ac" font-weight="700">EXTERNAL SERVICES</text>
+<text x="1920" y="1800" font-size="21" fill="#087f75" font-weight="700">RECORDS USED TO DETERMINE NOTIFICATIONS</text>
+<rect x="120" y="230" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="360" y="288" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Administrator / Users</text>
+<text x="360" y="327" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Administrator · Teacher · Student</text>
+<text x="360" y="355" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Accounts and access</text>
+<rect x="120" y="850" width="480" height="210" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="144" y="886" font-size="23" fill="#235cc4" font-weight="700">1.0</text>
+<text x="360" y="934" font-size="26" fill="#18283f" font-weight="700" text-anchor="middle">Manage accounts / access</text>
+<text x="360" y="977" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Verify accounts; authenticate users</text>
+<text x="360" y="1006" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Maintain users and account activity</text>
+<rect x="120" y="1550" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 600 1550 H 120 V 1720 H 600" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 190 1550 V 1720" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="155" y="1593" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D1</text>
+<text x="212" y="1593" font-size="23" fill="#087f75" font-weight="700">Accounts and access</text>
+<text x="212" y="1632" font-size="20" fill="#56677e" font-weight="400">Profiles; roles; verification</text>
+<text x="212" y="1660" font-size="20" fill="#56677e" font-weight="400">Access and audit records</text>
+<path d="M 260 390 V 850" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="80" y="535" font-size="20" fill="#235cc4" font-weight="400">Signup / login</text>
+<text x="80" y="563" font-size="20" fill="#235cc4" font-weight="400">data</text>
+<text x="80" y="591" font-size="20" fill="#235cc4" font-weight="400">Verification</text>
+<text x="80" y="619" font-size="20" fill="#235cc4" font-weight="400">codes</text>
+<text x="80" y="647" font-size="20" fill="#235cc4" font-weight="400">Account changes</text>
+<path d="M 460 850 V 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="480" y="640" font-size="20" fill="#087f75" font-weight="400">Access result</text>
+<text x="480" y="668" font-size="20" fill="#087f75" font-weight="400">Account records</text>
+<text x="480" y="696" font-size="20" fill="#087f75" font-weight="400">Audit</text>
+<text x="480" y="724" font-size="20" fill="#087f75" font-weight="400">information</text>
+<path d="M 260 1060 V 1550" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="80" y="1225" font-size="20" fill="#235cc4" font-weight="400">Account changes</text>
+<text x="80" y="1253" font-size="20" fill="#235cc4" font-weight="400">Verification</text>
+<text x="80" y="1281" font-size="20" fill="#235cc4" font-weight="400">state</text>
+<text x="80" y="1309" font-size="20" fill="#235cc4" font-weight="400">Access / audit</text>
+<text x="80" y="1337" font-size="20" fill="#235cc4" font-weight="400">data</text>
+<path d="M 460 1550 V 1060" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="480" y="1330" font-size="20" fill="#087f75" font-weight="400">Profiles and</text>
+<text x="480" y="1358" font-size="20" fill="#087f75" font-weight="400">roles</text>
+<text x="480" y="1386" font-size="20" fill="#087f75" font-weight="400">Verification</text>
+<text x="480" y="1414" font-size="20" fill="#087f75" font-weight="400">state</text>
+<text x="480" y="1442" font-size="20" fill="#087f75" font-weight="400">Account history</text>
+<rect x="720" y="230" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="960" y="288" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Teacher / Student</text>
+<text x="960" y="327" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Teacher: academic management</text>
+<text x="960" y="355" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Student: assessment access</text>
+<rect x="720" y="850" width="480" height="210" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="744" y="886" font-size="23" fill="#235cc4" font-weight="700">2.0</text>
+<text x="960" y="934" font-size="26" fill="#18283f" font-weight="700" text-anchor="middle">Manage subjects / assessments</text>
+<text x="960" y="977" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Maintain enrollment and questions</text>
+<text x="960" y="1006" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Review drafts; publish assessments</text>
+<rect x="720" y="1550" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 1200 1550 H 720 V 1720 H 1200" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 790 1550 V 1720" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="755" y="1593" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D2</text>
+<text x="812" y="1593" font-size="23" fill="#087f75" font-weight="700">Academic records</text>
+<text x="812" y="1632" font-size="20" fill="#56677e" font-weight="400">Subjects; enrollment; questions</text>
+<text x="812" y="1660" font-size="20" fill="#56677e" font-weight="400">Assessments; rubrics; deadlines</text>
+<path d="M 860 390 V 850" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="680" y="535" font-size="20" fill="#235cc4" font-weight="400">Lessons; quiz</text>
+<text x="680" y="563" font-size="20" fill="#235cc4" font-weight="400">settings</text>
+<text x="680" y="591" font-size="20" fill="#235cc4" font-weight="400">Subject / roster</text>
+<text x="680" y="619" font-size="20" fill="#235cc4" font-weight="400">data</text>
+<text x="680" y="647" font-size="20" fill="#235cc4" font-weight="400">Publication</text>
+<text x="680" y="675" font-size="20" fill="#235cc4" font-weight="400">requests</text>
+<path d="M 1060 850 V 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1080" y="640" font-size="20" fill="#087f75" font-weight="400">Quiz drafts</text>
+<text x="1080" y="668" font-size="20" fill="#087f75" font-weight="400">Subject details</text>
+<text x="1080" y="696" font-size="20" fill="#087f75" font-weight="400">Assessment</text>
+<text x="1080" y="724" font-size="20" fill="#087f75" font-weight="400">content</text>
+<path d="M 860 1060 V 1550" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="680" y="1225" font-size="20" fill="#235cc4" font-weight="400">Enrollment</text>
+<text x="680" y="1253" font-size="20" fill="#235cc4" font-weight="400">changes</text>
+<text x="680" y="1281" font-size="20" fill="#235cc4" font-weight="400">Questions /</text>
+<text x="680" y="1309" font-size="20" fill="#235cc4" font-weight="400">rubrics</text>
+<text x="680" y="1337" font-size="20" fill="#235cc4" font-weight="400">Published</text>
+<text x="680" y="1365" font-size="20" fill="#235cc4" font-weight="400">assessments</text>
+<path d="M 1060 1550 V 1060" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1080" y="1330" font-size="20" fill="#087f75" font-weight="400">Saved</text>
+<text x="1080" y="1358" font-size="20" fill="#087f75" font-weight="400">assessments</text>
+<text x="1080" y="1386" font-size="20" fill="#087f75" font-weight="400">Question details</text>
+<text x="1080" y="1414" font-size="20" fill="#087f75" font-weight="400">Availability /</text>
+<text x="1080" y="1442" font-size="20" fill="#087f75" font-weight="400">rosters</text>
+<rect x="1320" y="230" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="1560" y="288" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Student / Teacher</text>
+<text x="1560" y="327" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Student: answer submission</text>
+<text x="1560" y="355" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Teacher: grading review</text>
+<rect x="1320" y="850" width="480" height="210" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="1344" y="886" font-size="23" fill="#235cc4" font-weight="700">3.0</text>
+<text x="1560" y="934" font-size="26" fill="#18283f" font-weight="700" text-anchor="middle">Evaluate submissions</text>
+<text x="1560" y="977" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Score answers; evaluate essays</text>
+<text x="1560" y="1006" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Retain pending teacher review</text>
+<rect x="1320" y="1550" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 1800 1550 H 1320 V 1720 H 1800" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 1390 1550 V 1720" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="1355" y="1593" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D3</text>
+<text x="1412" y="1593" font-size="23" fill="#087f75" font-weight="700">Assessment results</text>
+<text x="1412" y="1632" font-size="20" fill="#56677e" font-weight="400">Submissions; scores; feedback</text>
+<text x="1412" y="1660" font-size="20" fill="#56677e" font-weight="400">Review and final grading state</text>
+<path d="M 1460 390 V 850" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1280" y="535" font-size="20" fill="#235cc4" font-weight="400">Answers;</text>
+<text x="1280" y="563" font-size="20" fill="#235cc4" font-weight="400">documents</text>
+<text x="1280" y="591" font-size="20" fill="#235cc4" font-weight="400">Teacher review</text>
+<text x="1280" y="619" font-size="20" fill="#235cc4" font-weight="400">Score</text>
+<text x="1280" y="647" font-size="20" fill="#235cc4" font-weight="400">adjustments</text>
+<path d="M 1660 850 V 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1680" y="640" font-size="20" fill="#087f75" font-weight="400">Submission</text>
+<text x="1680" y="668" font-size="20" fill="#087f75" font-weight="400">receipt</text>
+<text x="1680" y="696" font-size="20" fill="#087f75" font-weight="400">Evaluation</text>
+<text x="1680" y="724" font-size="20" fill="#087f75" font-weight="400">details</text>
+<text x="1680" y="752" font-size="20" fill="#087f75" font-weight="400">Grading status</text>
+<path d="M 1460 1060 V 1550" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1280" y="1225" font-size="20" fill="#235cc4" font-weight="400">Submitted</text>
+<text x="1280" y="1253" font-size="20" fill="#235cc4" font-weight="400">answers</text>
+<text x="1280" y="1281" font-size="20" fill="#235cc4" font-weight="400">Scores /</text>
+<text x="1280" y="1309" font-size="20" fill="#235cc4" font-weight="400">feedback</text>
+<text x="1280" y="1337" font-size="20" fill="#235cc4" font-weight="400">Review status</text>
+<path d="M 1660 1550 V 1060" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1680" y="1330" font-size="20" fill="#087f75" font-weight="400">Saved</text>
+<text x="1680" y="1358" font-size="20" fill="#087f75" font-weight="400">submissions</text>
+<text x="1680" y="1386" font-size="20" fill="#087f75" font-weight="400">Teacher</text>
+<text x="1680" y="1414" font-size="20" fill="#087f75" font-weight="400">adjustments</text>
+<text x="1680" y="1442" font-size="20" fill="#087f75" font-weight="400">Prior results</text>
+<rect x="1920" y="230" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="2160" y="288" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Teacher / Student</text>
+<text x="2160" y="327" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Teacher: game preparation</text>
+<text x="2160" y="355" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Student: game participation</text>
+<rect x="1920" y="850" width="480" height="210" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="1944" y="886" font-size="23" fill="#235cc4" font-weight="700">4.0</text>
+<text x="2160" y="934" font-size="26" fill="#18283f" font-weight="700" text-anchor="middle">Manage quiz games</text>
+<text x="2160" y="977" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Prepare games; accept answers</text>
+<text x="2160" y="1006" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Calculate scores and rankings</text>
+<rect x="1920" y="1550" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 2400 1550 H 1920 V 1720 H 2400" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 1990 1550 V 1720" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="1955" y="1593" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D4</text>
+<text x="2012" y="1593" font-size="23" fill="#087f75" font-weight="700">Games and attempts</text>
+<text x="2012" y="1632" font-size="20" fill="#56677e" font-weight="400">Games; questions; attempts</text>
+<text x="2012" y="1660" font-size="20" fill="#56677e" font-weight="400">Answers; scores; completion</text>
+<path d="M 2060 390 V 850" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1880" y="535" font-size="20" fill="#235cc4" font-weight="400">Game / question</text>
+<text x="1880" y="563" font-size="20" fill="#235cc4" font-weight="400">data</text>
+<text x="1880" y="591" font-size="20" fill="#235cc4" font-weight="400">Player answers</text>
+<text x="1880" y="619" font-size="20" fill="#235cc4" font-weight="400">Leaderboard</text>
+<text x="1880" y="647" font-size="20" fill="#235cc4" font-weight="400">queries</text>
+<path d="M 2260 850 V 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2280" y="640" font-size="20" fill="#087f75" font-weight="400">Game content</text>
+<text x="2280" y="668" font-size="20" fill="#087f75" font-weight="400">Attempt results</text>
+<text x="2280" y="696" font-size="20" fill="#087f75" font-weight="400">Leaderboards</text>
+<path d="M 2060 1060 V 1550" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1880" y="1225" font-size="20" fill="#235cc4" font-weight="400">Game / question</text>
+<text x="1880" y="1253" font-size="20" fill="#235cc4" font-weight="400">data</text>
+<text x="1880" y="1281" font-size="20" fill="#235cc4" font-weight="400">Player attempts</text>
+<text x="1880" y="1309" font-size="20" fill="#235cc4" font-weight="400">Answer scores</text>
+<path d="M 2260 1550 V 1060" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2280" y="1330" font-size="20" fill="#087f75" font-weight="400">Game</text>
+<text x="2280" y="1358" font-size="20" fill="#087f75" font-weight="400">availability</text>
+<text x="2280" y="1386" font-size="20" fill="#087f75" font-weight="400">Saved attempts</text>
+<text x="2280" y="1414" font-size="20" fill="#087f75" font-weight="400">Scoring records</text>
+<rect x="2520" y="230" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="2760" y="288" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Teacher / Student</text>
+<text x="2760" y="327" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Teacher: reports and analytics</text>
+<text x="2760" y="355" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Student: personal results</text>
+<rect x="2520" y="850" width="480" height="210" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="2544" y="886" font-size="23" fill="#235cc4" font-weight="700">5.0</text>
+<text x="2760" y="934" font-size="26" fill="#18283f" font-weight="700" text-anchor="middle">Provide results / reports</text>
+<text x="2760" y="977" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Summarize performance and feedback</text>
+<text x="2760" y="1006" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Provide permitted history / reports</text>
+<rect x="2520" y="1550" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 3000 1550 H 2520 V 1720 H 3000" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 2590 1550 V 1720" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="2555" y="1593" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D3*</text>
+<text x="2612" y="1593" font-size="23" fill="#087f75" font-weight="700">Assessment results</text>
+<text x="2612" y="1632" font-size="20" fill="#56677e" font-weight="400">Final scores; grading status</text>
+<text x="2612" y="1660" font-size="20" fill="#56677e" font-weight="400">Evaluations; feedback; history</text>
+<path d="M 2660 390 V 850" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="2480" y="535" font-size="20" fill="#235cc4" font-weight="400">Result / history</text>
+<text x="2480" y="563" font-size="20" fill="#235cc4" font-weight="400">queries</text>
+<text x="2480" y="591" font-size="20" fill="#235cc4" font-weight="400">Teacher report</text>
+<text x="2480" y="619" font-size="20" fill="#235cc4" font-weight="400">criteria</text>
+<path d="M 2860 850 V 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2880" y="640" font-size="20" fill="#087f75" font-weight="400">Grades and</text>
+<text x="2880" y="668" font-size="20" fill="#087f75" font-weight="400">feedback</text>
+<text x="2880" y="696" font-size="20" fill="#087f75" font-weight="400">Performance</text>
+<text x="2880" y="724" font-size="20" fill="#087f75" font-weight="400">history</text>
+<text x="2880" y="752" font-size="20" fill="#087f75" font-weight="400">Teacher reports</text>
+<path d="M 2860 1550 V 1060" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2880" y="1330" font-size="20" fill="#087f75" font-weight="400">Scores and</text>
+<text x="2880" y="1358" font-size="20" fill="#087f75" font-weight="400">feedback</text>
+<text x="2880" y="1386" font-size="20" fill="#087f75" font-weight="400">Grading status</text>
+<text x="2880" y="1414" font-size="20" fill="#087f75" font-weight="400">Assessment</text>
+<text x="2880" y="1442" font-size="20" fill="#087f75" font-weight="400">history</text>
+<rect x="3120" y="230" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="3360" y="288" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Teacher / Student</text>
+<text x="3360" y="327" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Teacher: announcements</text>
+<text x="3360" y="355" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Student: messages and alerts</text>
+<rect x="3120" y="850" width="480" height="210" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="3144" y="886" font-size="23" fill="#235cc4" font-weight="700">6.0</text>
+<text x="3360" y="934" font-size="26" fill="#18283f" font-weight="700" text-anchor="middle">Manage student notifications</text>
+<text x="3360" y="977" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Determine recipients and events</text>
+<text x="3360" y="1006" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Maintain messages and read status</text>
+<rect x="3120" y="1550" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 3600 1550 H 3120 V 1720 H 3600" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 3190 1550 V 1720" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="3155" y="1593" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D5</text>
+<text x="3212" y="1593" font-size="23" fill="#087f75" font-weight="700">Messages and alerts</text>
+<text x="3212" y="1632" font-size="20" fill="#56677e" font-weight="400">Announcements; recipients</text>
+<text x="3212" y="1660" font-size="20" fill="#56677e" font-weight="400">Notifications; read status</text>
+<path d="M 3260 390 V 850" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="3080" y="535" font-size="20" fill="#235cc4" font-weight="400">Announcements</text>
+<text x="3080" y="563" font-size="20" fill="#235cc4" font-weight="400">Message queries</text>
+<text x="3080" y="591" font-size="20" fill="#235cc4" font-weight="400">Read-status</text>
+<text x="3080" y="619" font-size="20" fill="#235cc4" font-weight="400">changes</text>
+<path d="M 3460 850 V 390" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="3480" y="640" font-size="20" fill="#087f75" font-weight="400">Student</text>
+<text x="3480" y="668" font-size="20" fill="#087f75" font-weight="400">notifications</text>
+<text x="3480" y="696" font-size="20" fill="#087f75" font-weight="400">Deadline / grade</text>
+<text x="3480" y="724" font-size="20" fill="#087f75" font-weight="400">alerts</text>
+<text x="3480" y="752" font-size="20" fill="#087f75" font-weight="400">Game</text>
+<text x="3480" y="780" font-size="20" fill="#087f75" font-weight="400">availability</text>
+<path d="M 3260 1060 V 1550" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="3080" y="1225" font-size="20" fill="#235cc4" font-weight="400">Announcements</text>
+<text x="3080" y="1253" font-size="20" fill="#235cc4" font-weight="400">Recipient alerts</text>
+<text x="3080" y="1281" font-size="20" fill="#235cc4" font-weight="400">Read-state</text>
+<text x="3080" y="1309" font-size="20" fill="#235cc4" font-weight="400">updates</text>
+<path d="M 3460 1550 V 1060" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="3480" y="1330" font-size="20" fill="#087f75" font-weight="400">Saved messages</text>
+<text x="3480" y="1358" font-size="20" fill="#087f75" font-weight="400">Recipient</text>
+<text x="3480" y="1386" font-size="20" fill="#087f75" font-weight="400">records</text>
+<text x="3480" y="1414" font-size="20" fill="#087f75" font-weight="400">Read / unread</text>
+<text x="3480" y="1442" font-size="20" fill="#087f75" font-weight="400">state</text>
+<rect x="120" y="2190" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="360" y="2248" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Email delivery service</text>
+<text x="360" y="2287" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Account verification</text>
+<text x="360" y="2315" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">and login-code delivery</text>
+<path d="M 120 950 H 75 V 2235 H 120" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="95" y="1875" font-size="20" fill="#7452ac" font-weight="400">Recipient; verification</text>
+<text x="95" y="1903" font-size="20" fill="#7452ac" font-weight="400">email content</text>
+<path d="M 600 2305 H 645 V 1020 H 600" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="410" y="2030" font-size="20" fill="#7452ac" font-weight="400">Acceptance /</text>
+<text x="410" y="2058" font-size="20" fill="#7452ac" font-weight="400">sending error</text>
+<rect x="720" y="2190" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="960" y="2248" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">AI assistance service</text>
+<text x="960" y="2287" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Question generation</text>
+<text x="960" y="2315" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">from supplied lessons</text>
+<path d="M 720 950 H 675 V 2235 H 720" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="695" y="1875" font-size="20" fill="#7452ac" font-weight="400">Lesson content;</text>
+<text x="695" y="1903" font-size="20" fill="#7452ac" font-weight="400">question specifications</text>
+<path d="M 1200 2305 H 1245 V 1020 H 1200" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="1010" y="2030" font-size="20" fill="#7452ac" font-weight="400">Generated drafts /</text>
+<text x="1010" y="2058" font-size="20" fill="#7452ac" font-weight="400">AI errors</text>
+<rect x="1320" y="2190" width="480" height="160" rx="0" fill="#ffffff" stroke="#c6d4e6"/>
+<text x="1560" y="2248" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">AI assistance service*</text>
+<text x="1560" y="2287" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Essay evaluation</text>
+<text x="1560" y="2315" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">and assessment feedback</text>
+<path d="M 1320 950 H 1275 V 2235 H 1320" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="1295" y="1875" font-size="20" fill="#7452ac" font-weight="400">Student answer; rubric;</text>
+<text x="1295" y="1903" font-size="20" fill="#7452ac" font-weight="400">lesson / reference data</text>
+<path d="M 1800 2305 H 1845 V 1020 H 1800" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="1610" y="2030" font-size="20" fill="#7452ac" font-weight="400">Evaluations /</text>
+<text x="1610" y="2058" font-size="20" fill="#7452ac" font-weight="400">feedback / AI errors</text>
+<rect x="1920" y="2190" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 2400 2190 H 1920 V 2360 H 2400" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 1990 2190 V 2360" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="1955" y="2233" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D2*</text>
+<text x="2012" y="2233" font-size="23" fill="#087f75" font-weight="700">Academic records</text>
+<text x="2012" y="2272" font-size="20" fill="#56677e" font-weight="400">Enrollment; publication</text>
+<text x="2012" y="2300" font-size="20" fill="#56677e" font-weight="400">Availability and deadlines</text>
+<rect x="2520" y="2190" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 3000 2190 H 2520 V 2360 H 3000" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 2590 2190 V 2360" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="2555" y="2233" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D3*</text>
+<text x="2612" y="2233" font-size="23" fill="#087f75" font-weight="700">Assessment results</text>
+<text x="2612" y="2272" font-size="20" fill="#56677e" font-weight="400">Submission / grading state</text>
+<text x="2612" y="2300" font-size="20" fill="#56677e" font-weight="400">Pending review / final results</text>
+<rect x="3120" y="2190" width="480" height="170" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 3600 2190 H 3120 V 2360 H 3600" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 3190 2190 V 2360" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="3155" y="2233" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D4*</text>
+<text x="3212" y="2233" font-size="23" fill="#087f75" font-weight="700">Games and attempts</text>
+<text x="3212" y="2272" font-size="20" fill="#56677e" font-weight="400">Published game availability</text>
+<text x="3212" y="2300" font-size="20" fill="#56677e" font-weight="400">Assigned subject / audience</text>
+<path d="M 2160 2190 V 1980 H 3660 V 910 H 3600" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2180" y="2110" font-size="20" fill="#087f75" font-weight="400">Enrollment; publication;</text>
+<text x="2180" y="2138" font-size="20" fill="#087f75" font-weight="400">deadlines</text>
+<path d="M 2760 2190 V 2020 H 3690 V 970 H 3600" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2780" y="2110" font-size="20" fill="#087f75" font-weight="400">Grading and review status</text>
+<path d="M 3360 2190 V 2060 H 3720 V 1030 H 3600" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="3380" y="2110" font-size="20" fill="#087f75" font-weight="400">Published game details</text>
+<text x="65" y="2420" font-size="24" fill="#56677e" font-weight="400">Rectangle = external entity     Rounded rectangle = process     Open-ended store = business data     Arrow = named data flow</text>
+<text x="65" y="2460" font-size="23" fill="#56677e" font-weight="400">* Repeated stores and services refer to the same source. Vertical placement organizes the DFD; arrows represent data exchanges, not execution order.</text>
+<text x="65" y="2500" font-size="22" fill="#56677e" font-weight="400">Based on the current GradeSense AI codebase. Major business flows are shown; each process applies the relevant role and ownership rules.</text>
+</g></svg>

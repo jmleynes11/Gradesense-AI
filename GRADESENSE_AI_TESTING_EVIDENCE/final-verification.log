@@ -1,0 +1,6 @@
+UI-008 PASS {"body":"Dashboard\nSubjects\nAssessments\nAI Quiz Generator\nQuiz Game\nAnalytics\nReports\nSettings\nQT\n\nQA teacher\n\nTeacher\n\nLogout\n\nDashboard / Subjects\n\nSubjects\nQT\n\nQA teacher\n\nTeacher\n\nSubjects\n\
+UI-009 PASS {"body":"Dashboard\nSubjects\nAssessments\nAI Quiz Generator\nQuiz Game\nAnalytics\nReports\nSettings\nQT\n\nQA teacher\n\nTeacher\n\nLogout\n\nDashboard / Assessments\n\nAssessments\nQT\n\nQA teacher\n\nTeacher\n\nASSES
+UI-010 FAIL {"body":"Dashboard\nSubjects\nAssessments\nAI Quiz Generator\nQuiz Game\nAnalytics\nReports\nSettings\nQT\n\nQA teacher\n\nTeacher\n\nLogout\n\nDashboard / Quiz Game\n\nQuiz Game\nQT\n\nQA teacher\n\nTeacher\n\nGRADESENS
+TC-F-052 PASS {"comparisons":[{"question":"What is the unit used to measure electric current in a circuit?","answer":"amperes","sourceEvidence":"Current is measured in amperes."},{"question":"Which component provides voltage to a circ
+TC-F-053 PASS {"sheets":["Assessment Summary","Student Submissions"],"score":7,"fraction":0.7}
+COUNTS {"PASS":113,"FAIL":8,"NOT TESTED":15}

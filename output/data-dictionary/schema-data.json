@@ -1,0 +1,3780 @@
+{
+  "prepared": "2026-11-07",
+  "basis": "Current local Mongoose model definitions; no live database connection",
+  "models": [
+    {
+      "model": "User",
+      "collection": "users",
+      "purpose": "Account identity, role, credentials, profile, and signup verification state.",
+      "source": "backend/models/User.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "name",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Full display name, synchronized from firstName and lastName by validation middleware."
+        },
+        {
+          "field": "firstName",
+          "type": "String",
+          "required": "Conditional (see description)",
+          "default": "Not declared",
+          "constraints": [
+            "trim"
+          ],
+          "reference": null,
+          "description": "First/given name; required for new accounts and when separate name fields exist."
+        },
+        {
+          "field": "lastName",
+          "type": "String",
+          "required": "Conditional (see description)",
+          "default": "Not declared",
+          "constraints": [
+            "trim"
+          ],
+          "reference": null,
+          "description": "Last/family name; required for new accounts and when separate name fields exist."
+        },
+        {
+          "field": "email",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "lowercase",
+            "Unique index"
+          ],
+          "reference": null,
+          "description": "Unique account email address; lowercased by the schema."
+        },
+        {
+          "field": "password",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Excluded from default selection"
+          ],
+          "reference": null,
+          "description": "bcrypt password hash; pre-save middleware hashes a changed password with cost factor 10."
+        },
+        {
+          "field": "role",
+          "type": "String",
+          "required": "No",
+          "default": "\"student\"",
+          "constraints": [
+            "Allowed: \"admin\", \"teacher\", \"student\""
+          ],
+          "reference": null,
+          "description": "Account authorization role."
+        },
+        {
+          "field": "subject",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Optional subject text on the account; not a Subject reference."
+        },
+        {
+          "field": "studentNumber",
+          "type": "String",
+          "required": "No",
+          "default": "\"\"",
+          "constraints": [
+            "trim"
+          ],
+          "reference": null,
+          "description": "Institutional student identifier; schema default is empty text. Student-account API validation requires a value."
+        },
+        {
+          "field": "profileImage",
+          "type": "String",
+          "required": "No",
+          "default": "\"\"",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored profile-image location."
+        },
+        {
+          "field": "isActive",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether the account is enabled."
+        },
+        {
+          "field": "agreementAcceptedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded acceptance time for the signup agreement."
+        },
+        {
+          "field": "emailVerificationRequired",
+          "type": "Boolean",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Excluded from default selection"
+          ],
+          "reference": null,
+          "description": "Explicit signup-link verification requirement; has no schema default for legacy compatibility."
+        },
+        {
+          "field": "emailVerified",
+          "type": "Boolean",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Excluded from default selection"
+          ],
+          "reference": null,
+          "description": "Whether signup-link verification has completed; has no schema default."
+        },
+        {
+          "field": "emailVerificationTokenHash",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Excluded from default selection",
+            "Indexed",
+            "Sparse index"
+          ],
+          "reference": null,
+          "description": "SHA-256 digest of the signup verification token."
+        },
+        {
+          "field": "emailVerificationExpires",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Excluded from default selection"
+          ],
+          "reference": null,
+          "description": "Signup-link token expiration time."
+        },
+        {
+          "field": "emailVerificationSentAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Excluded from default selection"
+          ],
+          "reference": null,
+          "description": "Time the signup verification message was last reserved/sent."
+        },
+        {
+          "field": "lastLoginAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Last recorded successful login time."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "email": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "keys": {
+            "emailVerificationTokenHash": 1
+          },
+          "options": {
+            "sparse": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "Subject",
+      "collection": "subjects",
+      "purpose": "Academic subjects, teacher ownership, and enrolled student accounts.",
+      "source": "backend/models/Subject.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "name",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "trim"
+          ],
+          "reference": null,
+          "description": "Subject name; unique together with teacher."
+        },
+        {
+          "field": "code",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "trim",
+            "uppercase"
+          ],
+          "reference": null,
+          "description": "Uppercased subject code; unique together with teacher. Optional in schema for older data, required by the new-subject API."
+        },
+        {
+          "field": "description",
+          "type": "String",
+          "required": "No",
+          "default": "\"\"",
+          "constraints": [
+            "trim"
+          ],
+          "reference": null,
+          "description": "Descriptive text."
+        },
+        {
+          "field": "academicYear",
+          "type": "String",
+          "required": "No",
+          "default": "\"\"",
+          "constraints": [
+            "trim"
+          ],
+          "reference": null,
+          "description": "Academic year display value."
+        },
+        {
+          "field": "archived",
+          "type": "Boolean",
+          "required": "No",
+          "default": "false",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether the subject is archived."
+        },
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "students",
+          "type": "Array<ObjectId>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": "User",
+          "description": "Enrolled student User references."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "teacher": 1,
+            "name": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "keys": {
+            "teacher": 1,
+            "code": 1
+          },
+          "options": {
+            "unique": true,
+            "sparse": true
+          }
+        },
+        {
+          "keys": {
+            "students": 1,
+            "archived": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "Assessment",
+      "collection": "assessments",
+      "purpose": "Assessment configuration, question references, schedules, lesson context, and revision data.",
+      "source": "backend/models/Assessment.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "title",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Display title."
+        },
+        {
+          "field": "description",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Descriptive text."
+        },
+        {
+          "field": "subjectRef",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Indexed"
+          ],
+          "reference": "Subject",
+          "description": "Canonical Subject reference."
+        },
+        {
+          "field": "subject",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Denormalized subject name; subjectRef is the canonical relationship."
+        },
+        {
+          "field": "dueDate",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Assessment due timestamp."
+        },
+        {
+          "field": "instructions",
+          "type": "String",
+          "required": "Yes",
+          "default": "\"Read each question carefully before answering.\"",
+          "constraints": [],
+          "reference": null,
+          "description": "Instructions displayed to the participant."
+        },
+        {
+          "field": "assessmentType",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"quiz\", \"seatwork\", \"assignment\", \"exam\", \"activity\", \"programming\""
+          ],
+          "reference": null,
+          "description": "Academic activity category."
+        },
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "questions",
+          "type": "Array<ObjectId>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": "Question",
+          "description": "Ordered references to assessment questions."
+        },
+        {
+          "field": "totalPoints",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored total possible assessment points."
+        },
+        {
+          "field": "status",
+          "type": "String",
+          "required": "No",
+          "default": "\"draft\"",
+          "constraints": [
+            "Allowed: \"draft\", \"published\", \"closed\", \"archived\""
+          ],
+          "reference": null,
+          "description": "Current lifecycle state; allowed values are listed under constraints."
+        },
+        {
+          "field": "isPublished",
+          "type": "Boolean",
+          "required": "No",
+          "default": "false",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored publication flag."
+        },
+        {
+          "field": "difficulty",
+          "type": "String",
+          "required": "No",
+          "default": "\"medium\"",
+          "constraints": [
+            "Allowed: \"easy\", \"medium\", \"hard\""
+          ],
+          "reference": null,
+          "description": "Assigned difficulty level."
+        },
+        {
+          "field": "teacherPrompt",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Teacher-provided generation or customization prompt."
+        },
+        {
+          "field": "passingMark",
+          "type": "Number",
+          "required": "No",
+          "default": "75",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored passing-percentage setting; current submission finalization uses 75 rather than reading this field."
+        },
+        {
+          "field": "startDate",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Opening timestamp."
+        },
+        {
+          "field": "endDate",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Closing timestamp."
+        },
+        {
+          "field": "durationMinutes",
+          "type": "Number",
+          "required": "No",
+          "default": "30",
+          "constraints": [],
+          "reference": null,
+          "description": "Configured assessment duration, in minutes."
+        },
+        {
+          "field": "allowPreviousQuestions",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored setting allowing navigation to previous questions."
+        },
+        {
+          "field": "lockPreviousQuestions",
+          "type": "Boolean",
+          "required": "No",
+          "default": "false",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored setting to lock previous questions."
+        },
+        {
+          "field": "randomizeQuestions",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored setting for question-order randomization."
+        },
+        {
+          "field": "randomizeChoices",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored setting for answer-choice randomization."
+        },
+        {
+          "field": "attemptLimit",
+          "type": "Number",
+          "required": "No",
+          "default": "1",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored attempt setting; the active submission path and unique index still allow one submission record per student/assessment."
+        },
+        {
+          "field": "allowAnswerReview",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored answer-review setting."
+        },
+        {
+          "field": "generationId",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Indexed"
+          ],
+          "reference": null,
+          "description": "Generation identifier used to track generated assessment content."
+        },
+        {
+          "field": "lessonSummary",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Summary of the source lesson."
+        },
+        {
+          "field": "lessonContent",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Internal cleaned source lesson retained for evaluation; omitted from student assessment reads."
+        },
+        {
+          "field": "topicsIdentified",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Topics extracted from the source lesson."
+        },
+        {
+          "field": "keyConcepts",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Key concepts extracted from the source lesson."
+        },
+        {
+          "field": "unsupportedRequests",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Requested items that the generation workflow identified as unsupported."
+        },
+        {
+          "field": "aiGradingConfig.contentAccuracy",
+          "type": "Number",
+          "required": "No",
+          "default": "40",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored content-accuracy rubric weight."
+        },
+        {
+          "field": "aiGradingConfig.understanding",
+          "type": "Number",
+          "required": "No",
+          "default": "30",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored understanding rubric weight."
+        },
+        {
+          "field": "aiGradingConfig.organization",
+          "type": "Number",
+          "required": "No",
+          "default": "20",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored organization rubric weight."
+        },
+        {
+          "field": "aiGradingConfig.grammarClarity",
+          "type": "Number",
+          "required": "No",
+          "default": "10",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored grammar/clarity rubric weight."
+        },
+        {
+          "field": "feedbackRules",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored rules guiding feedback."
+        },
+        {
+          "field": "learningRecommendations",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Assessment-level learning recommendations."
+        },
+        {
+          "field": "answerKey",
+          "type": "Array<Embedded document>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Embedded assessment answer-key entries."
+        },
+        {
+          "field": "answerKey[].question",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Question text in an answer-key entry; this is not an ObjectId reference."
+        },
+        {
+          "field": "answerKey[].answer",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Answer text in an answer-key entry."
+        },
+        {
+          "field": "answerKey[].explanation",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Explanation in an answer-key entry."
+        },
+        {
+          "field": "answerKey[]._id",
+          "type": "ObjectId",
+          "required": "Generated",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Embedded identifier"
+          ],
+          "reference": null,
+          "description": "Mongoose-generated identifier of this embedded document."
+        },
+        {
+          "field": "originalAiVersion",
+          "type": "Mixed",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Flexible snapshot of the original AI-generated version."
+        },
+        {
+          "field": "teacherModifiedVersion",
+          "type": "Mixed",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Flexible snapshot of a teacher-modified version."
+        },
+        {
+          "field": "versionHistory",
+          "type": "Array<Embedded document>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Embedded assessment revision entries."
+        },
+        {
+          "field": "versionHistory[].action",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Revision action label."
+        },
+        {
+          "field": "versionHistory[].changedBy",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User who made the revision."
+        },
+        {
+          "field": "versionHistory[].snapshot",
+          "type": "Mixed",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Flexible content snapshot for the revision."
+        },
+        {
+          "field": "versionHistory[].createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Current time (Date.now)",
+          "constraints": [],
+          "reference": null,
+          "description": "Revision timestamp; defaults to the current time."
+        },
+        {
+          "field": "versionHistory[]._id",
+          "type": "ObjectId",
+          "required": "Generated",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Embedded identifier"
+          ],
+          "reference": null,
+          "description": "Mongoose-generated identifier of this embedded document."
+        },
+        {
+          "field": "pdfHash",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Source-content hash used with teacher in a unique sparse index."
+        },
+        {
+          "field": "tokenUsage.prompt",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded prompt token count."
+        },
+        {
+          "field": "tokenUsage.completion",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded output token count."
+        },
+        {
+          "field": "tokenUsage.total",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded total token count."
+        },
+        {
+          "field": "publishedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Publication timestamp."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "subjectRef": 1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "generationId": 1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "teacher": 1,
+            "pdfHash": 1
+          },
+          "options": {
+            "unique": true,
+            "sparse": true
+          }
+        },
+        {
+          "keys": {
+            "teacher": 1,
+            "status": 1,
+            "updatedAt": -1,
+            "_id": -1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "subjectRef": 1,
+            "status": 1,
+            "publishedAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "Question",
+      "collection": "questions",
+      "purpose": "Assessment questions, expected answers, point values, rubrics, and programming metadata.",
+      "source": "backend/models/Question.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "assessment",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Assessment",
+          "description": "Related Assessment document."
+        },
+        {
+          "field": "type",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"multiple_choice\", \"true_false\", \"identification\", \"essay\", \"coding\""
+          ],
+          "reference": null,
+          "description": "Question format."
+        },
+        {
+          "field": "text",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Question prompt text."
+        },
+        {
+          "field": "choices",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Available answer choices."
+        },
+        {
+          "field": "answerKey",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Expected answer used for scoring."
+        },
+        {
+          "field": "acceptableAnswers",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Additional accepted answer strings."
+        },
+        {
+          "field": "explanation",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Explanation supporting the answer."
+        },
+        {
+          "field": "suggestedAnswer",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Reference response for evaluation or teacher review."
+        },
+        {
+          "field": "sourceEvidence",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Lesson excerpt or evidence supporting this question."
+        },
+        {
+          "field": "order",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Question ordering value."
+        },
+        {
+          "field": "points",
+          "type": "Number",
+          "required": "No",
+          "default": "1",
+          "constraints": [],
+          "reference": null,
+          "description": "Maximum points assigned to the question."
+        },
+        {
+          "field": "subject",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Subject display text or association; see reference/type for its actual representation."
+        },
+        {
+          "field": "topic",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Topic label."
+        },
+        {
+          "field": "rubric",
+          "type": "Mixed",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Flexible rubric structure; its internal properties are not fixed by this schema."
+        },
+        {
+          "field": "programming.language",
+          "type": "String",
+          "required": "No",
+          "default": "\"\"",
+          "constraints": [
+            "Allowed: \"Java\", \"Python\", \"JavaScript\", \"C++\", \"C#\", \"\""
+          ],
+          "reference": null,
+          "description": "Configured programming language or empty text."
+        },
+        {
+          "field": "programming.allowedLanguages",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[\"Java\",\"Python\",\"JavaScript\",\"C++\",\"C#\"]",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored language options; array items have no enum validator."
+        },
+        {
+          "field": "programming.starterCode",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Initial code supplied to a student."
+        },
+        {
+          "field": "programming.expectedOutput",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Reference output for teacher review."
+        },
+        {
+          "field": "programming.sampleInput",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Example input."
+        },
+        {
+          "field": "programming.sampleOutput",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Example output."
+        },
+        {
+          "field": "programming.timeLimitSeconds",
+          "type": "Number",
+          "required": "No",
+          "default": "2",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored execution-time setting in seconds; current implementation does not execute submitted code."
+        },
+        {
+          "field": "difficulty",
+          "type": "String",
+          "required": "No",
+          "default": "\"medium\"",
+          "constraints": [
+            "Allowed: \"easy\", \"medium\", \"hard\""
+          ],
+          "reference": null,
+          "description": "Assigned difficulty level."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "AssessmentSession",
+      "collection": "assessmentsessions",
+      "purpose": "Server-side assessment clock for a student, separate from a submitted answer record.",
+      "source": "backend/models/AssessmentSession.js",
+      "timestamps": false,
+      "fields": [
+        {
+          "field": "assessment",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Assessment",
+          "description": "Related Assessment document."
+        },
+        {
+          "field": "student",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Student User account associated with this record."
+        },
+        {
+          "field": "startedAt",
+          "type": "Date",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Server-side assessment start timestamp."
+        },
+        {
+          "field": "expiresAt",
+          "type": "Date",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Server-side assessment deadline; this field does not have a TTL index."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "assessment": 1,
+            "student": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "Submission",
+      "collection": "submissions",
+      "purpose": "Student answers, grading state, final results, teacher changes, and processing leases.",
+      "source": "backend/models/Submission.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "assessment",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Assessment",
+          "description": "Related Assessment document."
+        },
+        {
+          "field": "student",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Student User account associated with this record."
+        },
+        {
+          "field": "answers",
+          "type": "Array<Embedded document>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Embedded answer snapshots; individual answer items have no _id."
+        },
+        {
+          "field": "answers[].question",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Question",
+          "description": "Related Question document."
+        },
+        {
+          "field": "answers[].questionType",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"multiple_choice\", \"true_false\", \"identification\", \"essay\", \"coding\""
+          ],
+          "reference": null,
+          "description": "Saved question format."
+        },
+        {
+          "field": "answers[].questionText",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Question-text snapshot taken for the result."
+        },
+        {
+          "field": "answers[].correctAnswer",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved correct answer; essay snapshots use empty text in the submission service."
+        },
+        {
+          "field": "answers[].pointsPossible",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Possible points for this answer snapshot."
+        },
+        {
+          "field": "answers[].answer",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Student response text."
+        },
+        {
+          "field": "answers[].score",
+          "type": "Number",
+          "required": "No",
+          "default": "null",
+          "constraints": [],
+          "reference": null,
+          "description": "Answer score; null represents an ungraded answer."
+        },
+        {
+          "field": "answers[].isCorrect",
+          "type": "Boolean",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether the submitted answer was marked correct."
+        },
+        {
+          "field": "answers[].feedback",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Feedback text for this answer."
+        },
+        {
+          "field": "answers[].teacherFeedback",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Teacher comments for this answer."
+        },
+        {
+          "field": "answers[].aiScore",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "AI score stored separately from the final teacher-adjusted result."
+        },
+        {
+          "field": "answers[].aiStatus",
+          "type": "String",
+          "required": "No",
+          "default": "\"not_applicable\"",
+          "constraints": [
+            "Allowed: \"not_applicable\", \"graded\", \"local_fallback\", \"processing\", \"pending_review\", \"failed\", \"teacher_reviewed\""
+          ],
+          "reference": null,
+          "description": "Answer-level AI or teacher-review state."
+        },
+        {
+          "field": "answers[].aiError",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Internal grading-error information."
+        },
+        {
+          "field": "answers[].finalScore",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Final score after grading or teacher review."
+        },
+        {
+          "field": "answers[].rubricBreakdown",
+          "type": "Mixed",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Flexible per-criterion grading result."
+        },
+        {
+          "field": "answers[].strengths",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Identified strengths."
+        },
+        {
+          "field": "answers[].weaknesses",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Identified weaknesses."
+        },
+        {
+          "field": "answers[].missingOrIncorrectConcepts",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Concepts missing or incorrectly expressed in the answer."
+        },
+        {
+          "field": "answers[].suggestions",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Answer-specific improvement guidance."
+        },
+        {
+          "field": "answers[].plagiarismReport.similarityPercentage",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Local word-set overlap percentage with another response; not proof of plagiarism."
+        },
+        {
+          "field": "answers[].plagiarismReport.matchingStudent",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Other student User account with the highest detected overlap."
+        },
+        {
+          "field": "answers[].plagiarismReport.matchingStudentName",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved display name of the matching student."
+        },
+        {
+          "field": "answers[].plagiarismReport.highlightedText",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Detected matching phrases."
+        },
+        {
+          "field": "answers[].plagiarismReport.status",
+          "type": "String",
+          "required": "No",
+          "default": "\"Low Risk\"",
+          "constraints": [
+            "Allowed: \"Low Risk\", \"Medium Risk\", \"High Risk\""
+          ],
+          "reference": null,
+          "description": "Heuristic similarity-risk category."
+        },
+        {
+          "field": "answers[].aiContentReport.probability",
+          "type": "String",
+          "required": "No",
+          "default": "\"Low\"",
+          "constraints": [
+            "Allowed: \"Low\", \"Medium\", \"High\""
+          ],
+          "reference": null,
+          "description": "Heuristic AI-writing category; not a verified authorship probability."
+        },
+        {
+          "field": "answers[].aiContentReport.confidencePercentage",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Writing-pattern heuristic score represented as a percentage."
+        },
+        {
+          "field": "answers[].aiContentReport.reasoning",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Explanation of the writing-pattern indicator."
+        },
+        {
+          "field": "answers[].aiContentReport.writingPatternAnalysis",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded writing-pattern observations."
+        },
+        {
+          "field": "answers[].codeLanguage",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Submitted programming language."
+        },
+        {
+          "field": "answers[].codeSubmission",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved submitted source code."
+        },
+        {
+          "field": "answers[].sampleInput",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved sample input."
+        },
+        {
+          "field": "answers[].expectedOutput",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved expected output."
+        },
+        {
+          "field": "supportingDocument",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored supporting-upload location."
+        },
+        {
+          "field": "score",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Submission score; the grading workflow may explicitly store null while evaluation is incomplete."
+        },
+        {
+          "field": "percentage",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Submission percentage; may be null while evaluation is incomplete."
+        },
+        {
+          "field": "aiScore",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "AI score stored separately from the final teacher-adjusted result."
+        },
+        {
+          "field": "aiPercentage",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "AI percentage stored separately from the final result."
+        },
+        {
+          "field": "aiGradingStatus",
+          "type": "String",
+          "required": "No",
+          "default": "\"not_required\"",
+          "constraints": [
+            "Allowed: \"not_required\", \"completed\", \"partial_fallback\", \"processing\", \"pending_review\""
+          ],
+          "reference": null,
+          "description": "Aggregate essay-grading state."
+        },
+        {
+          "field": "finalScore",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Final submission points; may be null while evaluation is incomplete."
+        },
+        {
+          "field": "finalPercentage",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Final percentage; may be null while evaluation is incomplete."
+        },
+        {
+          "field": "status",
+          "type": "String",
+          "required": "No",
+          "default": "\"pending\"",
+          "constraints": [
+            "Allowed: \"pending\", \"submitted\", \"graded\""
+          ],
+          "reference": null,
+          "description": "Current lifecycle state; allowed values are listed under constraints."
+        },
+        {
+          "field": "teacherOverrideScore",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Submission-level score assigned by a teacher override."
+        },
+        {
+          "field": "attemptNumber",
+          "type": "Number",
+          "required": "No",
+          "default": "1",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored attempt number; current submission creation uses one."
+        },
+        {
+          "field": "questionSequence",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved ordered question identifiers, represented as strings."
+        },
+        {
+          "field": "startedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Time participation or the assessment clock began."
+        },
+        {
+          "field": "timeExpired",
+          "type": "Boolean",
+          "required": "No",
+          "default": "false",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether submission timing was recorded as expired."
+        },
+        {
+          "field": "overrideReason",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Reason recorded for a teacher score change."
+        },
+        {
+          "field": "teacherComments",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Submission-level teacher comments."
+        },
+        {
+          "field": "modifiedBy",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User responsible for the recorded modification."
+        },
+        {
+          "field": "gradedBy",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User recorded as grading/reviewing the submission."
+        },
+        {
+          "field": "totalPossiblePoints",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Total possible points for the saved answer set."
+        },
+        {
+          "field": "gradedPointsEarned",
+          "type": "Number",
+          "required": "No",
+          "default": "null",
+          "constraints": [],
+          "reference": null,
+          "description": "Points earned on graded answers; can be null when no answer is graded."
+        },
+        {
+          "field": "gradedPossiblePoints",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Possible points represented by the graded answers."
+        },
+        {
+          "field": "gradedQuestionCount",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Number of evaluated questions."
+        },
+        {
+          "field": "pendingQuestionCount",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Number of questions still awaiting evaluation."
+        },
+        {
+          "field": "passStatus",
+          "type": "String",
+          "required": "No",
+          "default": "\"not_applicable\"",
+          "constraints": [
+            "Allowed: \"passed\", \"failed\", \"not_applicable\""
+          ],
+          "reference": null,
+          "description": "Pass/fail result or not_applicable while a final result is unavailable."
+        },
+        {
+          "field": "submittedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Submission timestamp."
+        },
+        {
+          "field": "modifiedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded teacher-modification timestamp."
+        },
+        {
+          "field": "gradedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Final grading timestamp."
+        },
+        {
+          "field": "gradingLeaseUntil",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Expiration of the submission-grading processing claim."
+        },
+        {
+          "field": "gradingLeaseOwner",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Identifier of the processor holding the grading claim."
+        },
+        {
+          "field": "overallFeedback.status",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"processing\", \"completed\", \"failed\""
+          ],
+          "reference": null,
+          "description": "Overall-feedback generation state."
+        },
+        {
+          "field": "overallFeedback.inputHash",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Fingerprint of feedback input used to identify matching generation input."
+        },
+        {
+          "field": "overallFeedback.summary",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Summary text."
+        },
+        {
+          "field": "overallFeedback.strengths",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Identified strengths."
+        },
+        {
+          "field": "overallFeedback.weaknesses",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Identified weaknesses."
+        },
+        {
+          "field": "overallFeedback.recommendations",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Learning or improvement recommendations."
+        },
+        {
+          "field": "overallFeedback.generatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Overall-feedback generation timestamp."
+        },
+        {
+          "field": "overallFeedback.leaseUntil",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Expiration time of a background-processing claim."
+        },
+        {
+          "field": "overallFeedback.leaseOwner",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Identifier of the background processor holding the claim."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "assessment": 1,
+            "student": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "keys": {
+            "student": 1,
+            "status": 1,
+            "assessment": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "Feedback",
+      "collection": "feedbacks",
+      "purpose": "Saved strengths, weaknesses, recommendations, and summary associated with a submission.",
+      "source": "backend/models/Feedback.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "submission",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Submission",
+          "description": "Related Submission document."
+        },
+        {
+          "field": "student",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Student User account associated with this record."
+        },
+        {
+          "field": "assessment",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Assessment",
+          "description": "Related Assessment document."
+        },
+        {
+          "field": "strengths",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Identified strengths."
+        },
+        {
+          "field": "weaknesses",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Identified weaknesses."
+        },
+        {
+          "field": "recommendations",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Learning or improvement recommendations."
+        },
+        {
+          "field": "summary",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Summary text."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "submission": 1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "student": 1,
+            "createdAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "QuizGame",
+      "collection": "quizgames",
+      "purpose": "Teacher-managed quiz-game configuration, question references, and scoring settings.",
+      "source": "backend/models/QuizGame.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "title",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Display title."
+        },
+        {
+          "field": "description",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Descriptive text."
+        },
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "subjectRef",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Indexed"
+          ],
+          "reference": "Subject",
+          "description": "Canonical Subject reference."
+        },
+        {
+          "field": "subject",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Subject display text or association; see reference/type for its actual representation."
+        },
+        {
+          "field": "topic",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Topic label."
+        },
+        {
+          "field": "instructions",
+          "type": "String",
+          "required": "No",
+          "default": "\"Answer each multiple-choice question as quickly and accurately as you can.\"",
+          "constraints": [],
+          "reference": null,
+          "description": "Instructions displayed to the participant."
+        },
+        {
+          "field": "questions",
+          "type": "Array<ObjectId>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": "QuizGameQuestion",
+          "description": "References to QuizGameQuestion records."
+        },
+        {
+          "field": "timePerQuestion",
+          "type": "Number",
+          "required": "No",
+          "default": "15",
+          "constraints": [],
+          "reference": null,
+          "description": "Configured question duration in seconds."
+        },
+        {
+          "field": "randomizeQuestions",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored setting for question-order randomization."
+        },
+        {
+          "field": "randomizeChoices",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored setting for answer-choice randomization."
+        },
+        {
+          "field": "enablePoints",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether points are enabled in game configuration."
+        },
+        {
+          "field": "enableStreak",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether streak bonuses are enabled."
+        },
+        {
+          "field": "showCorrectAnswer",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether correct answers are shown in game configuration."
+        },
+        {
+          "field": "showLeaderboard",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether the leaderboard is shown in game configuration."
+        },
+        {
+          "field": "allowReplay",
+          "type": "Boolean",
+          "required": "No",
+          "default": "true",
+          "constraints": [],
+          "reference": null,
+          "description": "Stored replay setting; the database still enforces one attempt record per student/game."
+        },
+        {
+          "field": "scoring.correctPoints",
+          "type": "Number",
+          "required": "No",
+          "default": "100",
+          "constraints": [],
+          "reference": null,
+          "description": "Base points for a correct response."
+        },
+        {
+          "field": "scoring.speedBonusWithin5",
+          "type": "Number",
+          "required": "No",
+          "default": "50",
+          "constraints": [],
+          "reference": null,
+          "description": "Bonus for a response within five seconds."
+        },
+        {
+          "field": "scoring.speedBonusWithin10",
+          "type": "Number",
+          "required": "No",
+          "default": "25",
+          "constraints": [],
+          "reference": null,
+          "description": "Bonus for a response within ten seconds."
+        },
+        {
+          "field": "scoring.streakBonus2",
+          "type": "Number",
+          "required": "No",
+          "default": "20",
+          "constraints": [],
+          "reference": null,
+          "description": "Configured two-answer streak bonus."
+        },
+        {
+          "field": "scoring.streakBonus3",
+          "type": "Number",
+          "required": "No",
+          "default": "50",
+          "constraints": [],
+          "reference": null,
+          "description": "Configured three-answer streak bonus."
+        },
+        {
+          "field": "scoring.streakBonus5",
+          "type": "Number",
+          "required": "No",
+          "default": "100",
+          "constraints": [],
+          "reference": null,
+          "description": "Configured five-answer streak bonus."
+        },
+        {
+          "field": "status",
+          "type": "String",
+          "required": "No",
+          "default": "\"draft\"",
+          "constraints": [
+            "Allowed: \"draft\", \"active\", \"completed\", \"archived\""
+          ],
+          "reference": null,
+          "description": "Current lifecycle state; allowed values are listed under constraints."
+        },
+        {
+          "field": "publishedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Publication timestamp."
+        },
+        {
+          "field": "closedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Game closure timestamp."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "subjectRef": 1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "teacher": 1,
+            "updatedAt": -1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "subjectRef": 1,
+            "status": 1,
+            "publishedAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "QuizGameQuestion",
+      "collection": "quizgamequestions",
+      "purpose": "Multiple-choice game question with exactly four embedded choices.",
+      "source": "backend/models/QuizGameQuestion.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "questionText",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Game question prompt."
+        },
+        {
+          "field": "choices",
+          "type": "Array<Embedded document>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [
+            "Exactly 4 items (custom validator)"
+          ],
+          "reference": null,
+          "description": "Four embedded answer choices; each choice receives an ObjectId."
+        },
+        {
+          "field": "choices[].label",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"A\", \"B\", \"C\", \"D\""
+          ],
+          "reference": null,
+          "description": "Choice label A, B, C, or D."
+        },
+        {
+          "field": "choices[].value",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Choice text."
+        },
+        {
+          "field": "choices[]._id",
+          "type": "ObjectId",
+          "required": "Generated",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Embedded identifier"
+          ],
+          "reference": null,
+          "description": "Mongoose-generated identifier of this embedded document."
+        },
+        {
+          "field": "correctChoiceId",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Identifier of a choice embedded in this question; no Mongoose ref is declared."
+        },
+        {
+          "field": "correctAnswer",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"A\", \"B\", \"C\", \"D\""
+          ],
+          "reference": null,
+          "description": "Correct choice label A, B, C, or D."
+        },
+        {
+          "field": "subject",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Subject display text or association; see reference/type for its actual representation."
+        },
+        {
+          "field": "createdBy",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account that created the question."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "QuizGameAttempt",
+      "collection": "quizgameattempts",
+      "purpose": "Student game participation, answer snapshots, scores, timing, and completion state.",
+      "source": "backend/models/QuizGameAttempt.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "quizGame",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "QuizGame",
+          "description": "Related QuizGame document."
+        },
+        {
+          "field": "student",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Student User account associated with this record."
+        },
+        {
+          "field": "answers",
+          "type": "Array<Embedded document>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Embedded submitted game answers; individual items have no _id."
+        },
+        {
+          "field": "answers[].questionId",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "QuizGameQuestion",
+          "description": "Related QuizGameQuestion record."
+        },
+        {
+          "field": "answers[].selectedChoiceId",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Selected embedded choice identifier; no Mongoose ref is declared."
+        },
+        {
+          "field": "answers[].selectedAnswer",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved selected-answer text."
+        },
+        {
+          "field": "answers[].correctChoiceId",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved correct embedded choice identifier; no Mongoose ref is declared."
+        },
+        {
+          "field": "answers[].correctAnswer",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved correct-answer text or label."
+        },
+        {
+          "field": "answers[].isCorrect",
+          "type": "Boolean",
+          "required": "No",
+          "default": "false",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether the submitted answer was marked correct."
+        },
+        {
+          "field": "answers[].pointsEarned",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Points earned for this response."
+        },
+        {
+          "field": "answers[].timeTaken",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded time spent answering the question, in seconds."
+        },
+        {
+          "field": "score",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Total game points."
+        },
+        {
+          "field": "correctAnswers",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Number of correct answers."
+        },
+        {
+          "field": "incorrectAnswers",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Number of incorrect answers."
+        },
+        {
+          "field": "unansweredQuestions",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Number of unanswered questions."
+        },
+        {
+          "field": "accuracy",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded answer-accuracy percentage."
+        },
+        {
+          "field": "bestStreak",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Longest recorded correct-answer streak."
+        },
+        {
+          "field": "completionTime",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded total completion time in seconds."
+        },
+        {
+          "field": "rank",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded leaderboard position."
+        },
+        {
+          "field": "status",
+          "type": "String",
+          "required": "No",
+          "default": "\"in_progress\"",
+          "constraints": [
+            "Allowed: \"in_progress\", \"completed\""
+          ],
+          "reference": null,
+          "description": "Current lifecycle state; allowed values are listed under constraints."
+        },
+        {
+          "field": "questionSequence",
+          "type": "Array<String>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": null,
+          "description": "Saved ordered question identifiers, represented as strings."
+        },
+        {
+          "field": "startedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Current time (Date.now)",
+          "constraints": [],
+          "reference": null,
+          "description": "Time participation or the assessment clock began."
+        },
+        {
+          "field": "completedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Completion timestamp."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "quizGame": 1,
+            "student": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "keys": {
+            "student": 1,
+            "completedAt": -1,
+            "createdAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "Notification",
+      "collection": "notifications",
+      "purpose": "Student notification content, linked records, read status, and duplicate-event key.",
+      "source": "backend/models/Notification.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "student",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Student User account associated with this record."
+        },
+        {
+          "field": "subject",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Subject",
+          "description": "Related Subject record."
+        },
+        {
+          "field": "assessment",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Assessment",
+          "description": "Related Assessment document."
+        },
+        {
+          "field": "submission",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Submission",
+          "description": "Related Submission document."
+        },
+        {
+          "field": "quizGame",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "QuizGame",
+          "description": "Related QuizGame document."
+        },
+        {
+          "field": "eventKey",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Event identifier used to deduplicate notifications per student when the value is a string."
+        },
+        {
+          "field": "action",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Optional event/action label."
+        },
+        {
+          "field": "title",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Display title."
+        },
+        {
+          "field": "message",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Message body."
+        },
+        {
+          "field": "type",
+          "type": "String",
+          "required": "No",
+          "default": "\"assessments\"",
+          "constraints": [
+            "Allowed: \"subjects\", \"assessments\", \"seatworks\", \"assignments\", \"exams\", \"quiz_games\", \"grades\", \"feedback\", \"announcements\", \"learning_recommendations\""
+          ],
+          "reference": null,
+          "description": "Notification category."
+        },
+        {
+          "field": "isRead",
+          "type": "Boolean",
+          "required": "No",
+          "default": "false",
+          "constraints": [],
+          "reference": null,
+          "description": "Whether the student has read this notification."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "student": 1,
+            "createdAt": -1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "student": 1,
+            "isRead": 1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "student": 1,
+            "eventKey": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "eventKey": {
+                "$type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "Announcement",
+      "collection": "announcements",
+      "purpose": "Teacher announcement content and subject/student audience.",
+      "source": "backend/models/Announcement.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "subject",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Subject",
+          "description": "Optional Subject audience reference."
+        },
+        {
+          "field": "students",
+          "type": "Array<ObjectId>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": "User",
+          "description": "Recipient student User references."
+        },
+        {
+          "field": "title",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Display title."
+        },
+        {
+          "field": "message",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Message body."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "Report",
+      "collection": "reports",
+      "purpose": "Metadata and server file path of an exported PDF or Excel report.",
+      "source": "backend/models/Report.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "subject",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "Subject",
+          "description": "Related Subject record."
+        },
+        {
+          "field": "student",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Student User account associated with this record."
+        },
+        {
+          "field": "type",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [
+            "Allowed: \"pdf\", \"excel\""
+          ],
+          "reference": null,
+          "description": "Export format."
+        },
+        {
+          "field": "fileName",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Generated report file name."
+        },
+        {
+          "field": "filePath",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Server-side report location."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "AuditLog",
+      "collection": "auditlogs",
+      "purpose": "Recorded actions, actor, affected module, descriptive details, and IP address.",
+      "source": "backend/models/AuditLog.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "actor",
+          "type": "ObjectId",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User associated with the recorded action."
+        },
+        {
+          "field": "action",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Action identifier."
+        },
+        {
+          "field": "module",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Application module label."
+        },
+        {
+          "field": "details",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Action details."
+        },
+        {
+          "field": "ipAddress",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Recorded request IP address."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "createdAt": -1
+          },
+          "options": {}
+        },
+        {
+          "keys": {
+            "action": 1,
+            "createdAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "model": "Otp",
+      "collection": "otps",
+      "purpose": "Expiring hashed OTP, issue revision, verification attempts, and pending-login binding.",
+      "source": "backend/models/Otp.js",
+      "timestamps": false,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "String",
+          "required": "MongoDB identifier",
+          "default": "Not declared",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Service-generated deterministic user/purpose identifier; String, not ObjectId."
+        },
+        {
+          "field": "user",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Logical User identifier; no Mongoose ref option is declared."
+        },
+        {
+          "field": "purpose",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "OTP operation label; no enum is declared in the schema."
+        },
+        {
+          "field": "codeHash",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "HMAC-SHA256 digest of the OTP binding; plaintext code is not stored here."
+        },
+        {
+          "field": "revision",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Issuance revision used to protect replacement codes from older requests."
+        },
+        {
+          "field": "pendingId",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Logical PendingAuth identifier; no Mongoose ref option is declared."
+        },
+        {
+          "field": "attempts",
+          "type": "Number",
+          "required": "No",
+          "default": "0",
+          "constraints": [],
+          "reference": null,
+          "description": "Reserved verification-attempt count."
+        },
+        {
+          "field": "expiresAt",
+          "type": "Date",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "OTP expiration; TTL cleanup index is declared."
+        },
+        {
+          "field": "lastSentAt",
+          "type": "Date",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Last issuance time used for send cooldown."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "expiresAt": 1
+          },
+          "options": {
+            "expireAfterSeconds": 0
+          }
+        }
+      ]
+    },
+    {
+      "model": "PendingAuth",
+      "collection": "pendingauths",
+      "purpose": "Expiring password-verified login awaiting email OTP verification.",
+      "source": "backend/models/PendingAuth.js",
+      "timestamps": false,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "String",
+          "required": "MongoDB identifier",
+          "default": "Not declared",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Service-generated pending JWT identifier (jti); String, not ObjectId."
+        },
+        {
+          "field": "user",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Logical User identifier; no Mongoose ref option is declared."
+        },
+        {
+          "field": "expiresAt",
+          "type": "Date",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Pending login expiration; TTL cleanup index is declared."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "expiresAt": 1
+          },
+          "options": {
+            "expireAfterSeconds": 0
+          }
+        }
+      ]
+    },
+    {
+      "model": "OtpRateLimit",
+      "collection": "otpratelimits",
+      "purpose": "Shared MongoDB-backed OTP request-window counters.",
+      "source": "backend/models/OtpRateLimit.js",
+      "timestamps": false,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "String",
+          "required": "MongoDB identifier",
+          "default": "Not declared",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Rate-limit key identifying a user/IP request window; String, not ObjectId."
+        },
+        {
+          "field": "hits",
+          "type": "Number",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Number of requests counted in the window."
+        },
+        {
+          "field": "expiresAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Request-window expiration; TTL cleanup index is declared."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": [
+        {
+          "keys": {
+            "expiresAt": 1
+          },
+          "options": {
+            "expireAfterSeconds": 0
+          }
+        }
+      ]
+    },
+    {
+      "model": "Class",
+      "collection": "classes",
+      "purpose": "Legacy class organization retained in source; its routes are not mounted by the active server.",
+      "source": "backend/models/Class.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "className",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Legacy class name."
+        },
+        {
+          "field": "subject",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Legacy subject-name text."
+        },
+        {
+          "field": "schoolYear",
+          "type": "String",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Legacy school-year text."
+        },
+        {
+          "field": "teacher",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account responsible for this record; the intended role is teacher."
+        },
+        {
+          "field": "students",
+          "type": "Array<ObjectId>",
+          "required": "No",
+          "default": "[] (Mongoose implicit default)",
+          "constraints": [],
+          "reference": "User",
+          "description": "User account identifiers for the student audience or enrollment list."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "Student",
+      "collection": "students",
+      "purpose": "Additional student-profile schema retained in source; the active subject workflow references User accounts directly.",
+      "source": "backend/models/Student.js",
+      "timestamps": true,
+      "fields": [
+        {
+          "field": "user",
+          "type": "ObjectId",
+          "required": "Yes",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": "User",
+          "description": "Related student-role User account."
+        },
+        {
+          "field": "gradeLevel",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Student grade-level text."
+        },
+        {
+          "field": "section",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Student section text."
+        },
+        {
+          "field": "guardianName",
+          "type": "String",
+          "required": "No",
+          "default": "Not declared",
+          "constraints": [],
+          "reference": null,
+          "description": "Guardian display name."
+        },
+        {
+          "field": "_id",
+          "type": "ObjectId",
+          "required": "MongoDB identifier",
+          "default": "Generated ObjectId",
+          "constraints": [
+            "Primary identifier / unique MongoDB index"
+          ],
+          "reference": null,
+          "description": "Primary identifier of the document."
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record creation timestamp managed by Mongoose."
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "required": "No",
+          "default": "Managed timestamp",
+          "constraints": [],
+          "reference": null,
+          "description": "Record update timestamp managed by Mongoose."
+        },
+        {
+          "field": "__v",
+          "type": "Number",
+          "required": "Managed",
+          "default": "0 on initial insertion",
+          "constraints": [],
+          "reference": null,
+          "description": "Mongoose document version key."
+        }
+      ],
+      "indexes": []
+    }
+  ]
+}

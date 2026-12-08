@@ -1,0 +1,12 @@
+{
+  "runId": "qa-1794099816968",
+  "userIds": [
+    "6aefca6ae8214e2933f370fa",
+    "6aefca6ae8214e2933f370fb",
+    "6aefca6ae8214e2933f370fc",
+    "6aefca6ae8214e2933f370fd",
+    "6aefca6ae8214e2933f370fe"
+  ],
+  "authentication": "Five disposable users created directly with actual User schema. Full JWT fixtures issued with existing signSession solely to test protected modules. This does not establish email/OTP login success.",
+  "emailDelivery": "No email sent; addresses use example.invalid."
+}

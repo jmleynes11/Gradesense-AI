@@ -1,0 +1,5825 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ms": 49.703899999999976,
+    "data": "GradeSense AI API is running",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 577.1516999999999,
+    "data": {
+      "otpRequired": true,
+      "pendingToken": "[REDACTED]",
+      "expiresInMinutes": 5,
+      "pendingExpiresInMinutes": 15
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": "no-store"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 401,
+    "ms": 114.51310000000012,
+    "data": {
+      "message": "Invalid credentials"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 401,
+    "ms": 3.639299999999821,
+    "data": {
+      "message": "Invalid credentials"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 400,
+    "ms": 8.7804000000001,
+    "data": {
+      "message": "First name and last name are required."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 400,
+    "ms": 5.004899999999907,
+    "data": {
+      "code": "INVALID_EMAIL",
+      "message": "Enter a valid email address."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 400,
+    "ms": 3.5336999999999534,
+    "data": {
+      "message": "Password must be at least 8 characters."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 400,
+    "ms": 3.718399999999747,
+    "data": {
+      "message": "Passwords do not match."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 400,
+    "ms": 6.824399999999969,
+    "data": {
+      "message": "Please agree to the Terms and Conditions and Privacy Policy to continue."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 400,
+    "ms": 9.278699999999844,
+    "data": {
+      "message": "Only teacher and student registration is allowed"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 503,
+    "ms": 122.5893000000001,
+    "data": {
+      "message": "The server's email verification settings are invalid. Please contact the administrator.",
+      "code": "EMAIL_CONFIG_INVALID"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/verify-email",
+    "status": 400,
+    "ms": 8.554399999999987,
+    "data": {
+      "code": "INVALID_VERIFICATION_TOKEN",
+      "message": "This verification link is invalid or has already been used. Request a new verification email."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": "no-store"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/subjects",
+    "status": 401,
+    "ms": 6.2800000000002,
+    "data": {
+      "message": "No token provided"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 401,
+    "ms": 15.545999999999822,
+    "data": {
+      "message": "No token provided"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 401,
+    "ms": 5.689300000000003,
+    "data": {
+      "message": "Invalid token"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/subjects",
+    "status": 401,
+    "ms": 4.121499999999742,
+    "data": {
+      "message": "Complete email verification first"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/dashboard",
+    "status": 403,
+    "ms": 56.365400000000136,
+    "data": {
+      "message": "Access denied"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 403,
+    "ms": 325.87890000000016,
+    "data": {
+      "message": "Access denied"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 48.5610999999999,
+    "data": {
+      "user": {
+        "id": "6aefca6ae8214e2933f370fb",
+        "name": "QA teacher",
+        "firstName": "QA",
+        "lastName": "teacher",
+        "email": "qa-1794099816968-teacher@example.invalid",
+        "role": "teacher",
+        "studentNumber": "",
+        "isActive": true,
+        "profileImage": "",
+        "createdAt": "2026-11-08T01:03:38.202Z",
+        "updatedAt": "2026-11-08T01:03:38.202Z"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/dashboard",
+    "status": 200,
+    "ms": 244.22170000000006,
+    "data": {
+      "summary": {
+        "students": 0,
+        "subjects": 0,
+        "assessments": 0
+      },
+      "topStudents": [],
+      "riskCategories": {
+        "atRisk": [],
+        "average": [],
+        "excellent": []
+      },
+      "insights": null,
+      "lowestQuizSubmissions": [],
+      "highestQuizSubmissions": []
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 222.42659999999978,
+    "data": {
+      "currentAverage": 0,
+      "completedAssessments": 0,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [],
+      "highestSubjects": []
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/dashboard",
+    "status": 200,
+    "ms": 107.45159999999942,
+    "data": {
+      "totalTeachers": 7,
+      "totalStudents": 11,
+      "totalUsers": 20,
+      "totalAssessments": 30,
+      "totalSubjects": 7,
+      "totalQuizGames": 2,
+      "totalSubmissions": 24
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 201,
+    "ms": 106.70110000000022,
+    "data": {
+      "name": "qa-1794099816968 Electricity",
+      "code": "QA-1794099816968",
+      "description": "",
+      "academicYear": "2026-2027",
+      "archived": false,
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "students": [],
+      "_id": "6aefca6d5cd3d2fd2995f1f9",
+      "createdAt": "2026-11-08T01:03:41.637Z",
+      "updatedAt": "2026-11-08T01:03:41.637Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 400,
+    "ms": 51.43419999999969,
+    "data": {
+      "message": "Subject name and subject code are required."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 400,
+    "ms": 94.91020000000026,
+    "data": {
+      "message": "A subject with this name or code already exists."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects/6aefca6d5cd3d2fd2995f1f9/students",
+    "status": 200,
+    "ms": 365.6716999999999,
+    "data": {
+      "_id": "6aefca6d5cd3d2fd2995f1f9",
+      "name": "qa-1794099816968 Electricity",
+      "code": "QA-1794099816968",
+      "description": "",
+      "academicYear": "2026-2027",
+      "archived": false,
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "students": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "email": "qa-1794099816968-student@example.invalid",
+          "studentNumber": "qa-1794099816968-student",
+          "name": "QA student"
+        }
+      ],
+      "createdAt": "2026-11-08T01:03:41.637Z",
+      "updatedAt": "2026-11-08T01:03:42.015Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects/6aefca6d5cd3d2fd2995f1f9/students",
+    "status": 200,
+    "ms": 245.2475999999997,
+    "data": {
+      "_id": "6aefca6d5cd3d2fd2995f1f9",
+      "name": "qa-1794099816968 Electricity",
+      "code": "QA-1794099816968",
+      "description": "",
+      "academicYear": "2026-2027",
+      "archived": false,
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "students": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "email": "qa-1794099816968-student@example.invalid",
+          "studentNumber": "qa-1794099816968-student",
+          "name": "QA student"
+        }
+      ],
+      "createdAt": "2026-11-08T01:03:41.637Z",
+      "updatedAt": "2026-11-08T01:03:42.393Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/subjects/6aefca6d5cd3d2fd2995f1f9",
+    "status": 404,
+    "ms": 136.40520000000015,
+    "data": {
+      "message": "Subject not found."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/subjects/6aefca6d5cd3d2fd2995f1f9",
+    "status": 404,
+    "ms": 403.2547000000004,
+    "data": {
+      "message": "Subject not found."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/subjects/6aefca6d5cd3d2fd2995f1f9",
+    "status": 200,
+    "ms": 420.8720000000003,
+    "data": {
+      "_id": "6aefca6d5cd3d2fd2995f1f9",
+      "name": "qa-1794099816968 Electricity",
+      "code": "QA-1794099816968",
+      "description": "QA updated description",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "students": [
+        "6aefca6ae8214e2933f370fc"
+      ],
+      "createdAt": "2026-11-08T01:03:41.637Z",
+      "updatedAt": "2026-11-08T01:03:43.203Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 201,
+    "ms": 235.59299999999985,
+    "data": {
+      "title": "qa-1794099816968 Objective Quiz",
+      "subjectRef": "6aefca6d5cd3d2fd2995f1f9",
+      "subject": "qa-1794099816968 Electricity",
+      "dueDate": "2026-11-15T01:03:43.578Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "questions": [],
+      "totalPoints": 0,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": false,
+      "randomizeChoices": false,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "_id": "6aefca6f5cd3d2fd2995f1fb",
+      "answerKey": [],
+      "versionHistory": [],
+      "createdAt": "2026-11-08T01:03:43.685Z",
+      "updatedAt": "2026-11-08T01:03:43.685Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 400,
+    "ms": 51.655399999999645,
+    "data": {
+      "message": "Assessment title is required.",
+      "code": "MISSING_TITLE"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 400,
+    "ms": 48.570300000000316,
+    "data": {
+      "message": "Submission date is invalid.",
+      "code": "INVALID_DUE_DATE"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments?view=summary&page=-1&limit=abc",
+    "status": 400,
+    "ms": 50.233400000000074,
+    "data": {
+      "message": "Invalid page or limit. Limit must be between 1 and 100.",
+      "code": "INVALID_PAGINATION"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefca6f5cd3d2fd2995f1fb/publish",
+    "status": 400,
+    "ms": 418.77999999999975,
+    "data": {
+      "message": "Assessment must have questions before publishing."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 412.14270000000033,
+    "data": {
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "assessment": "6aefca6f5cd3d2fd2995f1fb",
+      "type": "multiple_choice",
+      "text": "What is the unit of electric current?",
+      "choices": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "answerKey": "Ampere",
+      "acceptableAnswers": [],
+      "explanation": "",
+      "order": 1,
+      "points": 2,
+      "subject": "qa-1794099816968 Electricity",
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefca705cd3d2fd2995f1fd",
+      "createdAt": "2026-11-08T01:03:44.602Z",
+      "updatedAt": "2026-11-08T01:03:44.602Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 686.2888999999996,
+    "data": {
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "assessment": "6aefca6f5cd3d2fd2995f1fb",
+      "type": "true_false",
+      "text": "An electric circuit must be closed for current to flow.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answerKey": "True",
+      "acceptableAnswers": [],
+      "explanation": "",
+      "order": 2,
+      "points": 3,
+      "subject": "qa-1794099816968 Electricity",
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefca715cd3d2fd2995f200",
+      "createdAt": "2026-11-08T01:03:45.280Z",
+      "updatedAt": "2026-11-08T01:03:45.280Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 365.82680000000073,
+    "data": {
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "assessment": "6aefca6f5cd3d2fd2995f1fb",
+      "type": "identification",
+      "text": "What device provides voltage to a circuit?",
+      "choices": [],
+      "answerKey": "battery",
+      "acceptableAnswers": [
+        "cell"
+      ],
+      "explanation": "",
+      "order": 3,
+      "points": 5,
+      "subject": "qa-1794099816968 Electricity",
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefca715cd3d2fd2995f205",
+      "createdAt": "2026-11-08T01:03:45.702Z",
+      "updatedAt": "2026-11-08T01:03:45.702Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 409,
+    "ms": 134.45620000000054,
+    "data": {
+      "message": "This question already exists in the assessment."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 400,
+    "ms": 60.871399999999994,
+    "data": {
+      "message": "Multiple choice questions need exactly four unique choices."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/assessments/6aefca6f5cd3d2fd2995f1fb",
+    "status": 404,
+    "ms": 200.91739999999845,
+    "data": {
+      "message": "Assessment not found"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/assessments/6aefca6f5cd3d2fd2995f1fb",
+    "status": 200,
+    "ms": 175.22559999999976,
+    "data": {
+      "_id": "6aefca6f5cd3d2fd2995f1fb",
+      "title": "qa-1794099816968 Objective Quiz",
+      "subjectRef": "6aefca6d5cd3d2fd2995f1f9",
+      "subject": "qa-1794099816968 Electricity",
+      "dueDate": "2026-11-15T01:03:43.578Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "questions": [
+        {
+          "_id": "6aefca705cd3d2fd2995f1fd",
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "type": "multiple_choice",
+          "text": "What is the unit of electric current?",
+          "choices": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "answerKey": "Ampere",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 1,
+          "points": 2,
+          "subject": "qa-1794099816968 Electricity",
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:03:44.602Z",
+          "updatedAt": "2026-11-08T01:03:44.602Z",
+          "__v": 0
+        },
+        {
+          "_id": "6aefca715cd3d2fd2995f200",
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "type": "true_false",
+          "text": "An electric circuit must be closed for current to flow.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answerKey": "True",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 2,
+          "points": 3,
+          "subject": "qa-1794099816968 Electricity",
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:03:45.280Z",
+          "updatedAt": "2026-11-08T01:03:45.280Z",
+          "__v": 0
+        },
+        {
+          "_id": "6aefca715cd3d2fd2995f205",
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "type": "identification",
+          "text": "What device provides voltage to a circuit?",
+          "choices": [],
+          "answerKey": "battery",
+          "acceptableAnswers": [
+            "cell"
+          ],
+          "explanation": "",
+          "order": 3,
+          "points": 5,
+          "subject": "qa-1794099816968 Electricity",
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:03:45.702Z",
+          "updatedAt": "2026-11-08T01:03:45.702Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 10,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": false,
+      "randomizeChoices": false,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:03:43.685Z",
+      "updatedAt": "2026-11-08T01:03:45.880Z",
+      "__v": 0,
+      "description": "Disposable assessment edited in QA"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefca6f5cd3d2fd2995f1fb/publish",
+    "status": 200,
+    "ms": 390.4871999999996,
+    "data": {
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "_id": "6aefca6f5cd3d2fd2995f1fb",
+      "title": "qa-1794099816968 Objective Quiz",
+      "subjectRef": "6aefca6d5cd3d2fd2995f1f9",
+      "subject": "qa-1794099816968 Electricity",
+      "dueDate": "2026-11-15T01:03:43.578Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "questions": [
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefca705cd3d2fd2995f1fd",
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "type": "multiple_choice",
+          "text": "What is the unit of electric current?",
+          "choices": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "answerKey": "Ampere",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 1,
+          "points": 2,
+          "subject": "qa-1794099816968 Electricity",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:03:44.602Z",
+          "updatedAt": "2026-11-08T01:03:44.602Z",
+          "__v": 0
+        },
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefca715cd3d2fd2995f200",
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "type": "true_false",
+          "text": "An electric circuit must be closed for current to flow.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answerKey": "True",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 2,
+          "points": 3,
+          "subject": "qa-1794099816968 Electricity",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:03:45.280Z",
+          "updatedAt": "2026-11-08T01:03:45.280Z",
+          "__v": 0
+        },
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefca715cd3d2fd2995f205",
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "type": "identification",
+          "text": "What device provides voltage to a circuit?",
+          "choices": [],
+          "answerKey": "battery",
+          "acceptableAnswers": [
+            "cell"
+          ],
+          "explanation": "",
+          "order": 3,
+          "points": 5,
+          "subject": "qa-1794099816968 Electricity",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:03:45.702Z",
+          "updatedAt": "2026-11-08T01:03:45.702Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 10,
+      "status": "published",
+      "isPublished": true,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": false,
+      "randomizeChoices": false,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:03:43.685Z",
+      "updatedAt": "2026-11-08T01:03:46.816Z",
+      "__v": 0,
+      "description": "Disposable assessment edited in QA",
+      "publishedAt": "2026-11-08T01:03:46.816Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/assessments/6aefca6f5cd3d2fd2995f1fb",
+    "status": 200,
+    "ms": 520.7764999999999,
+    "data": {
+      "_id": "6aefca6f5cd3d2fd2995f1fb",
+      "title": "qa-1794099816968 Objective Quiz",
+      "assessmentType": "quiz",
+      "subject": "qa-1794099816968 Electricity",
+      "status": "published",
+      "dueDate": "2026-11-15T01:03:43.578Z",
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": false,
+      "randomizeChoices": false,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "serverNow": "2026-11-08T01:03:47.548Z",
+      "canStart": true,
+      "startBlockedReason": "",
+      "studentStatus": "Not Started",
+      "attemptsUsed": 0,
+      "canSubmit": true,
+      "instructions": "Read each question carefully before answering.",
+      "totalPoints": 10,
+      "numberOfQuestions": 3,
+      "previousSubmission": null,
+      "questions": [
+        {
+          "_id": "6aefca705cd3d2fd2995f1fd",
+          "type": "multiple_choice",
+          "text": "What is the unit of electric current?",
+          "choices": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "order": 1,
+          "points": 2,
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "medium"
+        },
+        {
+          "_id": "6aefca715cd3d2fd2995f200",
+          "type": "true_false",
+          "text": "An electric circuit must be closed for current to flow.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "order": 2,
+          "points": 3,
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "medium"
+        },
+        {
+          "_id": "6aefca715cd3d2fd2995f205",
+          "type": "identification",
+          "text": "What device provides voltage to a circuit?",
+          "choices": [],
+          "order": 3,
+          "points": 5,
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "medium"
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/6aefca6f5cd3d2fd2995f1fb",
+    "status": 404,
+    "ms": 370.0704000000005,
+    "data": {
+      "message": "Assessment not found"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/student/assessments/6aefca6f5cd3d2fd2995f1fb/start",
+    "status": 200,
+    "ms": 244.15390000000116,
+    "data": {
+      "_id": "6aefca7419e2969791146383",
+      "startedAt": "2026-11-08T01:03:48.130Z",
+      "expiresAt": "2026-11-08T01:33:48.130Z",
+      "serverNow": "2026-11-08T01:03:48.186Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefca6f5cd3d2fd2995f1fb",
+    "status": 400,
+    "ms": 271.7551000000003,
+    "data": {
+      "message": "Answer all required questions before submitting. Missing: 3"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefca6f5cd3d2fd2995f1fb",
+    "status": 201,
+    "ms": 350.0175999999992,
+    "data": {
+      "assessment": {
+        "_id": "6aefca6f5cd3d2fd2995f1fb",
+        "title": "qa-1794099816968 Objective Quiz",
+        "subject": "qa-1794099816968 Electricity",
+        "subjectRef": "6aefca6d5cd3d2fd2995f1f9",
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": "6aefca6ae8214e2933f370fc",
+      "answers": [
+        {
+          "question": "6aefca705cd3d2fd2995f1fd",
+          "questionType": "multiple_choice",
+          "questionText": "What is the unit of electric current?",
+          "correctAnswer": "Ampere",
+          "pointsPossible": 2,
+          "answer": "Ampere",
+          "score": 2,
+          "finalScore": 2,
+          "aiStatus": "not_applicable",
+          "isCorrect": true,
+          "feedback": "Correct answer.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        },
+        {
+          "question": "6aefca715cd3d2fd2995f200",
+          "questionType": "true_false",
+          "questionText": "An electric circuit must be closed for current to flow.",
+          "correctAnswer": "True",
+          "pointsPossible": 3,
+          "answer": "False",
+          "score": 0,
+          "finalScore": 0,
+          "aiStatus": "not_applicable",
+          "isCorrect": false,
+          "feedback": "Correct answer: True",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        },
+        {
+          "question": "6aefca715cd3d2fd2995f205",
+          "questionType": "identification",
+          "questionText": "What device provides voltage to a circuit?",
+          "correctAnswer": "battery",
+          "pointsPossible": 5,
+          "answer": "cell",
+          "score": 5,
+          "finalScore": 5,
+          "aiStatus": "not_applicable",
+          "isCorrect": true,
+          "feedback": "Correct answer.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        }
+      ],
+      "score": 7,
+      "percentage": 70,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "not_required",
+      "finalScore": 7,
+      "finalPercentage": 70,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefca705cd3d2fd2995f1fd",
+        "6aefca715cd3d2fd2995f200",
+        "6aefca715cd3d2fd2995f205"
+      ],
+      "startedAt": "2026-11-08T01:03:48.130Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": 7,
+      "gradedPossiblePoints": 10,
+      "gradedQuestionCount": 3,
+      "pendingQuestionCount": 0,
+      "passStatus": "failed",
+      "submittedAt": "2026-11-08T01:03:48.771Z",
+      "gradedAt": "2026-11-08T01:03:48.771Z",
+      "_id": "6aefca745cd3d2fd2995f216",
+      "createdAt": "2026-11-08T01:03:48.774Z",
+      "updatedAt": "2026-11-08T01:03:48.774Z",
+      "__v": 0,
+      "studentStatus": "Completed",
+      "attemptsUsed": 1,
+      "canSubmit": false,
+      "totalPoints": 10,
+      "numberCorrect": 2,
+      "numberIncorrect": 1
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefca6f5cd3d2fd2995f1fb",
+    "status": 403,
+    "ms": 278.46249999999964,
+    "data": {
+      "message": "You have already submitted this assessment.",
+      "submissionId": "6aefca745cd3d2fd2995f216"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/history",
+    "status": 200,
+    "ms": 191.73210000000108,
+    "data": {
+      "submissions": [
+        {
+          "_id": "6aefca745cd3d2fd2995f216",
+          "assessment": {
+            "_id": "6aefca6f5cd3d2fd2995f1fb",
+            "title": "qa-1794099816968 Objective Quiz",
+            "subject": "qa-1794099816968 Electricity"
+          },
+          "score": 7,
+          "percentage": 70,
+          "aiGradingStatus": "not_required",
+          "finalScore": 7,
+          "finalPercentage": 70,
+          "status": "graded",
+          "totalPossiblePoints": 10,
+          "gradedPointsEarned": 7,
+          "gradedPossiblePoints": 10,
+          "gradedQuestionCount": 3,
+          "pendingQuestionCount": 0,
+          "submittedAt": "2026-11-08T01:03:48.771Z"
+        }
+      ],
+      "feedback": [
+        {
+          "_id": "6aefca7419e2969791146384",
+          "submission": "6aefca745cd3d2fd2995f216",
+          "__v": 0,
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "createdAt": "2026-11-08T01:03:48.836Z",
+          "recommendations": [
+            "Review identified weak topics",
+            "Practice using lesson vocabulary",
+            "Study teacher feedback"
+          ],
+          "strengths": [
+            "Assessment completed",
+            "Some lesson concepts are present"
+          ],
+          "student": "6aefca6ae8214e2933f370fc",
+          "summary": "Score: 7. Percentage: 70%.",
+          "updatedAt": "2026-11-08T01:03:48.836Z",
+          "weaknesses": [
+            "Review missed lesson-supported questions",
+            "Improve explanation completeness"
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 177.90990000000056,
+    "data": {
+      "currentAverage": 70,
+      "completedAssessments": 1,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ],
+      "highestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/analytics",
+    "status": 200,
+    "ms": 459.16979999999967,
+    "data": {
+      "assessmentAverage": 70,
+      "classAverage": 70,
+      "highestScore": 70,
+      "lowestScore": 70,
+      "passingRate": 0,
+      "topStudents": [],
+      "atRiskStudents": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "email": "qa-1794099816968-student@example.invalid",
+          "name": "QA student",
+          "average": 70
+        }
+      ],
+      "averageStudents": [],
+      "excellentStudents": []
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/notifications",
+    "status": 200,
+    "ms": 261.9220999999998,
+    "data": {
+      "notifications": [
+        {
+          "_id": "6aefca7419e2969791146385",
+          "eventKey": "submission:graded:6aefca745cd3d2fd2995f216",
+          "student": "6aefca6ae8214e2933f370fc",
+          "__v": 0,
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "createdAt": "2026-11-08T01:03:48.941Z",
+          "isRead": false,
+          "message": "Your qa-1794099816968 Objective Quiz has been graded. Feedback is available.",
+          "subject": "6aefca6d5cd3d2fd2995f1f9",
+          "submission": "6aefca745cd3d2fd2995f216",
+          "title": "qa-1794099816968 Objective Quiz graded",
+          "type": "grades",
+          "updatedAt": "2026-11-08T01:03:48.941Z"
+        },
+        {
+          "_id": "6aefca7219e2969791146382",
+          "student": "6aefca6ae8214e2933f370fc",
+          "eventKey": "assessment:published:6aefca6f5cd3d2fd2995f1fb",
+          "__v": 0,
+          "assessment": "6aefca6f5cd3d2fd2995f1fb",
+          "createdAt": "2026-11-08T01:03:46.925Z",
+          "isRead": false,
+          "message": "Your teacher has assigned a new quiz: qa-1794099816968 Objective Quiz.",
+          "subject": "6aefca6d5cd3d2fd2995f1f9",
+          "title": "New quiz: qa-1794099816968 Objective Quiz",
+          "type": "assessments",
+          "updatedAt": "2026-11-08T01:03:46.925Z"
+        },
+        {
+          "_id": "6aefca6e19e2969791146381",
+          "student": "6aefca6ae8214e2933f370fc",
+          "eventKey": "subject:assigned:6aefca6d5cd3d2fd2995f1f9:c6964403bbbee28aeebb421ac7fee27d",
+          "__v": 0,
+          "action": "assigned",
+          "createdAt": "2026-11-08T01:03:42.113Z",
+          "isRead": false,
+          "message": "You have been assigned to qa-1794099816968 Electricity.",
+          "subject": "6aefca6d5cd3d2fd2995f1f9",
+          "title": "New subject assignment",
+          "type": "subjects",
+          "updatedAt": "2026-11-08T01:03:42.113Z"
+        }
+      ],
+      "unreadCount": 3
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games",
+    "status": 201,
+    "ms": 309.85769999999866,
+    "data": {
+      "scoring": {
+        "correctPoints": 100,
+        "speedBonusWithin5": 50,
+        "speedBonusWithin10": 25,
+        "streakBonus2": 20,
+        "streakBonus3": 50,
+        "streakBonus5": 100
+      },
+      "_id": "6aefca765cd3d2fd2995f21b",
+      "title": "qa-1794099816968 Quiz Arena",
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "subjectRef": {
+        "_id": "6aefca6d5cd3d2fd2995f1f9",
+        "name": "qa-1794099816968 Electricity",
+        "code": "QA-1794099816968"
+      },
+      "subject": "qa-1794099816968 Electricity",
+      "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+      "questions": [],
+      "timePerQuestion": 15,
+      "randomizeQuestions": false,
+      "randomizeChoices": false,
+      "enablePoints": true,
+      "enableStreak": false,
+      "showCorrectAnswer": true,
+      "showLeaderboard": true,
+      "allowReplay": true,
+      "status": "draft",
+      "createdAt": "2026-11-08T01:03:50.454Z",
+      "updatedAt": "2026-11-08T01:03:50.454Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/publish",
+    "status": 400,
+    "ms": 105.14019999999982,
+    "data": {
+      "message": "Add at least one multiple-choice question before publishing."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/questions",
+    "status": 201,
+    "ms": 198.52189999999973,
+    "data": {
+      "questionText": "Which device provides voltage?",
+      "choices": [
+        {
+          "label": "A",
+          "value": "Battery",
+          "_id": "6aefca765cd3d2fd2995f21d"
+        },
+        {
+          "label": "B",
+          "value": "Switch",
+          "_id": "6aefca765cd3d2fd2995f21e"
+        },
+        {
+          "label": "C",
+          "value": "Fuse",
+          "_id": "6aefca765cd3d2fd2995f21f"
+        },
+        {
+          "label": "D",
+          "value": "Resistor",
+          "_id": "6aefca765cd3d2fd2995f220"
+        }
+      ],
+      "correctAnswer": "A",
+      "subject": "qa-1794099816968 Electricity",
+      "createdBy": "6aefca6ae8214e2933f370fb",
+      "_id": "6aefca765cd3d2fd2995f21c",
+      "createdAt": "2026-11-08T01:03:50.863Z",
+      "updatedAt": "2026-11-08T01:03:50.863Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/questions",
+    "status": 400,
+    "ms": 97.29060000000027,
+    "data": {
+      "message": "Duplicate choices are not allowed."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b",
+    "status": 500,
+    "ms": 194.85980000000018,
+    "data": {
+      "message": "Cannot populate path `class` because it is not in your schema. Set the `strictPopulate` option to false to override."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/publish",
+    "status": 200,
+    "ms": 348.4390999999996,
+    "data": {
+      "scoring": {
+        "correctPoints": 100,
+        "speedBonusWithin5": 50,
+        "speedBonusWithin10": 25,
+        "streakBonus2": 20,
+        "streakBonus3": 50,
+        "streakBonus5": 100
+      },
+      "_id": "6aefca765cd3d2fd2995f21b",
+      "title": "qa-1794099816968 Quiz Arena",
+      "teacher": "6aefca6ae8214e2933f370fb",
+      "subjectRef": "6aefca6d5cd3d2fd2995f1f9",
+      "subject": "qa-1794099816968 Electricity",
+      "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+      "questions": [
+        {
+          "_id": "6aefca765cd3d2fd2995f21c",
+          "questionText": "Which device provides voltage?",
+          "choices": [
+            {
+              "label": "A",
+              "value": "Battery",
+              "_id": "6aefca765cd3d2fd2995f21d"
+            },
+            {
+              "label": "B",
+              "value": "Switch",
+              "_id": "6aefca765cd3d2fd2995f21e"
+            },
+            {
+              "label": "C",
+              "value": "Fuse",
+              "_id": "6aefca765cd3d2fd2995f21f"
+            },
+            {
+              "label": "D",
+              "value": "Resistor",
+              "_id": "6aefca765cd3d2fd2995f220"
+            }
+          ],
+          "correctAnswer": "A",
+          "subject": "qa-1794099816968 Electricity",
+          "createdBy": "6aefca6ae8214e2933f370fb",
+          "createdAt": "2026-11-08T01:03:50.863Z",
+          "updatedAt": "2026-11-08T01:03:50.863Z",
+          "__v": 0
+        }
+      ],
+      "timePerQuestion": 15,
+      "randomizeQuestions": false,
+      "randomizeChoices": false,
+      "enablePoints": true,
+      "enableStreak": false,
+      "showCorrectAnswer": true,
+      "showLeaderboard": true,
+      "allowReplay": true,
+      "status": "active",
+      "createdAt": "2026-11-08T01:03:50.454Z",
+      "updatedAt": "2026-11-08T01:03:51.445Z",
+      "__v": 1,
+      "description": "QA edited game",
+      "publishedAt": "2026-11-08T01:03:51.444Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/start",
+    "status": 201,
+    "ms": 384.3726000000006,
+    "data": {
+      "attemptId": "6aefca775cd3d2fd2995f22d",
+      "game": {
+        "_id": "6aefca765cd3d2fd2995f21b",
+        "title": "qa-1794099816968 Quiz Arena",
+        "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+        "timePerQuestion": 15,
+        "enablePoints": true,
+        "enableStreak": false,
+        "showCorrectAnswer": true,
+        "showLeaderboard": true,
+        "scoring": {
+          "correctPoints": 100,
+          "speedBonusWithin5": 50,
+          "speedBonusWithin10": 25,
+          "streakBonus2": 20,
+          "streakBonus3": 50,
+          "streakBonus5": 100
+        },
+        "questions": [
+          {
+            "_id": "6aefca765cd3d2fd2995f21c",
+            "questionText": "Which device provides voltage?",
+            "choices": [
+              {
+                "_id": "6aefca765cd3d2fd2995f21d",
+                "label": "A",
+                "value": "Battery"
+              },
+              {
+                "_id": "6aefca765cd3d2fd2995f21e",
+                "label": "B",
+                "value": "Switch"
+              },
+              {
+                "_id": "6aefca765cd3d2fd2995f21f",
+                "label": "C",
+                "value": "Fuse"
+              },
+              {
+                "_id": "6aefca765cd3d2fd2995f220",
+                "label": "D",
+                "value": "Resistor"
+              }
+            ],
+            "correctAnswer": "A",
+            "correctAnswerValue": "Battery"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/attempts/6aefca775cd3d2fd2995f22d/submit",
+    "status": 200,
+    "ms": 819.4572000000007,
+    "data": {
+      "_id": "6aefca775cd3d2fd2995f22d",
+      "quizGame": {
+        "_id": "6aefca765cd3d2fd2995f21b",
+        "title": "qa-1794099816968 Quiz Arena",
+        "subject": "qa-1794099816968 Electricity",
+        "showLeaderboard": true
+      },
+      "student": "6aefca6ae8214e2933f370fc",
+      "score": 150,
+      "correctAnswers": 1,
+      "incorrectAnswers": 0,
+      "unansweredQuestions": 0,
+      "accuracy": 100,
+      "bestStreak": 1,
+      "completionTime": 0,
+      "status": "completed",
+      "questionSequence": [
+        "6aefca765cd3d2fd2995f21c"
+      ],
+      "startedAt": "2026-11-08T01:03:51.931Z",
+      "answers": [
+        {
+          "questionId": "6aefca765cd3d2fd2995f21c",
+          "selectedChoiceId": "6aefca765cd3d2fd2995f21d",
+          "selectedAnswer": "Battery",
+          "correctAnswer": "Battery",
+          "isCorrect": true,
+          "pointsEarned": 150,
+          "timeTaken": 2
+        }
+      ],
+      "createdAt": "2026-11-08T01:03:51.932Z",
+      "updatedAt": "2026-11-08T01:03:52.342Z",
+      "__v": 2,
+      "completedAt": "2026-11-08T01:03:52.249Z",
+      "rank": 1
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/start",
+    "status": 400,
+    "ms": 272.4942999999985,
+    "data": {
+      "message": "You have already used your attempt for this Quiz Game."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/leaderboard",
+    "status": 200,
+    "ms": 157.92699999999968,
+    "data": [
+      {
+        "_id": "6aefca775cd3d2fd2995f22d",
+        "rank": 1,
+        "student": {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "email": "qa-1794099816968-student@example.invalid",
+          "name": "QA student"
+        },
+        "score": 150,
+        "accuracy": 100,
+        "completionTime": 0,
+        "isCurrentStudent": true
+      }
+    ],
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/results",
+    "status": 200,
+    "ms": 232.01580000000104,
+    "data": {
+      "game": {
+        "scoring": {
+          "correctPoints": 100,
+          "speedBonusWithin5": 50,
+          "speedBonusWithin10": 25,
+          "streakBonus2": 20,
+          "streakBonus3": 50,
+          "streakBonus5": 100
+        },
+        "_id": "6aefca765cd3d2fd2995f21b",
+        "title": "qa-1794099816968 Quiz Arena",
+        "teacher": "6aefca6ae8214e2933f370fb",
+        "subjectRef": {
+          "_id": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "code": "QA-1794099816968"
+        },
+        "subject": "qa-1794099816968 Electricity",
+        "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+        "questions": [
+          {
+            "_id": "6aefca765cd3d2fd2995f21c",
+            "questionText": "Which device provides voltage?",
+            "choices": [
+              {
+                "label": "A",
+                "value": "Battery",
+                "_id": "6aefca765cd3d2fd2995f21d"
+              },
+              {
+                "label": "B",
+                "value": "Switch",
+                "_id": "6aefca765cd3d2fd2995f21e"
+              },
+              {
+                "label": "C",
+                "value": "Fuse",
+                "_id": "6aefca765cd3d2fd2995f21f"
+              },
+              {
+                "label": "D",
+                "value": "Resistor",
+                "_id": "6aefca765cd3d2fd2995f220"
+              }
+            ],
+            "correctAnswer": "A",
+            "subject": "qa-1794099816968 Electricity",
+            "createdBy": "6aefca6ae8214e2933f370fb",
+            "createdAt": "2026-11-08T01:03:50.863Z",
+            "updatedAt": "2026-11-08T01:03:50.863Z",
+            "__v": 0
+          }
+        ],
+        "timePerQuestion": 15,
+        "randomizeQuestions": false,
+        "randomizeChoices": false,
+        "enablePoints": true,
+        "enableStreak": false,
+        "showCorrectAnswer": true,
+        "showLeaderboard": true,
+        "allowReplay": true,
+        "status": "active",
+        "createdAt": "2026-11-08T01:03:50.454Z",
+        "updatedAt": "2026-11-08T01:03:51.445Z",
+        "__v": 1,
+        "description": "QA edited game",
+        "publishedAt": "2026-11-08T01:03:51.444Z"
+      },
+      "summary": {
+        "participants": 1,
+        "averageScore": 150,
+        "highestScore": 150,
+        "averageAccuracy": 100,
+        "highestAccuracy": 100,
+        "bestStreak": 1,
+        "fastestCompletionTime": 0,
+        "completedAttempts": 1
+      },
+      "results": [
+        {
+          "_id": "6aefca775cd3d2fd2995f22d",
+          "quizGame": "6aefca765cd3d2fd2995f21b",
+          "student": {
+            "_id": "6aefca6ae8214e2933f370fc",
+            "email": "qa-1794099816968-student@example.invalid",
+            "name": "QA student"
+          },
+          "score": 150,
+          "correctAnswers": 1,
+          "incorrectAnswers": 0,
+          "unansweredQuestions": 0,
+          "accuracy": 100,
+          "bestStreak": 1,
+          "completionTime": 0,
+          "status": "completed",
+          "startedAt": "2026-11-08T01:03:51.931Z",
+          "createdAt": "2026-11-08T01:03:51.932Z",
+          "updatedAt": "2026-11-08T01:03:52.342Z",
+          "__v": 2,
+          "completedAt": "2026-11-08T01:03:52.249Z",
+          "rank": 1
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/results",
+    "status": 404,
+    "ms": 91.23389999999927,
+    "data": {
+      "message": "Quiz game not found"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/quiz-games/6aefca765cd3d2fd2995f21b/close",
+    "status": 500,
+    "ms": 109.04219999999987,
+    "data": {
+      "message": "Cannot populate path `class` because it is not in your schema. Set the `strictPopulate` option to false to override."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/pdf?assessmentId=6aefca6f5cd3d2fd2995f1fb&timeZone=Asia%2FManila",
+    "status": 200,
+    "ms": 725.2379000000001,
+    "data": {
+      "bytes": 43904,
+      "signature": "255044462d312e33"
+    },
+    "headers": {
+      "content-type": "application/pdf",
+      "retry-after": null,
+      "cache-control": "public, max-age=0"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/excel?assessmentId=6aefca6f5cd3d2fd2995f1fb&timeZone=Asia%2FManila",
+    "status": 200,
+    "ms": 375.95750000000044,
+    "data": {
+      "bytes": 8169,
+      "signature": "504b03040a000000"
+    },
+    "headers": {
+      "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retry-after": null,
+      "cache-control": "public, max-age=0"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/pdf",
+    "status": 400,
+    "ms": 49.94880000000194,
+    "data": {
+      "message": "Invalid assessment.",
+      "code": "INVALID_QUERY_ID"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 422,
+    "ms": 72.85549999999785,
+    "data": {
+      "message": "The uploaded text input does not contain enough readable lesson text.",
+      "code": "DOCUMENT_EMPTY_OR_CORRUPT"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 400,
+    "ms": 118.21929999999702,
+    "data": {
+      "message": "Question counts must be non-negative whole numbers.",
+      "code": "INVALID_QUESTION_COUNT"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 500,
+    "ms": 78.8150999999998,
+    "data": {
+      "message": "Unsupported upload type."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 413,
+    "ms": 111.88969999999972,
+    "data": {
+      "message": "Uploaded file is too large.",
+      "code": "LIMIT_FILE_SIZE"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 201,
+    "ms": 1384.6510999999991,
+    "data": {
+      "cached": false,
+      "assessment": {
+        "title": "qa-1794099816968 AI Quiz",
+        "description": "AI generated assessment",
+        "subjectRef": "6aefca6d5cd3d2fd2995f1f9",
+        "subject": "qa-1794099816968 Electricity",
+        "dueDate": "2026-11-15T01:03:43.578Z",
+        "instructions": "Answer all questions using the lesson material.",
+        "assessmentType": "quiz",
+        "teacher": "6aefca6ae8214e2933f370fb",
+        "questions": [
+          "6aefca7c5cd3d2fd2995f244",
+          "6aefca7c5cd3d2fd2995f245"
+        ],
+        "totalPoints": 2,
+        "status": "draft",
+        "isPublished": false,
+        "difficulty": "medium",
+        "passingMark": 75,
+        "endDate": "2026-11-15T01:03:43.578Z",
+        "durationMinutes": 30,
+        "allowPreviousQuestions": true,
+        "lockPreviousQuestions": false,
+        "randomizeQuestions": true,
+        "randomizeChoices": true,
+        "attemptLimit": 1,
+        "allowAnswerReview": true,
+        "generationId": "5808f701-0973-46f1-b92a-83586babb5de",
+        "lessonSummary": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is the electric potential difference, measured in volts. Resistance opposes current and is measured in ohms.",
+        "lessonContent": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is the electric potential difference, measured in volts. Resistance opposes current and is measured in ohms. Ohm's law states that voltage equals current multiplied by resistance. A battery provides voltage to a circuit. A switch opens or closes the circuit. A conductor permits charge flow, while an insulator resists charge flow. In a series circuit, components share one path. In a parallel circuit, components have separate branches. A fuse interrupts excessive current to protect equipment.",
+        "topicsIdentified": [
+          "circuit",
+          "current",
+          "charge",
+          "electric",
+          "measured",
+          "voltage",
+          "components",
+          "flow",
+          "path",
+          "resistance",
+          "amperes",
+          "battery"
+        ],
+        "keyConcepts": [
+          "An electric circuit is a closed path through which electric charge flows.",
+          "Current is measured in amperes.",
+          "Voltage is the electric potential difference, measured in volts.",
+          "Resistance opposes current and is measured in ohms.",
+          "Ohm's law states that voltage equals current multiplied by resistance.",
+          "A battery provides voltage to a circuit.",
+          "A switch opens or closes the circuit.",
+          "A conductor permits charge flow, while an insulator resists charge flow.",
+          "In a series circuit, components share one path.",
+          "In a parallel circuit, components have separate branches.",
+          "A fuse interrupts excessive current to protect equipment."
+        ],
+        "unsupportedRequests": [],
+        "aiGradingConfig": {
+          "contentAccuracy": 40,
+          "understanding": 30,
+          "organization": 20,
+          "grammarClarity": 10
+        },
+        "feedbackRules": [
+          "Identify weak lesson topics from incorrect answers.",
+          "Recommend review of source lesson sections tied to missed questions.",
+          "Encourage students to revise explanations using lesson vocabulary."
+        ],
+        "learningRecommendations": [
+          "Review lesson material about circuit.",
+          "Review lesson material about current.",
+          "Review lesson material about charge.",
+          "Review lesson material about electric.",
+          "Review lesson material about measured."
+        ],
+        "answerKey": [
+          {
+            "question": "What is the unit used to measure electric current in a circuit?",
+            "answer": "amperes",
+            "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere.",
+            "_id": "6aefca7c5cd3d2fd2995f241"
+          },
+          {
+            "question": "Which component provides voltage to a circuit?",
+            "answer": "battery",
+            "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit.",
+            "_id": "6aefca7c5cd3d2fd2995f242"
+          }
+        ],
+        "originalAiVersion": {
+          "generationId": "5808f701-0973-46f1-b92a-83586babb5de",
+          "lessonSummary": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is the electric potential difference, measured in volts. Resistance opposes current and is measured in ohms.",
+          "topicsIdentified": [
+            "circuit",
+            "current",
+            "charge",
+            "electric",
+            "measured",
+            "voltage",
+            "components",
+            "flow",
+            "path",
+            "resistance",
+            "amperes",
+            "battery"
+          ],
+          "keyConcepts": [
+            "An electric circuit is a closed path through which electric charge flows.",
+            "Current is measured in amperes.",
+            "Voltage is the electric potential difference, measured in volts.",
+            "Resistance opposes current and is measured in ohms.",
+            "Ohm's law states that voltage equals current multiplied by resistance.",
+            "A battery provides voltage to a circuit.",
+            "A switch opens or closes the circuit.",
+            "A conductor permits charge flow, while an insulator resists charge flow.",
+            "In a series circuit, components share one path.",
+            "In a parallel circuit, components have separate branches.",
+            "A fuse interrupts excessive current to protect equipment."
+          ],
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "text": "What is the unit used to measure electric current in a circuit?",
+              "sourceEvidence": "Current is measured in amperes.",
+              "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere.",
+              "points": 1,
+              "difficulty": "easy",
+              "answerKey": "amperes",
+              "choices": [
+                "amperes",
+                "ohms",
+                "volts",
+                "watts"
+              ],
+              "order": 1
+            },
+            {
+              "type": "multiple_choice",
+              "text": "Which component provides voltage to a circuit?",
+              "sourceEvidence": "A battery provides voltage to a circuit.",
+              "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit.",
+              "points": 1,
+              "difficulty": "easy",
+              "answerKey": "battery",
+              "choices": [
+                "battery",
+                "capacitor",
+                "switch",
+                "resistor"
+              ],
+              "order": 2
+            }
+          ],
+          "answerKey": [
+            {
+              "number": 1,
+              "question": "What is the unit used to measure electric current in a circuit?",
+              "answer": "amperes",
+              "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere."
+            },
+            {
+              "number": 2,
+              "question": "Which component provides voltage to a circuit?",
+              "answer": "battery",
+              "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit."
+            }
+          ],
+          "essayRubrics": [],
+          "aiGradingConfig": {
+            "keyPoints": [
+              "Explains the lesson concept accurately.",
+              "Uses relevant evidence or relationships from the lesson.",
+              "Develops a complete, organized explanation."
+            ],
+            "contentAccuracy": 40,
+            "understanding": 30,
+            "organization": 20,
+            "grammarClarity": 10
+          },
+          "feedbackRules": [
+            "Identify weak lesson topics from incorrect answers.",
+            "Recommend review of source lesson sections tied to missed questions.",
+            "Encourage students to revise explanations using lesson vocabulary."
+          ],
+          "learningRecommendations": [
+            "Review lesson material about circuit.",
+            "Review lesson material about current.",
+            "Review lesson material about charge.",
+            "Review lesson material about electric.",
+            "Review lesson material about measured."
+          ],
+          "unsupportedRequests": [],
+          "tokenUsage": "[REDACTED]",
+          "aiStatus": "groq_generated",
+          "documentMetadata": {
+            "source": "text",
+            "extractedChars": 609,
+            "cleanedChars": 609,
+            "truncated": false
+          },
+          "lessonMetrics": {
+            "rawEstimatedTokens": "[REDACTED]",
+            "structuredEstimatedTokens": "[REDACTED]"
+          }
+        },
+        "teacherModifiedVersion": {
+          "generationId": "5808f701-0973-46f1-b92a-83586babb5de",
+          "lessonSummary": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is the electric potential difference, measured in volts. Resistance opposes current and is measured in ohms.",
+          "topicsIdentified": [
+            "circuit",
+            "current",
+            "charge",
+            "electric",
+            "measured",
+            "voltage",
+            "components",
+            "flow",
+            "path",
+            "resistance",
+            "amperes",
+            "battery"
+          ],
+          "keyConcepts": [
+            "An electric circuit is a closed path through which electric charge flows.",
+            "Current is measured in amperes.",
+            "Voltage is the electric potential difference, measured in volts.",
+            "Resistance opposes current and is measured in ohms.",
+            "Ohm's law states that voltage equals current multiplied by resistance.",
+            "A battery provides voltage to a circuit.",
+            "A switch opens or closes the circuit.",
+            "A conductor permits charge flow, while an insulator resists charge flow.",
+            "In a series circuit, components share one path.",
+            "In a parallel circuit, components have separate branches.",
+            "A fuse interrupts excessive current to protect equipment."
+          ],
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "text": "What is the unit used to measure electric current in a circuit?",
+              "sourceEvidence": "Current is measured in amperes.",
+              "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere.",
+              "points": 1,
+              "difficulty": "easy",
+              "answerKey": "amperes",
+              "choices": [
+                "amperes",
+                "ohms",
+                "volts",
+                "watts"
+              ],
+              "order": 1
+            },
+            {
+              "type": "multiple_choice",
+              "text": "Which component provides voltage to a circuit?",
+              "sourceEvidence": "A battery provides voltage to a circuit.",
+              "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit.",
+              "points": 1,
+              "difficulty": "easy",
+              "answerKey": "battery",
+              "choices": [
+                "battery",
+                "capacitor",
+                "switch",
+                "resistor"
+              ],
+              "order": 2
+            }
+          ],
+          "answerKey": [
+            {
+              "number": 1,
+              "question": "What is the unit used to measure electric current in a circuit?",
+              "answer": "amperes",
+              "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere."
+            },
+            {
+              "number": 2,
+              "question": "Which component provides voltage to a circuit?",
+              "answer": "battery",
+              "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit."
+            }
+          ],
+          "essayRubrics": [],
+          "aiGradingConfig": {
+            "keyPoints": [
+              "Explains the lesson concept accurately.",
+              "Uses relevant evidence or relationships from the lesson.",
+              "Develops a complete, organized explanation."
+            ],
+            "contentAccuracy": 40,
+            "understanding": 30,
+            "organization": 20,
+            "grammarClarity": 10
+          },
+          "feedbackRules": [
+            "Identify weak lesson topics from incorrect answers.",
+            "Recommend review of source lesson sections tied to missed questions.",
+            "Encourage students to revise explanations using lesson vocabulary."
+          ],
+          "learningRecommendations": [
+            "Review lesson material about circuit.",
+            "Review lesson material about current.",
+            "Review lesson material about charge.",
+            "Review lesson material about electric.",
+            "Review lesson material about measured."
+          ],
+          "unsupportedRequests": [],
+          "tokenUsage": "[REDACTED]",
+          "aiStatus": "groq_generated"
+        },
+        "versionHistory": [
+          {
+            "action": "ai_generated_draft",
+            "changedBy": "6aefca6ae8214e2933f370fb",
+            "snapshot": {
+              "generationId": "5808f701-0973-46f1-b92a-83586babb5de",
+              "lessonSummary": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is the electric potential difference, measured in volts. Resistance opposes current and is measured in ohms.",
+              "topicsIdentified": [
+                "circuit",
+                "current",
+                "charge",
+                "electric",
+                "measured",
+                "voltage",
+                "components",
+                "flow",
+                "path",
+                "resistance",
+                "amperes",
+                "battery"
+              ],
+              "keyConcepts": [
+                "An electric circuit is a closed path through which electric charge flows.",
+                "Current is measured in amperes.",
+                "Voltage is the electric potential difference, measured in volts.",
+                "Resistance opposes current and is measured in ohms.",
+                "Ohm's law states that voltage equals current multiplied by resistance.",
+                "A battery provides voltage to a circuit.",
+                "A switch opens or closes the circuit.",
+                "A conductor permits charge flow, while an insulator resists charge flow.",
+                "In a series circuit, components share one path.",
+                "In a parallel circuit, components have separate branches.",
+                "A fuse interrupts excessive current to protect equipment."
+              ],
+              "questions": [
+                {
+                  "type": "multiple_choice",
+                  "text": "What is the unit used to measure electric current in a circuit?",
+                  "sourceEvidence": "Current is measured in amperes.",
+                  "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere.",
+                  "points": 1,
+                  "difficulty": "easy",
+                  "answerKey": "amperes",
+                  "choices": [
+                    "amperes",
+                    "ohms",
+                    "volts",
+                    "watts"
+                  ],
+                  "order": 1
+                },
+                {
+                  "type": "multiple_choice",
+                  "text": "Which component provides voltage to a circuit?",
+                  "sourceEvidence": "A battery provides voltage to a circuit.",
+                  "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit.",
+                  "points": 1,
+                  "difficulty": "easy",
+                  "answerKey": "battery",
+                  "choices": [
+                    "battery",
+                    "capacitor",
+                    "switch",
+                    "resistor"
+                  ],
+                  "order": 2
+                }
+              ],
+              "answerKey": [
+                {
+                  "number": 1,
+                  "question": "What is the unit used to measure electric current in a circuit?",
+                  "answer": "amperes",
+                  "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere."
+                },
+                {
+                  "number": 2,
+                  "question": "Which component provides voltage to a circuit?",
+                  "answer": "battery",
+                  "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit."
+                }
+              ],
+              "essayRubrics": [],
+              "aiGradingConfig": {
+                "keyPoints": [
+                  "Explains the lesson concept accurately.",
+                  "Uses relevant evidence or relationships from the lesson.",
+                  "Develops a complete, organized explanation."
+                ],
+                "contentAccuracy": 40,
+                "understanding": 30,
+                "organization": 20,
+                "grammarClarity": 10
+              },
+              "feedbackRules": [
+                "Identify weak lesson topics from incorrect answers.",
+                "Recommend review of source lesson sections tied to missed questions.",
+                "Encourage students to revise explanations using lesson vocabulary."
+              ],
+              "learningRecommendations": [
+                "Review lesson material about circuit.",
+                "Review lesson material about current.",
+                "Review lesson material about charge.",
+                "Review lesson material about electric.",
+                "Review lesson material about measured."
+              ],
+              "unsupportedRequests": [],
+              "tokenUsage": "[REDACTED]",
+              "aiStatus": "groq_generated"
+            },
+            "_id": "6aefca7c5cd3d2fd2995f243",
+            "createdAt": "2026-11-08T01:03:56.673Z"
+          }
+        ],
+        "pdfHash": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "_id": "6aefca7c5cd3d2fd2995f240",
+        "createdAt": "2026-11-08T01:03:56.676Z",
+        "updatedAt": "2026-11-08T01:03:56.853Z",
+        "__v": 1
+      },
+      "questions": [
+        {
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca7c5cd3d2fd2995f240",
+          "type": "multiple_choice",
+          "text": "What is the unit used to measure electric current in a circuit?",
+          "choices": [
+            "amperes",
+            "ohms",
+            "volts",
+            "watts"
+          ],
+          "answerKey": "amperes",
+          "acceptableAnswers": [],
+          "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere.",
+          "sourceEvidence": "Current is measured in amperes.",
+          "order": 1,
+          "points": 1,
+          "subject": "qa-1794099816968 Electricity",
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "easy",
+          "_id": "6aefca7c5cd3d2fd2995f244",
+          "__v": 0,
+          "createdAt": "2026-11-08T01:03:56.793Z",
+          "updatedAt": "2026-11-08T01:03:56.793Z"
+        },
+        {
+          "teacher": "6aefca6ae8214e2933f370fb",
+          "assessment": "6aefca7c5cd3d2fd2995f240",
+          "type": "multiple_choice",
+          "text": "Which component provides voltage to a circuit?",
+          "choices": [
+            "battery",
+            "capacitor",
+            "switch",
+            "resistor"
+          ],
+          "answerKey": "battery",
+          "acceptableAnswers": [],
+          "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit.",
+          "sourceEvidence": "A battery provides voltage to a circuit.",
+          "order": 2,
+          "points": 1,
+          "subject": "qa-1794099816968 Electricity",
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "difficulty": "easy",
+          "_id": "6aefca7c5cd3d2fd2995f245",
+          "__v": 0,
+          "createdAt": "2026-11-08T01:03:56.793Z",
+          "updatedAt": "2026-11-08T01:03:56.793Z"
+        }
+      ],
+      "review": {
+        "generationId": "5808f701-0973-46f1-b92a-83586babb5de",
+        "lessonSummary": "An electric circuit is a closed path through which electric charge flows. Current is measured in amperes. Voltage is the electric potential difference, measured in volts. Resistance opposes current and is measured in ohms.",
+        "topicsIdentified": [
+          "circuit",
+          "current",
+          "charge",
+          "electric",
+          "measured",
+          "voltage",
+          "components",
+          "flow",
+          "path",
+          "resistance",
+          "amperes",
+          "battery"
+        ],
+        "keyConcepts": [
+          "An electric circuit is a closed path through which electric charge flows.",
+          "Current is measured in amperes.",
+          "Voltage is the electric potential difference, measured in volts.",
+          "Resistance opposes current and is measured in ohms.",
+          "Ohm's law states that voltage equals current multiplied by resistance.",
+          "A battery provides voltage to a circuit.",
+          "A switch opens or closes the circuit.",
+          "A conductor permits charge flow, while an insulator resists charge flow.",
+          "In a series circuit, components share one path.",
+          "In a parallel circuit, components have separate branches.",
+          "A fuse interrupts excessive current to protect equipment."
+        ],
+        "questions": [
+          {
+            "type": "multiple_choice",
+            "text": "What is the unit used to measure electric current in a circuit?",
+            "sourceEvidence": "Current is measured in amperes.",
+            "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere.",
+            "points": 1,
+            "difficulty": "easy",
+            "answerKey": "amperes",
+            "choices": [
+              "amperes",
+              "ohms",
+              "volts",
+              "watts"
+            ],
+            "order": 1
+          },
+          {
+            "type": "multiple_choice",
+            "text": "Which component provides voltage to a circuit?",
+            "sourceEvidence": "A battery provides voltage to a circuit.",
+            "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit.",
+            "points": 1,
+            "difficulty": "easy",
+            "answerKey": "battery",
+            "choices": [
+              "battery",
+              "capacitor",
+              "switch",
+              "resistor"
+            ],
+            "order": 2
+          }
+        ],
+        "answerKey": [
+          {
+            "number": 1,
+            "question": "What is the unit used to measure electric current in a circuit?",
+            "answer": "amperes",
+            "explanation": "Electric current is defined as the flow of electric charge and its standard unit is the ampere."
+          },
+          {
+            "number": 2,
+            "question": "Which component provides voltage to a circuit?",
+            "answer": "battery",
+            "explanation": "A battery supplies the electrical potential difference needed to drive current through a circuit."
+          }
+        ],
+        "essayRubrics": [],
+        "aiGradingConfig": {
+          "keyPoints": [
+            "Explains the lesson concept accurately.",
+            "Uses relevant evidence or relationships from the lesson.",
+            "Develops a complete, organized explanation."
+          ],
+          "contentAccuracy": 40,
+          "understanding": 30,
+          "organization": 20,
+          "grammarClarity": 10
+        },
+        "feedbackRules": [
+          "Identify weak lesson topics from incorrect answers.",
+          "Recommend review of source lesson sections tied to missed questions.",
+          "Encourage students to revise explanations using lesson vocabulary."
+        ],
+        "learningRecommendations": [
+          "Review lesson material about circuit.",
+          "Review lesson material about current.",
+          "Review lesson material about charge.",
+          "Review lesson material about electric.",
+          "Review lesson material about measured."
+        ],
+        "unsupportedRequests": [],
+        "tokenUsage": "[REDACTED]",
+        "aiStatus": "groq_generated"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 401,
+    "ms": 2.2380000000011933,
+    "data": {
+      "message": "Invalid credentials"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "status": 200,
+    "ms": 49.390299999999115,
+    "data": {
+      "message": "Logged out"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 52.608799999998155,
+    "data": {
+      "user": {
+        "id": "6aefca6ae8214e2933f370fb",
+        "name": "QA teacher",
+        "firstName": "QA",
+        "lastName": "teacher",
+        "email": "qa-1794099816968-teacher@example.invalid",
+        "role": "teacher",
+        "studentNumber": "",
+        "isActive": true,
+        "profileImage": "",
+        "createdAt": "2026-11-08T01:03:38.202Z",
+        "updatedAt": "2026-11-08T01:03:38.202Z"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ms": 2.820400000000518,
+    "data": "GradeSense AI API is running",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ms": 2.2188999999998487,
+    "data": "GradeSense AI API is running",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ms": 3.2863999999972293,
+    "data": "GradeSense AI API is running",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ms": 2.6841000000022177,
+    "data": "GradeSense AI API is running",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "ms": 3.4601999999977124,
+    "data": "GradeSense AI API is running",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/dashboard",
+    "status": 200,
+    "ms": 366.1215000000011,
+    "data": {
+      "summary": {
+        "students": 1,
+        "subjects": 1,
+        "assessments": 2
+      },
+      "topStudents": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "name": "QA student",
+          "profileImage": "",
+          "average": 70
+        }
+      ],
+      "riskCategories": {
+        "atRisk": [
+          {
+            "_id": "6aefca6ae8214e2933f370fc",
+            "name": "QA student",
+            "profileImage": "",
+            "average": 70
+          }
+        ],
+        "average": [],
+        "excellent": []
+      },
+      "insights": {
+        "averageScore": 70,
+        "passingRate": 0,
+        "completionRate": 100,
+        "highestScore": 70,
+        "lowestScore": 70
+      },
+      "lowestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ],
+      "highestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/dashboard",
+    "status": 200,
+    "ms": 237.00860000000102,
+    "data": {
+      "summary": {
+        "students": 1,
+        "subjects": 1,
+        "assessments": 2
+      },
+      "topStudents": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "name": "QA student",
+          "profileImage": "",
+          "average": 70
+        }
+      ],
+      "riskCategories": {
+        "atRisk": [
+          {
+            "_id": "6aefca6ae8214e2933f370fc",
+            "name": "QA student",
+            "profileImage": "",
+            "average": 70
+          }
+        ],
+        "average": [],
+        "excellent": []
+      },
+      "insights": {
+        "averageScore": 70,
+        "passingRate": 0,
+        "completionRate": 100,
+        "highestScore": 70,
+        "lowestScore": 70
+      },
+      "lowestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ],
+      "highestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/dashboard",
+    "status": 200,
+    "ms": 231.84309999999823,
+    "data": {
+      "summary": {
+        "students": 1,
+        "subjects": 1,
+        "assessments": 2
+      },
+      "topStudents": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "name": "QA student",
+          "profileImage": "",
+          "average": 70
+        }
+      ],
+      "riskCategories": {
+        "atRisk": [
+          {
+            "_id": "6aefca6ae8214e2933f370fc",
+            "name": "QA student",
+            "profileImage": "",
+            "average": 70
+          }
+        ],
+        "average": [],
+        "excellent": []
+      },
+      "insights": {
+        "averageScore": 70,
+        "passingRate": 0,
+        "completionRate": 100,
+        "highestScore": 70,
+        "lowestScore": 70
+      },
+      "lowestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ],
+      "highestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/dashboard",
+    "status": 200,
+    "ms": 234.24770000000353,
+    "data": {
+      "summary": {
+        "students": 1,
+        "subjects": 1,
+        "assessments": 2
+      },
+      "topStudents": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "name": "QA student",
+          "profileImage": "",
+          "average": 70
+        }
+      ],
+      "riskCategories": {
+        "atRisk": [
+          {
+            "_id": "6aefca6ae8214e2933f370fc",
+            "name": "QA student",
+            "profileImage": "",
+            "average": 70
+          }
+        ],
+        "average": [],
+        "excellent": []
+      },
+      "insights": {
+        "averageScore": 70,
+        "passingRate": 0,
+        "completionRate": 100,
+        "highestScore": 70,
+        "lowestScore": 70
+      },
+      "lowestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ],
+      "highestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/assessments/dashboard",
+    "status": 200,
+    "ms": 253.14869999999792,
+    "data": {
+      "summary": {
+        "students": 1,
+        "subjects": 1,
+        "assessments": 2
+      },
+      "topStudents": [
+        {
+          "_id": "6aefca6ae8214e2933f370fc",
+          "name": "QA student",
+          "profileImage": "",
+          "average": 70
+        }
+      ],
+      "riskCategories": {
+        "atRisk": [
+          {
+            "_id": "6aefca6ae8214e2933f370fc",
+            "name": "QA student",
+            "profileImage": "",
+            "average": 70
+          }
+        ],
+        "average": [],
+        "excellent": []
+      },
+      "insights": {
+        "averageScore": 70,
+        "passingRate": 0,
+        "completionRate": 100,
+        "highestScore": 70,
+        "lowestScore": 70
+      },
+      "lowestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ],
+      "highestQuizSubmissions": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "submitted": 1,
+          "expected": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 195.28050000000076,
+    "data": {
+      "currentAverage": 70,
+      "completedAssessments": 1,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ],
+      "highestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 182.75940000000264,
+    "data": {
+      "currentAverage": 70,
+      "completedAssessments": 1,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ],
+      "highestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 181.22680000000037,
+    "data": {
+      "currentAverage": 70,
+      "completedAssessments": 1,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ],
+      "highestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 198.98359999999957,
+    "data": {
+      "currentAverage": 70,
+      "completedAssessments": 1,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ],
+      "highestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/dashboard",
+    "status": 200,
+    "ms": 176.3695000000007,
+    "data": {
+      "currentAverage": 70,
+      "completedAssessments": 1,
+      "pendingAssessments": 0,
+      "academicStatus": "At Risk",
+      "performanceTrend": "Not available",
+      "recommendations": [],
+      "upcomingAssessments": [],
+      "lowestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ],
+      "highestSubjects": [
+        {
+          "subjectId": "6aefca6d5cd3d2fd2995f1f9",
+          "name": "qa-1794099816968 Electricity",
+          "percentage": 70
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 201,
+    "ms": 162.20810000000006,
+    "data": {
+      "name": "qa-1794100046404 Persistence",
+      "code": "QA-1794100046404",
+      "description": "QA preserved",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefcb4fc7fa31f885be1ff9",
+      "students": [],
+      "_id": "6aefcb4f5cd3d2fd2995f246",
+      "createdAt": "2026-11-08T01:07:27.551Z",
+      "updatedAt": "2026-11-08T01:07:27.551Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects/6aefcb4f5cd3d2fd2995f246/students",
+    "status": 200,
+    "ms": 324.82370000000014,
+    "data": {
+      "_id": "6aefcb4f5cd3d2fd2995f246",
+      "name": "qa-1794100046404 Persistence",
+      "code": "QA-1794100046404",
+      "description": "QA preserved",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefcb4fc7fa31f885be1ff9",
+      "students": [
+        {
+          "_id": "6aefcb4fc7fa31f885be1ffa",
+          "email": "qa-1794100046404-student@example.invalid",
+          "studentNumber": "qa-1794100046404",
+          "name": "QA student"
+        }
+      ],
+      "createdAt": "2026-11-08T01:07:27.551Z",
+      "updatedAt": "2026-11-08T01:07:27.699Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 201,
+    "ms": 203.37319999999977,
+    "data": {
+      "title": "qa-1794100046404 UI Quiz",
+      "subjectRef": "6aefcb4f5cd3d2fd2995f246",
+      "subject": "qa-1794100046404 Persistence",
+      "dueDate": "2026-11-15T01:07:27.936Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefcb4fc7fa31f885be1ff9",
+      "questions": [],
+      "totalPoints": 0,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "_id": "6aefcb505cd3d2fd2995f247",
+      "answerKey": [],
+      "versionHistory": [],
+      "createdAt": "2026-11-08T01:07:28.038Z",
+      "updatedAt": "2026-11-08T01:07:28.038Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 375.712,
+    "data": {
+      "teacher": "6aefcb4fc7fa31f885be1ff9",
+      "assessment": "6aefcb505cd3d2fd2995f247",
+      "type": "multiple_choice",
+      "text": "What is the unit of current?",
+      "choices": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "answerKey": "Ampere",
+      "acceptableAnswers": [],
+      "explanation": "",
+      "order": 1,
+      "points": 10,
+      "subject": "qa-1794100046404 Persistence",
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefcb505cd3d2fd2995f249",
+      "createdAt": "2026-11-08T01:07:28.277Z",
+      "updatedAt": "2026-11-08T01:07:28.277Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefcb505cd3d2fd2995f247/publish",
+    "status": 200,
+    "ms": 392.7619999999997,
+    "data": {
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "_id": "6aefcb505cd3d2fd2995f247",
+      "title": "qa-1794100046404 UI Quiz",
+      "subjectRef": "6aefcb4f5cd3d2fd2995f246",
+      "subject": "qa-1794100046404 Persistence",
+      "dueDate": "2026-11-15T01:07:27.936Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefcb4fc7fa31f885be1ff9",
+      "questions": [
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefcb505cd3d2fd2995f249",
+          "teacher": "6aefcb4fc7fa31f885be1ff9",
+          "assessment": "6aefcb505cd3d2fd2995f247",
+          "type": "multiple_choice",
+          "text": "What is the unit of current?",
+          "choices": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "answerKey": "Ampere",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 1,
+          "points": 10,
+          "subject": "qa-1794100046404 Persistence",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:07:28.277Z",
+          "updatedAt": "2026-11-08T01:07:28.277Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 10,
+      "status": "published",
+      "isPublished": true,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:07:28.038Z",
+      "updatedAt": "2026-11-08T01:07:28.719Z",
+      "__v": 0,
+      "publishedAt": "2026-11-08T01:07:28.718Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/student/assessments/6aefcb505cd3d2fd2995f247/start",
+    "status": 200,
+    "ms": 504.5778999999998,
+    "data": {
+      "_id": "6aefcb5119e29697911463a9",
+      "startedAt": "2026-11-08T01:07:29.372Z",
+      "expiresAt": "2026-11-08T01:37:29.372Z",
+      "serverNow": "2026-11-08T01:07:29.421Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefcb505cd3d2fd2995f247",
+    "status": 201,
+    "ms": 327.0978,
+    "data": {
+      "assessment": {
+        "_id": "6aefcb505cd3d2fd2995f247",
+        "title": "qa-1794100046404 UI Quiz",
+        "subject": "qa-1794100046404 Persistence",
+        "subjectRef": "6aefcb4f5cd3d2fd2995f246",
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": "6aefcb4fc7fa31f885be1ffa",
+      "answers": [
+        {
+          "question": "6aefcb505cd3d2fd2995f249",
+          "questionType": "multiple_choice",
+          "questionText": "What is the unit of current?",
+          "correctAnswer": "Ampere",
+          "pointsPossible": 10,
+          "answer": "Ampere",
+          "score": 10,
+          "finalScore": 10,
+          "aiStatus": "not_applicable",
+          "isCorrect": true,
+          "feedback": "Correct answer.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        }
+      ],
+      "score": 10,
+      "percentage": 100,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "not_required",
+      "finalScore": 10,
+      "finalPercentage": 100,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefcb505cd3d2fd2995f249"
+      ],
+      "startedAt": "2026-11-08T01:07:29.372Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": 10,
+      "gradedPossiblePoints": 10,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "passed",
+      "submittedAt": "2026-11-08T01:07:29.699Z",
+      "gradedAt": "2026-11-08T01:07:29.699Z",
+      "_id": "6aefcb515cd3d2fd2995f24d",
+      "createdAt": "2026-11-08T01:07:29.700Z",
+      "updatedAt": "2026-11-08T01:07:29.700Z",
+      "__v": 0,
+      "studentStatus": "Completed",
+      "attemptsUsed": 1,
+      "canSubmit": false,
+      "totalPoints": 10,
+      "numberCorrect": 1,
+      "numberIncorrect": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/subjects/6aefcb4f5cd3d2fd2995f246",
+    "status": 400,
+    "ms": 143.66640000000007,
+    "data": {
+      "message": "Subject has assessments and cannot be deleted."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/users",
+    "status": 201,
+    "ms": 251.3087000000005,
+    "data": {
+      "_id": "6aefcb535cd3d2fd2995f24e",
+      "name": "QA Managed",
+      "firstName": "QA",
+      "lastName": "Managed",
+      "email": "qa-1794100046404-managed@example.invalid",
+      "role": "teacher",
+      "studentNumber": "",
+      "isActive": true
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/6aefcb535cd3d2fd2995f24e",
+    "status": 200,
+    "ms": 202.07920000000013,
+    "data": {
+      "_id": "6aefcb535cd3d2fd2995f24e",
+      "name": "QA Updated",
+      "firstName": "QA",
+      "lastName": "Updated",
+      "email": "qa-1794100046404-managed@example.invalid",
+      "role": "teacher",
+      "studentNumber": "",
+      "isActive": false
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 401,
+    "ms": 116.34650000000056,
+    "data": {
+      "message": "Invalid credentials"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/admin/users/6aefcb535cd3d2fd2995f24e",
+    "status": 200,
+    "ms": 148.3813,
+    "data": {
+      "message": "User deleted"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/uploads/reports/assessment-6aefca6f5cd3d2fd2995f1fb-5bc12de9-9013-4c86-8f8d-5bec8cd4d0e9.pdf",
+    "status": 200,
+    "ms": 6.621200000000499,
+    "data": {
+      "bytes": 43904,
+      "signature": "255044462d312e33"
+    },
+    "headers": {
+      "content-type": "application/pdf",
+      "retry-after": null,
+      "cache-control": "public, max-age=0"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 400,
+    "ms": 571.0600000000004,
+    "data": {
+      "message": "Question counts must be non-negative whole numbers.",
+      "code": "INVALID_QUESTION_COUNT"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 400,
+    "ms": 313.77670000000035,
+    "data": {
+      "message": "Question counts must be non-negative whole numbers.",
+      "code": "INVALID_QUESTION_COUNT"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/generate-quiz",
+    "status": 400,
+    "ms": 106.53520000000026,
+    "data": {
+      "message": "Question counts must be non-negative whole numbers.",
+      "code": "INVALID_QUESTION_COUNT"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 201,
+    "ms": 146.2235999999998,
+    "data": {
+      "name": "qa-1794100147998 UI Subject",
+      "code": "QA-1794100147998",
+      "description": "",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefcbb5dfe297d2a445f3d8",
+      "students": [],
+      "_id": "6aefcbb65cd3d2fd2995f252",
+      "createdAt": "2026-11-08T01:09:10.023Z",
+      "updatedAt": "2026-11-08T01:09:10.023Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects/6aefcbb65cd3d2fd2995f252/students",
+    "status": 200,
+    "ms": 334.8797000000004,
+    "data": {
+      "_id": "6aefcbb65cd3d2fd2995f252",
+      "name": "qa-1794100147998 UI Subject",
+      "code": "QA-1794100147998",
+      "description": "",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefcbb5dfe297d2a445f3d8",
+      "students": [
+        {
+          "_id": "6aefcbb5dfe297d2a445f3d9",
+          "email": "qa-1794100147998-student@example.invalid",
+          "studentNumber": "qa-1794100147998",
+          "name": "QA student"
+        }
+      ],
+      "createdAt": "2026-11-08T01:09:10.023Z",
+      "updatedAt": "2026-11-08T01:09:10.174Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 201,
+    "ms": 188.20780000000013,
+    "data": {
+      "title": "qa-1794100147998 UI Quiz",
+      "subjectRef": "6aefcbb65cd3d2fd2995f252",
+      "subject": "qa-1794100147998 UI Subject",
+      "dueDate": "2026-11-15T01:09:10.421Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefcbb5dfe297d2a445f3d8",
+      "questions": [],
+      "totalPoints": 0,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "_id": "6aefcbb65cd3d2fd2995f253",
+      "answerKey": [],
+      "versionHistory": [],
+      "createdAt": "2026-11-08T01:09:10.515Z",
+      "updatedAt": "2026-11-08T01:09:10.515Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 383.35120000000006,
+    "data": {
+      "teacher": "6aefcbb5dfe297d2a445f3d8",
+      "assessment": "6aefcbb65cd3d2fd2995f253",
+      "type": "multiple_choice",
+      "text": "What is the unit of current?",
+      "choices": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "answerKey": "Ampere",
+      "acceptableAnswers": [],
+      "explanation": "",
+      "order": 1,
+      "points": 10,
+      "subject": "qa-1794100147998 UI Subject",
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefcbb65cd3d2fd2995f255",
+      "createdAt": "2026-11-08T01:09:10.744Z",
+      "updatedAt": "2026-11-08T01:09:10.744Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefcbb65cd3d2fd2995f253/publish",
+    "status": 200,
+    "ms": 401.1842999999999,
+    "data": {
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "_id": "6aefcbb65cd3d2fd2995f253",
+      "title": "qa-1794100147998 UI Quiz",
+      "subjectRef": "6aefcbb65cd3d2fd2995f252",
+      "subject": "qa-1794100147998 UI Subject",
+      "dueDate": "2026-11-15T01:09:10.421Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefcbb5dfe297d2a445f3d8",
+      "questions": [
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefcbb65cd3d2fd2995f255",
+          "teacher": "6aefcbb5dfe297d2a445f3d8",
+          "assessment": "6aefcbb65cd3d2fd2995f253",
+          "type": "multiple_choice",
+          "text": "What is the unit of current?",
+          "choices": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "answerKey": "Ampere",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 1,
+          "points": 10,
+          "subject": "qa-1794100147998 UI Subject",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:09:10.744Z",
+          "updatedAt": "2026-11-08T01:09:10.744Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 10,
+      "status": "published",
+      "isPublished": true,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:09:10.515Z",
+      "updatedAt": "2026-11-08T01:09:11.185Z",
+      "__v": 0,
+      "publishedAt": "2026-11-08T01:09:11.185Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/student/assessments/6aefcbb65cd3d2fd2995f253/start",
+    "status": 200,
+    "ms": 242.46950000000015,
+    "data": {
+      "_id": "6aefcbb719e29697911463ba",
+      "startedAt": "2026-11-08T01:09:11.593Z",
+      "expiresAt": "2026-11-08T01:39:11.593Z",
+      "serverNow": "2026-11-08T01:09:11.643Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefcbb65cd3d2fd2995f253",
+    "status": 201,
+    "ms": 324.27820000000065,
+    "data": {
+      "assessment": {
+        "_id": "6aefcbb65cd3d2fd2995f253",
+        "title": "qa-1794100147998 UI Quiz",
+        "subject": "qa-1794100147998 UI Subject",
+        "subjectRef": "6aefcbb65cd3d2fd2995f252",
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": "6aefcbb5dfe297d2a445f3d9",
+      "answers": [
+        {
+          "question": "6aefcbb65cd3d2fd2995f255",
+          "questionType": "multiple_choice",
+          "questionText": "What is the unit of current?",
+          "correctAnswer": "Ampere",
+          "pointsPossible": 10,
+          "answer": "Ampere",
+          "score": 10,
+          "finalScore": 10,
+          "aiStatus": "not_applicable",
+          "isCorrect": true,
+          "feedback": "Correct answer.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        }
+      ],
+      "score": 10,
+      "percentage": 100,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "not_required",
+      "finalScore": 10,
+      "finalPercentage": 100,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefcbb65cd3d2fd2995f255"
+      ],
+      "startedAt": "2026-11-08T01:09:11.593Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": 10,
+      "gradedPossiblePoints": 10,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "passed",
+      "submittedAt": "2026-11-08T01:09:11.916Z",
+      "gradedAt": "2026-11-08T01:09:11.916Z",
+      "_id": "6aefcbb75cd3d2fd2995f259",
+      "createdAt": "2026-11-08T01:09:11.918Z",
+      "updatedAt": "2026-11-08T01:09:11.918Z",
+      "__v": 0,
+      "studentStatus": "Completed",
+      "attemptsUsed": 1,
+      "canSubmit": false,
+      "totalPoints": 10,
+      "numberCorrect": 1,
+      "numberIncorrect": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 201,
+    "ms": 412.3914,
+    "data": {
+      "name": "qa-1794100219811 UI Subject",
+      "code": "QA-1794100219811",
+      "description": "",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefcbfc252f61f449f84844",
+      "students": [],
+      "_id": "6aefcbfd5cd3d2fd2995f25a",
+      "createdAt": "2026-11-08T01:10:21.341Z",
+      "updatedAt": "2026-11-08T01:10:21.341Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects/6aefcbfd5cd3d2fd2995f25a/students",
+    "status": 200,
+    "ms": 344.24879999999985,
+    "data": {
+      "_id": "6aefcbfd5cd3d2fd2995f25a",
+      "name": "qa-1794100219811 UI Subject",
+      "code": "QA-1794100219811",
+      "description": "",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefcbfc252f61f449f84844",
+      "students": [
+        {
+          "_id": "6aefcbfc252f61f449f84845",
+          "email": "qa-1794100219811-student@example.invalid",
+          "studentNumber": "qa-1794100219811",
+          "name": "QA student"
+        }
+      ],
+      "createdAt": "2026-11-08T01:10:21.341Z",
+      "updatedAt": "2026-11-08T01:10:21.493Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 201,
+    "ms": 193.8062,
+    "data": {
+      "title": "qa-1794100219811 UI Quiz",
+      "subjectRef": "6aefcbfd5cd3d2fd2995f25a",
+      "subject": "qa-1794100219811 UI Subject",
+      "dueDate": "2026-11-15T01:10:21.743Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefcbfc252f61f449f84844",
+      "questions": [],
+      "totalPoints": 0,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "_id": "6aefcbfd5cd3d2fd2995f25b",
+      "answerKey": [],
+      "versionHistory": [],
+      "createdAt": "2026-11-08T01:10:21.841Z",
+      "updatedAt": "2026-11-08T01:10:21.841Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 673.9899,
+    "data": {
+      "teacher": "6aefcbfc252f61f449f84844",
+      "assessment": "6aefcbfd5cd3d2fd2995f25b",
+      "type": "multiple_choice",
+      "text": "What is the unit of current?",
+      "choices": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "answerKey": "Ampere",
+      "acceptableAnswers": [],
+      "explanation": "",
+      "order": 1,
+      "points": 10,
+      "subject": "qa-1794100219811 UI Subject",
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefcbfe5cd3d2fd2995f25d",
+      "createdAt": "2026-11-08T01:10:22.367Z",
+      "updatedAt": "2026-11-08T01:10:22.367Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefcbfd5cd3d2fd2995f25b/publish",
+    "status": 200,
+    "ms": 368.36709999999994,
+    "data": {
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "_id": "6aefcbfd5cd3d2fd2995f25b",
+      "title": "qa-1794100219811 UI Quiz",
+      "subjectRef": "6aefcbfd5cd3d2fd2995f25a",
+      "subject": "qa-1794100219811 UI Subject",
+      "dueDate": "2026-11-15T01:10:21.743Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefcbfc252f61f449f84844",
+      "questions": [
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefcbfe5cd3d2fd2995f25d",
+          "teacher": "6aefcbfc252f61f449f84844",
+          "assessment": "6aefcbfd5cd3d2fd2995f25b",
+          "type": "multiple_choice",
+          "text": "What is the unit of current?",
+          "choices": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "answerKey": "Ampere",
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 1,
+          "points": 10,
+          "subject": "qa-1794100219811 UI Subject",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:10:22.367Z",
+          "updatedAt": "2026-11-08T01:10:22.367Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 10,
+      "status": "published",
+      "isPublished": true,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:10:21.841Z",
+      "updatedAt": "2026-11-08T01:10:22.802Z",
+      "__v": 0,
+      "publishedAt": "2026-11-08T01:10:22.801Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/student/assessments/6aefcbfd5cd3d2fd2995f25b/start",
+    "status": 200,
+    "ms": 799.2395000000001,
+    "data": {
+      "_id": "6aefcbff19e29697911463d0",
+      "startedAt": "2026-11-08T01:10:23.732Z",
+      "expiresAt": "2026-11-08T01:40:23.732Z",
+      "serverNow": "2026-11-08T01:10:23.786Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefcbfd5cd3d2fd2995f25b",
+    "status": 201,
+    "ms": 341.3919999999998,
+    "data": {
+      "assessment": {
+        "_id": "6aefcbfd5cd3d2fd2995f25b",
+        "title": "qa-1794100219811 UI Quiz",
+        "subject": "qa-1794100219811 UI Subject",
+        "subjectRef": "6aefcbfd5cd3d2fd2995f25a",
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": "6aefcbfc252f61f449f84845",
+      "answers": [
+        {
+          "question": "6aefcbfe5cd3d2fd2995f25d",
+          "questionType": "multiple_choice",
+          "questionText": "What is the unit of current?",
+          "correctAnswer": "Ampere",
+          "pointsPossible": 10,
+          "answer": "Ampere",
+          "score": 10,
+          "finalScore": 10,
+          "aiStatus": "not_applicable",
+          "isCorrect": true,
+          "feedback": "Correct answer.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        }
+      ],
+      "score": 10,
+      "percentage": 100,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "not_required",
+      "finalScore": 10,
+      "finalPercentage": 100,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefcbfe5cd3d2fd2995f25d"
+      ],
+      "startedAt": "2026-11-08T01:10:23.732Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": 10,
+      "gradedPossiblePoints": 10,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "passed",
+      "submittedAt": "2026-11-08T01:10:24.078Z",
+      "gradedAt": "2026-11-08T01:10:24.078Z",
+      "_id": "6aefcc005cd3d2fd2995f261",
+      "createdAt": "2026-11-08T01:10:24.081Z",
+      "updatedAt": "2026-11-08T01:10:24.081Z",
+      "__v": 0,
+      "studentStatus": "Completed",
+      "attemptsUsed": 1,
+      "canSubmit": false,
+      "totalPoints": 10,
+      "numberCorrect": 1,
+      "numberIncorrect": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/assessments/6aefcbfd5cd3d2fd2995f25b",
+    "status": 200,
+    "ms": 296.60099999999875,
+    "data": {
+      "message": "Assessment deleted",
+      "deleted": {
+        "questions": 1,
+        "submissions": 1,
+        "feedback": 1,
+        "notifications": 2
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/subjects/6aefcbfd5cd3d2fd2995f25a",
+    "status": 200,
+    "ms": 182.28470000000016,
+    "data": {
+      "message": "Subject deleted."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/auth/profile",
+    "status": 200,
+    "ms": 272.8420000000001,
+    "data": {
+      "user": {
+        "id": "6aefd0a71fbed94b94552a6e",
+        "name": "QA Updated teacher",
+        "firstName": "QA Updated",
+        "lastName": "teacher",
+        "email": "qa-1794101415359-teacher@example.invalid",
+        "role": "teacher",
+        "studentNumber": "",
+        "isActive": true,
+        "profileImage": "",
+        "createdAt": "2026-11-08T01:30:15.900Z",
+        "updatedAt": "2026-11-08T01:30:16.807Z"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/auth/password",
+    "status": 200,
+    "ms": 400.09109999999964,
+    "data": {
+      "message": "Password changed successfully."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/auth/profile-image",
+    "status": 200,
+    "ms": 450.9128999999998,
+    "data": {
+      "user": {
+        "id": "6aefd0a71fbed94b94552a6e",
+        "name": "QA Updated teacher",
+        "firstName": "QA Updated",
+        "lastName": "teacher",
+        "email": "qa-1794101415359-teacher@example.invalid",
+        "role": "teacher",
+        "studentNumber": "",
+        "isActive": true,
+        "profileImage": "/uploads/profile-photos/f0553421-c3f0-4678-bf16-a772277f4fef.png",
+        "createdAt": "2026-11-08T01:30:15.900Z",
+        "updatedAt": "2026-11-08T01:30:17.622Z"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/auth/profile-image",
+    "status": 200,
+    "ms": 149.28600000000006,
+    "data": {
+      "user": {
+        "id": "6aefd0a71fbed94b94552a6e",
+        "name": "QA Updated teacher",
+        "firstName": "QA Updated",
+        "lastName": "teacher",
+        "email": "qa-1794101415359-teacher@example.invalid",
+        "role": "teacher",
+        "studentNumber": "",
+        "isActive": true,
+        "profileImage": "",
+        "createdAt": "2026-11-08T01:30:15.900Z",
+        "updatedAt": "2026-11-08T01:30:18.071Z"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/auth/profile-image",
+    "status": 400,
+    "ms": 55.561699999999746,
+    "data": {
+      "message": "The uploaded file is not a valid image."
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects",
+    "status": 201,
+    "ms": 96.68769999999995,
+    "data": {
+      "name": "qa-1794101415359 Extended Coverage",
+      "code": "QA-1794101415359",
+      "description": "",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "students": [],
+      "_id": "6aefd0aa5cd3d2fd2995f268",
+      "createdAt": "2026-11-08T01:30:18.352Z",
+      "updatedAt": "2026-11-08T01:30:18.352Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/subjects/6aefd0aa5cd3d2fd2995f268/students",
+    "status": 200,
+    "ms": 338.41799999999967,
+    "data": {
+      "_id": "6aefd0aa5cd3d2fd2995f268",
+      "name": "qa-1794101415359 Extended Coverage",
+      "code": "QA-1794101415359",
+      "description": "",
+      "academicYear": "",
+      "archived": false,
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "students": [
+        {
+          "_id": "6aefd0a81fbed94b94552a6f",
+          "email": "qa-1794101415359-student@example.invalid",
+          "studentNumber": "qa-1794101415359",
+          "name": "QA student"
+        }
+      ],
+      "createdAt": "2026-11-08T01:30:18.352Z",
+      "updatedAt": "2026-11-08T01:30:18.506Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/notifications/announcements",
+    "status": 201,
+    "ms": 252.58240000000023,
+    "data": {
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "subject": "6aefd0aa5cd3d2fd2995f268",
+      "students": [
+        "6aefd0a81fbed94b94552a6f"
+      ],
+      "title": "QA announcement",
+      "message": "Disposable announcement delivery check.",
+      "_id": "6aefd0ab5cd3d2fd2995f269",
+      "createdAt": "2026-11-08T01:30:19.823Z",
+      "updatedAt": "2026-11-08T01:30:19.823Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/notifications?type=announcements",
+    "status": 200,
+    "ms": 520.8054000000002,
+    "data": {
+      "notifications": [
+        {
+          "_id": "6aefd0ab19e2969791146468",
+          "eventKey": "announcement:6aefd0ab5cd3d2fd2995f269",
+          "student": "6aefd0a81fbed94b94552a6f",
+          "__v": 0,
+          "createdAt": "2026-11-08T01:30:19.922Z",
+          "isRead": false,
+          "message": "Disposable announcement delivery check.",
+          "subject": "6aefd0aa5cd3d2fd2995f268",
+          "title": "QA announcement",
+          "type": "announcements",
+          "updatedAt": "2026-11-08T01:30:19.922Z"
+        }
+      ],
+      "unreadCount": 2
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/notifications/6aefd0ab19e2969791146468/read",
+    "status": 200,
+    "ms": 147.4326999999994,
+    "data": {
+      "notification": {
+        "_id": "6aefd0ab19e2969791146468",
+        "eventKey": "announcement:6aefd0ab5cd3d2fd2995f269",
+        "student": "6aefd0a81fbed94b94552a6f",
+        "__v": 0,
+        "createdAt": "2026-11-08T01:30:19.922Z",
+        "isRead": true,
+        "message": "Disposable announcement delivery check.",
+        "subject": "6aefd0aa5cd3d2fd2995f268",
+        "title": "QA announcement",
+        "type": "announcements",
+        "updatedAt": "2026-11-08T01:30:20.806Z"
+      },
+      "unreadCount": 1
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games",
+    "status": 201,
+    "ms": 261.60350000000017,
+    "data": {
+      "scoring": {
+        "correctPoints": 100,
+        "speedBonusWithin5": 50,
+        "speedBonusWithin10": 25,
+        "streakBonus2": 20,
+        "streakBonus3": 50,
+        "streakBonus5": 100
+      },
+      "_id": "6aefd0ad5cd3d2fd2995f26a",
+      "title": "qa-1794101415359 Disposable deletion",
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "subjectRef": {
+        "_id": "6aefd0aa5cd3d2fd2995f268",
+        "name": "qa-1794101415359 Extended Coverage",
+        "code": "QA-1794101415359"
+      },
+      "subject": "qa-1794101415359 Extended Coverage",
+      "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+      "questions": [],
+      "timePerQuestion": 15,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "enablePoints": true,
+      "enableStreak": true,
+      "showCorrectAnswer": true,
+      "showLeaderboard": true,
+      "allowReplay": true,
+      "status": "draft",
+      "createdAt": "2026-11-08T01:30:21.033Z",
+      "updatedAt": "2026-11-08T01:30:21.033Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefd0ad5cd3d2fd2995f26a/questions",
+    "status": 201,
+    "ms": 221.6205,
+    "data": {
+      "questionText": "QA unit of current?",
+      "choices": [
+        {
+          "label": "A",
+          "value": "Ampere",
+          "_id": "6aefd0ad5cd3d2fd2995f26c"
+        },
+        {
+          "label": "B",
+          "value": "Volt",
+          "_id": "6aefd0ad5cd3d2fd2995f26d"
+        },
+        {
+          "label": "C",
+          "value": "Ohm",
+          "_id": "6aefd0ad5cd3d2fd2995f26e"
+        },
+        {
+          "label": "D",
+          "value": "Watt",
+          "_id": "6aefd0ad5cd3d2fd2995f26f"
+        }
+      ],
+      "correctAnswer": "A",
+      "subject": "qa-1794101415359 Extended Coverage",
+      "createdBy": "6aefd0a71fbed94b94552a6e",
+      "_id": "6aefd0ad5cd3d2fd2995f26b",
+      "createdAt": "2026-11-08T01:30:21.311Z",
+      "updatedAt": "2026-11-08T01:30:21.311Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefd0ad5cd3d2fd2995f26a/publish",
+    "status": 200,
+    "ms": 331.73139999999967,
+    "data": {
+      "scoring": {
+        "correctPoints": 100,
+        "speedBonusWithin5": 50,
+        "speedBonusWithin10": 25,
+        "streakBonus2": 20,
+        "streakBonus3": 50,
+        "streakBonus5": 100
+      },
+      "_id": "6aefd0ad5cd3d2fd2995f26a",
+      "title": "qa-1794101415359 Disposable deletion",
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+      "subject": "qa-1794101415359 Extended Coverage",
+      "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+      "questions": [
+        {
+          "_id": "6aefd0ad5cd3d2fd2995f26b",
+          "questionText": "QA unit of current?",
+          "choices": [
+            {
+              "label": "A",
+              "value": "Ampere",
+              "_id": "6aefd0ad5cd3d2fd2995f26c"
+            },
+            {
+              "label": "B",
+              "value": "Volt",
+              "_id": "6aefd0ad5cd3d2fd2995f26d"
+            },
+            {
+              "label": "C",
+              "value": "Ohm",
+              "_id": "6aefd0ad5cd3d2fd2995f26e"
+            },
+            {
+              "label": "D",
+              "value": "Watt",
+              "_id": "6aefd0ad5cd3d2fd2995f26f"
+            }
+          ],
+          "correctAnswer": "A",
+          "subject": "qa-1794101415359 Extended Coverage",
+          "createdBy": "6aefd0a71fbed94b94552a6e",
+          "createdAt": "2026-11-08T01:30:21.311Z",
+          "updatedAt": "2026-11-08T01:30:21.311Z",
+          "__v": 0
+        }
+      ],
+      "timePerQuestion": 15,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "enablePoints": true,
+      "enableStreak": true,
+      "showCorrectAnswer": true,
+      "showLeaderboard": true,
+      "allowReplay": true,
+      "status": "active",
+      "createdAt": "2026-11-08T01:30:21.033Z",
+      "updatedAt": "2026-11-08T01:30:21.562Z",
+      "__v": 1,
+      "publishedAt": "2026-11-08T01:30:21.561Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/quiz-games/6aefd0ad5cd3d2fd2995f26a/start",
+    "status": 201,
+    "ms": 347.04779999999937,
+    "data": {
+      "attemptId": "6aefd0ad5cd3d2fd2995f278",
+      "game": {
+        "_id": "6aefd0ad5cd3d2fd2995f26a",
+        "title": "qa-1794101415359 Disposable deletion",
+        "instructions": "Answer each multiple-choice question as quickly and accurately as you can.",
+        "timePerQuestion": 15,
+        "enablePoints": true,
+        "enableStreak": true,
+        "showCorrectAnswer": true,
+        "showLeaderboard": true,
+        "scoring": {
+          "correctPoints": 100,
+          "speedBonusWithin5": 50,
+          "speedBonusWithin10": 25,
+          "streakBonus2": 20,
+          "streakBonus3": 50,
+          "streakBonus5": 100
+        },
+        "questions": [
+          {
+            "_id": "6aefd0ad5cd3d2fd2995f26b",
+            "questionText": "QA unit of current?",
+            "choices": [
+              {
+                "_id": "6aefd0ad5cd3d2fd2995f26e",
+                "label": "C",
+                "value": "Ohm"
+              },
+              {
+                "_id": "6aefd0ad5cd3d2fd2995f26c",
+                "label": "A",
+                "value": "Ampere"
+              },
+              {
+                "_id": "6aefd0ad5cd3d2fd2995f26d",
+                "label": "B",
+                "value": "Volt"
+              },
+              {
+                "_id": "6aefd0ad5cd3d2fd2995f26f",
+                "label": "D",
+                "value": "Watt"
+              }
+            ],
+            "correctAnswer": "A",
+            "correctAnswerValue": "Ampere"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/quiz-games/6aefd0ad5cd3d2fd2995f26a",
+    "status": 200,
+    "ms": 202.80259999999998,
+    "data": {
+      "message": "Quiz game deleted"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 201,
+    "ms": 197.63030000000072,
+    "data": {
+      "title": "qa-1794101415359 Essay Quiz",
+      "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+      "subject": "qa-1794101415359 Extended Coverage",
+      "dueDate": "2026-11-15T01:30:22.379Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "questions": [],
+      "totalPoints": 0,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "_id": "6aefd0ae5cd3d2fd2995f279",
+      "answerKey": [],
+      "versionHistory": [],
+      "createdAt": "2026-11-08T01:30:22.475Z",
+      "updatedAt": "2026-11-08T01:30:22.475Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 379.33700000000044,
+    "data": {
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "assessment": "6aefd0ae5cd3d2fd2995f279",
+      "type": "essay",
+      "text": "Explain how current, voltage and resistance are related by Ohms law.",
+      "choices": [],
+      "acceptableAnswers": [],
+      "explanation": "",
+      "suggestedAnswer": "Voltage equals current multiplied by resistance. At constant voltage, increasing resistance decreases current.",
+      "sourceEvidence": "Ohms law V=IR; current is voltage divided by resistance.",
+      "order": 1,
+      "points": 10,
+      "subject": "qa-1794101415359 Extended Coverage",
+      "rubric": {
+        "keyPoints": [
+          "Voltage equals current multiplied by resistance.",
+          "At constant voltage increasing resistance decreases current."
+        ],
+        "criteria": [],
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "programming": {
+        "language": "",
+        "allowedLanguages": [
+          "Java",
+          "Python",
+          "JavaScript",
+          "C++",
+          "C#"
+        ],
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefd0ae5cd3d2fd2995f27b",
+      "createdAt": "2026-11-08T01:30:22.730Z",
+      "updatedAt": "2026-11-08T01:30:22.730Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefd0ae5cd3d2fd2995f279/publish",
+    "status": 200,
+    "ms": 437.03830000000016,
+    "data": {
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "_id": "6aefd0ae5cd3d2fd2995f279",
+      "title": "qa-1794101415359 Essay Quiz",
+      "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+      "subject": "qa-1794101415359 Extended Coverage",
+      "dueDate": "2026-11-15T01:30:22.379Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "quiz",
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "questions": [
+        {
+          "programming": {
+            "language": "",
+            "allowedLanguages": [
+              "Java",
+              "Python",
+              "JavaScript",
+              "C++",
+              "C#"
+            ],
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefd0ae5cd3d2fd2995f27b",
+          "teacher": "6aefd0a71fbed94b94552a6e",
+          "assessment": "6aefd0ae5cd3d2fd2995f279",
+          "type": "essay",
+          "text": "Explain how current, voltage and resistance are related by Ohms law.",
+          "choices": [],
+          "acceptableAnswers": [],
+          "explanation": "",
+          "suggestedAnswer": "Voltage equals current multiplied by resistance. At constant voltage, increasing resistance decreases current.",
+          "sourceEvidence": "Ohms law V=IR; current is voltage divided by resistance.",
+          "order": 1,
+          "points": 10,
+          "subject": "qa-1794101415359 Extended Coverage",
+          "rubric": {
+            "keyPoints": [
+              "Voltage equals current multiplied by resistance.",
+              "At constant voltage increasing resistance decreases current."
+            ],
+            "criteria": [],
+            "contentAccuracy": 40,
+            "understanding": 30,
+            "organization": 20,
+            "grammarClarity": 10
+          },
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:30:22.730Z",
+          "updatedAt": "2026-11-08T01:30:22.730Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 10,
+      "status": "published",
+      "isPublished": true,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:30:22.475Z",
+      "updatedAt": "2026-11-08T01:30:23.156Z",
+      "__v": 0,
+      "publishedAt": "2026-11-08T01:30:23.156Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/student/assessments/6aefd0ae5cd3d2fd2995f279/start",
+    "status": 200,
+    "ms": 234.1949999999997,
+    "data": {
+      "_id": "6aefd0af19e296979114646d",
+      "startedAt": "2026-11-08T01:30:23.589Z",
+      "expiresAt": "2026-11-08T02:00:23.589Z",
+      "serverNow": "2026-11-08T01:30:23.637Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefd0ae5cd3d2fd2995f279",
+    "status": 201,
+    "ms": 344.6399000000001,
+    "data": {
+      "assessment": {
+        "_id": "6aefd0ae5cd3d2fd2995f279",
+        "title": "qa-1794101415359 Essay Quiz",
+        "subject": "qa-1794101415359 Extended Coverage",
+        "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": "6aefd0a81fbed94b94552a6f",
+      "answers": [
+        {
+          "question": "6aefd0ae5cd3d2fd2995f27b",
+          "questionType": "essay",
+          "questionText": "Explain how current, voltage and resistance are related by Ohms law.",
+          "correctAnswer": "",
+          "pointsPossible": 10,
+          "answer": "Voltage equals current times resistance, so current equals voltage divided by resistance. If the voltage stays constant, higher resistance gives a smaller current.",
+          "score": null,
+          "finalScore": null,
+          "aiStatus": "processing",
+          "feedback": "Essay grading is processing.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        }
+      ],
+      "score": null,
+      "percentage": null,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "processing",
+      "finalScore": null,
+      "finalPercentage": null,
+      "status": "submitted",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefd0ae5cd3d2fd2995f27b"
+      ],
+      "startedAt": "2026-11-08T01:30:23.589Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": null,
+      "gradedPossiblePoints": 0,
+      "gradedQuestionCount": 0,
+      "pendingQuestionCount": 1,
+      "passStatus": "not_applicable",
+      "submittedAt": "2026-11-08T01:30:23.935Z",
+      "_id": "6aefd0af5cd3d2fd2995f27f",
+      "createdAt": "2026-11-08T01:30:23.936Z",
+      "updatedAt": "2026-11-08T01:30:23.936Z",
+      "__v": 0,
+      "studentStatus": "Completed",
+      "attemptsUsed": 1,
+      "canSubmit": false,
+      "totalPoints": 10,
+      "numberCorrect": 0,
+      "numberIncorrect": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/grade-essay",
+    "status": 400,
+    "ms": 52.16969999999856,
+    "data": {
+      "message": "INVALID_ESSAY_MAX_SCORE",
+      "code": "INVALID_ESSAY_MAX_SCORE"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments",
+    "status": 201,
+    "ms": 197.78089999999975,
+    "data": {
+      "title": "qa-1794101415359 Coding Review",
+      "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+      "subject": "qa-1794101415359 Extended Coverage",
+      "dueDate": "2026-11-15T01:30:22.379Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "programming",
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "questions": [],
+      "totalPoints": 0,
+      "status": "draft",
+      "isPublished": false,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "_id": "6aefd0b25cd3d2fd2995f281",
+      "answerKey": [],
+      "versionHistory": [],
+      "createdAt": "2026-11-08T01:30:26.259Z",
+      "updatedAt": "2026-11-08T01:30:26.259Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions",
+    "status": 201,
+    "ms": 386.72819999999956,
+    "data": {
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "assessment": "6aefd0b25cd3d2fd2995f281",
+      "type": "coding",
+      "text": "Write Python that prints Hello.",
+      "choices": [],
+      "acceptableAnswers": [],
+      "explanation": "",
+      "order": 1,
+      "points": 5,
+      "subject": "qa-1794101415359 Extended Coverage",
+      "programming": {
+        "language": "Python",
+        "allowedLanguages": [
+          "Python"
+        ],
+        "expectedOutput": "Hello",
+        "timeLimitSeconds": 2
+      },
+      "difficulty": "medium",
+      "_id": "6aefd0b25cd3d2fd2995f283",
+      "createdAt": "2026-11-08T01:30:26.498Z",
+      "updatedAt": "2026-11-08T01:30:26.498Z",
+      "__v": 0
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/assessments/6aefd0b25cd3d2fd2995f281/publish",
+    "status": 200,
+    "ms": 381.8099999999995,
+    "data": {
+      "aiGradingConfig": {
+        "contentAccuracy": 40,
+        "understanding": 30,
+        "organization": 20,
+        "grammarClarity": 10
+      },
+      "_id": "6aefd0b25cd3d2fd2995f281",
+      "title": "qa-1794101415359 Coding Review",
+      "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+      "subject": "qa-1794101415359 Extended Coverage",
+      "dueDate": "2026-11-15T01:30:22.379Z",
+      "instructions": "Read each question carefully before answering.",
+      "assessmentType": "programming",
+      "teacher": "6aefd0a71fbed94b94552a6e",
+      "questions": [
+        {
+          "programming": {
+            "language": "Python",
+            "allowedLanguages": [
+              "Python"
+            ],
+            "expectedOutput": "Hello",
+            "timeLimitSeconds": 2
+          },
+          "_id": "6aefd0b25cd3d2fd2995f283",
+          "teacher": "6aefd0a71fbed94b94552a6e",
+          "assessment": "6aefd0b25cd3d2fd2995f281",
+          "type": "coding",
+          "text": "Write Python that prints Hello.",
+          "choices": [],
+          "acceptableAnswers": [],
+          "explanation": "",
+          "order": 1,
+          "points": 5,
+          "subject": "qa-1794101415359 Extended Coverage",
+          "difficulty": "medium",
+          "createdAt": "2026-11-08T01:30:26.498Z",
+          "updatedAt": "2026-11-08T01:30:26.498Z",
+          "__v": 0
+        }
+      ],
+      "totalPoints": 5,
+      "status": "published",
+      "isPublished": true,
+      "difficulty": "medium",
+      "passingMark": 75,
+      "durationMinutes": 30,
+      "allowPreviousQuestions": true,
+      "lockPreviousQuestions": false,
+      "randomizeQuestions": true,
+      "randomizeChoices": true,
+      "attemptLimit": 1,
+      "allowAnswerReview": true,
+      "topicsIdentified": [],
+      "keyConcepts": [],
+      "unsupportedRequests": [],
+      "feedbackRules": [],
+      "learningRecommendations": [],
+      "createdAt": "2026-11-08T01:30:26.259Z",
+      "updatedAt": "2026-11-08T01:30:26.930Z",
+      "__v": 0,
+      "publishedAt": "2026-11-08T01:30:26.930Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/student/assessments/6aefd0b25cd3d2fd2995f281/start",
+    "status": 200,
+    "ms": 231.19570000000022,
+    "data": {
+      "_id": "6aefd0b319e2969791146471",
+      "startedAt": "2026-11-08T01:30:27.315Z",
+      "expiresAt": "2026-11-08T02:00:27.315Z",
+      "serverNow": "2026-11-08T01:30:27.365Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/6aefd0b25cd3d2fd2995f281",
+    "status": 201,
+    "ms": 327.40399999999863,
+    "data": {
+      "assessment": {
+        "_id": "6aefd0b25cd3d2fd2995f281",
+        "title": "qa-1794101415359 Coding Review",
+        "subject": "qa-1794101415359 Extended Coverage",
+        "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+        "assessmentType": "programming",
+        "totalPoints": 5,
+        "allowAnswerReview": true
+      },
+      "student": "6aefd0a81fbed94b94552a6f",
+      "answers": [
+        {
+          "question": "6aefd0b25cd3d2fd2995f283",
+          "questionType": "coding",
+          "questionText": "Write Python that prints Hello.",
+          "pointsPossible": 5,
+          "answer": "print(\"Hello\")",
+          "score": 0,
+          "finalScore": 0,
+          "aiStatus": "not_applicable",
+          "isCorrect": false,
+          "feedback": "Coding submission saved for teacher review.",
+          "strengths": [],
+          "weaknesses": [],
+          "suggestions": []
+        }
+      ],
+      "score": 0,
+      "percentage": 0,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "not_required",
+      "finalScore": 0,
+      "finalPercentage": 0,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefd0b25cd3d2fd2995f283"
+      ],
+      "startedAt": "2026-11-08T01:30:27.315Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 5,
+      "gradedPointsEarned": 0,
+      "gradedPossiblePoints": 5,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "failed",
+      "submittedAt": "2026-11-08T01:30:27.644Z",
+      "gradedAt": "2026-11-08T01:30:27.644Z",
+      "_id": "6aefd0b35cd3d2fd2995f287",
+      "createdAt": "2026-11-08T01:30:27.646Z",
+      "updatedAt": "2026-11-08T01:30:27.646Z",
+      "__v": 0,
+      "studentStatus": "Completed",
+      "attemptsUsed": 1,
+      "canSubmit": false,
+      "totalPoints": 5,
+      "numberCorrect": 0,
+      "numberIncorrect": 1
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/submissions/6aefd0b35cd3d2fd2995f287/answers/6aefd0b25cd3d2fd2995f283/override",
+    "status": 200,
+    "ms": 809.6792000000005,
+    "data": {
+      "overallFeedback": {
+        "strengths": [],
+        "weaknesses": [],
+        "recommendations": []
+      },
+      "_id": "6aefd0b35cd3d2fd2995f287",
+      "assessment": {
+        "_id": "6aefd0b25cd3d2fd2995f281",
+        "title": "qa-1794101415359 Coding Review",
+        "subjectRef": "6aefd0aa5cd3d2fd2995f268",
+        "teacher": "6aefd0a71fbed94b94552a6e"
+      },
+      "student": "6aefd0a81fbed94b94552a6f",
+      "answers": [
+        {
+          "plagiarismReport": {
+            "similarityPercentage": 0,
+            "highlightedText": [],
+            "status": "Low Risk"
+          },
+          "aiContentReport": {
+            "probability": "Low",
+            "confidencePercentage": 0,
+            "writingPatternAnalysis": []
+          },
+          "question": "6aefd0b25cd3d2fd2995f283",
+          "questionType": "coding",
+          "questionText": "Write Python that prints Hello.",
+          "pointsPossible": 5,
+          "answer": "print(\"Hello\")",
+          "score": 5,
+          "isCorrect": true,
+          "feedback": "Coding submission saved for teacher review.",
+          "aiStatus": "teacher_reviewed",
+          "finalScore": 5,
+          "strengths": [],
+          "weaknesses": [],
+          "missingOrIncorrectConcepts": [],
+          "suggestions": [],
+          "codeLanguage": "Python",
+          "codeSubmission": "print(\"Hello\")",
+          "sampleInput": "",
+          "expectedOutput": "Hello",
+          "teacherFeedback": "QA teacher manually checked this disposable code."
+        }
+      ],
+      "score": 5,
+      "percentage": 100,
+      "aiScore": null,
+      "aiPercentage": null,
+      "aiGradingStatus": "not_required",
+      "finalScore": 5,
+      "finalPercentage": 100,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefd0b25cd3d2fd2995f283"
+      ],
+      "startedAt": "2026-11-08T01:30:27.315Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 5,
+      "gradedPointsEarned": 5,
+      "gradedPossiblePoints": 5,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "passed",
+      "submittedAt": "2026-11-08T01:30:27.644Z",
+      "gradedAt": "2026-11-08T01:30:27.886Z",
+      "createdAt": "2026-11-08T01:30:27.646Z",
+      "updatedAt": "2026-11-08T01:30:27.646Z",
+      "__v": 0,
+      "modifiedBy": "6aefd0a71fbed94b94552a6e",
+      "gradedBy": "6aefd0a71fbed94b94552a6e",
+      "modifiedAt": "2026-11-08T01:30:27.886Z"
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/submissions/6aefd0af5cd3d2fd2995f27f",
+    "status": 200,
+    "ms": 199.58389999999963,
+    "data": {
+      "_id": "6aefd0af5cd3d2fd2995f27f",
+      "assessment": {
+        "_id": "6aefd0ae5cd3d2fd2995f279",
+        "title": "qa-1794101415359 Essay Quiz",
+        "subject": "qa-1794101415359 Extended Coverage",
+        "subjectRef": {
+          "_id": "6aefd0aa5cd3d2fd2995f268",
+          "name": "qa-1794101415359 Extended Coverage",
+          "code": "QA-1794101415359"
+        },
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": {
+        "_id": "6aefd0a81fbed94b94552a6f",
+        "email": "qa-1794101415359-student@example.invalid",
+        "studentNumber": "qa-1794101415359",
+        "name": "QA student"
+      },
+      "answers": [
+        {
+          "question": "6aefd0ae5cd3d2fd2995f27b",
+          "questionType": "essay",
+          "questionText": "Explain how current, voltage and resistance are related by Ohms law.",
+          "correctAnswer": "",
+          "pointsPossible": 10,
+          "answer": "Voltage equals current times resistance, so current equals voltage divided by resistance. If the voltage stays constant, higher resistance gives a smaller current.",
+          "score": 10,
+          "finalScore": 10,
+          "aiScore": 10,
+          "aiStatus": "graded",
+          "isCorrect": true,
+          "feedback": "Excellent, the answer fully satisfies all required key points.",
+          "strengths": [
+            "Correctly states V=IR.",
+            "Correctly explains that increasing resistance reduces current at constant voltage."
+          ],
+          "weaknesses": [],
+          "suggestions": [
+            "Mention the symbolic form V=IR for clarity.",
+            "Explain that current = V/R follows directly from V=IR.",
+            "Provide units for V, I, and R to contextualize the law."
+          ]
+        }
+      ],
+      "score": 10,
+      "percentage": 100,
+      "aiScore": 10,
+      "aiPercentage": 100,
+      "aiGradingStatus": "completed",
+      "finalScore": 10,
+      "finalPercentage": 100,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefd0ae5cd3d2fd2995f27b"
+      ],
+      "startedAt": "2026-11-08T01:30:23.589Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": 10,
+      "gradedPossiblePoints": 10,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "passed",
+      "submittedAt": "2026-11-08T01:30:23.935Z",
+      "createdAt": "2026-11-08T01:30:23.936Z",
+      "updatedAt": "2026-11-08T01:30:25.670Z",
+      "__v": 2,
+      "gradedAt": "2026-11-08T01:30:25.670Z",
+      "overallFeedback": {
+        "status": "processing"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/submissions/6aefd0af5cd3d2fd2995f27f",
+    "status": 200,
+    "ms": 197.32870000000003,
+    "data": {
+      "_id": "6aefd0af5cd3d2fd2995f27f",
+      "assessment": {
+        "_id": "6aefd0ae5cd3d2fd2995f279",
+        "title": "qa-1794101415359 Essay Quiz",
+        "subject": "qa-1794101415359 Extended Coverage",
+        "subjectRef": {
+          "_id": "6aefd0aa5cd3d2fd2995f268",
+          "name": "qa-1794101415359 Extended Coverage",
+          "code": "QA-1794101415359"
+        },
+        "assessmentType": "quiz",
+        "totalPoints": 10,
+        "allowAnswerReview": true
+      },
+      "student": {
+        "_id": "6aefd0a81fbed94b94552a6f",
+        "email": "qa-1794101415359-student@example.invalid",
+        "studentNumber": "qa-1794101415359",
+        "name": "QA student"
+      },
+      "answers": [
+        {
+          "question": "6aefd0ae5cd3d2fd2995f27b",
+          "questionType": "essay",
+          "questionText": "Explain how current, voltage and resistance are related by Ohms law.",
+          "correctAnswer": "",
+          "pointsPossible": 10,
+          "answer": "Voltage equals current times resistance, so current equals voltage divided by resistance. If the voltage stays constant, higher resistance gives a smaller current.",
+          "score": 10,
+          "finalScore": 10,
+          "aiScore": 10,
+          "aiStatus": "graded",
+          "isCorrect": true,
+          "feedback": "Excellent, the answer fully satisfies all required key points.",
+          "strengths": [
+            "Correctly states V=IR.",
+            "Correctly explains that increasing resistance reduces current at constant voltage."
+          ],
+          "weaknesses": [],
+          "suggestions": [
+            "Mention the symbolic form V=IR for clarity.",
+            "Explain that current = V/R follows directly from V=IR.",
+            "Provide units for V, I, and R to contextualize the law."
+          ]
+        }
+      ],
+      "score": 10,
+      "percentage": 100,
+      "aiScore": 10,
+      "aiPercentage": 100,
+      "aiGradingStatus": "completed",
+      "finalScore": 10,
+      "finalPercentage": 100,
+      "status": "graded",
+      "attemptNumber": 1,
+      "questionSequence": [
+        "6aefd0ae5cd3d2fd2995f27b"
+      ],
+      "startedAt": "2026-11-08T01:30:23.589Z",
+      "timeExpired": false,
+      "totalPossiblePoints": 10,
+      "gradedPointsEarned": 10,
+      "gradedPossiblePoints": 10,
+      "gradedQuestionCount": 1,
+      "pendingQuestionCount": 0,
+      "passStatus": "passed",
+      "submittedAt": "2026-11-08T01:30:23.935Z",
+      "createdAt": "2026-11-08T01:30:23.936Z",
+      "updatedAt": "2026-11-08T01:30:29.746Z",
+      "__v": 2,
+      "gradedAt": "2026-11-08T01:30:25.670Z",
+      "overallFeedback": {
+        "status": "completed",
+        "summary": "The student demonstrated full understanding of Ohm’s law by accurately describing the relationship between voltage, current, and resistance and explaining how current changes with resistance at constant voltage.",
+        "strengths": [
+          "Correctly states V=IR.",
+          "Correctly explains that increasing resistance reduces current at constant voltage."
+        ],
+        "weaknesses": [],
+        "recommendations": [
+          "Mention the symbolic form V=IR for clarity.",
+          "Explain that current = V/R follows directly from V=IR.",
+          "Provide units for V, I, and R to contextualize the law."
+        ],
+        "generatedAt": "2026-11-08T01:30:29.746Z"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": null,
+      "cache-control": null
+    }
+  }
+]

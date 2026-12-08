@@ -1,0 +1,357 @@
+[
+  {
+    "page": 1,
+    "chars": 1116,
+    "start": "  GRADESENSE AI SYSTEM TESTING REPORT  Actual technical evaluation  Group name: Not s"
+  },
+  {
+    "page": 2,
+    "chars": 1208,
+    "start": "  Item Details  Version Backend/client package 1.0.0; current working tree at b406a6b"
+  },
+  {
+    "page": 3,
+    "chars": 1313,
+    "start": "  5. Check role, ownership, token, answer-key and exported-file access controls.  6. "
+  },
+  {
+    "page": 4,
+    "chars": 1390,
+    "start": "  No. Module/Feature Description  1 Authentication and profiles Signup email link, pe"
+  },
+  {
+    "page": 5,
+    "chars": 2007,
+    "start": "  \u25cf Credential validation and pending OTP state; completed mailbox authentication is "
+  },
+  {
+    "page": 6,
+    "chars": 1520,
+    "start": "  Testing Types  Testing Type Purpose Performed?  Unit Testing Existing Node suite; m"
+  },
+  {
+    "page": 7,
+    "chars": 1383,
+    "start": "  6.1 Hardware Environment  Component Specification  Processor 11th Gen Intel(R) Core"
+  },
+  {
+    "page": 8,
+    "chars": 1460,
+    "start": "  Software Version / observed configuration  Other Dependencies OpenAI SDK 6.44.0; Re"
+  },
+  {
+    "page": 9,
+    "chars": 1230,
+    "start": "  Test Case Format  Field Details  Test Case ID TC-F-021  Module Grading  Test Object"
+  },
+  {
+    "page": 10,
+    "chars": 1756,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Result Status  TC-F-00"
+  },
+  {
+    "page": 11,
+    "chars": 1696,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Result Status  TC-F-01"
+  },
+  {
+    "page": 12,
+    "chars": 1664,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Result Status  TC-F-02"
+  },
+  {
+    "page": 13,
+    "chars": 1761,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Result Status  TC-F-03"
+  },
+  {
+    "page": 14,
+    "chars": 1948,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Result Status  TC-F-04"
+  },
+  {
+    "page": 15,
+    "chars": 1405,
+    "start": "  Test Case  ID Module Test Description Expected Result Actual Result Status  TC-F-05"
+  },
+  {
+    "page": 16,
+    "chars": 1693,
+    "start": "  Test ID Input Area Test Condition Expected Behavior Actual Behavior Status  IV-007 "
+  },
+  {
+    "page": 17,
+    "chars": 1364,
+    "start": "  Test ID Input Area Test Condition Expected Behavior Actual Behavior Status  IV-018 "
+  },
+  {
+    "page": 18,
+    "chars": 1636,
+    "start": "  Test ID Operation / Area Test Expected Result Actual Result Status  DB-007 MongoDB "
+  },
+  {
+    "page": 19,
+    "chars": 1699,
+    "start": "  The following integrity observations apply only to the disposable records exercised"
+  },
+  {
+    "page": 20,
+    "chars": 2013,
+    "start": "  Test ID API / Service Request Objective Expected Response Actual Response Status  A"
+  },
+  {
+    "page": 21,
+    "chars": 1544,
+    "start": "  \u25cf Live provider rate limits: NOT TESTED. Existing OTP suite had one unresolved Retr"
+  },
+  {
+    "page": 22,
+    "chars": 1577,
+    "start": "  \u25cf API health mean 2.894 ms; teacher dashboard mean 264.474 ms; student dashboard me"
+  },
+  {
+    "page": 23,
+    "chars": 1675,
+    "start": "  Test ID Security Area Test Procedure Expected Result Actual Result Status  SEC-007 "
+  },
+  {
+    "page": 24,
+    "chars": 1140,
+    "start": "  Test ID Security Area Test Procedure Expected Result Actual Result Status  SEC-017 "
+  },
+  {
+    "page": 25,
+    "chars": 1533,
+    "start": "  Device / mode OS Screen / viewport Result  Desktop-hosted browser Windows kernel 10"
+  },
+  {
+    "page": 26,
+    "chars": 1790,
+    "start": "  Test ID Usability Criterion Expected Result Actual Result Status  UI-006 390x844 vi"
+  },
+  {
+    "page": 27,
+    "chars": 1805,
+    "start": "  Quality Characteristic Evaluation Focus Technical result  Compatibility Browser and"
+  },
+  {
+    "page": 28,
+    "chars": 1308,
+    "start": "  Defect ID Module Description Severity Priority Status  BUG-001 Signup email verific"
+  },
+  {
+    "page": 29,
+    "chars": 1837,
+    "start": "  Low Minor defect with limited impact    18. Corrective Action and Retesting  Defect"
+  },
+  {
+    "page": 30,
+    "chars": 804,
+    "start": "  19. Regression Testing  No post-correction regression was conducted because no appl"
+  },
+  {
+    "page": 31,
+    "chars": 1077,
+    "start": "  Category (NOT TESTED) Executed PASS FAIL Pass Rate  TOTAL (15) 121 114 7 94.21%  Pa"
+  },
+  {
+    "page": 32,
+    "chars": 1422,
+    "start": "  The confidentiality of exported reports and unreleased game answers, server-side lo"
+  },
+  {
+    "page": 33,
+    "chars": 1786,
+    "start": "  Role Name Signature Date  Technical Adviser     Project Adviser     Approval is pen"
+  },
+  {
+    "page": 34,
+    "chars": 2659,
+    "start": "  TC-F-003  Authentication  PASS  Objective: Incorrect password rejected. Preconditio"
+  },
+  {
+    "page": 35,
+    "chars": 2836,
+    "start": "  Actual: HTTP 400; Enter a valid email address. [INVALID_EMAIL]  Evidence and remark"
+  },
+  {
+    "page": 36,
+    "chars": 2847,
+    "start": "  Actual input: {\"method\": \"POST\", \"path\": \"/api/auth/register\", \"body\": {\"firstName\""
+  },
+  {
+    "page": 37,
+    "chars": 2232,
+    "start": "  SEC-002  Authentication  PASS  Objective: Missing bearer token is rejected on sessi"
+  },
+  {
+    "page": 38,
+    "chars": 2502,
+    "start": "  SEC-006  Authorization  PASS  Objective: Student cannot create assessment. Precondi"
+  },
+  {
+    "page": 39,
+    "chars": 2646,
+    "start": "  TC-F-008  Dashboard  PASS  Objective: Admin statistics match database. Precondition"
+  },
+  {
+    "page": 40,
+    "chars": 2698,
+    "start": "  DB-002  Subjects  PASS  Objective: Duplicate subject prevented. Preconditions: P1/P"
+  },
+  {
+    "page": 41,
+    "chars": 2828,
+    "start": "  Evidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:42.687Z  SEC-0"
+  },
+  {
+    "page": 42,
+    "chars": 2535,
+    "start": "  Expected: 201 draft isPublished=false  Actual: HTTP 201; requested published state "
+  },
+  {
+    "page": 43,
+    "chars": 2822,
+    "start": "  Actual steps: 1. Authenticate with the teacher fixture. 2. Send POST /api/assessmen"
+  },
+  {
+    "page": 44,
+    "chars": 2785,
+    "start": "  IV-012  Questions  PASS  Objective: Duplicate question rejected. Preconditions: P1/"
+  },
+  {
+    "page": 45,
+    "chars": 2711,
+    "start": "  Evidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:46.432Z  TC-F-"
+  },
+  {
+    "page": 46,
+    "chars": 2945,
+    "start": "  Actual: HTTP 404; Assessment not found  Evidence and remarks: api-transcript.json T"
+  },
+  {
+    "page": 47,
+    "chars": 2628,
+    "start": "  Expected: Persisted score 7, total 10, 70%, 3 answers  Actual: Stored submission ha"
+  },
+  {
+    "page": 48,
+    "chars": 2706,
+    "start": "  Actual steps: 1. Authenticate with the teacher fixture. 2. Send GET /api/assessment"
+  },
+  {
+    "page": 49,
+    "chars": 2840,
+    "start": "  Actual input: {\"method\": \"POST\", \"path\": \"/api/quiz-games/6aefca765cd3d2fd2995f21b/"
+  },
+  {
+    "page": 50,
+    "chars": 2842,
+    "start": "  TC-F-032  Quiz Arena  PASS  Objective: Start enrolled student attempt. Precondition"
+  },
+  {
+    "page": 51,
+    "chars": 2675,
+    "start": "  TC-F-034  Quiz Arena  PASS  Objective: Second attempt prohibited. Preconditions: P1"
+  },
+  {
+    "page": 52,
+    "chars": 2737,
+    "start": "  TC-F-037  Quiz Arena  FAIL  Objective: Close game. Preconditions: P1/P2/P3; role an"
+  },
+  {
+    "page": 53,
+    "chars": 2738,
+    "start": "  Evidence and remarks: api-transcript.json Timestamp 2026-11-08T01:03:55.061Z  API-0"
+  },
+  {
+    "page": 54,
+    "chars": 3707,
+    "start": "  Actual: HTTP 413; Uploaded file is too large. [LIMIT_FILE_SIZE]  Evidence and remar"
+  },
+  {
+    "page": 55,
+    "chars": 2552,
+    "start": "  Actual: Actual stored password has bcrypt prefix $2b$10$ and differs from the submi"
+  },
+  {
+    "page": 56,
+    "chars": 2772,
+    "start": "  Actual: Samples ms 2.820, 2.219, 3.286, 2.684, 3.460; mean 2.894 ms. Zero HTTP erro"
+  },
+  {
+    "page": 57,
+    "chars": 2778,
+    "start": "  DB-009  Subjects  PASS  Objective: Subject dependency prevents deletion. Preconditi"
+  },
+  {
+    "page": 58,
+    "chars": 2548,
+    "start": "  Evidence and remarks: test-results.json Timestamp 2026-11-08T01:07:31.637Z  SEC-017"
+  },
+  {
+    "page": 59,
+    "chars": 3504,
+    "start": "  Actual: Unauthenticated GET to the generated /uploads/reports/assessment-...pdf ret"
+  },
+  {
+    "page": 60,
+    "chars": 2890,
+    "start": "  Actual input: Installed desktop browser and disposable role fixture; viewport 1440 "
+  },
+  {
+    "page": 61,
+    "chars": 2841,
+    "start": "  Actual input: Installed desktop browser and disposable role fixture; viewport 1440 "
+  },
+  {
+    "page": 62,
+    "chars": 2692,
+    "start": "  Actual input: Installed desktop browser and disposable role fixture; viewport 1440 "
+  },
+  {
+    "page": 63,
+    "chars": 2483,
+    "start": "  DB-011  MongoDB  PASS  Objective: Deleted assessment/questions/submission absent. P"
+  },
+  {
+    "page": 64,
+    "chars": 2258,
+    "start": "  DB-010  Quiz Arena  NOT TESTED  Objective: Verify API game cascade deletion. Precon"
+  },
+  {
+    "page": 65,
+    "chars": 2249,
+    "start": "  Actual steps: No execution steps completed; the specific blocking scope or resource"
+  },
+  {
+    "page": 66,
+    "chars": 2190,
+    "start": "  Evidence and remarks: test-results.json Timestamp 2026-11-08T01:10:34.966Z  TC-F-04"
+  },
+  {
+    "page": 67,
+    "chars": 2850,
+    "start": "  Actual input: Installed desktop browser and disposable role fixture; viewport 1440 "
+  },
+  {
+    "page": 68,
+    "chars": 2367,
+    "start": "  TC-F-052  AI Generator  PASS  Objective: Compare both generated answer keys with up"
+  },
+  {
+    "page": 69,
+    "chars": 2335,
+    "start": "  \u25cf backend-startup.log records the initial sandbox database failure; backend-startup"
+  },
+  {
+    "page": 70,
+    "chars": 2882,
+    "start": "  Steps to reproduce: Create a disposable subject/game. PUT /api/quiz-games/:id with "
+  },
+  {
+    "page": 71,
+    "chars": 2473,
+    "start": "  Correction required: Define and implement server-side session invalidation or token"
+  }
+]

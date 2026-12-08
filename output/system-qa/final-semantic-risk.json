@@ -1,0 +1,15 @@
+{
+  "id": "AI-SEMANTIC-AMBIGUITY",
+  "status": "FAIL",
+  "expected": "Reject a question with algebraically equivalent correct choices",
+  "actual": "Existing deterministic validation still accepts the original live-generated ambiguous MC item",
+  "question": "Ohm's law relates which three quantities?",
+  "answerKey": "voltage equals current multiplied by resistance",
+  "choices": [
+    "voltage equals current multiplied by resistance",
+    "voltage equals resistance divided by current",
+    "current equals voltage divided by resistance",
+    "resistance equals voltage multiplied by current"
+  ],
+  "explanation": "V=IR and I=V/R are algebraically equivalent. The stem asks for three quantities while the options are formula statements. Prompt mitigation produced a valid new sample, but does not enforce semantic correctness."
+}

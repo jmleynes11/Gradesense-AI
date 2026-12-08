@@ -1,0 +1,58 @@
+flowchart TB
+  subgraph users[Users]
+    admin[Administrator]
+    teacher[Teacher]
+    student[Student]
+  end
+  subgraph browser[Browser · client/]
+    spa[React + Vite SPA<br/>Role dashboards · AuthContext<br/>Fetch API · JWT in localStorage]
+    socketClient[Socket.IO client<br/>Student notifications]
+  end
+  admin --> spa
+  teacher --> spa
+  student --> spa
+  spa --- socketClient
+  subgraph api[Node.js / Express · backend/ · one API process]
+    ingress[REST API /api<br/>Routes → controllers → services<br/>JWT · roles · validation · uploads · rate limits]
+    auth[Authentication / accounts<br/>Password → email OTP → full JWT<br/>Public signup email-link verification]
+    teaching[Subjects / enrollment<br/>Assessments / questions<br/>Draft → teacher publish]
+    submissions[Submissions / scoring<br/>Teacher review / analytics<br/>PDF and XLSX reports]
+    games[Quiz games / leaderboards<br/>Announcements / notifications]
+    documents[Lesson processing<br/>PDF / DOCX / PPTX / TXT<br/>Extract → analyze → generate draft]
+    ai[AI orchestration<br/>Quiz generation · essay grading<br/>Overall feedback · validation]
+    jobs[In-process tasks<br/>Grading and recovery · deadline reminders<br/>MongoDB grading leases · local provider queues]
+    socketServer[Socket.IO server<br/>JWT-authenticated student rooms]
+    models[Mongoose models]
+    ingress --> auth & teaching & submissions & games
+    teaching --> documents --> ai
+    submissions --> jobs --> ai
+    games --> socketServer
+    jobs --> socketServer
+    auth & teaching & submissions & games & jobs --> models
+  end
+  spa <-->|REST JSON / multipart · Bearer JWT| ingress
+  socketClient <-->|Authenticated notification events| socketServer
+  subgraph providers[External services]
+    resend[Resend API<br/>OTP and signup-link email]
+    groq[Groq API<br/>Primary AI provider]
+    openai[OpenAI API<br/>Fallback AI provider]
+  end
+  auth -->|Send email| resend
+  ai -->|Server-side requests| groq
+  groq -. Eligible failure / fallback .-> openai
+  subgraph storage[Persistence]
+    mongo[(MongoDB<br/>Users · subjects · assessments · questions<br/>Submissions · feedback · games<br/>Notifications · audit logs · reports<br/>OTP · pending auth · OTP limits)]
+    files[Local filesystem · backend/uploads/<br/>Profile photos · supporting documents<br/>Generated PDF / XLSX reports<br/>Temporary AI lesson uploads]
+  end
+  models <-->|Read / write| mongo
+  ingress -->|Upload / serve files| files
+  documents -->|Read then clean up lesson upload| files
+  submissions -->|Generate report files| files
+  classDef ui fill:#eef4ff,stroke:#235cc4,color:#18283f;
+  classDef service fill:#f0f5fb,stroke:#71849c,color:#18283f;
+  classDef external fill:#f3f0f9,stroke:#7452ac,color:#18283f;
+  classDef store fill:#effaf7,stroke:#087f75,color:#18283f;
+  class spa,socketClient,admin,teacher,student ui;
+  class ingress,auth,teaching,submissions,games,documents,ai,jobs,socketServer,models service;
+  class resend,groq,openai external;
+  class mongo,files store;

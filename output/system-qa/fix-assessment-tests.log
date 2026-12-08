@@ -1,0 +1,39 @@
+✔ assessment summaries use bounded stable pagination and never populate questions (2.2156ms)
+✔ invalid query parameters fail before a database lookup (0.8887ms)
+✔ assessment detail excludes source/version duplication but loads this assessment's questions (0.4001ms)
+✔ manual creation remains draft even if the request attempts to publish (0.5772ms)
+✔ updates cannot bypass the explicit publish action (0.4252ms)
+✔ dedicated publish action validates questions and explicitly changes draft state (0.9856ms)
+✔ quiz arena participant counts are aggregated once, without populating lobby questions (8.5395ms)
+✔ snapshots remain bounded across repeated edits and omit recursive/source fields (0.2965ms)
+✔ assessment update uses an atomic finite snapshot and rejects stale status (0.4626ms)
+✔ subject list uses one assessment query rather than one per subject (0.5312ms)
+✔ teacher submission list scopes ownership in MongoDB before populating results (0.4209ms)
+✔ student summaries never populate questions; detail remains enrollment/status restricted (0.8105ms)
+✔ pending essays persist as submitted with no failing score or graded notification (1.0038ms)
+✔ assessment average excludes pending reviews but includes earned zero grades (7.7831ms)
+✔ teacher essay overrides reject decimal scores before changing a saved submission (0.6245ms)
+✔ delivery is student-only, deduplicates recipients and retries, and preserves read state (2.7773ms)
+✔ concurrent duplicate inserts are ignored while real database failures propagate (1.0084ms)
+✔ the deduplication index is scoped to each student and leaves legacy notifications valid (4.5362ms)
+✔ socket authentication rejects missing tokens, teachers and disabled users and binds the authenticated room (3.6632ms)
+✔ read and bulk-read operations cannot read another student's notifications (1.0842ms)
+✔ notification routes keep teacher and admin accounts outside student reads (0.2926ms)
+✔ listing stays recipient-scoped, newest first, with a global unread count (0.7346ms)
+✔ deadline reminders use real unsubmitted work, availability windows, and one event per deadline (1.4307ms)
+✔ assignment and removal retries do not notify twice; reassignment creates a new event (1.0328ms)
+✔ publication retries notify each enrolled student only once (1.4197ms)
+✔ visible assessment edits and quiz availability are deduplicated, while drafts stay silent (0.5807ms)
+✔ releasing a zero grade and teacher feedback sends separate notifications without no-op duplicates (0.8126ms)
+✔ saved quiz results are scoped to the signed-in student and do not create or start attempts (0.3132ms)
+✔ publishing a quiz game delivers availability notifications once to its actual roster (0.6874ms)
+✔ finishing a quiz creates one results notification and does not change attempt restrictions (5.043ms)
+✔ notification links choose the specific record, preserve old assessment links and handle removal (3.7718ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 721.4297

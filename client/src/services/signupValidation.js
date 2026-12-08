@@ -1,9 +1,14 @@
 export const AGREEMENT_REQUIRED_MESSAGE = "Please agree to the Terms and Conditions and Privacy Policy to continue.";
 
+export function validEmail(email) {
+  return typeof email === "string" && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 export function signupValidationError(form) {
   if (!form.firstName.trim()) return "First name is required.";
   if (!form.lastName.trim()) return "Last name is required.";
   if (!form.email.trim()) return "Email address is required.";
+  if (!validEmail(form.email.trim())) return "Enter a valid email address.";
   if (!form.password.trim()) return "Password is required.";
   if (typeof form.confirmPassword !== "string" || !form.confirmPassword.trim()) return "Confirm Password is required.";
   if (!form.role) return "Role is required.";

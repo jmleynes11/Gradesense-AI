@@ -1,0 +1,32 @@
+{"clock":"2026-11-03T12:59:30.000Z","status":429,"retryAfter":"30","body":{"message":"Too many requests. Please try again later.","retryAfter":30}}
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (219.1581ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1244.0697
+
+✖ failing tests:
+
+test at tests\otp.bug007-repro.cjs:388:1
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (219.1581ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(Number(limited.headers.get("Retry-After")) > 60)
+  
+      at C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\otp.bug007-repro.cjs:396:213
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async httpApp (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\otp.bug007-repro.cjs:291:9)
+      at async TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\otp.bug007-repro.cjs:389:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

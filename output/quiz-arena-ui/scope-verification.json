@@ -1,0 +1,15 @@
+{
+  "comparisons": [
+    {
+      "file": "pages/student/StudentQuizGames.jsx",
+      "behaviorUnchanged": true
+    },
+    {
+      "file": "pages/teacher/TeacherQuizGame.jsx",
+      "behaviorUnchanged": true
+    }
+  ],
+  "unrelatedSourceChanges": [],
+  "unscopedCssSelectors": [],
+  "coreStudentGameLogicMatchesBaseline": true
+}

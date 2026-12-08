@@ -98,13 +98,13 @@ export default function AIGenerator() {
             {lessonFile && (
               <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-12 w-12 place-items-center rounded-lg bg-[#FFF3E8] text-[#D94F00]">
+                  <div className="grid h-12 w-12 place-items-center rounded-lg bg-[#FFF3E8] text-brand-700">
                     <FileText size={24} />
                   </div>
                   <div>
                     <p className="font-black text-slate-950">{lessonFile.name}</p>
                     <p className="text-sm text-slate-500">{fileType(lessonFile)}{lessonFile.size ? ` - ${formatSize(lessonFile.size)}` : ""}</p>
-                    <p className="mt-1 text-sm font-bold text-green-700">Uploaded Successfully</p>
+                    <p className="mt-1 text-sm font-bold text-slate-500">Selected for upload</p>
                   </div>
                 </div>
                 <button className="btn-neutral flex items-center gap-2 px-3 py-2 text-sm" onClick={removeFile} type="button">
@@ -163,7 +163,7 @@ export default function AIGenerator() {
                 </label>
               ))}
             </div>
-            {error && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+            {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
             <button aria-busy={loading} className="btn-primary flex items-center justify-center gap-2 px-4 py-3" disabled={loading} type="submit">
               {loading ? <Loader2 className="animate-spin" size={18} /> : <Sparkles size={18} />}
               {loading ? "Generating Quiz..." : "Generate Assessment"}
@@ -190,7 +190,7 @@ export default function AIGenerator() {
           <div className="premium-card-elevated p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D94F00]">Assessment Ready</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Assessment Ready</p>
                 <h2 className="mt-1 text-2xl font-black text-slate-950">{result.assessment.title}</h2>
                 <p className="mt-1 text-sm text-slate-600">Draft saved for teacher review. Open Assessment Management to edit and publish.</p>
               </div>

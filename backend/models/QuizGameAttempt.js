@@ -4,12 +4,14 @@ const quizGameAnswerSchema = new mongoose.Schema(
   {
     questionId: { type: mongoose.Schema.Types.ObjectId, ref: "QuizGameQuestion", required: true },
     selectedChoiceId: { type: mongoose.Schema.Types.ObjectId },
+    submittedChoiceId: { type: mongoose.Schema.Types.ObjectId },
     selectedAnswer: String,
     correctChoiceId: { type: mongoose.Schema.Types.ObjectId },
     correctAnswer: String,
     isCorrect: { type: Boolean, default: false },
     pointsEarned: { type: Number, default: 0 },
     timeTaken: { type: Number, default: 0 },
+    answeredAt: Date,
   },
   { _id: false },
 );
@@ -29,6 +31,7 @@ const quizGameAttemptSchema = new mongoose.Schema(
     rank: Number,
     status: { type: String, enum: ["in_progress", "completed"], default: "in_progress" },
     questionSequence: [String],
+    questionStartedAt: Date,
     startedAt: { type: Date, default: Date.now },
     completedAt: Date,
   },

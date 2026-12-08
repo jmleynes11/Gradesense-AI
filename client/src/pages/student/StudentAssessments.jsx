@@ -9,6 +9,10 @@ import AssessmentInstructions from "./AssessmentInstructions";
 import PageHeader from "../../components/PageHeader";
 import StatusBadge from "../../components/StatusBadge";
 import { studentAssessmentSubmission } from "../../services/studentAssessmentSubmission";
+import { AssessmentAttemptMonitor } from "../../services/assessmentAttemptMonitor";
+import { AssessmentExaminationMode } from "../../services/assessmentExaminationMode";
+import FullscreenWarningOverlay from "../../components/FullscreenWarningOverlay";
+import AssessmentIntegrityDialog from "../../components/AssessmentIntegrityDialog";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, FileText } from "lucide-react";
 
 function formatType(type = "") {
@@ -106,6 +110,14 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   const startInFlight = useRef(false);
   const timerAnchor = useRef(null);
   const [remainingSeconds, setRemainingSeconds] = useState(0);
+  const monitor = useRef(null);
+  const examination = useRef(null);
+  const [fullscreenNotice, setFullscreenNotice] = useState("");
+  const [fullscreenWarning, setFullscreenWarning] = useState(null);
+
+  useEffect(() => () => examination.current?.stop(), []);
+  const [warningCount, setWarningCount] = useState(0);
+  const [attemptLocked, setAttemptLocked] = useState(false);
 
   const visibleAssessments = useMemo(() => assessmentIds ? (data || []).filter((item) => assessmentIds.includes(item._id)) : (data || []), [data, assessmentIds]);
   const selected = assessmentDetail?._id === selectedId ? assessmentDetail : null;
@@ -117,6 +129,17 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   const lockedIndex = lockedByAssessment[selectedId] ?? -1;
   const timeExpired = selected && remainingSeconds <= 0;
   const isClosed = selected?.canSubmit === false;
+  const answersLocked = isClosed || attemptLocked || submitting || timeExpired || !!fullscreenWarning;
+
+  function restoreFullscreenWarning(state, force = false) {
+    if (state.fullscreenExitCount >= 3 || state.submissionId) { setFullscreenWarning(null); return; }
+    const remaining = new Date(state.fullscreenWarningUntil).getTime() - new Date(state.serverNow).getTime();
+    if (state.fullscreenExitCount > 0 && (remaining > 0 || force)) {
+      setFullscreenWarning(current => current?.stamp === state.fullscreenWarningUntil ? current : {
+        count: state.fullscreenExitCount, until: performance.now() + Math.max(0, remaining), stamp: state.fullscreenWarningUntil, pending: false,
+      });
+    }
+  }
 
   // Re-read server-calculated states while this page stays open, and when
   // returning from another tab. The student's clock never decides status.
@@ -153,7 +176,18 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
     setDetailLoading(true);
     setSession(null);
     setMessage("");
-    api.assessmentInstructions(selectedId).then((item) => { if (active) setAssessmentDetail(item); })
+    api.assessmentInstructions(selectedId).then(async (item) => {
+      if (!active) return;
+      // Recover an existing attempt even when its original deadline has passed.
+      // This read never starts a new attempt.
+      try {
+        const saved = await api.assessmentAttempt(selectedId);
+        if (!active) return;
+        if (saved.submissionId) { setResult(await api.submission(saved.submissionId)); return; }
+        item = { ...item, hasActiveAttempt: saved.status === "active" };
+      } catch { /* An unstarted assessment has no attempt to recover. */ }
+      if (active) setAssessmentDetail(item);
+    })
       .catch((err) => { if (active) { setMessage(err.message); setSelectedId(""); } })
       .finally(() => { if (active) setDetailLoading(false); });
     return () => { active = false; };
@@ -190,14 +224,49 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
     } catch { /* Answering remains available when browser storage is disabled. */ }
   }, [session, selectedId, answers, questionIndex, lockedIndex]);
 
+  useEffect(() => {
+    if (!session || !selected || result) return undefined;
+    const active = new AssessmentAttemptMonitor({ api, assessmentId: selected._id, attempt: session,
+      answers: selectedAnswers,
+      onState: (state) => {
+        timerAnchor.current = { serverTime: new Date(state.serverNow).getTime(), monotonic: performance.now() };
+        setSession(state);
+        setMessage("");
+        restoreFullscreenWarning(state);
+      },
+      onWarning: state => restoreFullscreenWarning(state, true), onLocked: (locked) => { setAttemptLocked(locked); if (locked) { setWarningCount(0); setFullscreenWarning(null); } },
+      onSubmitted: showResults, onError: setMessage });
+    monitor.current = active;
+    setAnswers((current) => ({ ...current, [selected._id]: active.answers }));
+    active.start();
+    restoreFullscreenWarning(session);
+    examination.current?.activate(() => active.depart(), () => {
+      const count = (active.attempt.fullscreenExitCount || 0) + 1;
+      if (count < 3) {
+        setFullscreenWarning({ count, until: null, pending: true });
+        void examination.current?.request();
+      } else setAttemptLocked(true);
+      active.fullscreenExit();
+    });
+    return () => { active.stop(); if (monitor.current === active) monitor.current = null; };
+  }, [session?._id]);
+
+  useEffect(() => {
+    if (session && remainingSeconds <= 0) void monitor.current?.flush();
+  }, [session?._id, remainingSeconds]);
+
   function backToAssessments() {
+    if (session && monitor.current && !monitor.current.completed) { monitor.current.depart(); return; }
     setSelectedId(""); setAssessmentDetail(null); setSession(null); setResult(null); setMessage(""); onBack?.();
   }
 
   async function startAssessment() {
-    if (!selected || selected.canStart === false || selected.canSubmit === false || startInFlight.current) return;
+    if (!selected || (!selected.hasActiveAttempt && (selected.canStart === false || selected.canSubmit === false)) || startInFlight.current) return;
     startInFlight.current = true;
     setStarting(true); setMessage("");
+    setFullscreenNotice("");
+    examination.current = new AssessmentExaminationMode({ onUnavailable: () => setFullscreenNotice("Browser fullscreen is unavailable. Focus mode remains active. Keep the assessment page open until you submit.") });
+    examination.current.request();
     try {
       const attempt = await api.startAssessment(selected._id);
       // Fetching questions also consumes assessment time.
@@ -205,18 +274,28 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
       const detail = await api.studentAssessment(selected._id);
       let draft = null;
       try { draft = JSON.parse(window.localStorage.getItem(`gradesense-assessment-draft:${attempt._id}`) || "null"); } catch { /* Storage is optional. */ }
-      setAnswers((current) => ({ ...current, [selected._id]: draft?.answers || current[selected._id] || {} }));
+      const savedAnswers = Object.fromEntries((attempt.draftAnswers || []).map((item) => [String(item.question), item.answer]));
+      // Backend answers win over legacy local-only drafts. The sync queue below
+      // separately restores unsent changes using the server draft revision.
+      const resumedAnswers = (attempt.draftRevision || 0) > 0 ? savedAnswers : draft?.answers || savedAnswers;
+      setAnswers((current) => ({ ...current, [selected._id]: resumedAnswers }));
       setQuestionIndex(Math.min(Math.max(0, draft?.questionIndex || 0), Math.max(0, (detail.questions?.length || 1) - 1)));
       setLockedByAssessment((current) => ({ ...current, [selected._id]: draft?.lockedIndex ?? current[selected._id] ?? -1 }));
       setAssessmentDetail(detail);
+      setWarningCount(0);
+      setAttemptLocked(["submitting", "submitted"].includes(attempt.status) || attempt.violationCount >= 3);
+      setRemainingSeconds(Math.max(0, Math.ceil((new Date(attempt.expiresAt).getTime() - new Date(attempt.serverNow).getTime()) / 1000)));
       setSession(attempt);
     } catch (error) {
+      examination.current?.stop();
       setMessage(error.message);
       try { setAssessmentDetail(await api.assessmentInstructions(selected._id)); } catch { /* Keep the last successful details. */ }
     } finally { startInFlight.current = false; setStarting(false); }
   }
 
   function updateAnswer(questionId, answer) {
+    if (answersLocked) return;
+    monitor.current?.updateAnswers({ ...(monitor.current?.answers || selectedAnswers), [questionId]: answer });
     setAnswers((current) => ({
       ...current,
       [selectedId]: {
@@ -225,6 +304,23 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
       }
     }));
     setMessage("");
+  }
+
+  function showResults(submission) {
+    if (monitor.current) monitor.current.completed = true;
+    examination.current?.stop();
+    setFullscreenWarning(null);
+    try { window.localStorage.removeItem(`gradesense-assessment-draft:${session._id}`); } catch { /* Storage is optional. */ }
+    setWarningCount(0);
+    setAttemptLocked(true);
+    setResult(submission);
+    setData((current) => (current || []).map((item) => item._id === selected._id ? { ...item, studentStatus: "Completed", attemptsUsed: 1, canSubmit: false, previousSubmission: submission } : item));
+    setSelectedId("");
+    setSession(null);
+    setQuestionIndex(0);
+    setAnswers((current) => { const next = { ...current }; delete next[selected._id]; return next; });
+    setMessage("");
+    onSubmitted?.(selected._id, submission);
   }
 
   function goNext() {
@@ -253,7 +349,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
 
   async function submit(event) {
     event.preventDefault();
-    if (!selected || !session || isClosed || submissionInFlight.current) return;
+    if (!selected || !session || answersLocked || submissionInFlight.current) return;
 
     const missing = (selected.questions || []).filter((question) => !answerHasValue(selectedAnswers[question._id]));
     if (missing.length) {
@@ -271,17 +367,9 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
     submissionInFlight.current = true;
     setSubmitting(true);
     setMessage("");
-    function showResults(submission) {
-      try { window.localStorage.removeItem(`gradesense-assessment-draft:${session._id}`); } catch { /* Storage is optional. */ }
-      setResult(submission);
-      setData((current) => (current || []).map((item) => item._id === selected._id ? { ...item, studentStatus: "Completed", attemptsUsed: 1, canSubmit: false, previousSubmission: submission } : item));
-      setSelectedId("");
-      setQuestionIndex(0);
-      setAnswers((current) => { const next = { ...current }; delete next[selected._id]; return next; });
-      setMessage("");
-      onSubmitted?.(selected._id, submission);
-    }
     try {
+      const activeMonitor = monitor.current;
+      if (!activeMonitor || !await activeMonitor.flush() || activeMonitor.completed) return;
       const submission = await api.submitAssessment(selected._id, body);
       showResults(submission);
     } catch (error) {
@@ -304,10 +392,10 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   if (selected && !session) return <AssessmentInstructions assessment={selected} starting={starting} message={message} onBack={backToAssessments} onStart={startAssessment} />;
   if (selected) {
     return (
-      <div className="mx-auto max-w-5xl space-y-5">
-        <div className="premium-card sticky top-[73px] z-20 p-4">
+      <div className={`mx-auto space-y-5 ${session ? "assessment-taking w-full" : "max-w-5xl"}`}>
+        <div className="assessment-toolbar premium-card sticky top-[73px] z-20 p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <button className="btn-neutral flex items-center gap-2 px-3 py-2 text-sm" onClick={backToAssessments} type="button">
+            <button hidden={!!session} className="btn-neutral flex items-center gap-2 px-3 py-2 text-sm" disabled={!!session || submitting || attemptLocked} onClick={backToAssessments} type="button">
               <ArrowLeft size={16} />
               Assessments
             </button>
@@ -330,9 +418,17 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
           </div>
           {selected.instructions && <p className="mt-2">{selected.instructions}</p>}
         </div>
+        {fullscreenNotice && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-3 text-sm text-brand-700">{fullscreenNotice}</p>}
         {message && <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{message}</div>}
         {isClosed && <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">This assessment is {selected.studentStatus.toLowerCase()}. Questions and any recorded result are available for viewing only.</div>}
         {isClosed && selected.previousSubmission && <div className="grid gap-3 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-900 md:grid-cols-3"><p>Score: {displayScore(selected.previousSubmission, selected.previousSubmission.totalPossiblePoints || selected.totalPoints)}</p><p>Percentage: {displayPercentage(selected.previousSubmission)}</p><p>Submitted: {selected.previousSubmission.submittedAt ? new Date(selected.previousSubmission.submittedAt).toLocaleString() : "Recorded"}</p></div>}
+        {warningCount > 0 && <AssessmentIntegrityDialog count={warningCount} onClose={() => setWarningCount(0)} />}
+        {fullscreenWarning && <FullscreenWarningOverlay warning={fullscreenWarning} onContinue={async () => {
+          const restored = await examination.current.request();
+          if (restored) setFullscreenWarning(null);
+          return restored;
+        }} />}
+        {attemptLocked && !isClosed && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-3 text-sm text-brand-700">Your attempt is locked. Submission and synchronization will retry automatically.</p>}
         <form className="space-y-4" onSubmit={submit}>
           {currentQuestion && (
             <div className="premium-card-elevated p-5 md:p-8" key={currentQuestion._id}>
@@ -340,9 +436,9 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
                 <StatusBadge value={formatType(currentQuestion.type)} />
                 <span className="text-sm font-bold text-slate-500">{currentQuestion.points || 1} point(s)</span>
               </div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[#D94F00]">Question {questionIndex + 1} of {questionCount}</h3>
+              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-brand-700">Question {questionIndex + 1} of {questionCount}</h3>
               <p className="mt-3 text-xl font-bold leading-8 text-slate-950">{currentQuestion.text}</p>
-              {isClosed ? <p className="mt-4 text-sm text-slate-500">Responses cannot be changed or submitted.</p> : answerInput(currentQuestion, selectedAnswers[currentQuestion._id], (answer) => updateAnswer(currentQuestion._id, answer))}
+              {answersLocked ? <p className="mt-4 text-sm text-slate-500">Responses cannot be changed or submitted.</p> : answerInput(currentQuestion, selectedAnswers[currentQuestion._id], (answer) => updateAnswer(currentQuestion._id, answer))}
             </div>
           )}
           <div className="flex flex-wrap justify-between gap-2">
@@ -352,7 +448,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
             </button>
             {questionIndex < questionCount - 1 && <button className="btn-primary flex items-center gap-2 px-4 py-2 text-sm" onClick={goNext} type="button">Next <ArrowRight size={16} /></button>}
           </div>
-          {!isClosed && <button className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-3 text-white disabled:cursor-not-allowed disabled:bg-slate-400 md:w-auto" disabled={!answeredCount || submitting || !!result} type="submit">
+          {!isClosed && <button className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-3 text-white disabled:cursor-not-allowed disabled:bg-slate-400 md:w-auto" disabled={!answeredCount || answersLocked || !!result} type="submit">
             <CheckCircle2 size={18} />
             {submitting ? "Submitting" : timeExpired ? "Submit Expired Assessment" : "Submit Assessment"}
           </button>}
@@ -391,7 +487,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
             <div><dt className="text-slate-500">Duration</dt><dd className="font-medium">{assessment.durationMinutes || 30} min</dd></div>
             <div><dt className="text-slate-500">Attempts</dt><dd className="font-medium">{assessment.attemptsUsed || 0}/{assessment.attemptLimit > 0 ? assessment.attemptLimit : "Unlimited"}</dd></div>
           </dl>
-          <span className="mt-4 block text-sm font-bold text-[#D94F00]">{state.actionLabel}</span>
+          <span className="mt-4 block text-sm font-bold text-brand-700">{state.actionLabel}</span>
         </button>
       ); })}
       {!visibleAssessments.length && <Panel title="No assessments yet" eyebrow="Empty state"><p className="text-sm text-slate-600">No published assessments are currently assigned.</p></Panel>}

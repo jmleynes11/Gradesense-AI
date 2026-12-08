@@ -1,0 +1,42 @@
+AUTH-admin PASS Password login admin
+AUTH-teacher PASS Password login teacher
+AUTH-student PASS Password login student
+AUTH-otherTeacher PASS Password login otherTeacher
+AUTH-otherStudent PASS Password login otherStudent
+AUTH-06 PASS Wrong password rejected
+AUTH-07 PASS Missing fields rejected
+AUTH-08 PASS Object email cannot inject a query
+AUTH-09 PASS Password stored as bcrypt hash
+AUTH-10 PASS Unauthenticated API rejected
+AUTH-11 PASS Student cannot use admin endpoint
+AUTH-12 PASS Teacher cannot use student endpoint
+AUTH-13 PASS Inactive account cannot authenticate
+AUTH-14 PASS Registration cannot escalate role
+AUTH-15 PASS Public registration required fields validated
+ADMIN-01 PASS Counts equal actual database counts
+ADMIN-02 PASS Invalid user role rejected
+ADMIN-03 FAIL Invalid admin-created email rejected
+ADMIN-04 FAIL Short admin-created password rejected
+ADMIN-05 FAIL Missing user delete returns 404
+SUB-01 PASS Create subject and database persistence
+SUB-02 PASS Duplicate subject rejected
+SUB-03 PASS Enrollment is idempotent
+SUB-04 PASS Foreign teacher denied subject edits
+SUB-05 PASS Unenrolled student denied subject details
+SUB-06 PASS Teacher dashboard reflects fixture
+API-01 PASS Malformed record ID returns 400
+API-02 FAIL Invalid schema enum returns 400
+ASM-01 FAIL Create draft; add MC and True/False; calculate totals
+ASM-02 PASS Missing due date rejected
+ASM-03 PASS Teacher cannot use another subject
+ASM-04 PASS Foreign teacher cannot fetch assessment
+ASM-05 PASS Draft absent from student list
+QUESTION-01 FAIL Invalid True/False answer key rejected
+QUESTION-02 FAIL Negative points rejected
+QUESTION-03 PASS Duplicate choices rejected
+QUESTION-04 PASS Missing answer choice rejected
+QUESTION-05 FAIL Foreign question cannot be injected through reorder
+QUESTION-06 FAIL Question update cannot transfer ownership or assessment
+QUESTION-07 FAIL Reorder cannot silently remove questions
+ASM-06 FAIL Create cannot reference another teacher question
+QA harness stopped: AssertionError

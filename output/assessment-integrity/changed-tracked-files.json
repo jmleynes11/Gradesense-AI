@@ -1,0 +1,18 @@
+[
+  "backend/controllers/studentController.js",
+  "backend/controllers/submissionController.js",
+  "backend/models/AssessmentSession.js",
+  "backend/routes/studentRoutes.js",
+  "backend/server.js",
+  "backend/tests/assessmentPartialResults.test.js",
+  "backend/tests/assessmentQueries.test.js",
+  "backend/tests/assessmentStart.test.js",
+  "backend/tests/studentAssessmentStatus.test.js",
+  "backend/tests/studentSubmissionUi.test.js",
+  "backend/tests/submissionResults.test.js",
+  "client/src/pages/student/AssessmentInstructions.jsx",
+  "client/src/pages/student/AssessmentResults.jsx",
+  "client/src/pages/student/StudentAssessments.jsx",
+  "client/src/pages/teacher/Submissions.jsx",
+  "client/src/services/api.js"
+]

@@ -6,7 +6,7 @@ const { randomUUID } = require("node:crypto");
 const { finished } = require("node:stream/promises");
 
 function reportDir() {
-  const dir = path.join(__dirname, "../uploads/reports");
+  const dir = path.join(__dirname, "../private/reports");
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }

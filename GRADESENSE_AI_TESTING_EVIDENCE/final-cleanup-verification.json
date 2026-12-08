@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-11-08T01:32:53.297Z",
+  "recordedRunPrefixes": [
+    "qa-1794101415359",
+    "qa-1794099816968",
+    "qa-1794100046404",
+    "qa-1794100147998",
+    "qa-1794100219811"
+  ],
+  "remainingUsersForRecordedPrefixes": 0,
+  "knownFirstAndLastFixtureIds": [
+    "6aefca6ae8214e2933f370fa",
+    "6aefca6ae8214e2933f370fb",
+    "6aefca6ae8214e2933f370fc",
+    "6aefca6ae8214e2933f370fd",
+    "6aefca6ae8214e2933f370fe",
+    "6aefd0a71fbed94b94552a6e",
+    "6aefd0a81fbed94b94552a6f"
+  ],
+  "remainingLinkedRecordsForKnownIds": {
+    "User": 0,
+    "Subject": 0,
+    "Assessment": 0,
+    "Question": 0,
+    "Submission": 0,
+    "QuizGame": 0,
+    "QuizGameQuestion": 0,
+    "QuizGameAttempt": 0,
+    "Notification": 0,
+    "AuditLog": 0,
+    "PendingAuth": 0
+  },
+  "scope": "Read-only verification; intermediate fixture cleanup logs also document their own removals."
+}

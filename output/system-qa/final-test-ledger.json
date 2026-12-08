@@ -1,0 +1,929 @@
+{
+  "at": "2026-11-10T22:24:01.198Z",
+  "unit": {
+    "tests": 414,
+    "passed": 413,
+    "failed": 0,
+    "skipped": 1
+  },
+  "integration": {
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "counts": {
+    "passed": 536,
+    "failed": 1,
+    "blocked": 4,
+    "notTested": 4,
+    "total": 545
+  },
+  "bugs": {
+    "confirmed": 27,
+    "fixed": 26,
+    "remaining": 1
+  },
+  "additionalCases": [
+    {
+      "id": "AUTH-admin",
+      "module": "Authentication",
+      "title": "Password login admin",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-teacher",
+      "module": "Authentication",
+      "title": "Password login teacher",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-student",
+      "module": "Authentication",
+      "title": "Password login student",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-otherTeacher",
+      "module": "Authentication",
+      "title": "Password login otherTeacher",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-otherStudent",
+      "module": "Authentication",
+      "title": "Password login otherStudent",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-06",
+      "module": "Authentication",
+      "title": "Wrong password rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-07",
+      "module": "Authentication",
+      "title": "Missing fields rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-08",
+      "module": "Authentication",
+      "title": "Object email cannot inject a query",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-09",
+      "module": "Authentication",
+      "title": "Password stored as bcrypt hash",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-10",
+      "module": "Authentication",
+      "title": "Unauthenticated API rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-11",
+      "module": "Authentication",
+      "title": "Student cannot use admin endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-12",
+      "module": "Authentication",
+      "title": "Teacher cannot use student endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-13",
+      "module": "Authentication",
+      "title": "Inactive account cannot authenticate",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-14",
+      "module": "Registration",
+      "title": "Registration cannot escalate role",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-15",
+      "module": "Registration",
+      "title": "Public registration required fields validated",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-01",
+      "module": "Admin",
+      "title": "Counts equal actual database counts",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-02",
+      "module": "Admin",
+      "title": "Invalid user role rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-03",
+      "module": "Admin",
+      "title": "Invalid admin-created email rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-04",
+      "module": "Admin",
+      "title": "Short admin-created password rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ADMIN-05",
+      "module": "Admin",
+      "title": "Missing user delete returns 404",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-01",
+      "module": "Subjects",
+      "title": "Create subject and database persistence",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-02",
+      "module": "Subjects",
+      "title": "Duplicate subject rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-03",
+      "module": "Subjects",
+      "title": "Enrollment is idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-04",
+      "module": "Subjects",
+      "title": "Foreign teacher denied subject edits",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-05",
+      "module": "Subjects",
+      "title": "Unenrolled student denied subject details",
+      "status": "PASS"
+    },
+    {
+      "id": "SUB-06",
+      "module": "Subjects",
+      "title": "Teacher dashboard reflects fixture",
+      "status": "PASS"
+    },
+    {
+      "id": "API-01",
+      "module": "API",
+      "title": "Malformed record ID returns 400",
+      "status": "PASS"
+    },
+    {
+      "id": "API-02",
+      "module": "API",
+      "title": "Invalid schema enum returns 400",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-00",
+      "module": "Assessment",
+      "title": "Multiple manual assessments can be created without content hashes",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-01",
+      "module": "Assessment",
+      "title": "Create draft; add MC and True/False; calculate totals",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-02",
+      "module": "Assessment",
+      "title": "Missing due date rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-03",
+      "module": "Assessment",
+      "title": "Teacher cannot use another subject",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-04",
+      "module": "Assessment",
+      "title": "Foreign teacher cannot fetch assessment",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-05",
+      "module": "Assessment",
+      "title": "Draft absent from student list",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-01",
+      "module": "Questions",
+      "title": "Invalid True/False answer key rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-02",
+      "module": "Questions",
+      "title": "Negative points rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-03",
+      "module": "Questions",
+      "title": "Duplicate choices rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-04",
+      "module": "Questions",
+      "title": "Missing answer choice rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-05",
+      "module": "Questions",
+      "title": "Foreign question cannot be injected through reorder",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-06",
+      "module": "Questions",
+      "title": "Question update cannot transfer ownership or assessment",
+      "status": "PASS"
+    },
+    {
+      "id": "QUESTION-07",
+      "module": "Questions",
+      "title": "Reorder cannot silently remove questions",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-06",
+      "module": "Assessment",
+      "title": "Create cannot reference another teacher question",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-07",
+      "module": "Assessment",
+      "title": "Publish actual valid questions",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-08",
+      "module": "Assessment",
+      "title": "Students receive no answer keys before submission",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-09",
+      "module": "Assessment",
+      "title": "Unenrolled student cannot start",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-10",
+      "module": "Assessment",
+      "title": "Published questions cannot be edited",
+      "status": "PASS"
+    },
+    {
+      "id": "ASM-11",
+      "module": "Assessment",
+      "title": "Published assessment cannot be edited through close payload",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-01",
+      "module": "Submission",
+      "title": "Cannot submit without server start session",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-02",
+      "module": "Submission",
+      "title": "Start and resume preserve original timer",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-03",
+      "module": "Submission",
+      "title": "Empty and partial submissions rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-04",
+      "module": "Grading",
+      "title": "C# must not match C++ answer key",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-05",
+      "module": "Submission",
+      "title": "Second submission rejected and database uniqueness enforced",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-06",
+      "module": "Security",
+      "title": "Other student cannot read saved result",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-07",
+      "module": "Security",
+      "title": "Other teacher cannot read saved result",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-08",
+      "module": "Results",
+      "title": "Saved result survives a fresh query",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-09",
+      "module": "Grading",
+      "title": "Teacher override respects configured 90% passing mark",
+      "status": "PASS"
+    },
+    {
+      "id": "GRADING-10",
+      "module": "Grading",
+      "title": "Missing total override score rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-01",
+      "module": "Analytics",
+      "title": "Student dashboard matches saved overridden points",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-02",
+      "module": "Reports",
+      "title": "PDF report is downloadable and private",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-03",
+      "module": "Reports",
+      "title": "Excel report is a ZIP workbook",
+      "status": "PASS"
+    },
+    {
+      "id": "ANALYTICS-04",
+      "module": "Reports",
+      "title": "Foreign teacher report access rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-01",
+      "module": "AI upload",
+      "title": "BUG-004 unsupported file returns explicit 400",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-pdf",
+      "module": "AI upload",
+      "title": "Empty pdf returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-docx",
+      "module": "AI upload",
+      "title": "Empty docx returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-pptx",
+      "module": "AI upload",
+      "title": "Empty pptx returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-txt",
+      "module": "AI upload",
+      "title": "Empty txt returns readable-content validation",
+      "status": "PASS"
+    },
+    {
+      "id": "UPLOAD-07",
+      "module": "AI upload",
+      "title": "Generation rate limit returns 429",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-01",
+      "module": "Quiz Game",
+      "title": "Create game, manual four choices, publish",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-02",
+      "module": "Quiz Game",
+      "title": "Student starts; answer key absent",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-03",
+      "module": "Quiz Game",
+      "title": "Foreign student denied leaderboard",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-04",
+      "module": "Quiz Game",
+      "title": "Server grades choice and persists points",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-05",
+      "module": "Quiz Game",
+      "title": "Cannot change locked answer",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-06",
+      "module": "Quiz Game",
+      "title": "Complete game and enforce one attempt",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-07",
+      "module": "Quiz Game",
+      "title": "Hidden leaderboard cannot be fetched by student",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-08",
+      "module": "Quiz Game",
+      "title": "Game update cannot transfer owner or use foreign subject",
+      "status": "PASS"
+    },
+    {
+      "id": "GAME-09",
+      "module": "Quiz Game",
+      "title": "Game reorder requires full unique permutation",
+      "status": "PASS"
+    },
+    {
+      "id": "DB-01",
+      "module": "Database",
+      "title": "Assessment cascade removes server session",
+      "status": "PASS"
+    },
+    {
+      "id": "DB-02",
+      "module": "Database",
+      "title": "Subject with quiz games cannot be deleted",
+      "status": "PASS"
+    },
+    {
+      "id": "AUTH-16",
+      "module": "Authentication",
+      "title": "Logout revokes actual saved session",
+      "status": "PASS"
+    },
+    {
+      "id": "EXTRA-05",
+      "title": "Interrupted Quiz Game resumes the same attempt",
+      "status": "PASS"
+    },
+    {
+      "id": "EXTRA-04",
+      "title": "Game maximum points include speed and streak bonuses",
+      "status": "PASS"
+    },
+    {
+      "id": "EXTRA-01",
+      "title": "Quiz Game reorder cannot remove all questions",
+      "status": "PASS"
+    },
+    {
+      "id": "EXTRA-02",
+      "title": "Referenced teacher account cannot be deleted",
+      "status": "PASS"
+    },
+    {
+      "id": "EXTRA-03",
+      "title": "Removing a game question cleans its unreferenced document",
+      "status": "PASS"
+    },
+    {
+      "id": "HTTP-EMPTY-LOGIN",
+      "url": "/api/auth/login",
+      "expected": 401,
+      "actual": 401,
+      "status": "PASS",
+      "message": "Invalid credentials"
+    },
+    {
+      "id": "HTTP-EMPTY-REGISTER",
+      "url": "/api/auth/register",
+      "expected": 400,
+      "actual": 400,
+      "status": "PASS",
+      "message": "First name and last name are required."
+    },
+    {
+      "id": "HTTP-INVALID-JSON",
+      "url": "/api/auth/login",
+      "expected": 400,
+      "actual": 400,
+      "status": "PASS",
+      "message": "Invalid JSON request body."
+    },
+    {
+      "id": "HTTP-INVALID-PROFILE-UPLOAD",
+      "url": "/api/auth/profile-image",
+      "expected": 400,
+      "actual": 400,
+      "status": "PASS",
+      "message": "Profile image must be a JPG, PNG, or WEBP file."
+    },
+    {
+      "id": "DB-INDEX-MIGRATION",
+      "status": "PASS",
+      "legacyFailureReproduced": true,
+      "manualCreatesAfterMigration": 2,
+      "duplicateHashRejected": true,
+      "legacyIndexRemoved": true
+    },
+    {
+      "id": "BROWSER-DATABASE",
+      "status": "PASS",
+      "assessmentScore": 5,
+      "assessmentPercentage": 100,
+      "submissionCount": 1,
+      "gameAttemptCount": 1,
+      "gameStatus": "completed",
+      "gameAnswers": 1,
+      "persistedAfterRestart": true
+    },
+    {
+      "id": "BR-01",
+      "title": "Incorrect password displays Invalid credentials and restores Login",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-02",
+      "title": "Teacher password login renders the teacher dashboard",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-03",
+      "title": "Privacy notice can be dismissed for teacher and student",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-04",
+      "title": "Create Subject form saves Browser QA Subject and displays success/list entry",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-05",
+      "title": "Teacher dashboard subject count updates from two to three after browser save",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-06",
+      "title": "Assessment navigation loads existing drafts, published records and creation form",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-07",
+      "title": "Teacher Quiz Game lobby displays four games, one player and 150 top/average points",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-08",
+      "title": "Teacher logout returns to the login page",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-09",
+      "title": "Student login renders only the student navigation",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-10",
+      "title": "Student dashboard displays the saved 80% result",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-11",
+      "title": "Grade History displays 8/10 and 80%",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-12",
+      "title": "Assessment instructions display one item, five points, five minutes and one attempt",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-13",
+      "title": "Student selects Ampere, submits, and sees 5/5 and 100%",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-14",
+      "title": "Dashboard recomputes the weighted average to 87% after the new result",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-15",
+      "title": "Previously completed game has a disabled COMPLETED control",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-16",
+      "title": "Two-second game expires, resumes the same interrupted attempt, completes at 0/1, and stays locked in the lobby",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-17",
+      "title": "Admin login displays admin-only navigation",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-18",
+      "title": "Admin User Management loads teacher/student/admin records and its form",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-19",
+      "title": "Desktop 1280x800 and mobile 390x844 layouts have equal document client/scroll widths (1265/1265 and 375/375)",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "BR-20",
+      "title": "Browser warning/error console inspection returns no entries after the tested workflows",
+      "status": "PASS",
+      "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+    },
+    {
+      "id": "LIVE-QUIZ-REVIEW",
+      "status": "PASS",
+      "method": "Reviewed all five generated items against the synthetic lesson and elementary circuit facts",
+      "notes": [
+        "Current unit: amperes",
+        "Fuse: interrupts excessive current",
+        "Series circuit: one path",
+        "Switch can open/close the circuit: True",
+        "Resistance unit: ohms; singular variant accepted",
+        "No duplicate stems/choice strings or all/none-of-the-above choices in this sample"
+      ],
+      "limitation": "One reviewed sample does not establish general semantic accuracy; QA-022 remains open."
+    },
+    {
+      "id": "LIVE-ESSAY-1",
+      "case": "correct",
+      "status": "PASS",
+      "score": 10,
+      "aiStatus": "graded",
+      "expected": [
+        9,
+        10
+      ],
+      "feedback": "Excellent answer; it covers all essential points clearly and accurately.",
+      "rubricBreakdown": {
+        "criteria": [
+          {
+            "criterion": "Solid: fixed shape and volume; tightly packed particles vibrate in place",
+            "maxScore": 3,
+            "score": 3,
+            "feedback": "Accurately describes solid properties.",
+            "evidence": [
+              "Solids keep their shape and volume, with closely packed particles vibrating in place."
+            ]
+          },
+          {
+            "criterion": "Liquid: fixed volume, container shape; close particles slide past each other",
+            "maxScore": 3,
+            "score": 3,
+            "feedback": "Accurately describes liquid behavior.",
+            "evidence": [
+              "Liquids keep their volume but take their container's shape as particles slide past one another."
+            ]
+          },
+          {
+            "criterion": "Gas: no fixed shape or volume; separated particles move freely and fill container",
+            "maxScore": 4,
+            "score": 4,
+            "feedback": "Accurately describes gas behavior.",
+            "evidence": [
+              "Gases have no fixed shape or volume; widely spaced particles move freely and fill the container."
+            ]
+          }
+        ],
+        "score": 10,
+        "maxScore": 10
+      }
+    },
+    {
+      "id": "LIVE-ESSAY-2",
+      "case": "incorrect",
+      "status": "PASS",
+      "score": 0,
+      "aiStatus": "graded",
+      "expected": [
+        0,
+        1
+      ],
+      "feedback": "The response contains significant misconceptions for all three states of matter and does not provide any correct information required by the rubric. Consequently, no points were earned.",
+      "rubricBreakdown": {
+        "criteria": [
+          {
+            "criterion": "Solid: fixed shape and volume; tightly packed particles vibrate in place",
+            "maxScore": 3,
+            "score": 0,
+            "feedback": "The answer incorrectly states that solids have no fixed shape or volume and that their particles are far apart and move freely. The correct description is that solids have a fixed shape and volume, with tightly packed particles that only vibrate in place.",
+            "evidence": [
+              "Solids have no fixed shape or volume and their particles are far apart and move freely."
+            ]
+          },
+          {
+            "criterion": "Liquid: fixed volume, container shape; close particles slide past each other",
+            "maxScore": 3,
+            "score": 0,
+            "feedback": "The answer incorrectly claims that liquids have a fixed shape and that their particles cannot move past one another. Correctly, liquids have a fixed volume, take the shape of their container, and their particles slide past each other.",
+            "evidence": [
+              "Liquids have a fixed shape and their particles cannot move past one another."
+            ]
+          },
+          {
+            "criterion": "Gas: no fixed shape or volume; separated particles move freely and fill container",
+            "maxScore": 4,
+            "score": 0,
+            "feedback": "The answer incorrectly says that gases keep a fixed shape and volume and that their particles only vibrate in place. In fact, gases have no fixed shape or volume, and their widely spaced particles move freely to fill the container.",
+            "evidence": [
+              "Gases keep a fixed shape and volume and their particles only vibrate in place."
+            ]
+          }
+        ],
+        "score": 0,
+        "maxScore": 10
+      }
+    },
+    {
+      "id": "LIVE-ESSAY-3",
+      "case": "correct",
+      "status": "PASS",
+      "score": 10,
+      "aiStatus": "graded",
+      "expected": [
+        9,
+        10
+      ],
+      "feedback": "The student answer fully meets the rubric requirements, correctly describing all three states of matter.",
+      "rubricBreakdown": {
+        "criteria": [
+          {
+            "criterion": "Solid: fixed shape and volume; tightly packed particles vibrate in place",
+            "maxScore": 3,
+            "score": 3,
+            "feedback": "Accurately describes solid properties, matching the rubric.",
+            "evidence": [
+              "Solids keep their shape and volume, with closely packed particles vibrating in place."
+            ]
+          },
+          {
+            "criterion": "Liquid: fixed volume, container shape; close particles slide past each other",
+            "maxScore": 3,
+            "score": 3,
+            "feedback": "Accurately describes liquid properties, matching the rubric.",
+            "evidence": [
+              "Liquids keep their volume but take their container's shape as particles slide past one another."
+            ]
+          },
+          {
+            "criterion": "Gas: no fixed shape or volume; separated particles move freely and fill container",
+            "maxScore": 4,
+            "score": 4,
+            "feedback": "Accurately describes gas properties, matching the rubric.",
+            "evidence": [
+              "Gases have no fixed shape or volume; widely spaced particles move freely and fill the container."
+            ]
+          }
+        ],
+        "score": 10,
+        "maxScore": 10
+      }
+    },
+    {
+      "id": "LIVE-ESSAY-CONSISTENCY",
+      "status": "PASS",
+      "scores": [
+        10,
+        10
+      ],
+      "method": "Compare the two executed identical-answer evaluations; feedback wording may differ"
+    },
+    {
+      "id": "AI-SEMANTIC-AMBIGUITY",
+      "status": "FAIL",
+      "expected": "Reject a question with algebraically equivalent correct choices",
+      "actual": "Existing deterministic validation still accepts the original live-generated ambiguous MC item",
+      "question": "Ohm's law relates which three quantities?",
+      "answerKey": "voltage equals current multiplied by resistance",
+      "choices": [
+        "voltage equals current multiplied by resistance",
+        "voltage equals resistance divided by current",
+        "current equals voltage divided by resistance",
+        "resistance equals voltage multiplied by current"
+      ],
+      "explanation": "V=IR and I=V/R are algebraically equivalent. The stem asks for three quantities while the options are formula statements. Prompt mitigation produced a valid new sample, but does not enforce semantic correctness."
+    },
+    {
+      "id": "BL-01",
+      "title": "Read-only Resend domain verification",
+      "status": "BLOCKED",
+      "reason": "Configured key returned restricted_api_key (401) for domain listing; this does not prove that sending permission is invalid."
+    },
+    {
+      "id": "BL-02",
+      "title": "Real registration inbox delivery and full mailbox verification",
+      "status": "BLOCKED",
+      "reason": "No controlled destination mailbox was supplied. No live registration email was sent; provider failures and local SMTP transport were tested."
+    },
+    {
+      "id": "BL-03",
+      "title": "Deployed production frontend/API/CORS workflow",
+      "status": "BLOCKED",
+      "reason": "No deployed test URL/configuration was supplied. Local FRONTEND_URL and NODE_ENV were absent; VITE_API_URL was not configured for the ordinary production build."
+    },
+    {
+      "id": "BL-04",
+      "title": "BugBug project/browser test execution",
+      "status": "BLOCKED",
+      "reason": "BugBug list-projects returned an unavailable/unknown-tool error. No linked project was confirmed and no platform test was changed or run."
+    },
+    {
+      "id": "NT-01",
+      "title": "Live provider + upload + persisted generated draft for all four document formats",
+      "status": "NOT TESTED",
+      "reason": "Real extraction/HTTP boundaries cover PDF/DOCX/PPTX/TXT, and live generation covers synthetic text. The entire combined matrix was not executed."
+    },
+    {
+      "id": "NT-02",
+      "title": "Firefox/Safari and physical mobile-device workflows",
+      "status": "NOT TESTED",
+      "reason": "Browser testing used the available in-app Chromium surface and explicit desktop/mobile viewports."
+    },
+    {
+      "id": "NT-03",
+      "title": "Sustained load, soak and resource-exhaustion testing",
+      "status": "NOT TESTED",
+      "reason": "Safe validation, bounded upload and concurrency tests were used; no stress attack was run against shared/external services."
+    },
+    {
+      "id": "NT-04",
+      "title": "Production failover and disaster recovery",
+      "status": "NOT TESTED",
+      "reason": "No multi-instance deployment or recovery environment was available. Admin backup/restore are explicit mock endpoints, not verified backup functionality."
+    }
+  ],
+  "liveEssayConsistency": {
+    "id": "LIVE-ESSAY-CONSISTENCY",
+    "status": "PASS",
+    "scores": [
+      10,
+      10
+    ],
+    "method": "Compare the two executed identical-answer evaluations; feedback wording may differ"
+  }
+}

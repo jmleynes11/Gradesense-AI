@@ -6,6 +6,17 @@ const { requestCancellation, throwIfCancelled } = require("../services/aiRequest
 const { assessmentSnapshot } = require("../services/assessmentSnapshot");
 const { assessmentDetailExclusions } = require("../utils/queryOptions");
 const { notifyAssessmentUpdated } = require("../services/notificationEvents");
+const { httpError } = require("../utils/subjectReference");
+const questionFields = ["type", "text", "choices", "answerKey", "acceptableAnswers", "explanation", "suggestedAnswer", "sourceEvidence", "order", "points", "subject", "topic", "rubric", "programming", "difficulty"];
+const questionChanges = (body) => Object.fromEntries(questionFields.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]));
+
+async function editableAssessment(id, teacher) {
+  if (!id) return null;
+  const assessment = await Assessment.findOne({ _id: id, teacher });
+  if (!assessment) throw httpError("Assessment not found.", 404);
+  if (assessment.status === "published") throw httpError("Published assessment questions cannot be changed. Close the assessment first.", 400);
+  return assessment;
+}
 
 async function refreshAssessmentTotal(assessmentId, userId, action) {
   if (!assessmentId) return null;
@@ -29,9 +40,9 @@ async function listQuestions(req, res) {
 }
 
 async function createQuestion(req, res) {
-  const payload = validateQuestionPayload(req.body);
+  const payload = validateQuestionPayload({ ...questionChanges(req.body), assessment: req.body.assessment });
   if (payload.assessment) {
-    const assessment = await Assessment.findOne({ _id: payload.assessment, teacher: req.user._id });
+    const assessment = await editableAssessment(payload.assessment, req.user._id);
     if (!assessment) return res.status(404).json({ message: "Assessment not found." });
     const duplicate = await Question.exists({
       assessment: assessment._id,
@@ -51,14 +62,23 @@ async function createQuestion(req, res) {
 }
 
 async function updateQuestion(req, res) {
-  const payload = validateQuestionPayload(req.body);
-  const item = await Question.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, payload, { new: true });
-  if (!item) return res.status(404).json({ message: "Question not found" });
+  const current = await Question.findOne({ _id: req.params.id, teacher: req.user._id });
+  if (!current) return res.status(404).json({ message: "Question not found" });
+  if ((req.body.teacher && String(req.body.teacher) !== String(req.user._id))
+    || (req.body.assessment !== undefined && String(req.body.assessment || "") !== String(current.assessment || ""))) {
+    return res.status(400).json({ message: "Question ownership and assessment cannot be changed." });
+  }
+  await editableAssessment(current.assessment, req.user._id);
+  const payload = questionChanges(validateQuestionPayload(req.body));
+  const item = await Question.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, payload, { returnDocument: 'after', runValidators: true });
   await refreshAssessmentTotal(item.assessment, req.user._id, "question_updated");
   res.json(item);
 }
 
 async function deleteQuestion(req, res) {
+  const current = await Question.findOne({ _id: req.params.id, teacher: req.user._id });
+  if (!current) return res.status(404).json({ message: "Question not found" });
+  await editableAssessment(current.assessment, req.user._id);
   const item = await Question.findOneAndDelete({ _id: req.params.id, teacher: req.user._id });
   if (!item) return res.status(404).json({ message: "Question not found" });
   await Assessment.findByIdAndUpdate(item.assessment, { $pull: { questions: item._id } });
@@ -69,6 +89,7 @@ async function deleteQuestion(req, res) {
 async function duplicateQuestion(req, res) {
   const source = await Question.findOne({ _id: req.params.id, teacher: req.user._id });
   if (!source) return res.status(404).json({ message: "Question not found" });
+  await editableAssessment(source.assessment, req.user._id);
   const copy = source.toObject();
   delete copy._id;
   copy.text = `${copy.text} (Copy)`;
@@ -81,6 +102,14 @@ async function duplicateQuestion(req, res) {
 
 async function reorderQuestions(req, res) {
   const { orderedQuestionIds = [] } = req.body;
+  const assessment = await editableAssessment(req.params.assessmentId, req.user._id);
+  const existing = new Set(assessment.questions.map(String));
+  if (!Array.isArray(orderedQuestionIds) || orderedQuestionIds.length !== existing.size
+    || new Set(orderedQuestionIds.map(String)).size !== existing.size || orderedQuestionIds.some((id) => !existing.has(String(id)))) {
+    return res.status(400).json({ message: "Provide every assessment question exactly once." });
+  }
+  const ownedCount = await Question.countDocuments({ _id: { $in: orderedQuestionIds }, assessment: assessment._id, teacher: req.user._id });
+  if (ownedCount !== existing.size) return res.status(400).json({ message: "Assessment contains unavailable questions." });
   await Promise.all(
     orderedQuestionIds.map((id, index) => Question.findOneAndUpdate({ _id: id, teacher: req.user._id }, { order: index + 1 }))
   );

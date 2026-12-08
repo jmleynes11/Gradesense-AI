@@ -33,7 +33,7 @@ async function updateClass(req, res) {
     const subject = await Subject.findOne({ name: req.body.subject, teacher: req.user._id, archived: { $ne: true } });
     if (!subject) return res.status(400).json({ message: "Select an existing subject." });
   }
-  const item = await Class.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, req.body, { new: true });
+  const item = await Class.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, req.body, { returnDocument: 'after' });
   if (!item) return res.status(404).json({ message: "Class not found" });
   item.students = sortStudents(item.students);
   res.json(item);
@@ -48,14 +48,14 @@ async function deleteClass(req, res) {
 async function addStudent(req, res) {
   const student = await User.findOne({ _id: req.body.studentId, role: "student" });
   if (!student) return res.status(404).json({ message: "Student not found" });
-  const item = await Class.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, { $addToSet: { students: student._id } }, { new: true }).populate("students", "name email studentNumber role");
+  const item = await Class.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, { $addToSet: { students: student._id } }, { returnDocument: 'after' }).populate("students", "name email studentNumber role");
   if (!item) return res.status(404).json({ message: "Class not found" });
   item.students = sortStudents(item.students);
   res.json(item);
 }
 
 async function removeStudent(req, res) {
-  const item = await Class.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, { $pull: { students: req.body.studentId } }, { new: true }).populate("students", "name email studentNumber role");
+  const item = await Class.findOneAndUpdate({ _id: req.params.id, teacher: req.user._id }, { $pull: { students: req.body.studentId } }, { returnDocument: 'after' }).populate("students", "name email studentNumber role");
   if (!item) return res.status(404).json({ message: "Class not found" });
   item.students = sortStudents(item.students);
   res.json(item);

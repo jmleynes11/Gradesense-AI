@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-08T01:42:02.8505757Z",
+  "action": "Sent Ctrl-C to the backend and frontend processes started for QA",
+  "remainingListenersOnTestPorts": [],
+  "testPorts": [
+    5000,
+    5173
+  ]
+}

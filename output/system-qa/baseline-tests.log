@@ -1,0 +1,776 @@
+
+> gradesense-ai-server@1.0.0 test
+> node --test tests/*.test.js
+
+✔ multiple-choice-only submission persists weighted objective scores immediately (88.3075ms)
+✔ True/False-only submission persists weighted objective scores immediately (23.5218ms)
+✔ BUG-008 coding submission stays pending until teacher awards 0/5 (86.6337ms)
+✔ BUG-008 coding submission stays pending until teacher awards 5/5 (49.8649ms)
+✔ BUG-008 pending code is excluded from assessment totals and analytics until teacher review (77.6881ms)
+✔ BUG-008 essay grading cannot finalize a mixed assessment with unreviewed code (86.2573ms)
+✔ essay-only assessment with AI available saves final scores and feedback (22.7421ms)
+✔ essay-only assessment with no AI preserves answers and never fabricates a score (14.0455ms)
+✔ mixed submission exposes objective points before AI and after failed grading and refresh (31.2261ms)
+✔ teacher review recalculates partial and final totals and persists feedback through refresh (45.0581ms)
+✔ failure of one essay does not prevent a later essay from being graded (30.2573ms)
+✔ teacher grade survives a concurrent failed AI request and other essays continue (41.6921ms)
+✔ teacher grade survives a concurrent successful AI request and other essays continue (20.2632ms)
+✔ teacher review retries concurrent writes and includes the other newly graded essay (29.48ms)
+✔ older pending results are repaired on read without overwriting a concurrent teacher edit (26.2107ms)
+✔ results expose each successfully graded essay while another AI request is still running (31.8574ms)
+✔ worker finalization cannot overwrite a teacher grade saved after the last AI answer (33.3531ms)
+✔ a total override cannot finalize pending questions and final overrides use actual points (50.2121ms)
+✔ an empty teacher score is rejected without converting the pending essay to zero (23.9794ms)
+✔ missing, failed, and null grades remain pending; earned zero counts as graded (2.054ms)
+✔ assessment summaries use bounded stable pagination and never populate questions (5.6134ms)
+✔ invalid query parameters fail before a database lookup (2.2388ms)
+✔ assessment detail excludes source/version duplication but loads this assessment's questions (1.292ms)
+✔ manual creation remains draft even if the request attempts to publish (1.4489ms)
+✔ updates cannot bypass the explicit publish action (1.0663ms)
+✔ dedicated publish action validates questions and explicitly changes draft state (2.7955ms)
+✔ quiz arena participant counts are aggregated once, without populating lobby questions (48.6393ms)
+✔ snapshots remain bounded across repeated edits and omit recursive/source fields (0.7528ms)
+✔ assessment update uses an atomic finite snapshot and rejects stale status (2.0568ms)
+✔ subject list uses one assessment query rather than one per subject (4.7618ms)
+✔ teacher submission list scopes ownership in MongoDB before populating results (1.3363ms)
+✔ student summaries never populate questions; detail remains enrollment/status restricted (2.6517ms)
+✔ pending essays persist as submitted with no failing score or graded notification (2.5391ms)
+✔ assessment average excludes pending reviews but includes earned zero grades (16.5713ms)
+✔ teacher essay overrides reject decimal scores before changing a saved submission (2.3344ms)
+✔ assessment reports include each eligible student once and exclude other assessments and unassigned students (105.6994ms)
+✔ report summaries refresh from new submission and roster records and preserve unavailable grades (2.0502ms)
+✔ both download endpoints require a valid assessment and scope database reads to its owner (604.7791ms)
+✔ missing, malformed and foreign assessment IDs cannot produce an unscoped report (15.2855ms)
+✔ Excel download retains both sheets, roster, text identifiers, numeric grades and local typed dates (163.5187ms)
+✔ multipage PDF repeats headings and includes every student without clipping table text (763.7116ms)
+✔ instructions return configured metadata without questions, sessions, or submission writes (6.4708ms)
+✔ first start records the server clock; concurrent clicks and refreshes retain the original expiry (14.942ms)
+✔ a competing insert resumes the saved session instead of producing a second attempt (1.2498ms)
+✔ start rechecks deadlines, availability, teacher closure, and prior submissions before writing (6.782ms)
+✔ start rejects unassigned assessments and invalid durations without creating sessions (2.2326ms)
+✔ the existing later end date permits late starts only until that exact closing timestamp (0.8557ms)
+✔ submission requires a started session and ignores forged client start and expiry fields (18.3275ms)
+✔ submission table names use actual surname fields and preserve multiple given names (16.9884ms)
+✔ legacy submission table names preserve middle initials and already formatted names (0.8853ms)
+✔ combines enrolled students and recorded submissions, sorted by last then first name (19.9332ms)
+✔ preserves records outside the current roster and does not duplicate students with pending records (1.0351ms)
+✔ uses explicit compound surnames and supports legacy full names and surname-first names (0.731ms)
+✔ keeps one enrollment row per assessment in the all-submissions view (1.9934ms)
+✔ teacher list loads roster names and keeps both filtered and all-assessment results ownership restricted (3.7868ms)
+✔ student submission reads never include synthetic rows or other students' records (0.6552ms)
+✔ identical active GET requests share transport and a later read fetches fresh data (103.3575ms)
+✔ mutation requests are never merged (22.8271ms)
+✔ PDF and Excel requests include only the selected assessment and browser time zone (163.36ms)
+✔ failed reads are cleared and can be retried (7.0122ms)
+✔ requests from different signed-in sessions are never shared (6.6499ms)
+✔ bullet/line-based lessons retain boundaries and complete readable model text (42.8886ms)
+✔ longer lessons retain facts beyond the original twelve selected concepts (1.6837ms)
+✔ oversized documents are rejected instead of silently truncated (2.8637ms)
+✔ empty and unreadable content have controlled document errors (4.1312ms)
+✔ valid Unicode lesson text is not rejected by an ASCII-only readability check (0.8952ms)
+✔ UTF-8 TXT is extracted once as text, and binary disguised as TXT is rejected (63.4781ms)
+✔ PPTX ZIP/XML is decoded to plain lesson text in slide-number order (42.3478ms)
+✔ DOCX compressed document is decoded into readable lesson paragraphs (1621.9658ms)
+✔ one-slide PPTX paragraphs and encoded XML characters remain readable (14.3782ms)
+✔ text-based PDF is extracted and the parser resources are released (4221.3037ms)
+✔ corrupt PDF and DOCX have controlled extraction errors before AI requests (83.8448ms)
+✔ missing frontend URL defaults only in local development/test; production requires an explicit public HTTPS URL (55.3272ms)
+✔ Resend key and sender are validated before sending; whitespace is trimmed without exposing credentials (4.9853ms)
+✔ one registration email includes both the expiring OTP and the existing one-use verification link (2.5155ms)
+✔ Resend authentication, permissions and rate limits retain safe categories and omit provider response contents (4.3853ms)
+✔ unverified Resend sender domain produces an actionable redacted error (6.3456ms)
+﹣ the real Nodemailer transport authenticates and delivers over trusted TLS; preflight sends no email (1539.4699ms) # OpenSSL is required to create the temporary localhost test certificate.
+✔ public teacher/student signup sends a unique hashed expiring token without issuing a session (238.6374ms)
+✔ invalid email formats are rejected by public signup and resend before database writes or email (9.327ms)
+✔ pending registrations cannot log in; signup verification enables password-only login (392.0989ms)
+✔ expired, invalid, replayed and concurrent tokens never verify an account twice (176.4769ms)
+✔ resend enforces the account cooldown atomically, replaces the token and leaves exempt accounts unchanged (99.002ms)
+✔ existing accounts and admin-created accounts of every role remain exempt without schema defaults or migrations (1022.9255ms)
+✔ missing email configuration creates no public account; delivery failure leaves a recoverable unverified account (183.0608ms)
+✔ SMTP uses configured TLS, sender and frontend base URL without leaking the token into request URLs (4.275ms)
+✔ bad SMTP/URL configuration and SMTP rejections return safe errors (4.8075ms)
+✔ configuration diagnostics identify missing settings, TLS port mismatches and unsafe production URLs (17.7841ms)
+✔ SMTP authentication, connection and delivery failures have distinct safe codes and redacted logs (3.6839ms)
+✔ retrying a pending public signup offers resend without replacing its password or creating a duplicate (178.4342ms)
+✖ HTTP signup, verify, login and session routes work together; rate limits leave ordinary login unaffected (738.6356ms)
+✔ public signup shows the check-inbox notice and resend control without starting a session (689.512ms)
+✔ unverified login shows the resend control and restores the existing Login button (3.7673ms)
+✔ new registration opens OTP verification and returns to password login after verification without storing a session (4.0259ms)
+✔ duplicate pending signup and lost registration responses expose recovery controls (9.8387ms)
+✔ verification links use the existing auth layout and can return to Login (3.2667ms)
+✔ verification links remain accessible during an existing session and return to its role dashboard (7.853ms)
+✔ opening a verification fragment in an existing tab remounts the auth screen for each new link (2.2693ms)
+✔ verification effects make one request under StrictMode and show success with the token removed from history (9.7711ms)
+✔ expired, invalid and failed verification show feedback and resend; transient errors permit retry (4.017ms)
+✔ resend validates addresses, prevents duplicate requests and recovers from network and rate-limit errors (5.626ms)
+✔ real grading path preserves full, partial, and genuine zero rubric results (72.2782ms)
+✔ synthetic correct: score propagation and feedback range checks (7.8387ms)
+✔ synthetic paraphrased_correct: score propagation and feedback range checks (17.1777ms)
+✔ synthetic partial: score propagation and feedback range checks (4.2833ms)
+✔ synthetic incorrect: score propagation and feedback range checks (5.5588ms)
+✔ synthetic irrelevant: score propagation and feedback range checks (12.1224ms)
+✔ synthetic blank: score propagation and feedback range checks (3.7602ms)
+✔ synthetic minor_omission: score propagation and feedback range checks (4.3922ms)
+✔ synthetic mostly_correct_missing_details: score propagation and feedback range checks (5.0214ms)
+✔ synthetic mixed_correct_and_incorrect: score propagation and feedback range checks (3.7026ms)
+✔ synthetic faulty_reasoning: score propagation and feedback range checks (3.1367ms)
+✔ synthetic one_correct_concept: score propagation and feedback range checks (4.648ms)
+✔ synthetic short_correct: score propagation and feedback range checks (4.0032ms)
+✔ synthetic long_with_errors: score propagation and feedback range checks (3.4302ms)
+✔ invalid output gets one repair before fallback; corrected output is accepted (4.55ms)
+✔ a nonblank zero is audited for overlooked partial credit before being finalized (4.0555ms)
+✔ an audited irrelevant answer can still earn a genuine zero (4.0023ms)
+✔ zero within a mixed answer is audited for a correct subclaim in that criterion (4.2688ms)
+✔ invented evidence and missing supporting quotes cannot receive credit (6.7147ms)
+✔ quotation marks and capitalization in real evidence do not discard valid credit (3.1442ms)
+✔ compatible feedback aliases do not discard an otherwise valid evaluation (4.3211ms)
+✔ historical decimal grades remain readable without migration or rounding (33.1306ms)
+✔ Groq alone can grade essays without an OpenAI credential (4.0394ms)
+✔ Groq failure falls back to OpenAI once with bounded request options (8.1672ms)
+✔ missing Groq credentials use OpenAI; missing both remain ungraded (4.0239ms)
+✔ both provider failures preserve the answer without recording a failing grade (4.9628ms)
+✔ blank response is a genuine zero and needs no provider call (3.6395ms)
+✔ invalid scores, missing feedback, refusal, truncation, and invalid JSON cannot become zero grades (17.4248ms)
+✔ legacy string rubrics are preserved and receive default criteria (4.671ms)
+✔ every whole-number score survives the real grading and storage path (16.7782ms)
+✔ rubric allocations scale to integer question totals using whole points (12.5972ms)
+✔ low-point essays assess all concepts together without decimal allocations (4.2352ms)
+✔ small positive rubric weights retain whole-point criteria (4.8101ms)
+✔ decimal AI scores are rejected rather than rounded into a grade (9.1582ms)
+✔ a decimal provider response can be repaired to a whole-number score (4.5339ms)
+✔ invalid maximum points fail before any provider request (6.7817ms)
+✔ feedback contradicting earned credit is rejected rather than accepted as zero (13.6829ms)
+✔ protected content logging encrypts answers, reference, rubric, and feedback without retaining keys (14.2565ms)
+✔ bad logging keys fail closed to redaction without disrupting grading (5.1767ms)
+✔ independent diagnostic checks catch missing feedback and divergent equivalent answers (2.9345ms)
+✔ provider timeout includes queue waits and ignores late primary results (10.1071ms)
+✔ real SDK uses the essay schema and review model without changing quiz model selection (89.884ms)
+✔ structured logs include rubric totals and failures without answer text or secrets (5.3914ms)
+✔ grade display distinguishes genuine zero from pending and old failed evaluations (14.6321ms)
+✔ fresh login mounts stay empty after an earlier form was filled; visibility preserves manual input (740.4287ms)
+✔ login becomes busy immediately, blocks rapid/repeated submits and stays busy through success (5.5979ms)
+✔ credential, disabled-account, network, server and timeout errors restore the form and allow retry (21.0117ms)
+✔ browser logout sends the stored bearer token before clearing local auth state (19.1354ms)
+✔ browser logout clears local state on failure and reports unsuccessful server revocation (2.55ms)
+✔ login uses a 30-second timeout and restores the UI when the transport aborts (14.6839ms)
+✔ password login persists JWT and selects each role dashboard without OTP (23.0004ms)
+✔ the bell loads actual API counts, marks opened notifications read and navigates on click (683.0445ms)
+✔ category reads affect only visible items and mark-all clears the remaining unread items (5.2578ms)
+✔ real-time retries, reconnects and polling refresh from the server without inflating counts (2.423ms)
+✔ failed requests have a retry state and do not invent an empty successful response (2.114ms)
+✔ clicking an unread item still persists read state when opening auto-read failed (2.0146ms)
+✔ late responses after logout cannot update state or leave a socket connected (1.1332ms)
+✔ teacher and admin dashboards never request notifications or create notification sockets (1.0826ms)
+✔ Escape closes the panel without altering notifications (1.5262ms)
+✔ secure code generator always returns six digits and preserves leading zeroes (12.656ms)
+✔ only keyed HMAC, identity, purpose, attempts and timestamps are persisted (12.7361ms)
+✔ correct code succeeds once; replay fails; consumed record still enforces cooldown (8.239ms)
+✔ malformed codes never reserve an attempt (5.0746ms)
+✔ fifth wrong attempt kills code even if sixth is correct; fifth correct attempt is allowed (6.9907ms)
+✔ expiry accepts at 4:59 and rejects at 5:01 and exactly the deadline without relying on cleanup (4.2874ms)
+✔ purpose and pending registration are isolated, including hash namespace (5.8701ms)
+✔ replacement invalidates old code and resets attempts (4.9378ms)
+✔ concurrent valid requests consume once; concurrent wrong requests cannot exceed cap (10.3409ms)
+✔ concurrent resends send one email and return authoritative cooldown; replacement allowed at 60s (7.2264ms)
+✔ Resend returned errors and thrown errors remove only the failed issuance and never expose secrets (47.1498ms)
+✔ delayed email failure cannot delete a newer OTP (4.2945ms)
+✔ official Resend SDK receives both email parts, configured sender and safe subject in one send (5.8981ms)
+✔ HTML/text template escapes values, includes shared expiry, and has no external resources or code in subject (4.4326ms)
+✔ startup rejects missing variables, short secrets and malformed senders (5.2006ms)
+✔ pending JWT is denied by protected API routes and notification sockets before user lookup (13.6333ms)
+✖ HTTP registration sends one email; code finalizes signup without a session; password login needs no OTP (1139.7537ms)
+✖ HTTP send failure returns generic 503 and removes record; absent pending state cannot send (19.3378ms)
+✖ registration OTP endpoints reject legacy login challenges and accounts that are no longer pending signups (15.5097ms)
+✖ pending registration outlives OTP expiry, permits resend, and dies at its own expiry without renewal (15.2222ms)
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (hour start) (18.0823ms)
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (hour start) (12.9573ms)
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (inside the windows) (14.7579ms)
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (inside the windows) (14.303ms)
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (60 seconds before reset) (13.2735ms)
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (60 seconds before reset) (13.443ms)
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (30 seconds before reset) (13.8663ms)
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (30 seconds before reset) (14.6781ms)
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (1 millisecond before reset) (14.6015ms)
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (1 millisecond before reset) (12.1857ms)
+✔ OTP input strips non-digits and limits length; submit requires six digits and blocks concurrent requests (414.3609ms)
+✔ resend countdown catches up after background pause and uses server retry duration (0.7526ms)
+✔ 429 uses server countdown; generic verification errors expose no provider details and allow retry (1.1962ms)
+✔ verification and send rate limits stay independent in the UI; expired pending state explains link recovery (0.5607ms)
+✔ overall feedback uses saved answers, question results and criteria without changing scores (23.7036ms)
+✔ feedback waits for all required grading results and never treats missing grades as zero (6.236ms)
+✔ simultaneous jobs acquire only one persisted lease and expired leases can resume (6.9156ms)
+✔ provider failure is persisted without fabricated feedback and retries do not resubmit or regrade (6.2036ms)
+✔ teacher edits invalidate cached feedback and cannot be overwritten by a stale generation (4.9702ms)
+✔ zero grades remain real zero grades and never produce unsupported strengths (4.239ms)
+✔ feedback validation rejects unknown evidence, incorrect strengths and contradictions with final scores (2.9423ms)
+✔ generation reuses the configured grading providers and falls back without inventing feedback (15.6138ms)
+✔ student result reads and feedback retries remain scoped to the owner and redact internal job data (9.8617ms)
+✔ existing users of every role log in with password alone while email/OTP services are unavailable (23.0101ms)
+✔ opening shows a large current avatar and requires a selection before saving (542.7568ms)
+✔ JPG, JPEG, PNG and existing WEBP support preview locally and cancel without uploading (5.8367ms)
+✔ unsupported and oversized images do not upload or enable saving (0.9371ms)
+✔ saving uploads once, blocks duplicate saves and refreshes shared user state (0.9478ms)
+✔ upload failure keeps the selection for retry and does not replace the saved avatar (1.302ms)
+✔ a late upload response after unmount cannot replace the next account's profile (0.6362ms)
+✔ student dropdown preview retains account information and account actions (9.3562ms)
+✔ teacher dropdown keeps its existing direct upload action (4.1205ms)
+﹣ Quiz Arena BUG-002/BUG-003 authenticated API and MongoDB regression (1.4958ms) # SKIP
+✔ completed cards link above Completed to their own leaderboard and retain ranking card styling (461.1336ms)
+✔ reopened completed games display their rankings above the unchanged completion panel (19.4785ms)
+✔ the Leaderboard navigation loads a game and selection replaces its rankings (12.8575ms)
+✔ late responses from another game cannot overwrite the selected leaderboard (8.7496ms)
+✔ empty and failed leaderboards clear the previous game's players (12.5061ms)
+✔ student completes key-free questions using server feedback, retaining points, combos, sounds and review (13.2907ms)
+✔ answer requests block duplicate clicks and retry the original choice after a lost response (13.3015ms)
+✔ timeout is saved server-side, supports retry, and completes without exposing a hidden key (14.6249ms)
+✔ student attempt start allowlists questions and choices without leaking any answer metadata (27.2364ms)
+✔ edit returns the schema's subject relationship after saving the owned game (1.6523ms)
+✔ close and archive populate subjectRef and apply their expected persisted fields (4.0801ms)
+✔ Groq succeeds without calling OpenAI; existing question and answer-key formats survive (29.704ms)
+✔ specific Groq json_validate_failed 400 gets one JSON-mode recovery (28.2233ms)
+✔ repeated provider JSON-generation errors activate fallback once (13.5706ms)
+✔ quiz payload sends readable full lesson text once without duplicate summary fields (22.3574ms)
+✔ partial recovery keeps valid questions and regenerates only missing types (15.5344ms)
+✔ extra generated questions are excluded only after all requested counts validate (3.0274ms)
+✔ plausible wrong options need not be lesson facts; correct answer and evidence must be (6.296ms)
+✔ MC recovery includes bounded reserve candidates and still returns the requested count (18.4555ms)
+✔ generation accepts a readable bullet lesson without sentence-ending punctuation (3.051ms)
+✔ authentication and policy errors cannot be disguised as JSON-generation errors (4.4752ms)
+✔ HTTP 429 activates one OpenAI fallback with identical lesson and quiz configuration (5.7877ms)
+✔ HTTP 500 activates one OpenAI fallback with identical lesson and quiz configuration (3.6334ms)
+✔ HTTP 502 activates one OpenAI fallback with identical lesson and quiz configuration (3.5303ms)
+✔ HTTP 503 activates one OpenAI fallback with identical lesson and quiz configuration (5.3924ms)
+✔ HTTP 504 activates one OpenAI fallback with identical lesson and quiz configuration (3.6318ms)
+✔ Groq timeout triggers fallback within the bounded operation (119.0942ms)
+✔ HTTP 400 stops without retry or fallback (2.9684ms)
+✔ HTTP 401 stops without retry or fallback (2.6491ms)
+✔ HTTP 403 stops without retry or fallback (2.4248ms)
+✔ HTTP 404 stops without retry or fallback (2.5224ms)
+✔ HTTP 422 stops without retry or fallback (2.4161ms)
+✔ missing Groq credentials cannot be concealed by fallback (3.171ms)
+✔ programming errors cannot activate fallback (2.4026ms)
+✔ a short network retry can recover without fallback (4.5883ms)
+✔ retry is skipped when there is insufficient budget for another primary and fallback attempt (2.8335ms)
+✔ Retry-After accepts Headers, seconds and HTTP dates (42.0266ms)
+✔ a bounded short Retry-After is respected once (22.6375ms)
+✔ invalid JSON gets at most one recovery, then validated OpenAI fallback (4.2409ms)
+✔ missing questions gets at most one recovery, then validated OpenAI fallback (11.3158ms)
+✔ empty content gets at most one recovery, then validated OpenAI fallback (14.9553ms)
+✔ truncation gets at most one recovery, then validated OpenAI fallback (3.2222ms)
+✔ wrong question count gets at most one recovery, then validated OpenAI fallback (20.4692ms)
+✔ invalid choices gets at most one recovery, then validated OpenAI fallback (17.4244ms)
+✔ unsupported lesson facts gets at most one recovery, then validated OpenAI fallback (4.5571ms)
+✔ incorrect types gets at most one recovery, then validated OpenAI fallback (19.9175ms)
+✔ JSON recovery can succeed; usage includes both responses (8.946ms)
+✔ both providers failing returns the existing controlled error shape (10.0712ms)
+✔ invalid OpenAI response ends the operation without recursive fallback (6.9416ms)
+✔ pre-cancelled and in-progress cancelled requests do not fallback (5.8662ms)
+✔ total operation deadline includes queue/network wait (28.3388ms)
+✔ HTTP disconnect aborts; normal response completion does not (2.9733ms)
+✔ cancellation during Retry-After wait does not initiate another provider attempt (38.732ms)
+✔ diagnostic logs retain original identifiers and stack frames without lesson or keys (5.4544ms)
+✔ content-policy refusals stop without recovery or fallback (3.8143ms)
+✔ both providers preserve all four question types and the application model (2789.7802ms)
+✔ compatible nullable fields and correctAnswer-only MC output do not trigger fallback (3.0138ms)
+✔ 28 mixed questions normalize compatible representations without fallback (5.4674ms)
+✔ validation diagnostics and recovery identify fields without generated values (9.9092ms)
+✔ OpenAI quota exhaustion is returned clearly: {"code":"credit_balance_exhausted"} (5.0826ms)
+✔ OpenAI quota exhaustion is returned clearly: {"code":"insufficient_quota"} (4.9767ms)
+✔ OpenAI quota exhaustion is returned clearly: {"error":{"type":"insufficient_quota"}} (5.2233ms)
+✔ invalid input and invalid timeout configuration cause no provider calls (29.1991ms)
+✔ HTTP generation extracts an upload once through fallback and returns the existing draft contract (342.1129ms)
+✔ HTTP both-provider failure returns a displayable error and performs no writes (14.0067ms)
+✔ provider policy errors without a code cannot trigger fallback (4.3137ms)
+✔ failed provider requests create no assessment or questions (30.5189ms)
+✔ fallback and simultaneous duplicate requests analyze once and save one draft (8.8389ms)
+✔ cancelling the last waiter aborts generation and prevents draft writes (18.5201ms)
+✔ one cancelled duplicate waiter does not cancel an active waiter (22.5982ms)
+✔ compact strict schema assigns exact counts to four question-type groups (3.2337ms)
+✔ strict response adapter rejects missing/extra slots and preserves refusals and truncation (4.1023ms)
+✔ field diagnostics remain readable under the default Node console depth (18.2731ms)
+✔ SDK clients send strict Groq schema and isolated keys/endpoints without real API calls (136.3335ms)
+✖ copied bearer token returns 401 after successful logout; other sessions remain valid (5605.8277ms)
+✖ legacy JWT without jti is revoked; failed writes do not report successful logout (13.9124ms)
+✖ expired and pending tokens fail; revocation lookup failure denies access (10.3711ms)
+✖ logged-out token also fails notification socket authentication (9.6722ms)
+✖ PDF and Excel bytes require owner authentication; generated files have no public uploads URL (6.7202ms)
+✖ legacy uploads reports are private, including encoded paths; only the owner can download (13.884ms)
+✖ stored report downloads cannot escape report directories and profile photos remain public (20.0029ms)
+✔ teacher and student signup require explicit boolean agreement before any lookup or creation (43.1405ms)
+✔ accepted signup records a server timestamp while verification is pending (36.451ms)
+✔ signup alone shows one unchecked required agreement above Register with separate legal links (534.3273ms)
+✔ legal-document return links open the signup form with its existing agreement validation (10.0392ms)
+✔ unchecked agreement shows the exact message and blocks registration until checked (6.069ms)
+✔ signup required-field errors prevent lookups and writes (21.32ms)
+✔ signup enforces the existing eight-character password minimum before database access (0.9912ms)
+✔ signup accepts eight-character passwords without adding composition rules or trimming them (9.6708ms)
+✔ signup normalizes email before lookup and rejects an existing account with the exact message (19.1128ms)
+✔ signup stores the normalized email (2.3989ms)
+✔ signup catches duplicate-email races rejected by the existing database unique index (1.0586ms)
+✔ signup does not misreport unrelated database failures as duplicate email (5.1475ms)
+✔ frontend signup validation rejects each blank required field and student-only requirements (24.7422ms)
+✔ frontend signup password validation uses the same minimum without trimming the password (1.3402ms)
+✔ backend signup rejects password mismatches before database access, preserving case and whitespace (1.0668ms)
+✔ frontend signup requires confirmation and rejects nonidentical passwords (1.2427ms)
+✔ unsubmitted assessments become Missing only after the exact due timestamp (2.866ms)
+✔ submitted and graded work stays Completed regardless of deadline or teacher closure (0.6832ms)
+✔ teacher closure is Closed before the deadline and Missing after it without submission (0.3678ms)
+✔ start and end access windows remain separate from the actual due date (0.4669ms)
+✔ pending records do not count as successfully submitted or hide Missing (16.9746ms)
+✔ summary and detail recalculate all four states from the signed-in student's records (4.3377ms)
+✔ assessment submission lookup isolates both the assessment and authenticated student across sessions (2.0194ms)
+✔ submission before deadline persists Completed and blocks a second submission (39.4887ms)
+✔ server rejects unavailable submissions regardless of the student's supplied clock (4.2123ms)
+✔ concurrent duplicate submissions remain rejected by the existing unique index (1.8672ms)
+✔ delivery is student-only, deduplicates recipients and retries, and preserves read state (4.5199ms)
+✔ concurrent duplicate inserts are ignored while real database failures propagate (2.8301ms)
+✔ the deduplication index is scoped to each student and leaves legacy notifications valid (10.9873ms)
+✔ socket authentication rejects missing tokens, teachers and disabled users and binds the authenticated room (9.3011ms)
+✔ read and bulk-read operations cannot read another student's notifications (2.0215ms)
+✔ notification routes keep teacher and admin accounts outside student reads (0.5752ms)
+✔ listing stays recipient-scoped, newest first, with a global unread count (1.1208ms)
+✔ deadline reminders use real unsubmitted work, availability windows, and one event per deadline (3.6816ms)
+✔ assignment and removal retries do not notify twice; reassignment creates a new event (2.9744ms)
+✔ publication retries notify each enrolled student only once (8.1096ms)
+✔ visible assessment edits and quiz availability are deduplicated, while drafts stay silent (1.5329ms)
+✔ releasing a zero grade and teacher feedback sends separate notifications without no-op duplicates (2.1782ms)
+✔ saved quiz results are scoped to the signed-in student and do not create or start attempts (0.9838ms)
+✔ publishing a quiz game delivers availability notifications once to its actual roster (1.5358ms)
+✔ finishing a quiz creates one results notification and does not change attempt restrictions (14.1013ms)
+✔ notification links choose the specific record, preserve old assessment links and handle removal (9.4255ms)
+✔ submission labels distinguish missing, incomplete, pending and finalized records, including zero grades (18.7824ms)
+✔ subject assessment table preserves its columns and opens pending as well as finalized results (448.7101ms)
+✔ embedded successful submission updates the assessment table immediately without a database refresh (10.7565ms)
+✔ standalone submission blocks double clicks and opens the saved results immediately during grading (21.785ms)
+✔ results poll through grading and overall feedback without hiding available scores or questions (15.0012ms)
+✔ partial results survive page refresh, poll teacher review, and refresh as final results (28.2451ms)
+✔ pending results with answer review disabled still show saved partial totals (15.3497ms)
+✔ failed feedback offers a retry while scores remain visible and resumes automatic polling (11.833ms)
+✔ results preserve saved data during read failures and stop polling on unmount (7.9154ms)
+✔ a saved submission recovered after a lost response opens results without submitting twice (13.8663ms)
+✔ opening and leaving instructions never starts an attempt, fetches questions, or runs a countdown (8.2062ms)
+✔ Start blocks duplicate clicks and the timer catches up after skipped background ticks (21.2522ms)
+✔ refresh resumes the original timer and locally saved answers through instructions (44.2943ms)
+✔ instructions reflect configured windows, multiple attempts and navigation rules (53.6478ms)
+✔ unavailable cards still open instructions with a disabled Start button and a clear reason (71.2642ms)
+✔ a deadline passing while instructions are open is rechecked at Start without exposing questions (59.812ms)
+✔ subject grade scores and percentages use the submission's earned and possible points (32.1052ms)
+✔ teacher final scores, including zero and historical decimals, take priority (1.0849ms)
+✔ submission totals survive assessment edits and historical records use actual point fallbacks (16.266ms)
+✔ AI review failures and pending submissions never display default failing scores (0.9613ms)
+✔ unavailable scores or point totals stay unavailable rather than becoming zero (0.8636ms)
+✔ subject grade dates show actual submission time in local time and never substitute another date (52.6837ms)
+✔ subject details retrieves this student's grade snapshots and timestamps on every read (10.954ms)
+✔ subject progress counts only distinct assigned students with successful submissions for that assessment (13.6885ms)
+✔ fresh submission and roster reads update progress without changing records (2.8675ms)
+✔ report buttons download the assessment being viewed and never export the all-submissions view (584.764ms)
+✔ submission responds with persisted metadata before any essay provider call (28.1383ms)
+✔ background grading persists full scores and feedback (43.991ms)
+✔ background grading persists partial scores and feedback (23.135ms)
+✔ background grading persists genuine zero scores and feedback (40.4775ms)
+✔ provider failure remains pending with null totals and preserves student answers (25.7572ms)
+✔ a teacher total entered during AI evaluation cannot be overwritten (20.8464ms)
+✔ an active persisted grading lease prevents a second worker from grading (7.0564ms)
+✔ student answer review uses snapshots and omits internal data and disabled reviews (6.4882ms)
+✔ missing scores are unavailable while processing and earned zero are distinct (9.6024ms)
+✔ teacher results include unfinished participants and genuine zero scores without ranking unfinished attempts (6.7638ms)
+✔ teacher leaderboard uses fresh scores, existing tie breakers, and deterministic ordering instead of stale ranks (2.0863ms)
+✔ foreign or missing games cannot expose attempts through either teacher read or the existing leaderboard (8.1496ms)
+✔ empty games and recorded zero completion times produce finite result summaries (2.3515ms)
+✔ student leaderboard derives ranks from the selected game's sorted results (1.4263ms)
+✔ both leaderboards isolate every metric and rank when the same students complete another game (2.6906ms)
+✔ teacher result routes reject student and admin roles before invoking their handlers (857.6041ms)
+✔ each card retains VIEW GAME styling and destination while results and leaderboard load their selected games (497.2213ms)
+✔ a completed teacher game places its leaderboard above its existing status (16.247ms)
+✔ opening a completed teacher game shows its existing leaderboard table above the status (7.6661ms)
+✔ an unavailable inline leaderboard does not block the completed game or show another game's players (5.4998ms)
+✔ switching games replaces old results and shows explicit empty result and leaderboard states (7.8624ms)
+✔ result and leaderboard read failures show the server error and leave loading cleared so teachers can retry (11.5897ms)
+▶ BUG-004 upload API and frontend regression
+  ✖ unsupported extensions return 400 validation JSON before generation (89.6029ms)
+  ✖ authorization still precedes upload validation (18.7761ms)
+  ✖ PDF, DOCX, PPTX and TXT remain accepted, including uppercase extensions (10.7826ms)
+  ✖ 10 MiB upload limit and 413 response remain unchanged (34.6967ms)
+  ✖ real client API renders the server error and allows file removal and retry (323.9526ms)
+  ✔ rejected and oversized uploads leave no files behind (1.9728ms)
+✖ BUG-004 upload API and frontend regression (1414.1871ms)
+✔ signup rejects missing, blank, and non-string name parts before database access (19.0432ms)
+✔ teacher and student signup persist separate trimmed names, full display name, and hashed password (384.6295ms)
+✔ existing registration restrictions still apply (0.6957ms)
+✔ schema requires both name parts for new accounts and rejects clearing either part (5.4884ms)
+✔ completed OTP login and session reads retain full names for new and legacy accounts (86.9014ms)
+✔ profile changes persist both parts and synchronize every full-name display (4.5627ms)
+✔ admin creation, edits, and account toggles preserve names and existing passwords (85.6721ms)
+✔ legacy accounts can save unrelated changes without inventing name parts (1.694ms)
+✔ legacy full-name editing endpoints keep separate fields consistent (1.4787ms)
+✔ profile and admin editors preserve multiword fields and prefill legacy names (7.6769ms)
+ℹ tests 401
+ℹ suites 0
+ℹ pass 371
+ℹ fail 28
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 15922.7355
+
+✖ failing tests:
+
+test at tests\emailVerification.test.js:309:1
+✖ HTTP signup, verify, login and session routes work together; rate limits leave ordinary login unaffected (738.6356ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57690
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57690
+    }
+  }
+
+test at tests\otp.test.js:297:1
+✖ HTTP registration sends one email; code finalizes signup without a session; password login needs no OTP (1139.7537ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57661
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57661
+    }
+  }
+
+test at tests\otp.test.js:345:1
+✖ HTTP send failure returns generic 503 and removes record; absent pending state cannot send (19.3378ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57663
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57663
+    }
+  }
+
+test at tests\otp.test.js:358:1
+✖ registration OTP endpoints reject legacy login challenges and accounts that are no longer pending signups (15.5097ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57665
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57665
+    }
+  }
+
+test at tests\otp.test.js:374:1
+✖ pending registration outlives OTP expiry, permits resend, and dies at its own expiry without renewal (15.2222ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57667
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57667
+    }
+  }
+
+test at tests\otp.test.js:407:3
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (hour start) (18.0823ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57669
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57669
+    }
+  }
+
+test at tests\otp.test.js:454:3
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (hour start) (12.9573ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57671
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57671
+    }
+  }
+
+test at tests\otp.test.js:407:3
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (inside the windows) (14.7579ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57673
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57673
+    }
+  }
+
+test at tests\otp.test.js:454:3
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (inside the windows) (14.303ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57675
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57675
+    }
+  }
+
+test at tests\otp.test.js:407:3
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (60 seconds before reset) (13.2735ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57677
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57677
+    }
+  }
+
+test at tests\otp.test.js:454:3
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (60 seconds before reset) (13.443ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57679
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57679
+    }
+  }
+
+test at tests\otp.test.js:407:3
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (30 seconds before reset) (13.8663ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57681
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57681
+    }
+  }
+
+test at tests\otp.test.js:454:3
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (30 seconds before reset) (14.6781ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57683
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57683
+    }
+  }
+
+test at tests\otp.test.js:407:3
+✖ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (1 millisecond before reset) (14.6015ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57685
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57685
+    }
+  }
+
+test at tests\otp.test.js:454:3
+✖ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (1 millisecond before reset) (12.1857ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57687
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57687
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:73:1
+✖ copied bearer token returns 401 after successful logout; other sessions remain valid (5605.8277ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57697
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57697
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:96:1
+✖ legacy JWT without jti is revoked; failed writes do not report successful logout (13.9124ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57699
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57699
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:107:1
+✖ expired and pending tokens fail; revocation lookup failure denies access (10.3711ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57701
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57701
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:117:1
+✖ logged-out token also fails notification socket authentication (9.6722ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57703
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57703
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:127:1
+✖ PDF and Excel bytes require owner authentication; generated files have no public uploads URL (6.7202ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57705
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57705
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:157:1
+✖ legacy uploads reports are private, including encoded paths; only the owner can download (13.884ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57707
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57707
+    }
+  }
+
+test at tests\sessionReportAccess.test.js:179:1
+✖ stored report downloads cannot escape report directories and profile photos remain public (20.0029ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57709
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57709
+    }
+  }
+
+test at tests\uploadValidation.test.js:47:13
+✖ unsupported extensions return 400 validation JSON before generation (89.6029ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57692
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57692
+    }
+  }
+
+test at tests\uploadValidation.test.js:54:13
+✖ authorization still precedes upload validation (18.7761ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57692
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57692
+    }
+  }
+
+test at tests\uploadValidation.test.js:57:13
+✖ PDF, DOCX, PPTX and TXT remain accepted, including uppercase extensions (10.7826ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57692
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57692
+    }
+  }
+
+test at tests\uploadValidation.test.js:65:13
+✖ 10 MiB upload limit and 413 response remain unchanged (34.6967ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57692
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57692
+    }
+  }
+
+test at tests\uploadValidation.test.js:76:13
+✖ real client API renders the server error and allows file removal and retry (323.9526ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'fetch failed'
+  - 'Unsupported upload type.'
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\uploadValidation.test.js:117:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\uploadValidation.test.js:76:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'fetch failed',
+    expected: 'Unsupported upload type.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

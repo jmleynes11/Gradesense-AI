@@ -6,6 +6,7 @@ const QuizGame = require("../models/QuizGame");
 const AuditLog = require("../models/AuditLog");
 const logAction = require("../utils/audit");
 const { verifyConfiguration } = require("../services/openaiService");
+const { validEmail } = require("../utils/emailVerification");
 
 async function dashboard(req, res) {
   const [totalTeachers, totalStudents, totalUsers, totalAssessments, totalSubjects, totalQuizGames, totalSubmissions] = await Promise.all([
@@ -19,11 +20,14 @@ async function users(req, res) {
 }
 
 async function createUser(req, res) {
-  const { email, password, role, subject, studentNumber, isActive = true } = req.body;
+  const { password, role, subject, studentNumber, isActive = true } = req.body;
+  const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
   const firstName = typeof req.body.firstName === "string" ? req.body.firstName.trim() : "";
   const lastName = typeof req.body.lastName === "string" ? req.body.lastName.trim() : "";
   if (!firstName || !lastName || !email || !password || !role) return res.status(400).json({ message: "First name, last name, email, password, and role are required" });
   if (!["admin", "teacher", "student"].includes(role)) return res.status(400).json({ message: "Invalid user role" });
+  if (!validEmail(email)) return res.status(400).json({ message: "Enter a valid email address." });
+  if (typeof password !== "string" || password.length < 8) return res.status(400).json({ message: "Password must be at least 8 characters." });
   if (role === "student" && !String(studentNumber || "").trim()) {
     return res.status(400).json({ message: "Student Number is required for student accounts" });
   }
@@ -61,6 +65,11 @@ async function updateUser(req, res) {
 
   const user = await User.findById(req.params.id).select("+password");
   if (!user) return res.status(404).json({ message: "User not found" });
+  if (updates.email !== undefined) {
+    if (typeof updates.email !== "string" || !validEmail(updates.email.trim())) return res.status(400).json({ message: "Enter a valid email address." });
+    updates.email = updates.email.trim().toLowerCase();
+  }
+  if (req.body.password !== undefined && (typeof req.body.password !== "string" || req.body.password.length < 8)) return res.status(400).json({ message: "Password must be at least 8 characters." });
 
   const nextRole = updates.role === undefined ? user.role : updates.role;
   const nextStudentNumber = updates.studentNumber === undefined ? user.studentNumber : updates.studentNumber;
@@ -90,7 +99,17 @@ async function updateUser(req, res) {
 }
 
 async function deleteUser(req, res) {
-  await User.findByIdAndDelete(req.params.id);
+  const references = await Promise.all([
+    Subject.exists({ $or: [{ teacher: req.params.id }, { students: req.params.id }] }),
+    Assessment.exists({ teacher: req.params.id }), Submission.exists({ student: req.params.id }),
+    QuizGame.exists({ teacher: req.params.id }),
+    require("../models/Question").exists({ teacher: req.params.id }),
+    require("../models/QuizGameAttempt").exists({ student: req.params.id }),
+    require("../models/Class").exists({ $or: [{ teacher: req.params.id }, { students: req.params.id }] }),
+  ]);
+  if (references.some(Boolean)) return res.status(409).json({ message: "This account has academic records. Disable it instead of deleting it." });
+  const user = await User.findByIdAndDelete(req.params.id);
+  if (!user) return res.status(404).json({ message: "User not found" });
   await logAction(req, "delete_user", "admin", `Deleted ${req.params.id}`);
   res.json({ message: "User deleted" });
 }

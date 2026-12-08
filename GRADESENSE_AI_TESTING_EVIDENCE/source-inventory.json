@@ -1,0 +1,1057 @@
+[
+  {
+    "path": "backend/backend.err.log",
+    "bytes": 319,
+    "sha256": "cf3d3eccb84cb01d8f338f941ec757f889c538db426dbb2b5dc346cc1fbc9720"
+  },
+  {
+    "path": "backend/backend.log",
+    "bytes": 157,
+    "sha256": "22f31e3637a1a34f797b628637eb38b16c85595e08829cbb4c38f2f80dcb7e06"
+  },
+  {
+    "path": "backend/config/db.js",
+    "bytes": 514,
+    "sha256": "a985818be60b0063217eeb4631b8b4d18c99e543c01a595903698d6eb9e0b717"
+  },
+  {
+    "path": "backend/config/otp.js",
+    "bytes": 1297,
+    "sha256": "c13b764f35a425e2789e83a546c0a12546b906fa658b81ab72894290edf6e0c5"
+  },
+  {
+    "path": "backend/controllers/adminController.js",
+    "bytes": 5330,
+    "sha256": "ad740793bbed37f67521d81c73cac94ae25e3ae307733934ad8694a97f2f5ba4"
+  },
+  {
+    "path": "backend/controllers/aiController.js",
+    "bytes": 3637,
+    "sha256": "096b7148eb49e3383b3ffdcc2a56c4c9495cfc7ceaa679556d586b3baf98a18d"
+  },
+  {
+    "path": "backend/controllers/assessmentController.js",
+    "bytes": 12702,
+    "sha256": "26c30f8b1dffab796b06567c17b0ec1c45448131fb23558bf517e08ef75bc646"
+  },
+  {
+    "path": "backend/controllers/authController.js",
+    "bytes": 9199,
+    "sha256": "94201008d37f8575991e6060c40cf3d93a39fd9b5e1957d4a439e24be4670a35"
+  },
+  {
+    "path": "backend/controllers/classController.js",
+    "bytes": 8150,
+    "sha256": "dbaabcfbc5df44f6b160f5cfc16533d3c6eba5d05d7b84f77b69b784f7f783b2"
+  },
+  {
+    "path": "backend/controllers/dashboardController.js",
+    "bytes": 10540,
+    "sha256": "36892dd5a7b76f0fb4195cdb9b7ec82474438100596636e6da0bb9f6e4a44d3a"
+  },
+  {
+    "path": "backend/controllers/emailVerificationController.js",
+    "bytes": 2861,
+    "sha256": "6c2495816a329b6c22b4ad78cd7a4952021d9ce4655547d6133558bfd36900dc"
+  },
+  {
+    "path": "backend/controllers/notificationController.js",
+    "bytes": 2755,
+    "sha256": "005cca7a732822ad291c7d6bc29bbf17edd6a5667ca52d75e5020d6d0e0ce8af"
+  },
+  {
+    "path": "backend/controllers/otpController.js",
+    "bytes": 1345,
+    "sha256": "a28f40f8009a9f78ec18e4f5032c9742cf850bf9d3c0a18cfd1bed8c76236405"
+  },
+  {
+    "path": "backend/controllers/questionController.js",
+    "bytes": 7940,
+    "sha256": "e681cf6e562b9af0e87cc8bc107a2b105bdfc743bb34efb1733aac4ca51bdd26"
+  },
+  {
+    "path": "backend/controllers/quizGameController.js",
+    "bytes": 24305,
+    "sha256": "612c32fb2ac17c66dd7151bf62902ce829b052ce5c2c68adfa469a126e49d3fd"
+  },
+  {
+    "path": "backend/controllers/reportController.js",
+    "bytes": 2167,
+    "sha256": "ba99c1f869021187be7b42e13d740acb07c17796f01322be39e10827c01b6d65"
+  },
+  {
+    "path": "backend/controllers/studentController.js",
+    "bytes": 9193,
+    "sha256": "10a077845329ea335e0b1e2ba2b21703cacd7c79298e63d26d8b311cb8394870"
+  },
+  {
+    "path": "backend/controllers/subjectController.js",
+    "bytes": 7772,
+    "sha256": "1b801bd3acb360f9480e0549530f8250329eb9cd050eeac353c3b635396d07c8"
+  },
+  {
+    "path": "backend/controllers/submissionController.js",
+    "bytes": 15255,
+    "sha256": "39b4e4b8fdf2e1e49eaca9df9600a8e83b4967d2004c2ad478264a45041e3be9"
+  },
+  {
+    "path": "backend/diagnostics/essay-grading-live.log",
+    "bytes": 29238,
+    "sha256": "7b0e3be44ed2c93837660e49852f46d6882517fdacaf93a9894067b24de784e2"
+  },
+  {
+    "path": "backend/diagnostics/essay-grading-subset.json",
+    "bytes": 32288,
+    "sha256": "f20cdf647d9dca12be4d2eb567e8f6a4f7a48259ec59e4f4e5f828eb1392c2a7"
+  },
+  {
+    "path": "backend/diagnostics/essay-grading.json",
+    "bytes": 228090,
+    "sha256": "9651159ac7820dbd2ae179873e8eda9deb581645448a9f96ec890f901868ca4f"
+  },
+  {
+    "path": "backend/middleware/authMiddleware.js",
+    "bytes": 1025,
+    "sha256": "a6a6c5cd3a10b4f967f59acdb68cbc88e6d8b90e3d67074254653597b887d557"
+  },
+  {
+    "path": "backend/middleware/emailVerificationLimiter.js",
+    "bytes": 563,
+    "sha256": "f7b11a092209a0633d1e52d681a67763dc5408dbbc9fad64c592179c0cfd21bd"
+  },
+  {
+    "path": "backend/middleware/otpLimiter.js",
+    "bytes": 2216,
+    "sha256": "18fd9af11dd58ccacbe7c94172274132a5d8629c61bec0f94f685ef6c46a7675"
+  },
+  {
+    "path": "backend/middleware/profileImageUpload.js",
+    "bytes": 2269,
+    "sha256": "8cbf8f5a42a96c684fca05be9830a06fd6d14b3399a3e162b328250aa88c4cb3"
+  },
+  {
+    "path": "backend/middleware/quizLimiter.js",
+    "bytes": 210,
+    "sha256": "fddda8fbb2680ffa19023836852aeca3a6655b900c214fb65e12791c4dcc8042"
+  },
+  {
+    "path": "backend/middleware/uploadMiddleware.js",
+    "bytes": 745,
+    "sha256": "0ddee7612fa4a4e1f42c1e430649872f0a5256e165dbd241d49bb14f0e9baae7"
+  },
+  {
+    "path": "backend/models/Announcement.js",
+    "bytes": 509,
+    "sha256": "4ba8c56602097c1e4780d0b2dfed06e83aedd61f86d4d0290fc6c09e19492cb6"
+  },
+  {
+    "path": "backend/models/Assessment.js",
+    "bytes": 3369,
+    "sha256": "66f79638e67fe5048c4e3235a7c5267d3d52587ca62130a98cf656f5ba762528"
+  },
+  {
+    "path": "backend/models/AssessmentSession.js",
+    "bytes": 628,
+    "sha256": "58a8b177019941c7c03f3c36942b1eca5e0d07b9a49ee39042441a86367a6ac6"
+  },
+  {
+    "path": "backend/models/AuditLog.js",
+    "bytes": 448,
+    "sha256": "f4e80559f455a0184c568f1529ce0c9385a998e84672b2b3c1f9369b3bba07dd"
+  },
+  {
+    "path": "backend/models/Class.js",
+    "bytes": 471,
+    "sha256": "31e30851ba5402abbf1bb20d85c21d3581af96e400af07da00c1e3c292a28ba4"
+  },
+  {
+    "path": "backend/models/Feedback.js",
+    "bytes": 646,
+    "sha256": "000b975676bb5a93a40a4b80e477c7d78e3e7f8dad0d95f23e16ecaffce510b3"
+  },
+  {
+    "path": "backend/models/Notification.js",
+    "bytes": 1224,
+    "sha256": "7aacadb91c9fdd67a7e452e363f8787d56cb544c3fe5454093b1ba4351f99bb6"
+  },
+  {
+    "path": "backend/models/Otp.js",
+    "bytes": 669,
+    "sha256": "e9a1d1a54887d3f3870cda34598f981909fc3f6a1ac3e2824c00fc0fe5529a41"
+  },
+  {
+    "path": "backend/models/OtpRateLimit.js",
+    "bytes": 240,
+    "sha256": "2e858cd762f617c74eef9442083a6b5e0a346f77750f51ae0a564eb1857474fd"
+  },
+  {
+    "path": "backend/models/PendingAuth.js",
+    "bytes": 355,
+    "sha256": "f7d3ba3418ed6240a52dac030206018d2add1c27eee1e0be1aa060119fc5ba68"
+  },
+  {
+    "path": "backend/models/Question.js",
+    "bytes": 1390,
+    "sha256": "d370ba821b351ed108d85abe271738f068f9063b6185cfc7194adc42f8e323db"
+  },
+  {
+    "path": "backend/models/QuizGame.js",
+    "bytes": 1791,
+    "sha256": "293a722b0408adfbfb2f25e51cf96eb500f2e3eb7e29ce356d3b9eafb96a7b51"
+  },
+  {
+    "path": "backend/models/QuizGameAttempt.js",
+    "bytes": 1622,
+    "sha256": "ca7dd04cac99a21186c6d6874ad8a4120da36bc7c05cfb5a05963cf03ffeea23"
+  },
+  {
+    "path": "backend/models/QuizGameQuestion.js",
+    "bytes": 938,
+    "sha256": "75755e6aff7a4ce37f61030a4db832e83884a4dc44fedee78cdebe3b8906dd72"
+  },
+  {
+    "path": "backend/models/Report.js",
+    "bytes": 508,
+    "sha256": "bd1b04541cb65893def12f1dc473bd8f61cd367d6e3589cbfa8955420c60b7bd"
+  },
+  {
+    "path": "backend/models/Student.js",
+    "bytes": 328,
+    "sha256": "cd06414d88de51a4fbec186f40732bf1651ce8915f9a19d7d33513c432189af6"
+  },
+  {
+    "path": "backend/models/Subject.js",
+    "bytes": 959,
+    "sha256": "f107f174cee9b65eb8081b3b1e73ba56942a439de89dc7d35c63e3499683e27b"
+  },
+  {
+    "path": "backend/models/Submission.js",
+    "bytes": 4013,
+    "sha256": "fbad69c3c922d914c9667948d71edc9cb77ccfbf206adfa0f982bb2bd8d88f3b"
+  },
+  {
+    "path": "backend/models/User.js",
+    "bytes": 2354,
+    "sha256": "b7d6be0c9cffe7498b8fb0c22daf5aa0a1b9e4f3497dea92c65c1716abfa98ca"
+  },
+  {
+    "path": "backend/package-lock.json",
+    "bytes": 129901,
+    "sha256": "faa937387aba23e9c7b641ff49c09809ff64933d5b32271041017e8601700f22"
+  },
+  {
+    "path": "backend/package.json",
+    "bytes": 1123,
+    "sha256": "197716f5eb28161b5c9f72d4aa4971d2948874274fc736df330c1f3c417e2f63"
+  },
+  {
+    "path": "backend/routes/adminRoutes.js",
+    "bytes": 732,
+    "sha256": "7c196c5f28da07fef8ac33e0880315628b307209dee7a24ab563f795ace8c698"
+  },
+  {
+    "path": "backend/routes/aiRoutes.js",
+    "bytes": 808,
+    "sha256": "df04690eeac28f3eb367717264ed04127725f04640cb5f64b200ac3db5c8a512"
+  },
+  {
+    "path": "backend/routes/assessmentRoutes.js",
+    "bytes": 1220,
+    "sha256": "7db4eb128b2bdd81c8f636f8f37151b8a29a85eef7a4e4f597f924a806c4b3ae"
+  },
+  {
+    "path": "backend/routes/authRoutes.js",
+    "bytes": 1528,
+    "sha256": "1f89f5e891ffb5f78a91de39a2585c099c6a2c05f6423905a2071391b9fa93f9"
+  },
+  {
+    "path": "backend/routes/classRoutes.js",
+    "bytes": 1096,
+    "sha256": "cb0c0259142a12684ed1216ffaa2c4345f50daa6341e98a7864ba02e09b63aa8"
+  },
+  {
+    "path": "backend/routes/notificationRoutes.js",
+    "bytes": 553,
+    "sha256": "969db62181709760c38e0c1056556ff0e3c096f1bd59db764a45fc099e9d2519"
+  },
+  {
+    "path": "backend/routes/questionRoutes.js",
+    "bytes": 649,
+    "sha256": "d6bb10dca63e74566d2e30d572c9621c809a5fbeef5ac9df38d12e3eea629e0a"
+  },
+  {
+    "path": "backend/routes/quizGameRoutes.js",
+    "bytes": 1814,
+    "sha256": "6aedfcd8ad0e3e4058c0c83ccae5ecb3d46a627b70be17d53094673aa80bb8bc"
+  },
+  {
+    "path": "backend/routes/reportRoutes.js",
+    "bytes": 357,
+    "sha256": "55674176d86a193129409411450f457426b508fccbefc5aea0d07fe7fbef32d7"
+  },
+  {
+    "path": "backend/routes/studentRoutes.js",
+    "bytes": 655,
+    "sha256": "d26fc6c007ca6cb8861bb024248cb1bedab3492e46052408df06bc20ba623bd7"
+  },
+  {
+    "path": "backend/routes/subjectRoutes.js",
+    "bytes": 897,
+    "sha256": "a92bb7d8474ca69c2bda74368ba78b10a41608527fbd2d2f7e057b55d52582a6"
+  },
+  {
+    "path": "backend/routes/submissionRoutes.js",
+    "bytes": 809,
+    "sha256": "407d5f65d2eb148156e66ef0930cbed19029c4faa51a408c78056ac99ede6e96"
+  },
+  {
+    "path": "backend/server.js",
+    "bytes": 2903,
+    "sha256": "d7620115e228f77159fc2a6ac110df3a670dff29f6879c28ea927b3737bae23c"
+  },
+  {
+    "path": "backend/services/aiRequestPolicy.js",
+    "bytes": 2073,
+    "sha256": "99436d584d0efa6c2f6af2482fc0901b95c1583c9b873d4511cccf4910e368c6"
+  },
+  {
+    "path": "backend/services/aiService.js",
+    "bytes": 26151,
+    "sha256": "1daf42c1b5f6e0e0cbfedbfedfc4d9d86f3817853cb00df479f5c83d49b80da0"
+  },
+  {
+    "path": "backend/services/assessmentReportData.js",
+    "bytes": 4268,
+    "sha256": "ad0999a300f984399274003ae08f5de4fb3577dd22fc627a8b34066350a1405c"
+  },
+  {
+    "path": "backend/services/assessmentService.js",
+    "bytes": 1437,
+    "sha256": "cab6456fe36c2f12803380334349a74f2cf38f74c2fd32b039ee33b49e09b981"
+  },
+  {
+    "path": "backend/services/assessmentSnapshot.js",
+    "bytes": 310,
+    "sha256": "1bf52b5679ced64d974f8a408bd5c0c1c837c5d993a5187575d0ed3a5b52aaf3"
+  },
+  {
+    "path": "backend/services/assessmentStartAccess.js",
+    "bytes": 1069,
+    "sha256": "66bffd3edcdb7cbbc7bc0905c2c1e9c8551c6d97dcc490db5fed8ef5e064f856"
+  },
+  {
+    "path": "backend/services/assessmentSubmissionRows.js",
+    "bytes": 1681,
+    "sha256": "102ed850a1cda0336e0536c8918afde5203be3fe3b8478b8fd453d8009da98b4"
+  },
+  {
+    "path": "backend/services/authSession.js",
+    "bytes": 1930,
+    "sha256": "8b626f39bd00f175891030c7b38b77d6d3a3177968c0e3e4e623615ba4b64231"
+  },
+  {
+    "path": "backend/services/contentOptimizer.js",
+    "bytes": 630,
+    "sha256": "6e706b6578a32f60f6470203ef3499c7e23c610081a0ff17c86e4a5512ad379f"
+  },
+  {
+    "path": "backend/services/documentProcessingService.js",
+    "bytes": 5720,
+    "sha256": "f3ac1357802098bb8a16acc39a65f8cf51eb7c065e5a3118614f038bd0af5f12"
+  },
+  {
+    "path": "backend/services/emailService.js",
+    "bytes": 8230,
+    "sha256": "c85a40e48cdf5e03125ffe4d7361cd8db82353194c90178a82a89b13906fbae8"
+  },
+  {
+    "path": "backend/services/essayGradingLog.js",
+    "bytes": 2293,
+    "sha256": "8aa6be514e637047d9367ceb3437d811828b7d71f06331506cd74ff3b24de48d"
+  },
+  {
+    "path": "backend/services/essayGradingService.js",
+    "bytes": 18662,
+    "sha256": "78abdb2fb856c95e93d6f68a329b537318580e7479be0e486b688d808fe46839"
+  },
+  {
+    "path": "backend/services/fileTextService.js",
+    "bytes": 1379,
+    "sha256": "49ee23e6d748768fe4415b1971e3567b837f94a43e69bc13ab95e5d205082c60"
+  },
+  {
+    "path": "backend/services/gradingService.js",
+    "bytes": 844,
+    "sha256": "a1c8010f282c7f23f4f8c5de50aae4734f12f03b6d10800f93bdb82ab2f5fe40"
+  },
+  {
+    "path": "backend/services/groqService.js",
+    "bytes": 3708,
+    "sha256": "82bbedfc7056bad68b28c58d48b936ce66355e37e4b536af312bf49fbfebc2d7"
+  },
+  {
+    "path": "backend/services/integrityService.js",
+    "bytes": 3584,
+    "sha256": "023ce74b0d681cc8af19b712b9eb0c76c4dab0d5092be7e510c7d30841246c4e"
+  },
+  {
+    "path": "backend/services/lessonAnalysisService.js",
+    "bytes": 3713,
+    "sha256": "9d3b142f419d993c17ff8308c694871ff860da5b3e82dfb4602d71c6a5453a19"
+  },
+  {
+    "path": "backend/services/notificationEvents.js",
+    "bytes": 3518,
+    "sha256": "8dbbe81d39f8edf6bb70dc4030925f822079a73db6dbe446e2dd8992f95bb9eb"
+  },
+  {
+    "path": "backend/services/notificationReminders.js",
+    "bytes": 2570,
+    "sha256": "d9edf29202f28f5197b924dc7fca8200d5d2067cdf1572c288c5de90931c3b4e"
+  },
+  {
+    "path": "backend/services/notificationService.js",
+    "bytes": 2504,
+    "sha256": "1e568bf3c2b14a87bc85e0954a7d2e8e23e9d56c68149d88166bce1c9a417b02"
+  },
+  {
+    "path": "backend/services/openAiQueue.js",
+    "bytes": 141,
+    "sha256": "98ce37bc948f8a5b48486dc2fd6204e910b9aff0a57517c5c9f82170f7d44827"
+  },
+  {
+    "path": "backend/services/openaiService.js",
+    "bytes": 6711,
+    "sha256": "13a4f6450a417342ae074b931f1238b7dd7c06679e1847ec4496e97519d93ead"
+  },
+  {
+    "path": "backend/services/otpService.js",
+    "bytes": 3774,
+    "sha256": "67cad1804946d8a4c1a5c00171a3f3b47c2c174af8eed4e8466b9fdf1949ac6f"
+  },
+  {
+    "path": "backend/services/overallAssessmentFeedback.js",
+    "bytes": 4880,
+    "sha256": "7c0a8026a6c0a2420f1b1b5a8b5bb9c539a22d7b1cdce58caece8b8136524b17"
+  },
+  {
+    "path": "backend/services/overallFeedbackGeneration.js",
+    "bytes": 4649,
+    "sha256": "516653688410f36727aa75fb3b71cf4d40fc5a473125c46560df1304f5248b32"
+  },
+  {
+    "path": "backend/services/questionIntegrityService.js",
+    "bytes": 9443,
+    "sha256": "04d718e600d18260c52f6274179aa7f2061dafabff6a3ab6b7254269f8407e14"
+  },
+  {
+    "path": "backend/services/quizGenerationService.js",
+    "bytes": 8629,
+    "sha256": "375069b8efe2df37a92afab2796fad336c00530774d647f1fbd7be68f003cba9"
+  },
+  {
+    "path": "backend/services/quizOutputSchema.js",
+    "bytes": 4078,
+    "sha256": "6af9fcae1e8072ad79acd54a64db847279524eb1e2be7dbeaf95bf365ad9365b"
+  },
+  {
+    "path": "backend/services/quizProviderService.js",
+    "bytes": 12127,
+    "sha256": "47da6bf09a6541c77f0415a59bea8cf788c6271779b112c84a801152c79d89a9"
+  },
+  {
+    "path": "backend/services/quizResponseValidation.js",
+    "bytes": 5202,
+    "sha256": "2540837c7a75fea18a8ec5f901a3384c46f5f6f492202590ffc9eb35c1bf7226"
+  },
+  {
+    "path": "backend/services/reportService.js",
+    "bytes": 10436,
+    "sha256": "8bfe41256d054df8e6910aa2bf7a4b3536d2709433985a712edbd803fe3f0324"
+  },
+  {
+    "path": "backend/services/studentAssessmentStatus.js",
+    "bytes": 1108,
+    "sha256": "425609d67ca6d43426ba19c007d272ac1920e1b9a04c37ea016d90930ac94def"
+  },
+  {
+    "path": "backend/services/submissionGrading.js",
+    "bytes": 6055,
+    "sha256": "e93f48af09076d12f0cddc2b41b5a846b074f6db85454aff6da67e34552b139a"
+  },
+  {
+    "path": "backend/services/submissionResults.js",
+    "bytes": 2582,
+    "sha256": "857bb24d78f2ea94a494ab3464b015601bd86b58d78bf89e40ebe33f0cb75bb8"
+  },
+  {
+    "path": "backend/services/submissionService.js",
+    "bytes": 6185,
+    "sha256": "6dce242752dd664ead500c4f0ba2735c98995535aa362dd4956e88654b64927a"
+  },
+  {
+    "path": "backend/templates/otpEmail.js",
+    "bytes": 3047,
+    "sha256": "8a744fcf9eff199967ea0fe4d39598eb4468643a45f6a9a473b1056037dacef6"
+  },
+  {
+    "path": "backend/tests/assessmentPartialResults.test.js",
+    "bytes": 19507,
+    "sha256": "893f8c44b728696f335893e23b40cf8aa108d46aacb048ec21cc56994a46fe8a"
+  },
+  {
+    "path": "backend/tests/assessmentQueries.test.js",
+    "bytes": 15875,
+    "sha256": "3bd0f48b83ed95958c4cc24f2fddba86e6b75b2083aa1afab6c4575d77554787"
+  },
+  {
+    "path": "backend/tests/assessmentReports.test.js",
+    "bytes": 9970,
+    "sha256": "c466628ff526462afba4f99520cdce9af341b9a4360537136987ea33b075398a"
+  },
+  {
+    "path": "backend/tests/assessmentStart.test.js",
+    "bytes": 9504,
+    "sha256": "e94049b9fe3a7a95bdd12f69dbf7f423ebe7b1b8ee70cbade8890b389e5dd3e3"
+  },
+  {
+    "path": "backend/tests/assessmentStudentName.test.js",
+    "bytes": 1808,
+    "sha256": "2b9f4a75ccc2f9ad00576e1711da8c4f4f636c4e42ddd14999b7f16a6f8e23bc"
+  },
+  {
+    "path": "backend/tests/assessmentSubmissionRows.test.js",
+    "bytes": 6202,
+    "sha256": "51e78573d8b615594316e1db0f0dd173d5dfe356164b48792988f5b1ca469bd7"
+  },
+  {
+    "path": "backend/tests/clientReads.test.js",
+    "bytes": 4024,
+    "sha256": "6e2dd566fc0804416a3693402dd64c4712046f25dafb58afa7ab0d5a5443059b"
+  },
+  {
+    "path": "backend/tests/documentProcessing.test.js",
+    "bytes": 7221,
+    "sha256": "ce5373800e0020be0ad4f976b4d1d0be38492b6408f965076da8567c1fce88d4"
+  },
+  {
+    "path": "backend/tests/emailSmtpTransport.test.js",
+    "bytes": 5943,
+    "sha256": "462f2d4a5c70f9fa5f99b82a0c3578f7f095a0207d62f32f283ecc43a1e5953f"
+  },
+  {
+    "path": "backend/tests/emailVerification.test.js",
+    "bytes": 21755,
+    "sha256": "f530dceb69b91ddf9c8875e8d84b43ac866d56051e2aa06d5188da891c7a5a0b"
+  },
+  {
+    "path": "backend/tests/emailVerificationUi.test.js",
+    "bytes": 14283,
+    "sha256": "9953f768586075a07f409a8adfc77f9f45961b3e99a10e59ebaf47e608d7ab89"
+  },
+  {
+    "path": "backend/tests/essayGrading.test.js",
+    "bytes": 24602,
+    "sha256": "61e9dd66b94b93f001a1325a340c1a29278c663396d1d8b96b0c343e6d878e40"
+  },
+  {
+    "path": "backend/tests/helpers/notifications.js",
+    "bytes": 581,
+    "sha256": "51bf8f933e379eefe72c189ef6e1617b4709d9b152edbe48a2bda0e995ae248c"
+  },
+  {
+    "path": "backend/tests/loginLoading.test.js",
+    "bytes": 12641,
+    "sha256": "71db762b82e2b5dacb13707c3e49c86cf488703c51d9e9db8011b3d7b192bb54"
+  },
+  {
+    "path": "backend/tests/notificationPanel.test.js",
+    "bytes": 10221,
+    "sha256": "3b3607177c5d54104cb56f50f1d8ec4e37ed4ec6d5f8014a3b4f6de25e9a4ed8"
+  },
+  {
+    "path": "backend/tests/otp.test.js",
+    "bytes": 21968,
+    "sha256": "98e20033ed6acf141b440b556a1210f07f64bfb3fc2757a72c522ff3231f061c"
+  },
+  {
+    "path": "backend/tests/otpUi.test.js",
+    "bytes": 6472,
+    "sha256": "8c82f764e9d9a7cac3a5e762c3695f6f8e4a779688687fc722bfb1b7dc197403"
+  },
+  {
+    "path": "backend/tests/overallAssessmentFeedback.test.js",
+    "bytes": 12180,
+    "sha256": "827b60445887045978594676dc8c0cf26928750736293c06b813adc38b0f4dea"
+  },
+  {
+    "path": "backend/tests/profilePhotoPreview.test.js",
+    "bytes": 10250,
+    "sha256": "d61697f7e01bf044b5f23ce46fa2325dd8e0a4c807bf145a92b8f088b9453408"
+  },
+  {
+    "path": "backend/tests/quizGameLeaderboardUi.test.js",
+    "bytes": 7792,
+    "sha256": "da9dbddfa57778393420395acfa0ea8d65b573901d26cd14f507b45ffa224924"
+  },
+  {
+    "path": "backend/tests/quizProviders.test.js",
+    "bytes": 39575,
+    "sha256": "10fd67f51dbce015420405cb3c543031eb00155739016a09c3a74d694b26fd9c"
+  },
+  {
+    "path": "backend/tests/signupAgreement.test.js",
+    "bytes": 9189,
+    "sha256": "4d55407f65bc0f00554c21877ec70f51c8f70f370bf46a4d1409d7811a73beeb"
+  },
+  {
+    "path": "backend/tests/signupValidation.test.js",
+    "bytes": 7884,
+    "sha256": "ecbce4e3353b4c716504d0033f13d6c92ad422433db095949c542ec6fcaf5e09"
+  },
+  {
+    "path": "backend/tests/studentAssessmentStatus.test.js",
+    "bytes": 10465,
+    "sha256": "8ab07b335949796cd8aa8376b79531da690d84596dbb8d86f883b6c3af5eb823"
+  },
+  {
+    "path": "backend/tests/studentNotifications.test.js",
+    "bytes": 18958,
+    "sha256": "b293c6d8ea408c04afed859b8b6bf7a01b07aebe3d3a614bb65dec10d64ae8c3"
+  },
+  {
+    "path": "backend/tests/studentSubmissionUi.test.js",
+    "bytes": 27975,
+    "sha256": "d1c17385b6c0a8d52a2093083684df80ffc5d37399228535d9e2debd725b8396"
+  },
+  {
+    "path": "backend/tests/subjectGrades.test.js",
+    "bytes": 7188,
+    "sha256": "3f55b82c0216d934aa6862a720b11f64b58f5c8cc5aa58dc7a902eebcef1f0fb"
+  },
+  {
+    "path": "backend/tests/subjectSubmissionProgress.test.js",
+    "bytes": 2367,
+    "sha256": "1ee6a15f2ff56f6069c852b939ca5be72d3683af46e145d24da0045ffb783d76"
+  },
+  {
+    "path": "backend/tests/submissionReportsUi.test.js",
+    "bytes": 2557,
+    "sha256": "bb43e8080f09b008f749f6eb1b42209ab55c560741315946c0450aa3b684be76"
+  },
+  {
+    "path": "backend/tests/submissionResults.test.js",
+    "bytes": 9882,
+    "sha256": "38a4b696e7e12569b94e76d6a085ff1619b7fd9944315e5f99ecdb3f069eead4"
+  },
+  {
+    "path": "backend/tests/teacherQuizGameResults.test.js",
+    "bytes": 8039,
+    "sha256": "d225d8099d2b2d049a2ff7034b8e1a5d1767735b8db8e214f16321b483e641af"
+  },
+  {
+    "path": "backend/tests/teacherQuizGameResultsUi.test.js",
+    "bytes": 8104,
+    "sha256": "7adf93306b1f7abda3e30a58897a5a0cbb696223fb6b8eb9867cdecd407785c0"
+  },
+  {
+    "path": "backend/tests/userNames.test.js",
+    "bytes": 8708,
+    "sha256": "817fa144c356befa5e199db0ea5c84a70056d29868926f3b1d45e560f9fdaddb"
+  },
+  {
+    "path": "backend/utils/asyncHandler.js",
+    "bytes": 94,
+    "sha256": "7853cb664cffd38c2c9feb29cbc14cd2c7431d688ee5e7e63e4a8c5a3be94919"
+  },
+  {
+    "path": "backend/utils/audit.js",
+    "bytes": 359,
+    "sha256": "c93d9ae1e6ece4c38ee854ba579c5b4fb2bc42554d59900105c06b7deb842881"
+  },
+  {
+    "path": "backend/utils/diagnoseAssessmentQueries.js",
+    "bytes": 2282,
+    "sha256": "8e5a8e93e30410f7465a88d2fea4113706f63f67c8968ee28007869214ee509e"
+  },
+  {
+    "path": "backend/utils/diagnoseEmail.js",
+    "bytes": 1444,
+    "sha256": "1f918b08691ad99fc85d0f9b6a39734a3733d093047d838ea481ff7ea0f73b1f"
+  },
+  {
+    "path": "backend/utils/diagnoseEssayAi.js",
+    "bytes": 4674,
+    "sha256": "d7fe32087192c12662dde397852dcc3d49bb937d029afc3e9194f9a316b40fa3"
+  },
+  {
+    "path": "backend/utils/diagnoseQuizAi.js",
+    "bytes": 6455,
+    "sha256": "57075425679dce8ab776cd327fae1967da042be1757829d1b13e94d2752b5a0b"
+  },
+  {
+    "path": "backend/utils/emailVerification.js",
+    "bytes": 948,
+    "sha256": "b2e3ab6c6b837196bbde7fee6f52bfbbcb4d59fc87b6feef21a7c75784cb3150"
+  },
+  {
+    "path": "backend/utils/essayEvaluationChecks.js",
+    "bytes": 2603,
+    "sha256": "8a573cc8376625a482b2c04a3e247aecea8fb116dbf293ff0ccbd970ec6ba5ce"
+  },
+  {
+    "path": "backend/utils/essayGradingCases.js",
+    "bytes": 5278,
+    "sha256": "37bab03ab23ee01779334b125e835ea1b97df715e3002c28f893796d46ce07b8"
+  },
+  {
+    "path": "backend/utils/migrateClassesToSubjects.js",
+    "bytes": 1285,
+    "sha256": "9251531f8b85184ef7a6c6d64d3303c0fc6968fe9313393a99e2c3cd1e85008c"
+  },
+  {
+    "path": "backend/utils/queryOptions.js",
+    "bytes": 1191,
+    "sha256": "9a077caf7f92926cc1a19f2a5ecbd84abaed154bd34deff74b6f142c49215d55"
+  },
+  {
+    "path": "backend/utils/seed.js",
+    "bytes": 2987,
+    "sha256": "e193d7afca58ee9c0c82e08a73e2d71dcbf25d91c4e5b2293e4d87c81d7a1c85"
+  },
+  {
+    "path": "backend/utils/studentSort.js",
+    "bytes": 498,
+    "sha256": "dcd01088ea4f5258583befcdccdd4e1675064411ff5e285a1c69c1e54cdd78f7"
+  },
+  {
+    "path": "backend/utils/subjectReference.js",
+    "bytes": 1079,
+    "sha256": "4aa0d474008ab27456a17f2fd42f70cbae75fe89af264c9c594645e886cef936"
+  },
+  {
+    "path": "client/index.html",
+    "bytes": 439,
+    "sha256": "496dc7ac191cb07333f08dd872858643315afc1f751e196f34dde30ddf233f9b"
+  },
+  {
+    "path": "client/package-lock.json",
+    "bytes": 69812,
+    "sha256": "110c225e211dbeb29a398abc9e927ac9a8aa4abc0c5acc3f7330e053672ce310"
+  },
+  {
+    "path": "client/package.json",
+    "bytes": 511,
+    "sha256": "e998411e1fe7d07380961df91d285e6ef1d679dcc40b8304e484ff5202d2ed93"
+  },
+  {
+    "path": "client/postcss.config.js",
+    "bytes": 79,
+    "sha256": "082f9a07aae22ae329bfc652d405ba5a704cba1ee86f4b78c7c70f98d628a610"
+  },
+  {
+    "path": "client/public/gradesense-ai-icon.png",
+    "bytes": 190387,
+    "sha256": "35a2fafdfabf8deda70e28ef0f6705435fcd6af7d25fa24c09076cde42f32c67"
+  },
+  {
+    "path": "client/public/gradesense-ai-logo-compact.png",
+    "bytes": 570516,
+    "sha256": "9dc4871ebea31c98d5cb80b82f089301b3de6bf773ba3f46c2cbe0b975e7018b"
+  },
+  {
+    "path": "client/public/gradesense-ai-logo.png",
+    "bytes": 1074061,
+    "sha256": "2055b7ae64cda3f767e0e5dd53d9db543a107c7d2baaff3da101576a5c40f472"
+  },
+  {
+    "path": "client/public/htaccess",
+    "bytes": 939,
+    "sha256": "4119bab297ef8e52e0d6df0ccbd44bd3d4e0f70dc6105ad0031563f576c8bde8"
+  },
+  {
+    "path": "client/public/legal/document.css",
+    "bytes": 1255,
+    "sha256": "7f6e28bda675a2fa811f15dd4952314df18b789d5f43046a3956397c184b739f"
+  },
+  {
+    "path": "client/public/legal/privacy-policy.html",
+    "bytes": 10920,
+    "sha256": "4a8cf4bf6b96d4cbbeec7838026deb4715a958ef1d5867d8238bba4c283106d0"
+  },
+  {
+    "path": "client/public/legal/terms-and-conditions.html",
+    "bytes": 6972,
+    "sha256": "c9c4e4ec8e67ef2bc1f0a873e33c55ce6fcf5da95f49e5636522b8b487f2fd6d"
+  },
+  {
+    "path": "client/public/_redirects",
+    "bytes": 18,
+    "sha256": "bd00766d6edbe8742fc1546343749db9adf898e447b0a109350182e41b9c4534"
+  },
+  {
+    "path": "client/src/App.jsx",
+    "bytes": 5431,
+    "sha256": "44f3b5a478c6efa40a3663f08f68457920a66c96ea93f79f4f45e93a7cfc4493"
+  },
+  {
+    "path": "client/src/components/BrandLogo.jsx",
+    "bytes": 368,
+    "sha256": "0a42d39e67a9be1341de7843e6f9e8c0b3a93554afc63687f6c3016e2c1594cd"
+  },
+  {
+    "path": "client/src/components/DataPrivacyNotice.jsx",
+    "bytes": 1572,
+    "sha256": "dcef390e19ff94058ba4e0fccbebe9a6b6439d448b5fa6973e05a35b74a4f366"
+  },
+  {
+    "path": "client/src/components/LoadingState.jsx",
+    "bytes": 700,
+    "sha256": "e4467513afc3205865b45e2e34389f08b45f5959555024255d1ba379e37e36c3"
+  },
+  {
+    "path": "client/src/components/NotificationCenter.jsx",
+    "bytes": 8237,
+    "sha256": "785d045d940b228cda0083e2c14603e63ae784645ad8e73a4084b9c67cbc9bb4"
+  },
+  {
+    "path": "client/src/components/PageHeader.jsx",
+    "bytes": 650,
+    "sha256": "451f011fb97087d694b58c16db6a3fbd9fdcd885e9502719d6352aabaa3a79b1"
+  },
+  {
+    "path": "client/src/components/Panel.jsx",
+    "bytes": 575,
+    "sha256": "9fe90f12caa23d4d2878cbcdb97022ee55334e64e6618dce5e923392e3bdc78c"
+  },
+  {
+    "path": "client/src/components/ProfilePhotoPreview.jsx",
+    "bytes": 3763,
+    "sha256": "af98296358a5057a234c080ad108d52da0dd749f991e4b5d99fc5e64d8392645"
+  },
+  {
+    "path": "client/src/components/SimpleTable.jsx",
+    "bytes": 1116,
+    "sha256": "37b060e98fb7915dafeef54909bdc71160b7eb90059f87bd5d33fd22cd82d99a"
+  },
+  {
+    "path": "client/src/components/StatCard.jsx",
+    "bytes": 823,
+    "sha256": "e8e23c911e9fb96cca44278f0c15ad8c1f67a35d38bb98e5b50480225b2ca071"
+  },
+  {
+    "path": "client/src/components/StatusBadge.jsx",
+    "bytes": 1982,
+    "sha256": "5e5c0eac70ae72e919fa01415afb21fc1e96ded0375eb734496b5629622cd4cc"
+  },
+  {
+    "path": "client/src/components/UserAvatar.jsx",
+    "bytes": 622,
+    "sha256": "b598292c08e3358c48653f2c3ad59f68fedbd2ea178a03f1e7b3310872fe997b"
+  },
+  {
+    "path": "client/src/context/AuthContext.jsx",
+    "bytes": 1922,
+    "sha256": "89dd156bdc894f6d5b864919ed854847077634b69da03eb40f711eebdbc1a15d"
+  },
+  {
+    "path": "client/src/hooks/useAsyncData.js",
+    "bytes": 619,
+    "sha256": "bdac6b627fde3d346342225bea6d7ba199b3115ac09092f96f321556047ec2b4"
+  },
+  {
+    "path": "client/src/hooks/useQuizGameSounds.js",
+    "bytes": 7684,
+    "sha256": "c1235b50e1fa1a0eac5c983e5d72722df1f5e9fa2ea65e70a9c4fb2610bdf07a"
+  },
+  {
+    "path": "client/src/index.css",
+    "bytes": 2878,
+    "sha256": "bb3c590a7b6fdb584195046cdb7199b70e8086e326de4dce1e76413e53400bdc"
+  },
+  {
+    "path": "client/src/layouts/DashboardLayout.jsx",
+    "bytes": 10967,
+    "sha256": "4a08c819772af2d4d4fecda020051ee1432e37faea340b00353ed031170a151d"
+  },
+  {
+    "path": "client/src/main.jsx",
+    "bytes": 236,
+    "sha256": "6196a8a74f567f400d9d48ce46905d00f737ee3d79f829c18c38a20fcf815104"
+  },
+  {
+    "path": "client/src/pages/admin/AdminDashboard.jsx",
+    "bytes": 970,
+    "sha256": "d853a91aafa2a29ba149d66358dc7914055d3537a1e9b74da24a558411f8f1c5"
+  },
+  {
+    "path": "client/src/pages/admin/AuditLogs.jsx",
+    "bytes": 899,
+    "sha256": "3360cc58729eb16e4db49ab646ead984e04e9a2ea8bbe9b73bdadeb327319044"
+  },
+  {
+    "path": "client/src/pages/admin/UserManagement.jsx",
+    "bytes": 7757,
+    "sha256": "f7b9fa92cda064e29121162ef01abf5aaddeff38c944c3bf3d1d3f880542fbbf"
+  },
+  {
+    "path": "client/src/pages/auth/EmailVerification.jsx",
+    "bytes": 2658,
+    "sha256": "a232c5b8a6dab50683645c53744b06f6f1b7a5ae60e3ae9490fddf7bbffcb75d"
+  },
+  {
+    "path": "client/src/pages/auth/Login.jsx",
+    "bytes": 12421,
+    "sha256": "8d600452530221bef37f1959b43b674e8d0e27b590deb79e9546e26d717e874d"
+  },
+  {
+    "path": "client/src/pages/auth/LoginOtp.jsx",
+    "bytes": 4449,
+    "sha256": "110a4b9d82b7074bc4a384b04e82e62b2c8319c223cfc219f06ace4ba318b28a"
+  },
+  {
+    "path": "client/src/pages/auth/ResendVerification.jsx",
+    "bytes": 1762,
+    "sha256": "ed5438220588d8e6d42142dad53bce6f7ed28cfc889194cc8d3db5f5d0be35c2"
+  },
+  {
+    "path": "client/src/pages/student/AssessmentInstructions.jsx",
+    "bytes": 6941,
+    "sha256": "5e75bca309cd5823603277933fe7b311c5d92c27c84be6003584335bf171fe76"
+  },
+  {
+    "path": "client/src/pages/student/AssessmentResults.jsx",
+    "bytes": 8266,
+    "sha256": "4ba6d05ca8ebe20f4ca78e8134ff3dcd0cd0fa5ca07574b7276d655a06fe6d87"
+  },
+  {
+    "path": "client/src/pages/student/GradeHistory.jsx",
+    "bytes": 1840,
+    "sha256": "9966c8de2a9c9935aa1ec00972f66d476d5874585cb46d0d75bc7c88964f97e7"
+  },
+  {
+    "path": "client/src/pages/student/MySubjects.jsx",
+    "bytes": 10422,
+    "sha256": "a933f8d192e855a2e35df78439e2aac8a787ec5141dfe3a13badefec0d73a624"
+  },
+  {
+    "path": "client/src/pages/student/StudentAssessments.jsx",
+    "bytes": 22824,
+    "sha256": "083831036c0d64015b4d82050d53809605d41d32f4d50b3fbd6ff362f9947d7e"
+  },
+  {
+    "path": "client/src/pages/student/StudentDashboard.jsx",
+    "bytes": 6623,
+    "sha256": "152c99d285503f030121b809bdad85a6cfb2ebcdbb735c23b5d91352123158aa"
+  },
+  {
+    "path": "client/src/pages/student/StudentQuizGames.jsx",
+    "bytes": 39944,
+    "sha256": "43006394c1cd94d5563290b2e6f39162ad0fad4184e75c2b3a08ec2cabb25bdd"
+  },
+  {
+    "path": "client/src/pages/teacher/AIGenerator.jsx",
+    "bytes": 12449,
+    "sha256": "cff847c8e6117276fd52cfa6c0acac6b9dd482948173e784a82f0a565189fc95"
+  },
+  {
+    "path": "client/src/pages/teacher/Announcements.jsx",
+    "bytes": 1807,
+    "sha256": "48a3ac3d2beabed0aeb14259f579966d336557015b565538de995f101be84f1a"
+  },
+  {
+    "path": "client/src/pages/teacher/Assessments.jsx",
+    "bytes": 34320,
+    "sha256": "69264f7f1b7df1d1e3353083b4836d7d25dc33aebf4e4f9acd6e7876a3f1823a"
+  },
+  {
+    "path": "client/src/pages/teacher/ProfileSettings.jsx",
+    "bytes": 12331,
+    "sha256": "92a14f35b220d25cec7b17fc2d3a02fb9dd7cc7dcaa7a3648eccd99875e57d20"
+  },
+  {
+    "path": "client/src/pages/teacher/Subjects.jsx",
+    "bytes": 15652,
+    "sha256": "d7a0f77138b125aac2052e919e81c45fb939ff0feb0d3053fde9b683fd4a834c"
+  },
+  {
+    "path": "client/src/pages/teacher/Submissions.jsx",
+    "bytes": 19678,
+    "sha256": "b135c9e5ad843f19dd7cae02d8b2a8ead5fc5505560f81eef8de6e584167f365"
+  },
+  {
+    "path": "client/src/pages/teacher/TeacherDashboard.jsx",
+    "bytes": 6487,
+    "sha256": "4ca12adb4a2faa74c5618ac5242019ef20362087c60cbeb545d50031587692a5"
+  },
+  {
+    "path": "client/src/pages/teacher/TeacherQuizGame.jsx",
+    "bytes": 43364,
+    "sha256": "dd95035e723cc694d396879b12a38ae334e12f6b69a726ad9923c7380a524dd7"
+  },
+  {
+    "path": "client/src/services/api.js",
+    "bytes": 10415,
+    "sha256": "0bf0fe3b28b0582f7957ea987f5bddcb0837f0499df359743747d5b971236c44"
+  },
+  {
+    "path": "client/src/services/assessmentStudentName.js",
+    "bytes": 997,
+    "sha256": "cb9b9a69e9c407e5eb2a609efbab02ba06a7a2437e2a6be53ffcd64bf95495ac"
+  },
+  {
+    "path": "client/src/services/gradeDisplay.js",
+    "bytes": 2470,
+    "sha256": "3e104589ca25e65b5df09c6b46193f36bc266c920eea2722411717f48027e48c"
+  },
+  {
+    "path": "client/src/services/notificationTarget.js",
+    "bytes": 743,
+    "sha256": "0da8d44885f2406a97ba7e7fdfdf3389ca663b1b748ebd55dce9d3cc35d131f9"
+  },
+  {
+    "path": "client/src/services/signupValidation.js",
+    "bytes": 1171,
+    "sha256": "4ed6fc4fef3f6562892187dd3f33d030bfdd46cc5b5bf22f1d4bd2c46107d3da"
+  },
+  {
+    "path": "client/src/services/socket.js",
+    "bytes": 537,
+    "sha256": "3a4d9d3eb827937c01ad85ebfec783a61668d6ec61fedc7e4549b1d1176c8780"
+  },
+  {
+    "path": "client/src/services/studentAssessmentSubmission.js",
+    "bytes": 702,
+    "sha256": "dec4c7fa7d5908ca85c6182b566d481cdc5f6be116947b2c61f269b3211c9440"
+  },
+  {
+    "path": "client/src/services/subjectGradeDisplay.js",
+    "bytes": 1573,
+    "sha256": "81e1ae9ccdf6958b0dff5d7db0f28c20d74d6bc227130331f00c8a5fdcb40690"
+  },
+  {
+    "path": "client/src/services/subjectSubmissionProgress.js",
+    "bytes": 585,
+    "sha256": "60839c497e3ab3a96ca651e74b24537bf058bbb715ff95a77d7d75192426cf6d"
+  },
+  {
+    "path": "client/src/services/userName.js",
+    "bytes": 297,
+    "sha256": "142ea9b723e5c3f31782ebfaa278d12ebe65b75b830c37f98c7399ae69172b3e"
+  },
+  {
+    "path": "client/tailwind.config.js",
+    "bytes": 117,
+    "sha256": "a3c06a45681ccb5698ab604c49e1e1eb84a477e3e6943bf3142c19d6fe36cb35"
+  },
+  {
+    "path": "client/vite-dev.err.log",
+    "bytes": 4192,
+    "sha256": "12aba33de4920e38645463e9307ae5e40d9a79f8eda4d9d0391adae913149008"
+  },
+  {
+    "path": "client/vite-dev.log",
+    "bytes": 257,
+    "sha256": "182312c3bbaab0bf31056a2128d5abe75aad84cd6f7cd6f665c5f2c84a2d5147"
+  }
+]

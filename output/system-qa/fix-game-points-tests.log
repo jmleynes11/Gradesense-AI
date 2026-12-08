@@ -1,0 +1,26 @@
+✔ completed cards link above Completed to their own leaderboard and retain ranking card styling (668.4304ms)
+✔ reopened completed games display their rankings above the unchanged completion panel (5.5966ms)
+✔ the Leaderboard navigation loads a game and selection replaces its rankings (5.2807ms)
+✔ late responses from another game cannot overwrite the selected leaderboard (8.0254ms)
+✔ empty and failed leaderboards clear the previous game's players (8.6773ms)
+✔ student completes key-free questions using server feedback, retaining points, combos, sounds and review (6.1655ms)
+✔ answer requests block duplicate clicks and retry the original choice after a lost response (5.2085ms)
+✔ timeout is saved server-side, supports retry, and completes without exposing a hidden key (4.7364ms)
+✔ student attempt start allowlists questions and choices without leaking any answer metadata (8.8953ms)
+✔ edit returns the schema's subject relationship after saving the owned game (0.7879ms)
+✔ close and archive populate subjectRef and apply their expected persisted fields (4.1808ms)
+✔ teacher results include unfinished participants and genuine zero scores without ranking unfinished attempts (2.5551ms)
+✔ teacher leaderboard uses fresh scores, existing tie breakers, and deterministic ordering instead of stale ranks (0.738ms)
+✔ foreign or missing games cannot expose attempts through either teacher read or the existing leaderboard (0.486ms)
+✔ empty games and recorded zero completion times produce finite result summaries (0.3778ms)
+✔ student leaderboard derives ranks from the selected game's sorted results (0.4612ms)
+✔ both leaderboards isolate every metric and rank when the same students complete another game (0.8971ms)
+✔ teacher result routes reject student and admin roles before invoking their handlers (212.6188ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1497.3773

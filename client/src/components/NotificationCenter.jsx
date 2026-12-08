@@ -128,10 +128,10 @@ export default function NotificationCenter({ onNavigate }) {
 
   return (
     <div className="relative shrink-0" ref={rootRef}>
-      <button className="relative flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-700 transition hover:bg-[#FFF3E8] hover:text-[#D94F00] sm:px-3" onClick={() => { openRef.current = !open; setOpen(!open); if (!open) void refreshRef.current(); }} type="button" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} aria-expanded={open} aria-controls="student-notifications">
+      <button className="relative flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-700 transition hover:bg-[#FFF3E8] hover:text-brand-700 sm:px-3" onClick={() => { openRef.current = !open; setOpen(!open); if (!open) void refreshRef.current(); }} type="button" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} aria-expanded={open} aria-controls="student-notifications">
         <Bell size={18} />
-        <span>Notifications</span>
-        {unread > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-[#FF6B00] px-1.5 text-xs font-bold text-white" aria-live="polite">{unread}</span>}
+        <span className="hidden sm:inline">Notifications</span>
+        {unread > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-brand-600 px-1.5 text-xs font-bold text-white" aria-live="polite">{unread}</span>}
       </button>
       {open && (
         <div id="student-notifications" role="region" aria-label="Student notifications" className="premium-card-elevated fixed left-4 right-4 top-20 z-40 flex max-h-[calc(100dvh-6rem)] flex-col overflow-hidden sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[420px]">
@@ -140,7 +140,7 @@ export default function NotificationCenter({ onNavigate }) {
               <h3 className="font-bold text-slate-950">Notifications</h3>
               <p className="text-xs text-slate-500">Subjects, assessments, games, and feedback</p>
             </div>
-            <button className="shrink-0 text-xs font-bold text-[#D94F00] disabled:opacity-50" disabled={markingAll || !unread} onClick={markAllRead} type="button">Mark all as read</button>
+            <button className="shrink-0 text-xs font-bold text-brand-700 disabled:opacity-50" disabled={markingAll || !unread} onClick={markAllRead} type="button">Mark all as read</button>
           </div>
           <div className="shrink-0 border-b p-3">
             <select aria-label="Notification category" className="field py-2 text-sm" value={type} onChange={(e) => {
@@ -151,7 +151,7 @@ export default function NotificationCenter({ onNavigate }) {
               {categories.map(([value, label]) => <option key={value || "all"} value={value}>{label}</option>)}
             </select>
           </div>
-          {error && <div className="px-4 py-3 text-sm text-red-700" role="alert">{error}<button className="ml-2 font-semibold text-[#D94F00]" onClick={() => refreshRef.current()} type="button">Retry</button></div>}
+          {error && <div className="px-4 py-3 text-sm text-red-700" role="alert">{error}<button className="ml-2 font-semibold text-brand-700" onClick={() => refreshRef.current()} type="button">Retry</button></div>}
           <div className="min-h-0 max-h-[min(24rem,55dvh)] overflow-y-auto">
             {loading && <p className="p-6 text-center text-sm text-slate-500" role="status">Loading notifications...</p>}
             {!loading && !error && !items.some((item) => matchesCategory(item, type)) && <p className="p-6 text-center text-sm text-slate-500">You're all caught up.</p>}
@@ -159,7 +159,7 @@ export default function NotificationCenter({ onNavigate }) {
               <button className={`block w-full border-b border-slate-100 p-4 text-left text-sm ${item.isRead ? "bg-white" : "bg-[#FFF3E8]"}`} key={item._id} onClick={() => markRead(item)} type="button">
                 <span className="font-bold text-slate-950">{item.title}</span>
                 <span className="mt-1 block text-slate-600">{item.message}</span>
-                <time className="mt-1 block text-xs text-slate-400" dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time>
+                <time className="mt-1 block text-xs text-slate-500" dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time>
               </button>
             ))}
           </div>

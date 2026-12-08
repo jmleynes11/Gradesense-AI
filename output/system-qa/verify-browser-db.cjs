@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),dep=n=>require(path.join(root,'backend/node_modules',n));dep('dotenv').config({path:path.join(root,'backend/.env'),quiet:true});
+const s=JSON.parse(fs.readFileSync(path.join(__dirname,'private-session.json'))),f=JSON.parse(fs.readFileSync(path.join(__dirname,'browser-fixtures.json'))),mongoose=dep('mongoose'),model=n=>require(path.join(root,'backend/models',n));
+(async()=>{await mongoose.connect(process.env.MONGO_URI,{dbName:s.dbName,autoIndex:false});
+ const submission=await model('Submission').findOne({assessment:f.assessment,student:f.student}).lean(),attempt=await model('QuizGameAttempt').findOne({quizGame:f.game,student:f.student}).lean();
+ assert.equal(submission.finalScore,5);assert.equal(submission.finalPercentage,100);assert.equal(submission.status,'graded');
+ assert.equal(attempt.status,'completed');assert.equal(attempt.answers.length,1);assert.equal(attempt.score,0);assert.equal(attempt.accuracy,0);
+ const result={id:'BROWSER-DATABASE',status:'PASS',assessmentScore:submission.finalScore,assessmentPercentage:submission.finalPercentage,submissionCount:await model('Submission').countDocuments({assessment:f.assessment,student:f.student}),gameAttemptCount:await model('QuizGameAttempt').countDocuments({quizGame:f.game,student:f.student}),gameStatus:attempt?.status,gameAnswers:attempt?.answers.length,persistedAfterRestart:true};
+ fs.writeFileSync(path.join(__dirname,'browser-database.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));await mongoose.disconnect();
+})().catch(async e=>{console.error(e.name);await mongoose.disconnect();process.exitCode=1;});

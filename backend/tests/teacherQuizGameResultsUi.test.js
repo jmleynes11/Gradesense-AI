@@ -68,6 +68,27 @@ test("each card retains VIEW GAME styling and destination while results and lead
   assert.match(ui.text(), /Second Game/);
 });
 
+test("Create Quiz Game removes the six settings controls and saves the remaining fields", async () => {
+  let payload;
+  const ui = await mount({ async createQuizGame(body) { payload = body; return { _id: "new", ...body, questions: [] }; } });
+  await ui.click("CREATE QUIZ GAME");
+  assert.equal(ui.nodes().filter((node) => node.type === "input" && node.props.type === "checkbox").length, 0);
+  assert.doesNotMatch(ui.text(), /Randomize Question Order|Randomize Answer Choices|Enable Points System|Enable Combo Bonus|Show Correct Answer After Each Question|Show Leaderboard After Completion/);
+  assert.equal(ui.nodes().filter((node) => node.type === "select").length, 2);
+  const timer = ui.nodes().find((node) => node.type === "select" && node.props.value === 15);
+  assert.ok(ui.nodes().some((node) => node.type === "label" && node.props.className === "arena-field-label md:col-span-3" && node.children.includes(timer)));
+  ui.nodes().find((node) => node.type === "input" && node.props.placeholder === "Quiz Game Title").props.onChange({ target: { value: "Automatic Game" } });
+  await ui.flush();
+  ui.nodes().find((node) => node.type === "select" && node.props.value === 15).props.onChange({ target: { value: "30" } });
+  await ui.flush();
+  await ui.nodes().find((node) => node.type === "form").props.onSubmit({ preventDefault() {} });
+  await ui.flush();
+  assert.equal(payload.title, "Automatic Game");
+  assert.equal(payload.timePerQuestion, 30);
+  for (const key of ["randomizeQuestions", "randomizeChoices", "enablePoints", "enableStreak", "showCorrectAnswer", "showLeaderboard"]) assert.equal(key in payload, false);
+  assert.match(ui.text(), /Manage Challenge/);
+});
+
 test("a completed teacher game places its leaderboard above its existing status", async () => {
   const ui = await mount();
   const nodes = ui.nodes();

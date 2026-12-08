@@ -2,6 +2,7 @@ const { test, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const QuizGame = require("../models/QuizGame");
 const QuizGameAttempt = require("../models/QuizGameAttempt");
+const Subject = require("../models/Subject");
 const controller = require("../controllers/quizGameController");
 
 const teacher = "507f1f77bcf86cd799439011";
@@ -101,11 +102,12 @@ test("empty games and recorded zero completion times produce finite result summa
 });
 
 test("student leaderboard derives ranks from the selected game's sorted results", async () => {
-  const findGame = mock.method(QuizGame, "findOne", () => { throw new Error("Student flow changed"); });
+  const findGame = mock.method(QuizGame, "findById", (id) => { assert.equal(id, gameId); return query({ _id: gameId, subjectRef: "subject", showLeaderboard: true }); });
+  mock.method(Subject, "exists", async (filter) => { assert.deepEqual(filter, { _id: "subject", students: "student" }); return true; });
   mock.method(QuizGameAttempt, "find", () => query([attempt("student", { rank: 7 })]));
   const res = response();
   await controller.leaderboard({ ...req(), user: { _id: "student", role: "student" } }, res);
-  assert.equal(findGame.mock.callCount(), 0);
+  assert.equal(findGame.mock.callCount(), 1);
   assert.equal(res.body[0].rank, 1);
   assert.equal(res.body[0].isCurrentStudent, true);
 });

@@ -1,0 +1,17 @@
+▶ Quiz Arena BUG-002/BUG-003 authenticated API and MongoDB regression
+  ✔ edit, reorder and removal return subjectRef and persist (1917.1657ms)
+  ✔ student starts with choices and no answer key; foreign enrollment is rejected (1028.5935ms)
+  ✔ server grades correct, wrong and timed-out choices; locks answers and preserves bonuses (6453.9654ms)
+  ✔ close and archive return subjectRef and persist status and closure time (540.9008ms)
+  ✔ hidden-answer games withhold keys after locking and completion (2309.471ms)
+  ✔ legacy bulk submission also grades on the server (1870.9869ms)
+  ✔ concurrent choices cannot reveal a key and then replace the answer (1534.878ms)
+✔ Quiz Arena BUG-002/BUG-003 authenticated API and MongoDB regression (18614.4766ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19290.367

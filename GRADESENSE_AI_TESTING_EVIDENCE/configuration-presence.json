@@ -1,0 +1,26 @@
+{
+  "backendEnvKeys": {
+    "MONGO_DB_USER": "PRESENT",
+    "MONGO_DB_PASS": "PRESENT",
+    "MONGO_URI": "PRESENT",
+    "OPENAI_API_KEY": "PRESENT",
+    "GROQ_API_KEY": "PRESENT",
+    "GROQ_MODEL": "PRESENT",
+    "OPENAI_MODEL": "PRESENT",
+    "AI_QUIZ_TOTAL_TIMEOUT_MS": "PRESENT",
+    "AI_QUIZ_REQUEST_TIMEOUT_MS": "PRESENT",
+    "AI_QUIZ_RETRY_DELAY_MS": "PRESENT",
+    "AI_QUIZ_MAX_RETRY_DELAY_MS": "PRESENT",
+    "AI_QUIZ_MAX_OUTPUT_TOKENS": "PRESENT",
+    "JWT_SECRET": "PRESENT",
+    "RESEND_API_KEY": "PRESENT",
+    "EMAIL_FROM": "PRESENT",
+    "OTP_SECRET": "PRESENT"
+  },
+  "FRONTEND_URLPresent": false,
+  "clientEnvFilePresent": false,
+  "clientDefaultAPI": "http://localhost:5000/api",
+  "backendPort": 5000,
+  "frontend": "http://127.0.0.1:5173",
+  "secretValuesIncluded": false
+}

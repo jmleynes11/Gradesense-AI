@@ -1,0 +1,20 @@
+[
+  {
+    "id": "EXTRA-01",
+    "title": "Quiz Game reorder cannot remove all questions",
+    "status": "FAIL",
+    "error": "Expected values to be strictly equal:\n\n200 !== 400\n"
+  },
+  {
+    "id": "EXTRA-02",
+    "title": "Referenced teacher account cannot be deleted",
+    "status": "FAIL",
+    "error": "Expected values to be strictly equal:\n\n200 !== 409\n"
+  },
+  {
+    "id": "EXTRA-03",
+    "title": "Removing a game question cleans its unreferenced document",
+    "status": "FAIL",
+    "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+  }
+]

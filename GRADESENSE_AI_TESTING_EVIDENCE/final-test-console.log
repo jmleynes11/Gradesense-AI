@@ -1,0 +1,57 @@
+UI-001 PASS AI-POWERED ACADEMIC ASSESSMENT PLATFORM
+
+Assess faster. Feedback smarter. Improve learning outcomes.
+
+A modern grading and feedback workspace for teachers, stud
+UI-002 PASS Dashboard
+Subjects
+Assessments
+AI Quiz Generator
+Quiz Game
+Analytics
+Reports
+Settings
+QT
+
+QA teacher
+
+Teacher
+
+Logout
+
+Dashboard / Dashboard
+
+Dashboard
+QT
+
+QA t
+FINISH_ERROR locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Subjects', exact: true })
+    - locator resolved to <button type="button" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-bold transition text-slate-600 hover:bg-slate-50 hover:text-slate-950">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">…</div> from <div class="min-w-0 flex-1 lg:pl-72">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">…</div> from <div class="min-w-0 flex-1 lg:pl-72">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    57 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">…</div> from <div class="min-w-0 flex-1 lg:pl-72">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+    at ui (C:\Users\jmley\Desktop\Gradesense-AI\output\qa-report\supplement-tests.cjs:47:217)
+    at async finish (C:\Users\jmley\Desktop\Gradesense-AI\output\qa-report\finish-tests.cjs:4:1)
+FINAL_COUNTS {"PASS":98,"FAIL":7}

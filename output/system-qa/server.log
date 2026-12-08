@@ -1,0 +1,162 @@
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+MongoDB connected successfully.
+Server listening on port 5055
+Invalid database identifier: CastError: Cast to ObjectId failed for value "not-an-id" (type string) at path "_id" for model "Subject"
+    at SchemaObjectId.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schema\objectId.js:252:11)
+    at SchemaType.applySetters (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1373:12)
+    at SchemaType.castForQuery (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1793:17)
+    at cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\cast.js:386:32)
+    at Query.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:5228:12)
+    at Query._castConditions (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2411:10)
+    at model.Query._findOne (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2758:8)
+    at maybeTracedQueryExec (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:4801:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async allowed (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:4:37)
+    at async subjectDetails (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:52:54) {
+  stringValue: '"not-an-id"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'not-an-id',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\bson\lib\bson.cjs:2647:23)
+      at castObjectId (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+      at SchemaObjectId.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schema\objectId.js:250:12)
+      at SchemaType.applySetters (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1373:12)
+      at SchemaType.castForQuery (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1793:17)
+      at cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\cast.js:386:32)
+      at Query.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:5228:12)
+      at Query._castConditions (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2411:10)
+      at model.Query._findOne (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2758:8)
+      at maybeTracedQueryExec (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:4801:83)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async allowed (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:4:37)
+      at async subjectDetails (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:52:54),
+  valueType: 'string'
+}
+Invalid database identifier: CastError: Cast to ObjectId failed for value "not-an-id" (type string) at path "_id" for model "Subject"
+    at SchemaObjectId.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schema\objectId.js:252:11)
+    at SchemaType.applySetters (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1373:12)
+    at SchemaType.castForQuery (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1793:17)
+    at cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\cast.js:386:32)
+    at Query.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:5228:12)
+    at Query._castConditions (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2411:10)
+    at model.Query._findOne (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2758:8)
+    at maybeTracedQueryExec (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:4801:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async allowed (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:4:37)
+    at async subjectDetails (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:52:54) {
+  stringValue: '"not-an-id"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'not-an-id',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\bson\lib\bson.cjs:2647:23)
+      at castObjectId (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+      at SchemaObjectId.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schema\objectId.js:250:12)
+      at SchemaType.applySetters (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1373:12)
+      at SchemaType.castForQuery (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\schemaType.js:1793:17)
+      at cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\cast.js:386:32)
+      at Query.cast (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:5228:12)
+      at Query._castConditions (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2411:10)
+      at model.Query._findOne (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:2758:8)
+      at maybeTracedQueryExec (C:\Users\jmley\Desktop\Gradesense-AI\backend\node_modules\mongoose\lib\query.js:4801:83)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async allowed (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:4:37)
+      at async subjectDetails (C:\Users\jmley\Desktop\Gradesense-AI\backend\controllers\subjectController.js:52:54),
+  valueType: 'string'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 471,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 106,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 2,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 1,
+  status: 422,
+  code: 'DOCUMENT_EMPTY_OR_CORRUPT',
+  message: 'The uploaded TXT does not contain enough readable lesson text.'
+}
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB connected successfully.
+Server listening on port 5055
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 231,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 203,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 1,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 1,
+  status: 422,
+  code: 'DOCUMENT_EMPTY_OR_CORRUPT',
+  message: 'The uploaded TXT does not contain enough readable lesson text.'
+}
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+MongoDB connected successfully.
+Server listening on port 5055
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+MongoDB connected successfully.
+Server listening on port 5055
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 467,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 231,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 1,
+  status: 422,
+  code: 'DOCUMENT_EXTRACTION_FAILED',
+  message: 'The uploaded document could not be read. Use a text-based PDF, DOCX, PPTX, or UTF-8 TXT document. Scanned PDFs require text extraction before upload.'
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 1,
+  status: 422,
+  code: 'DOCUMENT_EMPTY_OR_CORRUPT',
+  message: 'The uploaded TXT does not contain enough readable lesson text.'
+}

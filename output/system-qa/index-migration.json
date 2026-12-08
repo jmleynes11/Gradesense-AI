@@ -1,0 +1,8 @@
+{
+  "id": "DB-INDEX-MIGRATION",
+  "status": "PASS",
+  "legacyFailureReproduced": true,
+  "manualCreatesAfterMigration": 2,
+  "duplicateHashRejected": true,
+  "legacyIndexRemoved": true
+}

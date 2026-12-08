@@ -1,5 +1,5 @@
 function normalize(value = "") {
-  return String(value).toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+  return String(value ?? "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 function gradeObjective(question, answer) {
@@ -20,4 +20,4 @@ function summarizeScores(submission, totalPoints) {
   };
 }
 
-module.exports = { gradeObjective, summarizeScores };
+module.exports = { gradeObjective, summarizeScores, normalizeAnswer: normalize };

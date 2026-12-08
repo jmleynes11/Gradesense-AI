@@ -1,0 +1,2331 @@
+{
+  "schemas": [
+    {
+      "model": "Announcement",
+      "fields": [
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "subject",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "Subject"
+        },
+        {
+          "name": "students",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "Assessment",
+      "fields": [
+        {
+          "name": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "subjectRef",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "Subject"
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "dueDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "instructions",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "assessmentType",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "questions",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "totalPoints",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "isPublished",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "difficulty",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "teacherPrompt",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "passingMark",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "durationMinutes",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "allowPreviousQuestions",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "lockPreviousQuestions",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "randomizeQuestions",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "randomizeChoices",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "attemptLimit",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "allowAnswerReview",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "generationId",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "lessonSummary",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "lessonContent",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "topicsIdentified",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "keyConcepts",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "unsupportedRequests",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "aiGradingConfig.contentAccuracy",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "aiGradingConfig.understanding",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "aiGradingConfig.organization",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "aiGradingConfig.grammarClarity",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "feedbackRules",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "learningRecommendations",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "answerKey",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "originalAiVersion",
+          "type": "Mixed",
+          "required": false
+        },
+        {
+          "name": "teacherModifiedVersion",
+          "type": "Mixed",
+          "required": false
+        },
+        {
+          "name": "versionHistory",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "pdfHash",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "tokenUsage.prompt",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "tokenUsage.completion",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "tokenUsage.total",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "publishedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "subjectRef": 1
+          },
+          {}
+        ],
+        [
+          {
+            "generationId": 1
+          },
+          {}
+        ],
+        [
+          {
+            "teacher": 1,
+            "pdfHash": 1
+          },
+          {
+            "name": "teacher_pdfHash_present_unique",
+            "unique": true,
+            "partialFilterExpression": {
+              "pdfHash": {
+                "$type": "string"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "teacher": 1,
+            "status": 1,
+            "updatedAt": -1,
+            "_id": -1
+          },
+          {}
+        ],
+        [
+          {
+            "subjectRef": 1,
+            "status": 1,
+            "publishedAt": -1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "AssessmentSession",
+      "fields": [
+        {
+          "name": "assessment",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "Assessment"
+        },
+        {
+          "name": "student",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "startedAt",
+          "type": "Date",
+          "required": true
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "required": true
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "assessment": 1,
+            "student": 1
+          },
+          {
+            "unique": true
+          }
+        ]
+      ]
+    },
+    {
+      "model": "AuditLog",
+      "fields": [
+        {
+          "name": "actor",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "User"
+        },
+        {
+          "name": "action",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "module",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "details",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "ipAddress",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "createdAt": -1
+          },
+          {}
+        ],
+        [
+          {
+            "action": 1,
+            "createdAt": -1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "Class",
+      "fields": [
+        {
+          "name": "className",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "schoolYear",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "students",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "Feedback",
+      "fields": [
+        {
+          "name": "submission",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "Submission"
+        },
+        {
+          "name": "student",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "assessment",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "Assessment"
+        },
+        {
+          "name": "strengths",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "weaknesses",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "recommendations",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "submission": 1
+          },
+          {}
+        ],
+        [
+          {
+            "student": 1,
+            "createdAt": -1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "Notification",
+      "fields": [
+        {
+          "name": "student",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "subject",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "Subject"
+        },
+        {
+          "name": "assessment",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "Assessment"
+        },
+        {
+          "name": "submission",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "Submission"
+        },
+        {
+          "name": "quizGame",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "QuizGame"
+        },
+        {
+          "name": "eventKey",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "isRead",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "student": 1,
+            "createdAt": -1
+          },
+          {}
+        ],
+        [
+          {
+            "student": 1,
+            "isRead": 1
+          },
+          {}
+        ],
+        [
+          {
+            "student": 1,
+            "eventKey": 1
+          },
+          {
+            "unique": true,
+            "partialFilterExpression": {
+              "eventKey": {
+                "$type": "string"
+              }
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "model": "Otp",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "user",
+          "type": "ObjectId",
+          "required": true
+        },
+        {
+          "name": "purpose",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "codeHash",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "revision",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "pendingId",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "attempts",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "required": true
+        },
+        {
+          "name": "lastSentAt",
+          "type": "Date",
+          "required": true
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "expiresAt": 1
+          },
+          {
+            "expireAfterSeconds": 0
+          }
+        ]
+      ]
+    },
+    {
+      "model": "OtpRateLimit",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "hits",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "expiresAt": 1
+          },
+          {
+            "expireAfterSeconds": 0
+          }
+        ]
+      ]
+    },
+    {
+      "model": "PendingAuth",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "user",
+          "type": "ObjectId",
+          "required": true
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "required": true
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "expiresAt": 1
+          },
+          {
+            "expireAfterSeconds": 0
+          }
+        ]
+      ]
+    },
+    {
+      "model": "Question",
+      "fields": [
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "assessment",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "Assessment"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "choices",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "answerKey",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "acceptableAnswers",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "explanation",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "suggestedAnswer",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "sourceEvidence",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "order",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "points",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "topic",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "rubric",
+          "type": "Mixed",
+          "required": false
+        },
+        {
+          "name": "programming.language",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "programming.allowedLanguages",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "programming.starterCode",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "programming.expectedOutput",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "programming.sampleInput",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "programming.sampleOutput",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "programming.timeLimitSeconds",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "difficulty",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "QuizGame",
+      "fields": [
+        {
+          "name": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "subjectRef",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "Subject"
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "topic",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "instructions",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "questions",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "timePerQuestion",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "randomizeQuestions",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "randomizeChoices",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "enablePoints",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "enableStreak",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "showCorrectAnswer",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "showLeaderboard",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "allowReplay",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "scoring.correctPoints",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "scoring.speedBonusWithin5",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "scoring.speedBonusWithin10",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "scoring.streakBonus2",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "scoring.streakBonus3",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "scoring.streakBonus5",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "publishedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "closedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "subjectRef": 1
+          },
+          {}
+        ],
+        [
+          {
+            "teacher": 1,
+            "updatedAt": -1
+          },
+          {}
+        ],
+        [
+          {
+            "subjectRef": 1,
+            "status": 1,
+            "publishedAt": -1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "QuizGameAttempt",
+      "fields": [
+        {
+          "name": "quizGame",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "QuizGame"
+        },
+        {
+          "name": "student",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "answers",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "score",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "correctAnswers",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "incorrectAnswers",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "unansweredQuestions",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "accuracy",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "bestStreak",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "completionTime",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "rank",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "questionSequence",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "startedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "completedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "quizGame": 1,
+            "student": 1
+          },
+          {
+            "unique": true
+          }
+        ],
+        [
+          {
+            "student": 1,
+            "completedAt": -1,
+            "createdAt": -1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "QuizGameQuestion",
+      "fields": [
+        {
+          "name": "questionText",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "choices",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "correctChoiceId",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "correctAnswer",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "createdBy",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "Report",
+      "fields": [
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "subject",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "Subject"
+        },
+        {
+          "name": "student",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "User"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "fileName",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "filePath",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "RevokedToken",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "expiresAt": 1
+          },
+          {
+            "expireAfterSeconds": 0
+          }
+        ]
+      ]
+    },
+    {
+      "model": "Student",
+      "fields": [
+        {
+          "name": "user",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "gradeLevel",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "section",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "guardianName",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "model": "Subject",
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "code",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "academicYear",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "archived",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "teacher",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "students",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "teacher": 1,
+            "name": 1
+          },
+          {
+            "unique": true
+          }
+        ],
+        [
+          {
+            "teacher": 1,
+            "code": 1
+          },
+          {
+            "unique": true,
+            "sparse": true
+          }
+        ],
+        [
+          {
+            "students": 1,
+            "archived": 1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "Submission",
+      "fields": [
+        {
+          "name": "assessment",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "Assessment"
+        },
+        {
+          "name": "student",
+          "type": "ObjectId",
+          "required": true,
+          "ref": "User"
+        },
+        {
+          "name": "answers",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "supportingDocument",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "score",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "percentage",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "aiScore",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "aiPercentage",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "aiGradingStatus",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "finalScore",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "finalPercentage",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "teacherOverrideScore",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "attemptNumber",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "questionSequence",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "startedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "timeExpired",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "overrideReason",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "teacherComments",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "modifiedBy",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "User"
+        },
+        {
+          "name": "gradedBy",
+          "type": "ObjectId",
+          "required": false,
+          "ref": "User"
+        },
+        {
+          "name": "totalPossiblePoints",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "passingMark",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "gradedPointsEarned",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "gradedPossiblePoints",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "gradedQuestionCount",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "pendingQuestionCount",
+          "type": "Number",
+          "required": false
+        },
+        {
+          "name": "passStatus",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "submittedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "modifiedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "gradedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "gradingLeaseUntil",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "gradingLeaseOwner",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.status",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.inputHash",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.summary",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.strengths",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.weaknesses",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.recommendations",
+          "type": "Array",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.generatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.leaseUntil",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "overallFeedback.leaseOwner",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "assessment": 1,
+            "student": 1
+          },
+          {
+            "unique": true
+          }
+        ],
+        [
+          {
+            "student": 1,
+            "status": 1,
+            "assessment": 1
+          },
+          {}
+        ]
+      ]
+    },
+    {
+      "model": "User",
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "firstName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "lastName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "studentNumber",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "profileImage",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "isActive",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "agreementAcceptedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "emailVerificationRequired",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "emailVerified",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "name": "emailVerificationTokenHash",
+          "type": "String",
+          "required": false
+        },
+        {
+          "name": "emailVerificationExpires",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "emailVerificationSentAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "lastLoginAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "__v",
+          "type": "Number",
+          "required": false
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "email": 1
+          },
+          {
+            "unique": true
+          }
+        ],
+        [
+          {
+            "emailVerificationTokenHash": 1
+          },
+          {
+            "sparse": true
+          }
+        ]
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/verify-email"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/resend-verification"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/otp/send"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/otp/verify"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/profile"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/password"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/profile-image"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/auth/profile-image"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout"
+    },
+    {
+      "method": "GET",
+      "path": "/api/subjects"
+    },
+    {
+      "method": "GET",
+      "path": "/api/subjects/students"
+    },
+    {
+      "method": "POST",
+      "path": "/api/subjects"
+    },
+    {
+      "method": "POST",
+      "path": "/api/subjects/:id/students"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/subjects/:id/students/:studentId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/subjects/:id"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/subjects/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/subjects/:id/archive"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/subjects/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/analytics"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assessments"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/:id/publish-summary"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/:id/submission-status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assessments/:id/publish"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assessments/:id/restore-original"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/:id/versions"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/assessments/:id"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/assessments/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/questions"
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions"
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions/:id/duplicate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions/:id/regenerate"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/questions/assessment/:assessmentId/reorder"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/questions/:id"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/questions/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/submissions/:id/overall-feedback/retry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/submissions/:assessmentId"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/submissions/:id/override"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/submissions/:id/answers/:questionId/override"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/assessments"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/assessments/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/student/assessments/:id/start"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/history"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/generate-quiz"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/grade-essay"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/generate-feedback"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/recommendations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/users/:id"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/monitoring"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/ai-diagnostic"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/audit-logs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/backup"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/restore"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/pdf"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/excel"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/:id/download"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notifications/:id/read"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notifications/read-all"
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/announcements"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/teacher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quiz-games"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/student"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/:id/my-result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quiz-games/:id/start"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quiz-games/attempts/:attemptId/answers"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quiz-games/attempts/:attemptId/submit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/:id/leaderboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/:id/results"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/:id/teacher-leaderboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/attempts/:attemptId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz-games/:id"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/quiz-games/:id"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/quiz-games/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quiz-games/:id/publish"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/quiz-games/:id/close"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/quiz-games/:id/archive"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quiz-games/:id/questions"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/quiz-games/:id/questions/:questionId"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/quiz-games/:id/questions/reorder"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/quiz-games/:id/questions/:questionId"
+    }
+  ],
+  "retiredRouter": "classRoutes.js exists but is not mounted by server.js"
+}

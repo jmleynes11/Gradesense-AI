@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="2470" viewBox="0 0 2880 2470" role="img" aria-labelledby="title desc"><title id="title">GradeSense AI physical data flow diagram</title><desc id="desc">Implementation-level data flows between users, React client, Express services, document and AI processing, reporting, notifications, MongoDB, browser storage, local files, Resend, Groq, and OpenAI.</desc><defs><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#657c99"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#235cc4"/></marker><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f75"/></marker><marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7452ac"/></marker></defs><g font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="2880" height="2470" rx="0" fill="#f8fafd" stroke="#f8fafd"/>
+<text x="65" y="78" font-size="45" fill="#18283f" font-weight="700">GradeSense AI — Physical Data Flow Diagram</text>
+<text x="65" y="124" font-size="26" fill="#56677e" font-weight="400">Implementation-level view: processing software, actual storage, transport, and external services</text>
+<rect x="70" y="220" width="480" height="160" rx="0" fill="#ffffff" stroke="#acbcd1"/>
+<text x="310" y="277" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Application users</text>
+<text x="310" y="314" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Administrator · Teacher · Student</text>
+<rect x="1110" y="220" width="600" height="160" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="1132" y="255" font-size="22" fill="#235cc4" font-weight="700">1.0</text>
+<text x="1410" y="296" font-size="28" fill="#18283f" font-weight="700" text-anchor="middle">React / Vite browser client</text>
+<text x="1410" y="333" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">client/src · Fetch API · AuthContext</text>
+<rect x="2320" y="220" width="480" height="160" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 2800 220 H 2320 V 380 H 2800" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 2390 220 V 380" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="2355" y="263" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D0</text>
+<text x="2415" y="263" font-size="25" fill="#087f75" font-weight="700">Browser localStorage</text>
+<text x="2415" y="300" font-size="20" fill="#56677e" font-weight="400">gradesense_token: full JWT</text>
+<path d="M 550 270 H 1110" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="610" y="205" font-size="21" fill="#235cc4" font-weight="400">Credentials; uploads; answers</text>
+<path d="M 1110 350 H 550" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="610" y="410" font-size="21" fill="#087f75" font-weight="400">Rendered pages; grades; reports</text>
+<path d="M 1710 270 H 2320" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1835" y="235" font-size="21" fill="#235cc4" font-weight="400">Full session JWT</text>
+<path d="M 2320 350 H 1710" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1835" y="410" font-size="21" fill="#087f75" font-weight="400">Saved bearer token</text>
+<rect x="1110" y="800" width="600" height="240" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="1132" y="835" font-size="22" fill="#235cc4" font-weight="700">2.0</text>
+<text x="1410" y="876" font-size="28" fill="#18283f" font-weight="700" text-anchor="middle">Express application services</text>
+<text x="1410" y="913" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">JWT / role checks · routes / controllers</text>
+<text x="1410" y="942" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Auth · subjects · assessments · submissions</text>
+<text x="1410" y="971" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Quiz games · admin / audit · Mongoose</text>
+<text x="1410" y="1000" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">backend/server.js · /api/*</text>
+<rect x="70" y="800" width="480" height="240" rx="0" fill="#ffffff" stroke="#acbcd1"/>
+<text x="310" y="857" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Resend email API</text>
+<text x="310" y="894" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Email delivery service</text>
+<text x="310" y="923" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">OTP and signup verification links</text>
+<text x="310" y="952" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">HTTPS · emailService.js</text>
+<rect x="2320" y="800" width="480" height="240" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 2800 800 H 2320 V 1040 H 2800" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 2390 800 V 1040" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="2355" y="843" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D1</text>
+<text x="2415" y="843" font-size="25" fill="#087f75" font-weight="700">MongoDB database</text>
+<text x="2415" y="880" font-size="20" fill="#56677e" font-weight="400">Users; OTP; pending auth; limits</text>
+<text x="2415" y="909" font-size="20" fill="#56677e" font-weight="400">Subjects; assessments; questions</text>
+<text x="2415" y="938" font-size="20" fill="#56677e" font-weight="400">Submissions; sessions; feedback</text>
+<text x="2415" y="967" font-size="20" fill="#56677e" font-weight="400">Games; alerts; audit; report metadata</text>
+<path d="M 1280 380 V 800" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="930" y="570" font-size="21" fill="#235cc4" font-weight="400">HTTP REST /api</text>
+<text x="930" y="598" font-size="21" fill="#235cc4" font-weight="400">JSON / multipart data</text>
+<text x="930" y="626" font-size="21" fill="#235cc4" font-weight="400">Authorization: Bearer JWT</text>
+<path d="M 1540 800 V 380" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1570" y="650" font-size="21" fill="#087f75" font-weight="400">JSON responses</text>
+<text x="1570" y="678" font-size="21" fill="#087f75" font-weight="400">Downloaded file data</text>
+<path d="M 1110 850 H 550" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="590" y="800" font-size="21" fill="#7452ac" font-weight="400">Recipient; OTP / link email content</text>
+<path d="M 550 985 H 1110" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="590" y="1030" font-size="21" fill="#7452ac" font-weight="400">Send acceptance identifier / error</text>
+<path d="M 1710 850 H 2320" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1780" y="800" font-size="21" fill="#235cc4" font-weight="400">Identity / academic / result records</text>
+<text x="1780" y="828" font-size="21" fill="#235cc4" font-weight="400">Mongoose queries and updates</text>
+<path d="M 2320 985 H 1710" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1790" y="1030" font-size="21" fill="#087f75" font-weight="400">Saved records / query results</text>
+<rect x="70" y="1420" width="650" height="220" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="92" y="1455" font-size="22" fill="#235cc4" font-weight="700">3.0</text>
+<text x="395" y="1496" font-size="28" fill="#18283f" font-weight="700" text-anchor="middle">Document + AI services</text>
+<text x="395" y="1533" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Multer · PDF / DOCX / PPTX / TXT extraction</text>
+<text x="395" y="1562" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Quiz generation · background essay grading</text>
+<text x="395" y="1591" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Validation · Groq / OpenAI provider queues</text>
+<rect x="1110" y="1420" width="600" height="220" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="1132" y="1455" font-size="22" fill="#235cc4" font-weight="700">4.0</text>
+<text x="1410" y="1496" font-size="28" fill="#18283f" font-weight="700" text-anchor="middle">Report generation</text>
+<text x="1410" y="1533" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">reportService.js · assessmentReportData</text>
+<text x="1410" y="1562" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">PDFKit: PDF · ExcelJS: XLSX</text>
+<text x="1410" y="1591" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Teacher-authorized export requests</text>
+<rect x="2150" y="1420" width="650" height="220" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="2172" y="1455" font-size="22" fill="#235cc4" font-weight="700">5.0</text>
+<text x="2475" y="1496" font-size="28" fill="#18283f" font-weight="700" text-anchor="middle">Notification services</text>
+<text x="2475" y="1533" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">notificationService.js · reminder timer</text>
+<text x="2475" y="1562" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Persist student notifications</text>
+<text x="2475" y="1591" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Socket.IO · JWT-authenticated rooms</text>
+<path d="M 1190 1040 V 1190 H 280 V 1420" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="370" y="1155" font-size="21" fill="#235cc4" font-weight="400">Lesson files / text; answers; rubric</text>
+<path d="M 520 1420 V 1300 H 1290 V 1040" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="620" y="1270" font-size="21" fill="#087f75" font-weight="400">Validated questions; grading results</text>
+<path d="M 1370 1040 V 1420" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1390" y="1170" font-size="21" fill="#235cc4" font-weight="400">Report input</text>
+<text x="1390" y="1198" font-size="21" fill="#235cc4" font-weight="400">Saved result data</text>
+<path d="M 1540 1420 V 1040" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1570" y="1320" font-size="21" fill="#087f75" font-weight="400">PDF / XLSX file data</text>
+<path d="M 1650 1040 V 1190 H 2470 V 1420" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1900" y="1155" font-size="21" fill="#235cc4" font-weight="400">Announcement / grade / deadline event data</text>
+<rect x="70" y="1840" width="650" height="180" rx="0" fill="#ffffff" stroke="#acbcd1"/>
+<text x="395" y="1897" font-size="27" fill="#18283f" font-weight="700" text-anchor="middle">Groq / OpenAI APIs</text>
+<text x="395" y="1934" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">Groq primary · OpenAI eligible fallback</text>
+<text x="395" y="1963" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">HTTPS · quiz, essay and feedback requests</text>
+<rect x="1110" y="1840" width="600" height="180" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 1710 1840 H 1110 V 2020 H 1710" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 1180 1840 V 2020" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="1145" y="1883" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D2</text>
+<text x="1205" y="1883" font-size="25" fill="#087f75" font-weight="700">Local filesystem</text>
+<text x="1205" y="1920" font-size="20" fill="#56677e" font-weight="400">backend/uploads/reports/</text>
+<text x="1205" y="1949" font-size="20" fill="#56677e" font-weight="400">Generated PDF and XLSX report files</text>
+<rect x="2150" y="1840" width="650" height="180" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 2800 1840 H 2150 V 2020 H 2800" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 2220 1840 V 2020" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="2185" y="1883" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D1*</text>
+<text x="2245" y="1883" font-size="25" fill="#087f75" font-weight="700">MongoDB database</text>
+<text x="2245" y="1920" font-size="20" fill="#56677e" font-weight="400">Notification records and deduplication keys</text>
+<text x="2245" y="1949" font-size="20" fill="#56677e" font-weight="400">User / subject recipients; deadline records</text>
+<path d="M 280 1640 V 1840" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="85" y="1720" font-size="21" fill="#7452ac" font-weight="400">Lesson / answer /</text>
+<text x="85" y="1748" font-size="21" fill="#7452ac" font-weight="400">rubric context</text>
+<path d="M 520 1840 V 1640" fill="none" stroke="#7452ac" stroke-width="3" marker-end="url(#purple)"/>
+<text x="540" y="1720" font-size="21" fill="#7452ac" font-weight="400">Questions /</text>
+<text x="540" y="1748" font-size="21" fill="#7452ac" font-weight="400">evaluations</text>
+<path d="M 1240 1640 V 1840" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1120" y="1720" font-size="21" fill="#235cc4" font-weight="400">PDF / XLSX</text>
+<text x="1120" y="1748" font-size="21" fill="#235cc4" font-weight="400">file bytes</text>
+<path d="M 1590 1840 V 1640" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1610" y="1720" font-size="21" fill="#087f75" font-weight="400">Report file</text>
+<text x="1610" y="1748" font-size="21" fill="#087f75" font-weight="400">bytes</text>
+<path d="M 2300 1640 V 1840" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="2160" y="1720" font-size="21" fill="#235cc4" font-weight="400">Notification</text>
+<text x="2160" y="1748" font-size="21" fill="#235cc4" font-weight="400">records</text>
+<path d="M 2640 1840 V 1640" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="2660" y="1720" font-size="21" fill="#087f75" font-weight="400">Recipients /</text>
+<text x="2660" y="1748" font-size="21" fill="#087f75" font-weight="400">saved alerts</text>
+<rect x="70" y="2200" width="650" height="140" rx="0" fill="#eff8f5" stroke="#eff8f5"/>
+<path d="M 720 2200 H 70 V 2340 H 720" fill="none" stroke="#087f75" stroke-width="2.5"/>
+<path d="M 140 2200 V 2340" fill="none" stroke="#087f75" stroke-width="2"/>
+<text x="105" y="2243" font-size="22" fill="#087f75" font-weight="700" text-anchor="middle">D2*</text>
+<text x="165" y="2243" font-size="25" fill="#087f75" font-weight="700">Local filesystem</text>
+<text x="165" y="2280" font-size="20" fill="#56677e" font-weight="400">backend/uploads/ · temporary lesson files</text>
+<text x="165" y="2309" font-size="20" fill="#56677e" font-weight="400">Also stores profile photos / supporting files</text>
+<rect x="2150" y="2200" width="650" height="140" rx="18" fill="#edf3ff" stroke="#a8c0e6"/>
+<text x="2172" y="2235" font-size="22" fill="#235cc4" font-weight="700">1.0*</text>
+<text x="2475" y="2276" font-size="28" fill="#18283f" font-weight="700" text-anchor="middle">React browser notification client</text>
+<text x="2475" y="2313" font-size="21" fill="#56677e" font-weight="400" text-anchor="middle">socket.io-client · student notification panel</text>
+<path d="M 720 1500 H 900 V 2320 H 720" fill="none" stroke="#235cc4" stroke-width="3" marker-end="url(#blue)"/>
+<text x="920" y="2070" font-size="19" fill="#235cc4" font-weight="400">Uploaded lesson</text>
+<text x="920" y="2098" font-size="19" fill="#235cc4" font-weight="400">file bytes</text>
+<path d="M 720 2250 H 790 V 1600 H 720" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="600" y="2100" font-size="19" fill="#087f75" font-weight="400">Lesson-file bytes</text>
+<path d="M 2150 1540 H 2030 V 2270 H 2150" fill="none" stroke="#087f75" stroke-width="3" marker-end="url(#teal)"/>
+<text x="1750" y="1800" font-size="21" fill="#087f75" font-weight="400">Socket.IO</text>
+<text x="1750" y="1828" font-size="21" fill="#087f75" font-weight="400">notification events</text>
+<text x="1110" y="2160" font-size="21" fill="#235cc4" font-weight="700">PHYSICAL DFD KEY</text>
+<text x="1110" y="2202" font-size="22" fill="#56677e" font-weight="400">Rectangle: external entity</text>
+<text x="1110" y="2238" font-size="22" fill="#56677e" font-weight="400">Rounded rectangle: software process</text>
+<text x="1110" y="2274" font-size="22" fill="#56677e" font-weight="400">Open-ended store: persistent data</text>
+<text x="1110" y="2310" font-size="22" fill="#56677e" font-weight="400">Arrow: named physical data flow</text>
+<text x="65" y="2406" font-size="22" fill="#56677e" font-weight="400">Processes 2.0–5.0 run inside one Node.js API process. * Repeated symbols refer to the same browser, MongoDB database, or filesystem.</text>
+<text x="65" y="2442" font-size="21" fill="#56677e" font-weight="400">Based on the current repository. Infrastructure hosting and TLS termination are unspecified. Provider HTTPS endpoints are implemented in backend services.</text>
+</g></svg>

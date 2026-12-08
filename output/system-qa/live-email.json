@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-10T21:50:29.290Z",
+  "results": [
+    {
+      "id": "LIVE-EMAIL-CONFIG",
+      "status": "BLOCKED",
+      "providerError": {
+        "name": "restricted_api_key",
+        "statusCode": 401
+      },
+      "verifiedDomainCount": null,
+      "deliveryVerified": false
+    }
+  ]
+}

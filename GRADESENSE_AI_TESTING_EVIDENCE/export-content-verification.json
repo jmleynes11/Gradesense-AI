@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Assessment Summary",
+    "rows": [
+      null,
+      null,
+      [
+        null,
+        "Assessment Summary"
+      ],
+      null,
+      [
+        null,
+        "Assessment name",
+        "qa-1794099816968 Objective Quiz"
+      ],
+      [
+        null,
+        "Subject",
+        "qa-1794099816968 Electricity"
+      ],
+      [
+        null,
+        "Total students",
+        1
+      ],
+      [
+        null,
+        "Submitted",
+        1
+      ],
+      [
+        null,
+        "Not submitted",
+        0
+      ],
+      [
+        null,
+        "Average score",
+        0.7
+      ],
+      [
+        null,
+        "Submission times",
+        "Asia/Manila"
+      ],
+      null,
+      [
+        null,
+        "Average score includes finalized grades only."
+      ]
+    ]
+  },
+  {
+    "name": "Student Submissions",
+    "rows": [
+      null,
+      [
+        null,
+        "Student Name",
+        "Student Number",
+        "Subject",
+        "Assessment",
+        "Submission Date and Time",
+        "Status",
+        "Total Score",
+        "Percentage"
+      ],
+      [
+        null,
+        "student, QA",
+        "qa-1794099816968-student",
+        "qa-1794099816968 Electricity",
+        "qa-1794099816968 Objective Quiz",
+        "2026-11-08T09:03:48.000Z",
+        "Graded",
+        7,
+        0.7
+      ]
+    ]
+  }
+]

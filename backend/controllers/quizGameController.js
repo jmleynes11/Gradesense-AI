@@ -4,6 +4,13 @@ const QuizGameAttempt = require("../models/QuizGameAttempt");
 const QuizGameQuestion = require("../models/QuizGameQuestion");
 const { notifyStudents } = require("../services/notificationService");
 const { notifyGameAvailable } = require("../services/notificationEvents");
+// These mechanics are permanent for the manually created Quiz Game only.
+// Normalize legacy false values at use time without rewriting saved games or attempts.
+const automaticFeatures = Object.freeze({ randomizeQuestions: true, randomizeChoices: true, enablePoints: true,
+  enableStreak: true, showCorrectAnswer: true, showLeaderboard: true });
+const applyAutomaticFeatures = (game) => game && Object.assign(game, automaticFeatures);
+const gameFields = ["title", "description", "topic", "instructions", "timePerQuestion", "allowReplay", "scoring", "status"];
+const gameChanges = (body) => ({ ...Object.fromEntries(gameFields.filter((key) => body[key] !== undefined).map((key) => [key, body[key]])), ...automaticFeatures });
 
 function seededShuffle(items, seed) {
   const result = [...items];
@@ -24,10 +31,10 @@ function normalizeQuestionPayload(body, userId) {
   const choices = labels.map((label, index) => {
     const source = rawChoices[index] || {};
     if (typeof source === "string") return { label, value: source.trim() };
-    return { _id: source._id, label: source.label || label, value: String(source.value || "").trim() };
+    return { _id: source._id, label, value: String(source.value || "").trim() };
   });
 
-  if (!body.questionText?.trim()) throw Object.assign(new Error("Question text is required."), { status: 400 });
+  if (typeof body.questionText !== "string" || !body.questionText.trim()) throw Object.assign(new Error("Question text is required."), { status: 400 });
   if (choices.some((choice) => !choice.value)) throw Object.assign(new Error("All four choices are required."), { status: 400 });
   const uniqueChoices = new Set(choices.map((choice) => choice.value.toLowerCase()));
   if (uniqueChoices.size !== 4) throw Object.assign(new Error("Duplicate choices are not allowed."), { status: 400 });
@@ -60,11 +67,81 @@ function getCorrectLabel(question) {
   return getCorrectChoice(question)?.label || question.correctAnswer;
 }
 
-function serializeQuestionForGame(question) {
+// Correctness and points come only from stored question data.
+function gradeAnswer(game, question, submittedAnswer, currentStreak) {
+  const selectedChoice = (question.choices || []).find((choice) => String(choice._id) === String(submittedAnswer.selectedChoiceId));
   const correctChoice = getCorrectChoice(question);
+  const rawTime = Number(submittedAnswer.timeTaken || 0);
+  const timeTaken = Number.isFinite(rawTime) ? Math.max(0, rawTime) : 0;
+  const timedOut = game.timePerQuestion > 0 && timeTaken >= game.timePerQuestion;
+  const isCorrect = !timedOut && !!selectedChoice && selectedChoice.label === getCorrectLabel(question);
+  const streak = isCorrect ? currentStreak + 1 : 0;
+  let pointsEarned = 0;
+  if (isCorrect && game.enablePoints) {
+    pointsEarned += game.scoring.correctPoints ?? 100;
+    if (timeTaken > 0 && timeTaken <= 5) pointsEarned += game.scoring.speedBonusWithin5 || 0;
+    else if (timeTaken > 0 && timeTaken <= 10) pointsEarned += game.scoring.speedBonusWithin10 || 0;
+    if (game.enableStreak) {
+      if (streak === 2) pointsEarned += game.scoring.streakBonus2 || 0;
+      if (streak === 3) pointsEarned += game.scoring.streakBonus3 || 0;
+      if (streak === 5) pointsEarned += game.scoring.streakBonus5 || 0;
+    }
+  }
   return {
-    ...question.toObject(),
-    correctAnswerValue: correctChoice?.value || "",
+    questionId: question._id,
+    submittedChoiceId: selectedChoice?._id,
+    selectedChoiceId: timedOut ? undefined : selectedChoice?._id,
+    selectedAnswer: timedOut ? "" : selectedChoice?.value || "",
+    correctChoiceId: correctChoice?._id,
+    correctAnswer: correctChoice?.value || "",
+    isCorrect,
+    pointsEarned,
+    timeTaken,
+    answeredAt: new Date(),
+  };
+}
+
+function answerStats(answers, enableStreak = true) {
+  let currentStreak = 0;
+  let bestStreak = 0;
+  let score = 0;
+  let correctAnswers = 0;
+  let incorrectAnswers = 0;
+  let unansweredQuestions = 0;
+  for (const answer of answers) {
+    score += answer.pointsEarned;
+    if (answer.isCorrect) {
+      correctAnswers += 1;
+      if (enableStreak) currentStreak += 1;
+      bestStreak = Math.max(bestStreak, currentStreak);
+    } else {
+      currentStreak = 0;
+      if (answer.selectedChoiceId) incorrectAnswers += 1;
+      else unansweredQuestions += 1;
+    }
+  }
+  return { score, correctAnswers, incorrectAnswers, unansweredQuestions, currentStreak, bestStreak };
+}
+
+function maximumPoints(game) {
+  if (!game.enablePoints) return 0;
+  const count = game.questions.length;
+  const scoring = game.scoring || {};
+  const speed = Math.max(0, scoring.speedBonusWithin5 || 0, scoring.speedBonusWithin10 || 0);
+  const streak = game.enableStreak ? [[2, scoring.streakBonus2], [3, scoring.streakBonus3], [5, scoring.streakBonus5]]
+    .reduce((sum, [threshold, bonus]) => sum + (count >= threshold ? Number(bonus || 0) : 0), 0) : 0;
+  return count * (Number(scoring.correctPoints ?? 100) + speed) + streak;
+}
+
+function studentAnswerFeedback(answer, showCorrectAnswer) {
+  return {
+    questionId: answer.questionId,
+    selectedChoiceId: answer.selectedChoiceId,
+    selectedAnswer: answer.selectedAnswer,
+    isCorrect: answer.isCorrect,
+    pointsEarned: answer.pointsEarned,
+    timeTaken: answer.timeTaken,
+    ...(showCorrectAnswer ? { correctChoiceId: answer.correctChoiceId, correctAnswer: answer.correctAnswer } : {}),
   };
 }
 
@@ -132,7 +209,7 @@ async function teacherDashboard(req, res) {
 async function createGame(req, res) {
   const subject = await Subject.findOne({ _id: req.body.subjectRef, teacher: req.user._id, archived: { $ne: true } });
   if (!subject) return res.status(400).json({ message: "Select an existing subject." });
-  const game = await QuizGame.create({ ...req.body, subjectRef: subject._id, subject: subject.name, teacher: req.user._id, status: req.body.status || "draft" });
+  const game = await QuizGame.create({ ...gameChanges(req.body), subjectRef: subject._id, subject: subject.name, teacher: req.user._id, status: "draft", questions: [] });
   await notifyGameAvailable(game);
   res.status(201).json(await QuizGame.findById(game._id).populate("subjectRef", "name code").populate("questions"));
 }
@@ -149,10 +226,17 @@ async function updateGame(req, res) {
   if (game.status === "active" && !["completed", "archived", "active"].includes(req.body.status || game.status)) {
     return res.status(400).json({ message: "Active quiz games can only be updated for status controls." });
   }
-  Object.assign(game, req.body);
+  if (req.body.teacher !== undefined && String(req.body.teacher) !== String(req.user._id)) return res.status(400).json({ message: "Quiz game ownership cannot be changed." });
+  if (req.body.subjectRef !== undefined) {
+    const subject = await Subject.findOne({ _id: req.body.subjectRef, teacher: req.user._id, archived: { $ne: true } });
+    if (!subject) return res.status(400).json({ message: "Select an existing subject." });
+    game.subjectRef = subject._id;
+    game.subject = subject.name;
+  }
+  Object.assign(game, gameChanges(req.body));
   await game.save();
   await notifyGameAvailable(game);
-  res.json(await QuizGame.findById(game._id).populate("class", "className subject").populate("questions"));
+  res.json(await QuizGame.findById(game._id).populate("subjectRef", "name code").populate("questions"));
 }
 
 async function deleteGame(req, res) {
@@ -189,8 +273,8 @@ async function setStatus(req, res) {
   const game = await QuizGame.findOneAndUpdate(
     { _id: req.params.id, teacher: req.user._id },
     { status, ...(status === "completed" ? { closedAt: new Date() } : {}) },
-    { new: true },
-  ).populate("class", "className subject").populate("questions");
+    { returnDocument: 'after' },
+  ).populate("subjectRef", "name code").populate("questions");
   if (!game) return res.status(404).json({ message: "Quiz game not found" });
   res.json(game);
 }
@@ -218,26 +302,30 @@ async function reorderGameQuestions(req, res) {
   const game = await QuizGame.findOne({ _id: req.params.id, teacher: req.user._id });
   if (!game) return res.status(404).json({ message: "Quiz game not found" });
   const existing = new Set(game.questions.map(String));
-  const ordered = (req.body.orderedQuestionIds || []).filter((id) => existing.has(String(id)));
+  const ordered = req.body.orderedQuestionIds;
+  if (!Array.isArray(ordered) || ordered.length !== existing.size || new Set(ordered.map(String)).size !== existing.size
+    || ordered.some((id) => !existing.has(String(id)))) return res.status(400).json({ message: "Provide every game question exactly once." });
   game.questions = ordered;
   await game.save();
-  res.json(await QuizGame.findById(game._id).populate("questions").populate("class", "className subject"));
+  res.json(await QuizGame.findById(game._id).populate("questions").populate("subjectRef", "name code"));
 }
 
 async function removeGameQuestion(req, res) {
   const game = await QuizGame.findOneAndUpdate(
     { _id: req.params.id, teacher: req.user._id },
     { $pull: { questions: req.params.questionId } },
-    { new: true },
-  ).populate("questions").populate("class", "className subject");
+    { returnDocument: 'after' },
+  ).populate("questions").populate("subjectRef", "name code");
   if (!game) return res.status(404).json({ message: "Quiz game not found" });
+  if (!await QuizGame.exists({ questions: req.params.questionId })) await QuizGameQuestion.deleteOne({ _id: req.params.questionId, createdBy: req.user._id });
   res.json(game);
 }
 
 async function studentDashboard(req, res) {
   const subjects = await Subject.find({ students: req.user._id }).select("_id");
   const games = await QuizGame.find({ subjectRef: { $in: subjects.map((item) => item._id) }, status: "active" }).sort({ publishedAt: -1 });
-  const attempts = await QuizGameAttempt.find({ student: req.user._id }).select("-answers -questionSequence").populate("quizGame", "title subject").sort({ completedAt: -1, createdAt: -1 });
+  games.forEach(applyAutomaticFeatures);
+  const attempts = await QuizGameAttempt.find({ student: req.user._id }).select("-answers -questionSequence").populate("quizGame", "title subject showLeaderboard").sort({ completedAt: -1, createdAt: -1 });
   const participants = await QuizGameAttempt.aggregate([
     { $match: { quizGame: { $in: games.map((game) => game._id) } } },
     { $group: { _id: { game: "$quizGame", student: "$student" } } },
@@ -245,6 +333,7 @@ async function studentDashboard(req, res) {
   ]);
   const participantsByGame = new Map(participants.map((row) => [String(row._id), row.count]));
   const completed = attempts.filter((attempt) => attempt.completedAt);
+  completed.forEach((attempt) => applyAutomaticFeatures(attempt.quizGame));
   const attemptsByGame = attempts.reduce((map, attempt) => {
     map[String(attempt.quizGame?._id || attempt.quizGame)] = attempt;
     return map;
@@ -265,7 +354,7 @@ async function studentDashboard(req, res) {
           completed: isCompleted,
           showLeaderboard: game.showLeaderboard,
           attemptId: attempt?._id,
-          maximumPoints: game.questions.length * Number(game.scoring?.correctPoints || 100),
+          maximumPoints: maximumPoints(game),
         };
     }),
     stats: {
@@ -282,29 +371,45 @@ async function startGame(req, res) {
   const subjects = await Subject.find({ students: req.user._id }).select("_id");
   const game = await QuizGame.findOne({ _id: req.params.id, subjectRef: { $in: subjects.map((item) => item._id) }, status: "active" }).populate("questions");
   if (!game) return res.status(404).json({ message: "Quiz game not found" });
+  applyAutomaticFeatures(game);
   const prior = await QuizGameAttempt.findOne({ quizGame: game._id, student: req.user._id });
   if (prior?.completedAt || prior?.status === "completed") {
     return res.status(400).json({ message: "You have already used your attempt for this Quiz Game." });
   }
-  if (prior) {
-    return res.status(400).json({ message: "You already have an attempt in progress for this Quiz Game." });
-  }
-
-  let attempt;
-  try {
-    attempt = await QuizGameAttempt.create({ quizGame: game._id, student: req.user._id, startedAt: new Date(), status: "in_progress" });
+  let attempt = prior;
+  if (!attempt) try {
+    const now = new Date();
+    attempt = await QuizGameAttempt.create({ quizGame: game._id, student: req.user._id, startedAt: now, questionStartedAt: now, status: "in_progress" });
   } catch (error) {
     if (error.code === 11000) {
       return res.status(400).json({ message: "You have already used your attempt for this Quiz Game." });
     }
     throw error;
   }
-  const questions = game.randomizeQuestions ? seededShuffle(game.questions, `${game._id}:${req.user._id}:${attempt._id}:questions`) : game.questions;
-  attempt.questionSequence = questions.map((question) => String(question._id));
-  await attempt.save();
+  const questionById = new Map(game.questions.map((question) => [String(question._id), question]));
+  const questions = prior?.questionSequence?.length ? prior.questionSequence.map((id) => questionById.get(String(id)))
+    : game.randomizeQuestions ? seededShuffle(game.questions, `${game._id}:${req.user._id}:${attempt._id}:questions`) : game.questions;
+  if (questions.some((question) => !question)) return res.status(409).json({ message: "A question is no longer available. Contact your teacher." });
+  if (!prior?.questionSequence?.length) {
+    attempt.questionSequence = questions.map((question) => String(question._id));
+    await attempt.save();
+  }
+  if (attempt.questionStartedAt === undefined) {
+    attempt.questionStartedAt = attempt.answers.at(-1)?.answeredAt || attempt.startedAt;
+    await attempt.save();
+  }
 
-  res.status(201).json({
+  res.status(prior ? 200 : 201).json({
     attemptId: attempt._id,
+    questionStartedAt: attempt.questionStartedAt,
+    serverNow: new Date(),
+    ...(prior ? { resume: {
+      startedAt: attempt.startedAt, serverNow: new Date(),
+      questionStartedAt: attempt.questionStartedAt,
+      awaitingAdvance: attempt.questionStartedAt === null && attempt.answers.length > 0,
+      answers: attempt.answers.map((answer) => studentAnswerFeedback(answer, game.showCorrectAnswer)),
+      ...answerStats(attempt.answers, game.enableStreak),
+    } } : {}),
     game: {
       _id: game._id,
       title: game.title,
@@ -317,94 +422,117 @@ async function startGame(req, res) {
       scoring: game.scoring,
       questions: questions.map((question) => {
         const choices = game.randomizeChoices ? seededShuffle(question.choices || [], `${attempt._id}:${question._id}:choices`) : question.choices || [];
-        const correctChoice = getCorrectChoice(question);
         return {
           _id: question._id,
           questionText: question.questionText,
           choices: choices.map((choice) => ({ _id: choice._id, label: choice.label, value: choice.value })),
-          correctAnswer: getCorrectLabel(question),
-          correctAnswerValue: correctChoice?.value || "",
         };
       }),
     },
   });
 }
 
+async function answerAttemptQuestion(req, res) {
+  const attempt = await QuizGameAttempt.findOne({ _id: req.params.attemptId, student: req.user._id });
+  if (!attempt) return res.status(404).json({ message: "Attempt not found" });
+  if (attempt.completedAt || attempt.status === "completed") return res.status(400).json({ message: "Attempt already completed." });
+  const game = await QuizGame.findById(attempt.quizGame).populate("questions");
+  if (!game) return res.status(404).json({ message: "Quiz game not found" });
+  applyAutomaticFeatures(game);
+  const questionId = String(req.body.questionId || "");
+  const previous = attempt.answers.find((answer) => String(answer.questionId) === questionId);
+  const feedback = (answer, answers) => ({
+    answer: studentAnswerFeedback(answer, game.showCorrectAnswer),
+    ...answerStats(answers, game.enableStreak),
+  });
+  // Retry a lost response without allowing the locked choice to change.
+  if (previous) {
+    if (String(previous.submittedChoiceId || previous.selectedChoiceId || "") !== String(req.body.selectedChoiceId || "")) {
+      return res.status(409).json({ message: "This answer is already locked." });
+    }
+    return res.json(feedback(previous, attempt.answers));
+  }
+  if (attempt.questionSequence[attempt.answers.length] !== questionId) {
+    return res.status(409).json({ message: "Answer the current question before continuing." });
+  }
+  if (attempt.questionStartedAt === null) return res.status(409).json({ message: "Continue to the next question first." });
+  const question = game.questions.find((item) => String(item._id) === questionId);
+  if (!question) return res.status(409).json({ message: "This question is no longer available." });
+  if (req.body.selectedChoiceId && !question.choices.some((choice) => String(choice._id) === String(req.body.selectedChoiceId))) {
+    return res.status(400).json({ message: "Select a choice from this question." });
+  }
+  const elapsed = Math.max(0, (Date.now() - new Date(attempt.questionStartedAt || attempt.answers.at(-1)?.answeredAt || attempt.startedAt)) / 1000);
+  const answer = gradeAnswer(game, question, { ...req.body, timeTaken: elapsed }, answerStats(attempt.answers, game.enableStreak).currentStreak);
+  // Compare the count so concurrent requests cannot grade two choices for one question.
+  const saved = await QuizGameAttempt.findOneAndUpdate(
+    { _id: attempt._id, student: req.user._id, completedAt: null, answers: { $size: attempt.answers.length } },
+    { $push: { answers: answer }, $set: { questionStartedAt: null } },
+    { returnDocument: 'after', runValidators: true },
+  );
+  if (!saved) return res.status(409).json({ message: "The attempt changed. Retry your answer." });
+  res.json(feedback(saved.answers[saved.answers.length - 1], saved.answers));
+}
+
+// Start the next timer only after answer feedback has been dismissed.
+async function advanceAttemptQuestion(req, res) {
+  const attempt = await QuizGameAttempt.findOne({ _id: req.params.attemptId, student: req.user._id });
+  if (!attempt) return res.status(404).json({ message: "Attempt not found" });
+  if (attempt.completedAt || attempt.status === "completed") return res.status(400).json({ message: "Attempt already completed." });
+  const questionId = attempt.questionSequence[attempt.answers.length];
+  if (!questionId || questionId !== String(req.body.questionId || "")) return res.status(409).json({ message: "Continue with the current question." });
+  const saved = await QuizGameAttempt.findOneAndUpdate(
+    { _id: attempt._id, student: req.user._id, completedAt: null, answers: { $size: attempt.answers.length }, questionStartedAt: null },
+    { $set: { questionStartedAt: new Date() } },
+    { returnDocument: 'after' },
+  );
+  // Repeated requests return the existing start time without resetting the clock.
+  if (!saved && !attempt.questionStartedAt) return res.status(409).json({ message: "The attempt changed. Retry continuing." });
+  res.json({ questionStartedAt: saved?.questionStartedAt || attempt.questionStartedAt, serverNow: new Date() });
+}
+
 async function submitAttempt(req, res) {
   const attempt = await QuizGameAttempt.findOne({ _id: req.params.attemptId, student: req.user._id });
   if (!attempt) return res.status(404).json({ message: "Attempt not found" });
-  if (attempt.completedAt) return res.status(400).json({ message: "Attempt already completed." });
+  if (attempt.completedAt || attempt.status === "completed") return res.status(400).json({ message: "Attempt already completed." });
 
   const game = await QuizGame.findById(attempt.quizGame).populate("questions");
   if (!game) return res.status(404).json({ message: "Quiz game not found" });
-  const submitted = req.body.answers || [];
-  const submittedByQuestion = submitted.reduce((map, answer) => ({ ...map, [String(answer.questionId)]: answer }), {});
-  const questionMap = game.questions.reduce((map, question) => ({ ...map, [String(question._id)]: question }), {});
+  applyAutomaticFeatures(game);
+  const answerCount = attempt.answers.length;
   const sequence = attempt.questionSequence.length ? attempt.questionSequence : game.questions.map((question) => String(question._id));
-
-  let score = 0;
-  let correctAnswers = 0;
-  let incorrectAnswers = 0;
-  let unansweredQuestions = 0;
-  let currentStreak = 0;
-  let bestStreak = 0;
-
-  attempt.answers = sequence.map((questionId) => {
-    const question = questionMap[String(questionId)];
-    const submittedAnswer = submittedByQuestion[String(questionId)] || {};
-    const selectedChoice = (question.choices || []).find((choice) => String(choice._id) === String(submittedAnswer.selectedChoiceId));
-    const selectedAnswer = selectedChoice?.value || submittedAnswer.selectedAnswer || "";
-    const correctChoice = getCorrectChoice(question);
-    const correctAnswerValue = correctChoice?.value || "";
-    const isAnswered = !!selectedAnswer;
-    const correctLabel = getCorrectLabel(question);
-    const isCorrect = isAnswered && selectedChoice?.label === correctLabel;
-    const timeTaken = Math.max(0, Number(submittedAnswer.timeTaken || 0));
-    let pointsEarned = 0;
-
-    if (isCorrect) {
-      correctAnswers += 1;
-      currentStreak += 1;
-      bestStreak = Math.max(bestStreak, currentStreak);
-      if (game.enablePoints) {
-        pointsEarned += game.scoring.correctPoints || 100;
-        if (timeTaken > 0 && timeTaken <= 5) pointsEarned += game.scoring.speedBonusWithin5 || 0;
-        else if (timeTaken > 0 && timeTaken <= 10) pointsEarned += game.scoring.speedBonusWithin10 || 0;
-        if (game.enableStreak) {
-          if (currentStreak === 2) pointsEarned += game.scoring.streakBonus2 || 0;
-          if (currentStreak === 3) pointsEarned += game.scoring.streakBonus3 || 0;
-          if (currentStreak === 5) pointsEarned += game.scoring.streakBonus5 || 0;
-        }
-      }
-    } else {
-      if (isAnswered) incorrectAnswers += 1;
-      else unansweredQuestions += 1;
-      currentStreak = 0;
+  if (attempt.answers.length) {
+    if (attempt.answers.length !== sequence.length) {
+      return res.status(400).json({ message: "Answer all questions before completing the challenge." });
     }
-
-    score += pointsEarned;
-    return {
-      questionId: question._id,
-      selectedChoiceId: selectedChoice?._id,
-      selectedAnswer,
-      correctChoiceId: question.correctChoiceId,
-      correctAnswer: correctAnswerValue,
-      isCorrect,
-      pointsEarned,
-      timeTaken,
-    };
-  });
-
-  attempt.score = score;
-  attempt.correctAnswers = correctAnswers;
-  attempt.incorrectAnswers = incorrectAnswers;
-  attempt.unansweredQuestions = unansweredQuestions;
-  attempt.accuracy = sequence.length ? Math.round((correctAnswers / sequence.length) * 100) : 0;
-  attempt.bestStreak = bestStreak;
+  } else {
+    if (attempt.questionStartedAt !== undefined) return res.status(400).json({ message: "Answer all questions before completing the challenge." });
+    // Older clients may submit the whole attempt; their choices are also graded here.
+    const submitted = Array.isArray(req.body.answers) ? req.body.answers : [];
+    const submittedByQuestion = new Map(submitted.map((answer) => [String(answer.questionId), answer]));
+    const questionMap = new Map(game.questions.map((question) => [String(question._id), question]));
+    if (sequence.some((id) => !questionMap.has(String(id)))) {
+      return res.status(409).json({ message: "A question is no longer available." });
+    }
+    let streak = 0;
+    attempt.answers = sequence.map((questionId) => {
+      const answer = gradeAnswer(game, questionMap.get(String(questionId)), submittedByQuestion.get(String(questionId)) || {}, streak);
+      streak = answer.isCorrect ? streak + 1 : 0;
+      return answer;
+    });
+  }
+  const { currentStreak, ...stats } = answerStats(attempt.answers, game.enableStreak);
+  Object.assign(attempt, stats);
+  attempt.accuracy = sequence.length ? Math.round((stats.correctAnswers / sequence.length) * 100) : 0;
   attempt.completionTime = Math.max(0, Number(req.body.completionTime || 0));
   attempt.status = "completed";
   attempt.completedAt = new Date();
-  await attempt.save();
+  const saved = await QuizGameAttempt.findOneAndUpdate(
+    { _id: attempt._id, student: req.user._id, completedAt: null, answers: { $size: answerCount } },
+    { $set: { answers: attempt.answers, ...stats, accuracy: attempt.accuracy,
+      completionTime: attempt.completionTime, status: attempt.status, completedAt: attempt.completedAt } },
+    { returnDocument: 'after', runValidators: true },
+  );
+  if (!saved) return res.status(409).json({ message: "The attempt changed. Retry completing the challenge." });
   await recalculateRanks(game._id);
   await notifyStudents([attempt.student], {
     subject: game.subjectRef, quizGame: game._id, type: "quiz_games", action: "results",
@@ -412,15 +540,18 @@ async function submitAttempt(req, res) {
     title: "Quiz game results available",
     message: `Your results for ${game.title} are available.`,
   });
-  res.json(await QuizGameAttempt.findById(attempt._id).populate("quizGame", "title subject showLeaderboard"));
+  const result = await QuizGameAttempt.findById(attempt._id).populate("quizGame", "title subject showLeaderboard");
+  applyAutomaticFeatures(result.quizGame);
+  res.json({ ...result.toObject(), answers: result.answers.map((answer) => studentAnswerFeedback(answer, game.showCorrectAnswer)) });
 }
 
 async function studentResult(req, res) {
   const result = await QuizGameAttempt.findOne({ quizGame: req.params.id, student: req.user._id, completedAt: { $ne: null } })
     .select("-answers -questionSequence").lean();
   if (!result) return res.status(404).json({ message: "Quiz game results not found." });
-  const game = await QuizGame.findById(result.quizGame).select("title subject questions showLeaderboard").lean();
+  const game = await QuizGame.findById(result.quizGame).select("title subject questions showLeaderboard enablePoints enableStreak").lean();
   if (!game) return res.status(404).json({ message: "Quiz game not found." });
+  applyAutomaticFeatures(game);
   res.json({ result, game });
 }
 
@@ -428,6 +559,11 @@ async function leaderboard(req, res) {
   if (req.user.role === "teacher") {
     const game = await QuizGame.findOne({ _id: req.params.id, teacher: req.user._id }).select("_id");
     if (!game) return res.status(404).json({ message: "Quiz game not found" });
+  } else if (req.user.role === "student") {
+    const game = await QuizGame.findById(req.params.id).select("subjectRef showLeaderboard");
+    if (!game || !await Subject.exists({ _id: game.subjectRef, students: req.user._id })) return res.status(404).json({ message: "Quiz game not found" });
+  } else {
+    return res.status(403).json({ message: "Access denied" });
   }
   const attempts = await QuizGameAttempt.find({ quizGame: req.params.id, completedAt: { $ne: null } })
     .populate("student", "name email avatar")
@@ -482,7 +618,7 @@ async function teacherLeaderboard(req, res) {
 
 async function teacherAttemptDetail(req, res) {
   const attempt = await QuizGameAttempt.findById(req.params.attemptId).populate("student", "name email").populate("quizGame");
-  if (!attempt || String(attempt.quizGame.teacher) !== String(req.user._id)) return res.status(404).json({ message: "Attempt not found" });
+  if (!attempt?.quizGame || String(attempt.quizGame.teacher) !== String(req.user._id)) return res.status(404).json({ message: "Attempt not found" });
   const game = await QuizGame.findById(attempt.quizGame._id).populate("questions");
   const questionMap = game.questions.reduce((map, question) => ({ ...map, [String(question._id)]: question }), {});
   res.json({
@@ -513,6 +649,8 @@ module.exports = {
   removeGameQuestion,
   studentDashboard,
   startGame,
+  answerAttemptQuestion,
+  advanceAttemptQuestion,
   submitAttempt,
   leaderboard,
   teacherResults,

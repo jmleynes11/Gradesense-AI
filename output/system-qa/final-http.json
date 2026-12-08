@@ -1,0 +1,34 @@
+[
+  {
+    "id": "HTTP-EMPTY-LOGIN",
+    "url": "/api/auth/login",
+    "expected": 401,
+    "actual": 401,
+    "status": "PASS",
+    "message": "Invalid credentials"
+  },
+  {
+    "id": "HTTP-EMPTY-REGISTER",
+    "url": "/api/auth/register",
+    "expected": 400,
+    "actual": 400,
+    "status": "PASS",
+    "message": "First name and last name are required."
+  },
+  {
+    "id": "HTTP-INVALID-JSON",
+    "url": "/api/auth/login",
+    "expected": 400,
+    "actual": 400,
+    "status": "PASS",
+    "message": "Invalid JSON request body."
+  },
+  {
+    "id": "HTTP-INVALID-PROFILE-UPLOAD",
+    "url": "/api/auth/profile-image",
+    "expected": 400,
+    "actual": 400,
+    "status": "PASS",
+    "message": "Profile image must be a JPG, PNG, or WEBP file."
+  }
+]

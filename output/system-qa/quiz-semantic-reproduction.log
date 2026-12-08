@@ -1,0 +1,51 @@
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (1.0594ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.3737ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (0.7623ms)
+✔ QA: generated all/none-of-the-above choices are rejected (0.5107ms)
+✖ QA: generated identification questions cannot ask to define their own answer term (1.3548ms)
+✔ QA: configured passing marks are used for initial and recalculated submission totals (0.3542ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.3639ms)
+✔ QA: malformed cached authentication data cannot crash the application (168.4349ms)
+✔ QA: cached users without a session token cannot enter the dashboard (4.8719ms)
+✔ QA: rejected saved sessions clear cached identity and return to login (2.4767ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 532.5626
+
+✖ failing tests:
+
+test at tests\systemQaRegression.test.js:35:1
+✖ QA: generated identification questions cannot ask to define their own answer term (1.3548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   acceptableAnswers: [],
+  +   answerKey: 'voltage',
+  +   choices: [],
+  +   explanation: '',
+  +   sourceEvidence: 'Voltage is measured in volts.',
+  +   text: 'Define the term "voltage."',
+  +   type: 'identification'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:37:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { type: 'identification', text: 'Define the term "voltage."', answerKey: 'voltage', sourceEvidence: 'Voltage is measured in volts.', explanation: '', choices: [], acceptableAnswers: [] },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

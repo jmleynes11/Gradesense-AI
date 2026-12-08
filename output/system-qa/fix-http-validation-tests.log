@@ -1,0 +1,38 @@
+✔ existing users of every role log in with password alone while email/OTP services are unavailable (6.3738ms)
+✔ opening shows a large current avatar and requires a selection before saving (637.8256ms)
+✔ JPG, JPEG, PNG and existing WEBP support preview locally and cancel without uploading (1.5773ms)
+✔ unsupported and oversized images do not upload or enable saving (0.3709ms)
+✔ saving uploads once, blocks duplicate saves and refreshes shared user state (2.0532ms)
+✔ upload failure keeps the selection for retry and does not replace the saved avatar (15.3064ms)
+✔ a late upload response after unmount cannot replace the next account's profile (0.2667ms)
+✔ student dropdown preview retains account information and account actions (63.8923ms)
+✔ teacher dropdown keeps its existing direct upload action (1.0459ms)
+✔ signup required-field errors prevent lookups and writes (4.6797ms)
+✔ signup enforces the existing eight-character password minimum before database access (0.3701ms)
+✔ signup accepts eight-character passwords without adding composition rules or trimming them (3.4393ms)
+✔ signup normalizes email before lookup and rejects an existing account with the exact message (1.0687ms)
+✔ signup stores the normalized email (0.5961ms)
+✔ signup catches duplicate-email races rejected by the existing database unique index (0.364ms)
+✔ signup does not misreport unrelated database failures as duplicate email (0.5305ms)
+✔ frontend signup validation rejects each blank required field and student-only requirements (4.132ms)
+✔ frontend signup password validation uses the same minimum without trimming the password (0.3134ms)
+✔ backend signup rejects password mismatches before database access, preserving case and whitespace (0.3079ms)
+✔ frontend signup requires confirmation and rejects nonidentical passwords (0.3481ms)
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (4.016ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.9903ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (2.0393ms)
+✔ QA: generated all/none-of-the-above choices are rejected (0.9463ms)
+✔ QA: generated identification questions cannot ask to define their own answer term (0.8005ms)
+✔ QA: configured passing marks are used for initial and recalculated submission totals (0.6241ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.5542ms)
+✔ QA: malformed cached authentication data cannot crash the application (167.3393ms)
+✔ QA: cached users without a session token cannot enter the dashboard (5.8373ms)
+✔ QA: rejected saved sessions clear cached identity and return to login (1.9534ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1813.6915

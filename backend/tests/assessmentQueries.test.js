@@ -1,3 +1,4 @@
+const { mockAssessmentSession } = require("./helpers/assessmentSession");
 const { mockNotificationWrites } = require("./helpers/notifications");
 const { test, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
@@ -193,7 +194,7 @@ test("student summaries never populate questions; detail remains enrollment/stat
 });
 
 test("pending essays persist as submitted with no failing score or graded notification", async () => {
-  mock.method(AssessmentSession, "findOne", async () => ({ startedAt: new Date(), expiresAt: new Date(Date.now() + 1800000) }));
+  mockAssessmentSession(mock, () => ({ startedAt: new Date(), expiresAt: new Date(Date.now() + 1800000) }));
   const oldGroq = process.env.GROQ_API_KEY;
   const oldOpenAi = process.env.OPENAI_API_KEY;
   delete process.env.GROQ_API_KEY;

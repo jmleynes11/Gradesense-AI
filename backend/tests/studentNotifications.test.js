@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const jwt = require("jsonwebtoken");
 const Notification = require("../models/Notification");
 const User = require("../models/User");
+const RevokedToken = require("../models/RevokedToken");
 const Subject = require("../models/Subject");
 const Assessment = require("../models/Assessment");
 const Submission = require("../models/Submission");
@@ -102,6 +103,7 @@ test("the deduplication index is scoped to each student and leaves legacy notifi
 });
 
 test("socket authentication rejects missing tokens, teachers and disabled users and binds the authenticated room", async () => {
+  mock.method(RevokedToken, "exists", async () => null);
   let middleware, connection;
   service.initNotifications({ use(handler) { middleware = handler; }, on(name, handler) { if (name === "connection") connection = handler; } });
   let account = { _id: student, role: "student", isActive: true };
@@ -243,12 +245,19 @@ test("publishing a quiz game delivers availability notifications once to its act
 
 test("finishing a quiz creates one results notification and does not change attempt restrictions", async () => {
   const store = notificationStore();
-  const attempt = { _id: submissionId, quizGame: gameId, student, questionSequence: [assessmentId], async save() {} };
+  const attempt = new QuizGameAttempt({ _id: submissionId, quizGame: gameId, student, questionSequence: [assessmentId], answers: [] });
   const game = { _id: gameId, title: "Matter", subjectRef: subjectId, questions: [{ _id: assessmentId, correctAnswer: "A", choices: [{ _id: subjectId, label: "A", value: "Ice" }] }], scoring: { correctPoints: 100 }, enablePoints: true };
   mock.method(QuizGameAttempt, "findOne", async () => attempt);
   mock.method(QuizGame, "findById", () => query(game));
   mock.method(QuizGameAttempt, "find", () => query([attempt]));
   mock.method(QuizGameAttempt, "findByIdAndUpdate", async (_id, update) => Object.assign(attempt, update));
+  mock.method(QuizGameAttempt, "findOneAndUpdate", async (filter, update) => {
+    assert.equal(String(filter._id), submissionId);
+    assert.equal(filter.student, student);
+    assert.equal(filter.completedAt, null);
+    assert.deepEqual(filter.answers, { $size: 0 });
+    return Object.assign(attempt, update.$set);
+  });
   mock.method(QuizGameAttempt, "findById", () => query(attempt));
   const req = request({ answers: [{ questionId: assessmentId, selectedChoiceId: subjectId, timeTaken: 12 }], completionTime: 12 });
   req.params.attemptId = submissionId; const res = response(); await games.submitAttempt(req, res);

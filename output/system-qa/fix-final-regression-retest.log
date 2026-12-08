@@ -1,0 +1,26 @@
+✔ public signup shows the check-inbox notice and resend control without starting a session (140.798ms)
+✔ unverified login shows the resend control and restores the existing Login button (1.4789ms)
+✔ new registration opens OTP verification and returns to password login after verification without storing a session (1.582ms)
+✔ duplicate pending signup and lost registration responses expose recovery controls (1.4718ms)
+✔ verification links use the existing auth layout and can return to Login (0.941ms)
+✔ verification links remain accessible during an existing session and return to its role dashboard (1.4747ms)
+✔ opening a verification fragment in an existing tab remounts the auth screen for each new link (1.7932ms)
+✔ verification effects make one request under StrictMode and show success with the token removed from history (2.0831ms)
+✔ expired, invalid and failed verification show feedback and resend; transient errors permit retry (1.289ms)
+✔ resend validates addresses, prevents duplicate requests and recovers from network and rate-limit errors (1.6723ms)
+▶ BUG-004 upload API and frontend regression
+  ✔ unsupported extensions return 400 validation JSON before generation (66.9597ms)
+  ✔ authorization still precedes upload validation (6.0582ms)
+  ✔ PDF, DOCX, PPTX and TXT remain accepted, including uppercase extensions (43.1481ms)
+  ✔ 10 MiB upload limit and 413 response remain unchanged (143.626ms)
+  ✔ real client API renders the server error and allows file removal and retry (150.5576ms)
+  ✔ rejected and oversized uploads leave no files behind (0.6269ms)
+✔ BUG-004 upload API and frontend regression (567.7443ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1205.9576

@@ -11,6 +11,8 @@ router.post("/", authorize("teacher"), controller.createGame);
 router.get("/student", authorize("student"), controller.studentDashboard);
 router.get("/:id/my-result", authorize("student"), controller.studentResult);
 router.post("/:id/start", authorize("student"), controller.startGame);
+router.post("/attempts/:attemptId/answers", authorize("student"), controller.answerAttemptQuestion);
+router.post("/attempts/:attemptId/next", authorize("student"), controller.advanceAttemptQuestion);
 router.post("/attempts/:attemptId/submit", authorize("student"), controller.submitAttempt);
 router.get("/:id/leaderboard", controller.leaderboard);
 router.get("/:id/results", authorize("teacher"), controller.teacherResults);

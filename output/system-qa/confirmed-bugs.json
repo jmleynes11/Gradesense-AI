@@ -1,0 +1,449 @@
+[
+  {
+    "id": "QA-001",
+    "title": "Administrator-created accounts bypass credential validation",
+    "priority": "HIGH",
+    "module": "Admin / authentication",
+    "steps": "Create a teacher account with an invalid email; repeat with a one-character password.",
+    "expected": "HTTP 400; no account saved.",
+    "actual": "Both requests returned 201 and persisted accounts.",
+    "cause": "Admin create/update omitted the public signup email/password checks.",
+    "files": [
+      "backend/controllers/adminController.js"
+    ],
+    "fix": "Normalize and validate email; require an eight-character string password on create and supplied password changes.",
+    "evidence": "ADMIN-03, ADMIN-04; final-workflows.json; userNames.test.js",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-002",
+    "title": "Deleting a nonexistent account reports success",
+    "priority": "LOW",
+    "module": "Admin API",
+    "steps": "DELETE /api/admin/users/<valid nonexistent ObjectId> as admin.",
+    "expected": "HTTP 404.",
+    "actual": "HTTP 200: User deleted.",
+    "cause": "The delete result was ignored.",
+    "files": [
+      "backend/controllers/adminController.js"
+    ],
+    "fix": "Return 404 when findByIdAndDelete returns null.",
+    "evidence": "ADMIN-05; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-003",
+    "title": "Validation/conflict errors return 500 and expose database details",
+    "priority": "MEDIUM",
+    "module": "API / security",
+    "steps": "Create an assessment with difficulty=impossible; trigger a duplicate unique value.",
+    "expected": "400 validation or 409 conflict with a safe message.",
+    "actual": "500 containing Mongoose enum text or MongoDB collection/index details.",
+    "cause": "The shared error handler treated ordinary schema/duplicate errors as internal failures and echoed messages.",
+    "files": [
+      "backend/middleware/errorHandler.js",
+      "backend/config/db.js"
+    ],
+    "fix": "Map validation, duplicate keys, bad JSON, IDs, and Multer errors to appropriate responses; hide unexpected internal errors and raw connection messages.",
+    "evidence": "API-02; systemQaRegression.test.js; final-http.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-004",
+    "title": "A second manual assessment is blocked by the hash index",
+    "priority": "HIGH",
+    "module": "Assessments / MongoDB",
+    "steps": "Create two manual assessments for one teacher without pdfHash.",
+    "expected": "Both drafts persist; actual duplicate content hashes remain prohibited.",
+    "actual": "The second insert failed with E11000 for teacher + pdfHash:null.",
+    "cause": "A compound sparse unique index still includes records containing teacher, even when pdfHash is absent.",
+    "files": [
+      "backend/models/Assessment.js",
+      "backend/utils/assessmentHashIndex.js",
+      "backend/config/db.js"
+    ],
+    "fix": "Use a partial unique index restricted to string hashes. Build it before removing only the known legacy sparse index at startup. No document migration.",
+    "evidence": "ASM-00; index-migration.json; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-005",
+    "title": "Invalid question keys and negative points can be saved",
+    "priority": "HIGH",
+    "module": "Question authoring / grading",
+    "steps": "Save a True/False question with key=maybe; save an identification question with points=-5.",
+    "expected": "Reject both with HTTP 400.",
+    "actual": "Both returned 201; maybe silently became True.",
+    "cause": "Manual payload normalization defaulted every non-False value to True and did not validate positive points.",
+    "files": [
+      "backend/services/questionIntegrityService.js"
+    ],
+    "fix": "Require explicit True/False text and positive finite numeric points; reject non-list/non-text choices.",
+    "evidence": "QUESTION-01, QUESTION-02; systemQaRegression.test.js",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-006",
+    "title": "Foreign question references bypass teacher ownership",
+    "priority": "CRITICAL",
+    "module": "Assessment security",
+    "steps": "Teacher B creates a private question. Teacher A supplies its ID to assessment creation or the reorder endpoint.",
+    "expected": "Reject foreign references; no unauthorized academic relationship is accepted.",
+    "actual": "Foreign references were accepted. Source inspection additionally shows that owned-assessment detail populates question bodies and answer keys; the baseline probe did not separately capture that final disclosure request.",
+    "cause": "Assessment creation spread request fields; reorder trusted arbitrary question IDs without membership checks.",
+    "files": [
+      "backend/controllers/assessmentController.js",
+      "backend/controllers/questionController.js"
+    ],
+    "fix": "Allowlist assessment creation fields; require a full unique permutation of existing questions and verify question owner and parent assessment.",
+    "evidence": "QUESTION-05, QUESTION-07, ASM-06; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-007",
+    "title": "Question updates transfer ownership and corrupt relationships",
+    "priority": "HIGH",
+    "module": "Question security",
+    "steps": "Update an owned question while supplying another teacher ID and another assessment ID.",
+    "expected": "Ownership and parent association remain unchanged.",
+    "actual": "Both fields changed in MongoDB.",
+    "cause": "The update passed the entire validated body to findOneAndUpdate.",
+    "files": [
+      "backend/controllers/questionController.js"
+    ],
+    "fix": "Reject reassignment and allowlist editable question fields; enforce parent ownership.",
+    "evidence": "QUESTION-06; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-008",
+    "title": "Publication restrictions can be bypassed during edits",
+    "priority": "HIGH",
+    "module": "Assessment integrity",
+    "steps": "Edit a published question; send {status:closed,title:replacement} to a published assessment.",
+    "expected": "Published content stays immutable; closing only changes status.",
+    "actual": "Both content edits succeeded.",
+    "cause": "Question mutations had no publication gate; the assessment status exception also allowed unrelated fields.",
+    "files": [
+      "backend/controllers/questionController.js",
+      "backend/controllers/assessmentController.js"
+    ],
+    "fix": "Gate question create/update/delete/duplicate/reorder against the owned parent; reject content changes bundled with closing/archiving.",
+    "evidence": "ASM-10, ASM-11; final-workflows.json; fix-assessment-tests.log",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-009",
+    "title": "Answer normalization awards credit for different answers",
+    "priority": "HIGH",
+    "module": "Objective grading / choices",
+    "steps": "Grade C# against C++; grade 25 against 2.5; author choices containing C++ and C#.",
+    "expected": "Wrong answers receive zero; distinct valid choices remain distinct.",
+    "actual": "Symbols were removed, allowing wrong answers to match and collapsing valid choices.",
+    "cause": "ASCII-only normalization erased punctuation and non-Latin characters.",
+    "files": [
+      "backend/services/gradingService.js",
+      "backend/services/questionIntegrityService.js"
+    ],
+    "fix": "Preserve symbols and Unicode; normalize only Unicode compatibility, case, and whitespace for answer equality.",
+    "evidence": "GRADING-04; systemQaRegression.test.js; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-010",
+    "title": "Assessment-specific passing marks are ignored",
+    "priority": "HIGH",
+    "module": "Grading / results",
+    "steps": "Use a 90% passing mark and save or override an 80% result.",
+    "expected": "Fail under the configured threshold.",
+    "actual": "The result was marked passed using a hardcoded 75%.",
+    "cause": "Initial totals, recalculation, and overrides defaulted independently to 75.",
+    "files": [
+      "backend/models/Submission.js",
+      "backend/services/submissionService.js",
+      "backend/services/submissionResults.js",
+      "backend/controllers/submissionController.js"
+    ],
+    "fix": "Snapshot the passing mark on new submissions and use it consistently; legacy records use the available assessment threshold or the existing 75 fallback. Numerical historical grades are not regraded.",
+    "evidence": "GRADING-09; systemQaRegression.test.js",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-011",
+    "title": "A missing override score overwrites a valid grade with zero",
+    "priority": "HIGH",
+    "module": "Teacher grading",
+    "steps": "PATCH an already graded submission override with an empty body.",
+    "expected": "400; saved grade unchanged.",
+    "actual": "200; saved grade became zero and the dashboard followed that value.",
+    "cause": "Number(req.body.score || 0) converted absence into a legitimate zero.",
+    "files": [
+      "backend/controllers/submissionController.js"
+    ],
+    "fix": "Require an explicitly supplied numeric/string score before conversion and bounds checking.",
+    "evidence": "GRADING-10; ANALYTICS-01; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-012",
+    "title": "Students can access foreign or hidden game leaderboards",
+    "priority": "HIGH",
+    "module": "Quiz Game authorization",
+    "steps": "An unenrolled student GETs a game leaderboard; an enrolled student GETs a hidden leaderboard.",
+    "expected": "404 for foreign enrollment; 403 for hidden leaderboard.",
+    "actual": "Both returned 200.",
+    "cause": "Only the teacher branch checked game ownership; students had no enrollment/visibility checks.",
+    "files": [
+      "backend/controllers/quizGameController.js"
+    ],
+    "fix": "Check student subject membership and showLeaderboard before loading rankings; reject other roles.",
+    "evidence": "GAME-03, GAME-07; final-workflows.json; teacherQuizGameResults.test.js",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-013",
+    "title": "Quiz Game updates allow owner and foreign subject reassignment",
+    "priority": "HIGH",
+    "module": "Quiz Game security",
+    "steps": "PUT an owned game with a different teacher and another teacher's subjectRef; inject question IDs on creation.",
+    "expected": "Keep ownership and relationships restricted to authorized records.",
+    "actual": "Owner and subject changed through a general Object.assign.",
+    "cause": "Create/update trusted fields outside the editable game configuration.",
+    "files": [
+      "backend/controllers/quizGameController.js"
+    ],
+    "fix": "Allowlist game configuration, force an empty draft on create, reject owner transfer, and validate replacement subjects.",
+    "evidence": "GAME-08; final-workflows.json; fix-game-tests.log",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-014",
+    "title": "Assessment deletion leaves start sessions orphaned",
+    "priority": "MEDIUM",
+    "module": "Database lifecycle",
+    "steps": "Start a disposable assessment, then delete it as its teacher.",
+    "expected": "Related AssessmentSession and question documents are removed.",
+    "actual": "An AssessmentSession remained for the deleted assessment.",
+    "cause": "The existing cascade omitted AssessmentSession.",
+    "files": [
+      "backend/services/assessmentService.js"
+    ],
+    "fix": "Include sessions in the existing deletion cascade.",
+    "evidence": "DB-01; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-015",
+    "title": "Deleting a subject leaves Quiz Games without a subject",
+    "priority": "MEDIUM",
+    "module": "Subjects / database",
+    "steps": "Create a subject containing a Quiz Game but no assessments; delete the subject.",
+    "expected": "Reject deletion while the game references it.",
+    "actual": "200; the game retained an unavailable subjectRef.",
+    "cause": "The guard checked only assessments.",
+    "files": [
+      "backend/controllers/subjectController.js"
+    ],
+    "fix": "Reject subject deletion while QuizGame.exists({subjectRef}) is true.",
+    "evidence": "DB-02; final-workflows.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-016",
+    "title": "Game reorder silently removes questions",
+    "priority": "MEDIUM",
+    "module": "Quiz Game authoring",
+    "steps": "Send an empty, incomplete, or duplicate orderedQuestionIds array.",
+    "expected": "400 unless the array is a complete unique permutation.",
+    "actual": "An empty array was accepted and removed all game questions.",
+    "cause": "The endpoint filtered input IDs instead of validating the complete set.",
+    "files": [
+      "backend/controllers/quizGameController.js"
+    ],
+    "fix": "Require every existing question exactly once.",
+    "evidence": "EXTRA-01; final-additional.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-017",
+    "title": "Deleting a referenced account orphans academic records",
+    "priority": "MEDIUM",
+    "module": "Admin / database",
+    "steps": "Create a teacher, assign a subject, then delete the teacher.",
+    "expected": "409 and preserved account; disabling remains available.",
+    "actual": "200 and a subject with a nonexistent teacher.",
+    "cause": "Account deletion did not check academic references.",
+    "files": [
+      "backend/controllers/adminController.js"
+    ],
+    "fix": "Guard subject/class memberships, owned assessments/games/questions, and student submissions/game attempts.",
+    "evidence": "EXTRA-02; final-additional.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-018",
+    "title": "Removed game questions remain as orphan documents",
+    "priority": "MEDIUM",
+    "module": "Quiz Game / database",
+    "steps": "Add a disposable game question and remove it from the game.",
+    "expected": "The unreferenced question document is removed.",
+    "actual": "The game reference disappeared but the document remained.",
+    "cause": "Removal only pulled the ID from the game.",
+    "files": [
+      "backend/controllers/quizGameController.js"
+    ],
+    "fix": "Delete an owned question only after confirming no game still references it.",
+    "evidence": "EXTRA-03; final-additional.json; opt-in-game-integration.log",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-019",
+    "title": "Generated quizzes accept all/none-of-the-above choices",
+    "priority": "MEDIUM",
+    "module": "AI question integrity",
+    "steps": "Normalize an otherwise valid MC response containing All of the above or None of the above.",
+    "expected": "Reject the item and use the existing bounded repair/fallback path.",
+    "actual": "The item survived validation.",
+    "cause": "There was no application-level forbidden-choice check.",
+    "files": [
+      "backend/services/questionIntegrityService.js",
+      "backend/services/aiService.js"
+    ],
+    "fix": "Reject these choices during generated-question normalization and state the constraint in the prompt.",
+    "evidence": "service-reproduction-tests.log; systemQaRegression.test.js; quiz-semantic-retest.log",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-020",
+    "title": "Corrupt or expired cached sessions break frontend recovery",
+    "priority": "MEDIUM",
+    "module": "Frontend authentication",
+    "steps": "Load malformed cached user JSON; load a cached user without a token; let /auth/me reject a saved token.",
+    "expected": "Render login safely and clear rejected credentials.",
+    "actual": "Malformed JSON threw; cached identity could show a dashboard; 401 refresh failures were ignored.",
+    "cause": "Storage initialization trusted JSON and the session refresh catch discarded all errors.",
+    "files": [
+      "client/src/context/AuthContext.jsx"
+    ],
+    "fix": "Validate cached role/token presence, catch invalid JSON, and clear identity on 401/403 while retaining transient network-error behavior.",
+    "evidence": "frontend-session-reproduction.log; systemQaRegression.test.js; fix-session-game-retest.log",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-021",
+    "title": "Identification answer keys can fail to answer their own question",
+    "priority": "HIGH",
+    "module": "AI Quiz Generator",
+    "steps": "Generate from the synthetic circuit lesson; inspect Define the term voltage with key voltage.",
+    "expected": "A stem whose requested response matches its key.",
+    "actual": "The returned key repeated the term instead of defining it.",
+    "cause": "Structural validation checked only nonempty text and answer presence.",
+    "files": [
+      "backend/services/questionIntegrityService.js",
+      "backend/services/aiService.js"
+    ],
+    "fix": "Reject generated identification stems that reveal their expected term; strengthen the identification instructions.",
+    "evidence": "live-quiz-before-fix.json; quiz-semantic-reproduction.log; quiz-semantic-retest.log; live-quiz-review.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-022",
+    "title": "Semantically ambiguous generated MC questions still pass validation",
+    "priority": "HIGH",
+    "module": "AI Quiz Generator / grading",
+    "steps": "Replay the original live-generated Ohm's law item containing V=IR and I=V/R among its options.",
+    "expected": "Reject or flag multiple mathematically correct answers and a stem/answer-form mismatch.",
+    "actual": "The original item is still accepted by deterministic validation after prompt mitigation.",
+    "cause": "Token overlap, unique strings, and schema checks do not establish that exactly one choice is factually correct.",
+    "files": [
+      "backend/services/aiService.js",
+      "backend/services/questionIntegrityService.js"
+    ],
+    "fix": "Prompt mitigation explicitly forbids equivalent-formula distractors and mismatched answer forms. The new five-item sample reviewed correctly. A reliable semantic review remains outside the implemented deterministic checks; this issue is unresolved, not marked fixed.",
+    "evidence": "final-semantic-risk.json; live-quiz-before-fix.json; live-quiz-review.json",
+    "status": "MITIGATED — REMAINS OPEN"
+  },
+  {
+    "id": "QA-023",
+    "title": "Bodyless public authentication requests return 500",
+    "priority": "MEDIUM",
+    "module": "API validation",
+    "steps": "POST login or registration with no request body or Content-Type.",
+    "expected": "401 invalid credentials / 400 missing fields.",
+    "actual": "500 due to destructuring undefined req.body.",
+    "cause": "Parsers leave req.body undefined when no body is supplied.",
+    "files": [
+      "backend/server.js"
+    ],
+    "fix": "Initialize absent parsed bodies to an empty object before routes.",
+    "evidence": "baseline-http.json; final-http.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-024",
+    "title": "Unsupported profile images return 500",
+    "priority": "MEDIUM",
+    "module": "Profile upload",
+    "steps": "Upload a harmless .exe as application/octet-stream to profile-image using a QA session.",
+    "expected": "400 with a clear unsupported-image response.",
+    "actual": "500.",
+    "cause": "The profile file filter created an error without an HTTP validation status.",
+    "files": [
+      "backend/middleware/profileImageUpload.js"
+    ],
+    "fix": "Return status 400 and UNSUPPORTED_IMAGE_TYPE from the existing file filter. Signature checks remain active.",
+    "evidence": "baseline-http.json; final-http.json; fix-http-validation-tests.log",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-025",
+    "title": "Production socket URL derivation corrupts api-prefixed hosts",
+    "priority": "HIGH",
+    "module": "Production configuration / sockets",
+    "steps": "Configure VITE_API_URL=https://api.example.invalid/api and initialize the socket client.",
+    "expected": "https://api.example.invalid.",
+    "actual": "https:/.example.invalid/api.",
+    "cause": "Unanchored string replacement removed /api in the hostname instead of the trailing path.",
+    "files": [
+      "client/src/services/socket.js"
+    ],
+    "fix": "Remove only a trailing /api or /api/ suffix, matching the existing media URL convention.",
+    "evidence": "production-socket-reproduction.log; production-socket-retest.log; systemQaRegression.test.js",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-026",
+    "title": "Maximum game points omit bonuses and misreport disabled points",
+    "priority": "MEDIUM",
+    "module": "Quiz Game scores / UI",
+    "steps": "View a one-question game with default 100 base and 50 speed bonus; repeat with points disabled.",
+    "expected": "Maximum 150, or zero with points disabled.",
+    "actual": "Maximum 100; the UI fallback also replaced zero with 100.",
+    "cause": "The API counted base points only and the UI used a truthy fallback.",
+    "files": [
+      "backend/controllers/quizGameController.js",
+      "client/src/pages/student/StudentQuizGames.jsx"
+    ],
+    "fix": "Include possible speed/streak bonuses and respect disabled points; use a nullish UI fallback.",
+    "evidence": "before-points-fix-additional.json; final-additional.json; browser-results.json",
+    "status": "FIXED"
+  },
+  {
+    "id": "QA-027",
+    "title": "Interrupted games cannot resume their existing attempt",
+    "priority": "HIGH",
+    "module": "Quiz Game sessions",
+    "steps": "Start a game, interrupt/reload the UI, then choose Play Now again.",
+    "expected": "Resume the same in-progress attempt and original sequence; completed attempts remain blocked.",
+    "actual": "400 already in progress left the user unable to continue.",
+    "cause": "The start endpoint rejected every existing attempt; frontend state always initialized a new local game.",
+    "files": [
+      "backend/controllers/quizGameController.js",
+      "backend/models/QuizGameAttempt.js",
+      "client/src/pages/student/StudentQuizGames.jsx"
+    ],
+    "fix": "Resume the existing attempt with saved answer feedback, score, streak, sequence, and timestamps; restore the next unanswered question or locked final feedback. Add optional answer timestamps; do not create a second attempt.",
+    "evidence": "before-resume-fix-additional.json; final-additional.json; game-resume-ui-retest.log; opt-in-game-integration.log; browser-results.json",
+    "status": "FIXED"
+  }
+]

@@ -59,7 +59,7 @@ async function processOverallFeedback(submission, assessment, retry = false) {
       { "overallFeedback.status": "processing", "overallFeedback.leaseUntil": { $lt: new Date() } },
       ...(retry ? [{ "overallFeedback.status": "failed" }] : []),
     ],
-  }, { $set: { overallFeedback: { status: "processing", inputHash: hash, leaseOwner: owner, leaseUntil: new Date(Date.now() + leaseMs) } } }, { new: true });
+  }, { $set: { overallFeedback: { status: "processing", inputHash: hash, leaseOwner: owner, leaseUntil: new Date(Date.now() + leaseMs) } } }, { returnDocument: 'after' });
   if (!lease) return;
   let generated;
   try { generated = await generation.generateOverallFeedback(feedbackInput(submission, assessment)); }

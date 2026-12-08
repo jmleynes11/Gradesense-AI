@@ -1,0 +1,10 @@
+{"clock":"2026-11-03T12:00:30.000Z","status":429,"retryAfter":"3570","body":{"message":"Too many requests. Please try again later.","retryAfter":3570}}
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (167.5395ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1032.9705

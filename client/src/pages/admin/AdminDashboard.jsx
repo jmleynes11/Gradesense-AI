@@ -8,7 +8,7 @@ export default function AdminDashboard() {
   if (loading || error) return <LoadingState label="Loading records" error={error} />;
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         <StatCard label="Total Teachers" value={data?.totalTeachers} />
         <StatCard label="Total Students" value={data?.totalStudents} />
         <StatCard label="Total Users" value={data?.totalUsers} />

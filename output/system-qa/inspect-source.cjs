@@ -1,0 +1,7 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'../..'),files=[],syntax=[];
+for(const directory of ['backend/controllers','backend/routes','backend/models','backend/middleware','backend/services','backend/config','backend/utils','backend/templates','client/src'])walk(directory);
+function walk(relative){const absolute=path.join(root,relative);for(const entry of fs.readdirSync(absolute,{withFileTypes:true})){const p=path.join(relative,entry.name);if(entry.isDirectory())walk(p);else if(/\.(js|jsx|css)$/.test(entry.name)){const data=fs.readFileSync(path.join(root,p),'utf8');files.push({path:p.replaceAll('\\','/'),lines:data.split('\n').length,sha256:crypto.createHash('sha256').update(data).digest('hex')});if(relative.startsWith('backend')&&entry.name.endsWith('.js')){const r=spawnSync(process.execPath,['--check',path.join(root,p)],{encoding:'utf8',windowsHide:true});syntax.push({file:p.replaceAll('\\','/'),status:r.status===0?'PASS':'FAIL'});}}}}
+for(const p of ['backend/server.js']){const r=spawnSync(process.execPath,['--check',path.join(root,p)],{windowsHide:true});syntax.push({file:p,status:r.status===0?'PASS':'FAIL'});}
+fs.writeFileSync(path.join(__dirname,'source-inventory.json'),JSON.stringify({at:new Date().toISOString(),files,syntaxChecks:syntax},null,2));
+console.log(JSON.stringify({sourceFiles:files.length,backendSyntaxChecks:syntax.length,syntaxFailures:syntax.filter(r=>r.status==='FAIL').length}));

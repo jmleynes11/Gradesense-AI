@@ -14,7 +14,7 @@ async function listNotifications(req, res) {
 }
 
 async function markRead(req, res) {
-  const item = await Notification.findOneAndUpdate({ _id: req.params.id, student: req.user._id }, { isRead: true }, { new: true });
+  const item = await Notification.findOneAndUpdate({ _id: req.params.id, student: req.user._id }, { isRead: true }, { returnDocument: 'after' });
   if (!item) return res.status(404).json({ message: "Notification not found" });
   notifyReadState(req.user._id);
   res.json({ notification: item, unreadCount: await Notification.countDocuments({ student: req.user._id, isRead: false }) });

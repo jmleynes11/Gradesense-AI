@@ -33,11 +33,10 @@ async function gradeAnswer(question, answer, context = {}) {
       const codeAnswer = typeof answer === "object" && answer !== null ? answer : { code: answer };
       return {
         ...baseAnswerSnapshot(question, codeAnswer),
-        score: 0,
-        finalScore: 0,
-        isCorrect: false,
+        score: null,
+        finalScore: null,
         feedback: "Coding submission saved for teacher review.",
-        aiStatus: "not_applicable",
+        aiStatus: "pending_review",
         strengths: [],
         weaknesses: [],
         suggestions: [],
@@ -102,7 +101,7 @@ async function gradeAnswer(question, answer, context = {}) {
   };
 }
 
-function summarizeSubmission(answers, assessment) {
+function summarizeSubmission(answers, assessment, passingMark = assessment?.passingMark ?? 75) {
   const graded = answers.filter(isAnswerGraded);
   const pendingQuestionCount = answers.length - graded.length;
   const gradedPointsEarned = Number(graded.reduce((sum, answer) => sum + (answer.finalScore ?? answer.score), 0).toFixed(2));
@@ -121,12 +120,12 @@ function summarizeSubmission(answers, assessment) {
     percentage: pending ? null : percentage,
     finalScore: pending ? null : gradedPointsEarned,
     finalPercentage: pending ? null : percentage,
-    passStatus: pending ? "not_applicable" : passStatus(percentage),
+    passStatus: pending ? "not_applicable" : passStatus(percentage, passingMark),
   };
 }
 
 function summarizeFinalSubmission(submission) {
-  Object.assign(submission, summarizeSubmission(submission.answers));
+  Object.assign(submission, summarizeSubmission(submission.answers, undefined, submission.passingMark ?? submission.assessment?.passingMark ?? 75));
   submission.aiGradingStatus = aiGradingStatus(submission.answers);
   submission.status = submission.finalScore === null ? "submitted" : "graded";
   return submission;
@@ -139,9 +138,9 @@ function isAnswerGraded(answer) {
 
 function aiGradingStatus(answers) {
   const essayAnswers = answers.filter((answer) => answer.questionType === "essay");
-  if (!essayAnswers.length) return "not_required";
   if (essayAnswers.some((answer) => answer.aiStatus === "processing")) return "processing";
-  if (essayAnswers.some((answer) => !isAnswerGraded(answer))) return "pending_review";
+  if (answers.some((answer) => !isAnswerGraded(answer))) return "pending_review";
+  if (!essayAnswers.length) return "not_required";
   if (essayAnswers.some((answer) => answer.aiStatus === "local_fallback")) return "partial_fallback";
   return "completed";
 }

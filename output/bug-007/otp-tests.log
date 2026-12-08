@@ -1,0 +1,38 @@
+✔ secure code generator always returns six digits and preserves leading zeroes (6.0576ms)
+✔ only keyed HMAC, identity, purpose, attempts and timestamps are persisted (6.7713ms)
+✔ correct code succeeds once; replay fails; consumed record still enforces cooldown (3.2618ms)
+✔ malformed codes never reserve an attempt (1.8267ms)
+✔ fifth wrong attempt kills code even if sixth is correct; fifth correct attempt is allowed (2.3704ms)
+✔ expiry accepts at 4:59 and rejects at 5:01 and exactly the deadline without relying on cleanup (1.3705ms)
+✔ purpose and pending registration are isolated, including hash namespace (1.3858ms)
+✔ replacement invalidates old code and resets attempts (1.2962ms)
+✔ concurrent valid requests consume once; concurrent wrong requests cannot exceed cap (2.0255ms)
+✔ concurrent resends send one email and return authoritative cooldown; replacement allowed at 60s (1.3796ms)
+✔ Resend returned errors and thrown errors remove only the failed issuance and never expose secrets (22.312ms)
+✔ delayed email failure cannot delete a newer OTP (1.5848ms)
+✔ official Resend SDK receives both email parts, configured sender and safe subject in one send (4.9323ms)
+✔ HTML/text template escapes values, includes shared expiry, and has no external resources or code in subject (1.5709ms)
+✔ startup rejects missing variables, short secrets and malformed senders (1.7953ms)
+✔ pending JWT is denied by protected API routes and notification sockets before user lookup (3.7589ms)
+✔ HTTP registration sends one email; code finalizes signup without a session; password login needs no OTP (208.4155ms)
+✔ HTTP send failure returns generic 503 and removes record; absent pending state cannot send (19.497ms)
+✔ registration OTP endpoints reject legacy login challenges and accounts that are no longer pending signups (22.2878ms)
+✔ pending registration outlives OTP expiry, permits resend, and dies at its own expiry without renewal (25.2378ms)
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (hour start) (34.3137ms)
+✔ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (hour start) (119.422ms)
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (inside the windows) (38.303ms)
+✔ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (inside the windows) (109.1999ms)
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (60 seconds before reset) (31.4402ms)
+✔ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (60 seconds before reset) (72.7293ms)
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (30 seconds before reset) (31.2356ms)
+✔ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (30 seconds before reset) (71.1113ms)
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (1 millisecond before reset) (25.3654ms)
+✔ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (1 millisecond before reset) (81.8878ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1838.4948

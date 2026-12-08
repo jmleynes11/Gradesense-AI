@@ -1,0 +1,7 @@
+{
+  "database": "gradesense_qa_00202b442682acbb",
+  "port": 5055,
+  "health": 200,
+  "isolated": true,
+  "pid": 21604
+}

@@ -1,0 +1,18 @@
+npm warn cleanup Failed to remove some directories [
+npm warn cleanup   [
+npm warn cleanup     'C:\\Users\\jmley\\Desktop\\Gradesense-AI\\client\\node_modules\\@rolldown\\.binding-win32-x64-msvc-hjve1myx',
+npm warn cleanup     [Error: EPERM: operation not permitted, unlink 'C:\Users\jmley\Desktop\Gradesense-AI\client\node_modules\@rolldown\.binding-win32-x64-msvc-hjve1myx\rolldown-binding.win32-x64-msvc.node'] {
+npm warn cleanup       errno: -4048,
+npm warn cleanup       code: 'EPERM',
+npm warn cleanup       syscall: 'unlink',
+npm warn cleanup       path: 'C:\\Users\\jmley\\Desktop\\Gradesense-AI\\client\\node_modules\\@rolldown\\.binding-win32-x64-msvc-hjve1myx\\rolldown-binding.win32-x64-msvc.node'
+npm warn cleanup     }
+npm warn cleanup   ]
+npm warn cleanup ]
+
+removed 1 package, changed 18 packages, and audited 105 packages in 7s
+
+28 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities

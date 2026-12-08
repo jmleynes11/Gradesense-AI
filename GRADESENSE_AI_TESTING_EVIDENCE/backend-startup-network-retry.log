@@ -1,0 +1,169 @@
+◇ injected env (16) from .env // tip: ⌘ override existing { override: true }
+MongoDB connected successfully.
+Server listening on port 5000
+{"event":"email_verification_failure","operation":"configuration","code":"EMAIL_CONFIG_INVALID","fields":["FRONTEND_URL"]}
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'before'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'before'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 1,
+  status: 422,
+  code: 'DOCUMENT_EMPTY_OR_CORRUPT',
+  message: 'The uploaded text input does not contain enough readable lesson text.'
+}
+[Quiz generation] {
+  event: 'request_received',
+  requestedCounts: { multipleChoice: -1, trueFalse: 0, identification: 0, essay: 0 },
+  lessonCharacters: 609,
+  sourceType: 'txt',
+  extractedCharacters: 609,
+  truncated: false
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 59,
+  status: 400,
+  code: 'INVALID_QUESTION_COUNT',
+  message: 'Question counts must be non-negative whole numbers.'
+}
+[Quiz generation] {
+  event: 'request_received',
+  requestedCounts: { multipleChoice: 2, trueFalse: 0, identification: 0, essay: 0 },
+  lessonCharacters: 609,
+  sourceType: 'text',
+  extractedCharacters: 609,
+  truncated: false
+}
+[Quiz AI provider] {
+  event: 'primary_selected',
+  requestId: 'e8f75440-d927-4a07-96b6-0cd8511f811b',
+  provider: 'groq',
+  model: 'openai/gpt-oss-20b'
+}
+[Quiz AI provider] {
+  event: 'lesson_payload_prepared',
+  requestId: 'e8f75440-d927-4a07-96b6-0cd8511f811b',
+  lessonTokens: 153,
+  requestedQuestions: 2,
+  payloadCharacters: 3553,
+  outputTokenLimit: 1200
+}
+[Quiz AI provider] {
+  event: 'provider_succeeded',
+  requestId: 'e8f75440-d927-4a07-96b6-0cd8511f811b',
+  provider: 'groq',
+  elapsedMs: 968,
+  tokenUsage: {
+    queue_time: 0.196343224,
+    prompt_tokens: 1101,
+    prompt_time: 0.05708458,
+    completion_tokens: 250,
+    completion_time: 0.297308364,
+    total_tokens: 1351,
+    total_time: 0.354392944,
+    completion_tokens_details: { reasoning_tokens: 27 }
+  }
+}
+[Quiz AI provider] {
+  event: 'operation_finished',
+  requestId: 'e8f75440-d927-4a07-96b6-0cd8511f811b',
+  finalProvider: 'groq',
+  elapsedMs: 969,
+  tokenUsage: { prompt: 1101, completion: 250, total: 1351 },
+  usageIncomplete: false
+}
+[Quiz generation] { event: 'draft_saved', elapsedMs: 1327, cached: false }
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'before'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Quiz generation] {
+  event: 'request_received',
+  requestedCounts: { multipleChoice: -1, trueFalse: 0, identification: 0, essay: 0 },
+  lessonCharacters: 350,
+  sourceType: 'pdf',
+  extractedCharacters: 366,
+  truncated: false
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 519,
+  status: 400,
+  code: 'INVALID_QUESTION_COUNT',
+  message: 'Question counts must be non-negative whole numbers.'
+}
+[Quiz generation] {
+  event: 'request_received',
+  requestedCounts: { multipleChoice: -1, trueFalse: 0, identification: 0, essay: 0 },
+  lessonCharacters: 364,
+  sourceType: 'docx',
+  extractedCharacters: 367,
+  truncated: false
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 259,
+  status: 400,
+  code: 'INVALID_QUESTION_COUNT',
+  message: 'Question counts must be non-negative whole numbers.'
+}
+[Quiz generation] {
+  event: 'request_received',
+  requestedCounts: { multipleChoice: -1, trueFalse: 0, identification: 0, essay: 0 },
+  lessonCharacters: 346,
+  sourceType: 'pptx',
+  extractedCharacters: 346,
+  truncated: false
+}
+[Quiz generation] {
+  event: 'failed',
+  elapsedMs: 56,
+  status: 400,
+  code: 'INVALID_QUESTION_COUNT',
+  message: 'Question counts must be non-negative whole numbers.'
+}
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'before'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'before'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'before'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Essay AI grading] {"event":"grading_started","requestId":"1b0c95d8-a5a7-49a4-b8fe-7ef549babf90","assessmentId":"6aefd0ae5cd3d2fd2995f279","questionId":"6aefd0ae5cd3d2fd2995f27b","elapsedMs":1,"maxScore":10,"criteriaCount":2,"answerCharacters":163,"lessonCharacters":56,"contextCompacted":false,"studentAnswer":{"characters":163,"fingerprint":"d4fef9a8c50b5992109ad48d8fe943f8b4c37c88cd9162b59f2de0e6c20e72c8","content":"[redacted]"},"referenceAnswer":{"characters":110,"fingerprint":"53c7edda9ca79fcc33c6907fa585e1d410b3ddc52e61b087a4890e6602186937","content":"[redacted]"},"criterionMaxScores":[5,5],"scorePrecision":0,"contentLogging":"redacted"}
+[Essay AI grading] {"event":"provider_started","requestId":"1b0c95d8-a5a7-49a4-b8fe-7ef549babf90","assessmentId":"6aefd0ae5cd3d2fd2995f279","questionId":"6aefd0ae5cd3d2fd2995f27b","elapsedMs":2,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"retries":0}
+[Essay AI grading] {"event":"provider_response","requestId":"1b0c95d8-a5a7-49a4-b8fe-7ef549babf90","assessmentId":"6aefd0ae5cd3d2fd2995f279","questionId":"6aefd0ae5cd3d2fd2995f27b","elapsedMs":1087,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"providerRequestId":"req_01m6wcecg5e3286y49p7kcebbj","finishReason":"stop","tokenUsage":{"queue_time":0.00529636,"prompt_tokens":1138,"prompt_time":0.0700688,"completion_tokens":570,"completion_time":0.707946857,"total_tokens":1708,"total_time":0.778015657,"completion_tokens_details":{"reasoning_tokens":379}}}
+[Essay AI grading] {"event":"grading_completed","requestId":"1b0c95d8-a5a7-49a4-b8fe-7ef549babf90","assessmentId":"6aefd0ae5cd3d2fd2995f279","questionId":"6aefd0ae5cd3d2fd2995f27b","elapsedMs":1090,"provider":"groq","model":"openai/gpt-oss-20b","attempt":1,"score":10,"maxScore":10,"percentage":100,"feedback":{"characters":62,"fingerprint":"628f5a1d5a0cd40855f6d9f12b25b5481a509c0776573446d8495d8eaab49868","content":"[redacted]"},"criterionScores":[{"score":5,"maxScore":5},{"score":5,"maxScore":5}],"contentLogging":"redacted"}
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[Essay AI grading] {"event":"grading_validation_failed","requestId":"051378a2-2fa7-4f4b-83eb-5ecff21d8253","assessmentId":null,"questionId":null,"elapsedMs":0,"rule":"invalid_max_score"}
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7316) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.

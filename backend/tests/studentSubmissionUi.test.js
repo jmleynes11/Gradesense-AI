@@ -12,6 +12,8 @@ const subjectData = (submissions = []) => ({ subject: { _id: "subject", name: "S
 async function mount(file, component, initialData, props = {}, overrides = {}, storage = new Map()) {
   const { transformWithOxc } = await import("../../client/node_modules/vite/dist/node/index.js");
   const { studentAssessmentSubmission } = await import("../../client/src/services/studentAssessmentSubmission.js");
+  const { AssessmentAttemptMonitor } = await import("../../client/src/services/assessmentAttemptMonitor.js");
+  const { AssessmentExaminationMode } = await import("../../client/src/services/assessmentExaminationMode.js");
   const grade = await import("../../client/src/services/gradeDisplay.js");
   const source = fs.readFileSync(path.join(__dirname, `../../client/src/pages/student/${file}.jsx`), "utf8")
     .replace(/^import .*;\r?\n/gm, "").replace("export default function", "function");
@@ -19,6 +21,15 @@ async function mount(file, component, initialData, props = {}, overrides = {}, s
   const states = [], effects = [], setters = [], intervals = new Set(), listeners = new Map(), timeouts = new Set();
   let index = 0, dirty = false, pendingEffects = [], tree;
   let serverData = structuredClone(initialData);
+  let activeAttempt, attemptAnchor;
+  const pageListeners = new Map();
+  const focusAttributes = new Map();
+  const pageDocument = { visibilityState: "visible", addEventListener: (event, callback) => pageListeners.set(event, callback),
+    removeEventListener: (event) => pageListeners.delete(event), fullscreenElement: null,
+    documentElement: { requestFullscreen() { pageDocument.fullscreenElement = this; pageListeners.get("fullscreenchange")?.(); return Promise.resolve(); } },
+    exitFullscreen() { pageDocument.fullscreenElement = null; pageListeners.get("fullscreenchange")?.(); return Promise.resolve(); },
+    querySelector: () => ({ setAttribute: (key, value) => focusAttributes.set(key, value), removeAttribute: key => focusAttributes.delete(key) }),
+  };
   const h = (type, props, ...children) => typeof type === "function" ? type({ ...props, children }) : ({ type, props: props || {}, children: children.flat(Infinity) });
   const api = {
     async subjectDetails() { return structuredClone(serverData); },
@@ -27,13 +38,37 @@ async function mount(file, component, initialData, props = {}, overrides = {}, s
     async studentAssessment() { return structuredClone(assessment); },
     async assessmentInstructions() { const { questions, ...details } = structuredClone(assessment); return details; },
     async startAssessment() { const now = new Date(); return { _id: "session", startedAt: now.toISOString(), expiresAt: new Date(now.getTime() + 1800000).toISOString(), serverNow: now.toISOString() }; },
+    async assessmentAttempt() {
+      if (!activeAttempt) throw Object.assign(new Error("No active attempt"), { status: 403 });
+      return { ...activeAttempt, serverNow: new Date(attemptAnchor.server + performance.now() - attemptAnchor.monotonic).toISOString() };
+    },
+    async saveAssessmentDraft(id, body) {
+      activeAttempt = { ...activeAttempt, draftAnswers: body.answers, draftRevision: (activeAttempt.draftRevision || 0) + 1 };
+      return api.assessmentAttempt();
+    },
+    async recordAssessmentViolation(id, body = {}) {
+      if (body.kind === "fullscreen") {
+        const count = (activeAttempt.fullscreenExitCount || 0) + 1;
+        activeAttempt = { ...activeAttempt, fullscreenExitCount: count, fullscreenWarningUntil: new Date(Date.now() + 5000).toISOString(), ...(count >= 3 ? { status: "submitted", submissionId: "saved", submissionReason: "fullscreen_limit" } : {}) };
+        return api.assessmentAttempt();
+      }
+      const count = (activeAttempt.violationCount || 0) + 1;
+      activeAttempt = { ...activeAttempt, violationCount: count, ...(count >= 1 ? { status: "submitted", submissionId: "saved", submissionReason: "tab_switch_limit" } : {}) };
+      return api.assessmentAttempt();
+    },
     ...overrides,
+  };
+  const originalStart = api.startAssessment;
+  api.startAssessment = async (...args) => {
+    activeAttempt = await originalStart(...args);
+    attemptAnchor = { server: +new Date(activeAttempt.serverNow), monotonic: performance.now() };
+    return activeAttempt;
   };
   const dependencies = {
     h, React: { Fragment: "Fragment" }, api, studentAssessmentSubmission, ...grade,
     Panel: "Panel", SimpleTable: "SimpleTable", LoadingState: "LoadingState", PageHeader: "PageHeader", StatusBadge: "StatusBadge",
-    AssessmentResults: "AssessmentResults", StudentAssessments: "StudentAssessments",
-    ArrowLeft: "ArrowLeft", ArrowRight: "ArrowRight", CheckCircle2: "CheckCircle2", Clock: "Clock", FileText: "FileText", Info: "Info", LoaderCircle: "LoaderCircle",
+    AssessmentResults: "AssessmentResults", StudentAssessments: "StudentAssessments", AssessmentIntegrityDialog: "AssessmentIntegrityDialog", FullscreenWarningOverlay: "FullscreenWarningOverlay",
+    ArrowLeft: "ArrowLeft", ArrowRight: "ArrowRight", CheckCircle2: "CheckCircle2", Clock: "Clock", FileText: "FileText", Info: "Info", TriangleAlert: "TriangleAlert", LoaderCircle: "LoaderCircle",
     subjectGradeDisplay: () => ({}),
     useState(initial) {
       const key = index++;
@@ -61,6 +96,12 @@ async function mount(file, component, initialData, props = {}, overrides = {}, s
       addEventListener(event, callback) { listeners.set(event, callback); }, removeEventListener(event) { listeners.delete(event); },
     },
   };
+  dependencies.AssessmentAttemptMonitor = class extends AssessmentAttemptMonitor {
+    constructor(options) { super({ ...options, page: pageDocument, browser: dependencies.window, storage: dependencies.window.localStorage }); }
+  };
+  dependencies.AssessmentExaminationMode = class extends AssessmentExaminationMode {
+    constructor(options) { super({ ...options, page: pageDocument, browser: dependencies.window }); }
+  };
   const instructionsSource = fs.readFileSync(path.join(__dirname, "../../client/src/pages/student/AssessmentInstructions.jsx"), "utf8")
     .replace(/^import .*;\r?\n/gm, "").replace("export default function", "function");
   const instructionsCode = (await transformWithOxc(instructionsSource, "AssessmentInstructions.jsx", { jsx: { runtime: "classic", pragma: "h" } })).code;
@@ -83,7 +124,10 @@ async function mount(file, component, initialData, props = {}, overrides = {}, s
   const table = () => find((node) => node.type === "SimpleTable");
   function unmount() { for (const effect of effects) effect?.cleanup?.(); }
   render(); await flush();
-  return { api, find, text, button, table, flush, unmount, intervals, listeners, timeouts, storage, allText: () => text(tree), setServerData(data) { serverData = structuredClone(data); }, async poll() { const callbacks = [...timeouts]; timeouts.clear(); for (const callback of callbacks) await callback(); await flush(); } };
+  return { api, find, text, button, table, flush, unmount, intervals, listeners, timeouts, storage, allText: () => text(tree),
+    focusAttributes, async exitFullscreen() { await pageDocument.exitFullscreen(); await flush(); },
+    async visibility(state) { pageDocument.visibilityState = state; pageListeners.get("visibilitychange")?.(); await flush(); },
+    setServerData(data) { serverData = structuredClone(data); }, async poll() { const callbacks = [...timeouts]; timeouts.clear(); for (const callback of callbacks) await callback(); await flush(); } };
 }
 
 test("submission labels distinguish missing, incomplete, pending and finalized records, including zero grades", async () => {
@@ -158,6 +202,7 @@ test("standalone submission blocks double clicks and opens the saved results imm
   const event = { preventDefault() {}, currentTarget: { supportingDocument: { files: [] } } };
   const first = form.props.onSubmit(event);
   await form.props.onSubmit(event);
+  await page.flush();
   assert.equal(posts, 1);
   release(submitted); await first; await page.flush();
   const results = page.find((node) => node.type === "AssessmentResults");
@@ -174,6 +219,53 @@ test("standalone submission blocks double clicks and opens the saved results imm
   assert.ok(resultsCard); resultsCard.props.onClick(); await page.flush();
   assert.equal(page.find((node) => node.type === "AssessmentResults").props.submissionId, "saved");
   page.unmount();
+});
+
+test("first inactivity event opens automatic submission results", async () => {
+  const page = await mount("StudentAssessments", "StudentAssessments", [assessment], { initialAssessmentId: "quiz" }, {
+    async submission() { return { ...graded, submissionReason: "tab_switch_limit" }; },
+  });
+  assert.equal(page.find(node => node.type === "AssessmentIntegrityDialog"), undefined);
+  await page.button("Start Assessment").props.onClick(); await page.flush();
+  page.find(node => node.type === "textarea").props.onChange({ target: { value: "Latest answer" } }); await page.flush();
+  await page.visibility("hidden"); await page.visibility("hidden"); await page.visibility("visible");
+  const result = page.find(node => node.type === "AssessmentResults");
+  assert.equal(result.props.submissionId, "saved");
+  assert.equal(result.props.initialSubmission.submissionReason, "tab_switch_limit");
+  assert.equal(page.find(node => node.type === "form"), undefined);
+  page.unmount();
+});
+
+test("fullscreen mode hides active assessment navigation and restores layout after exit submits", async () => {
+  const page = await mount("StudentAssessments", "StudentAssessments", [assessment], { initialAssessmentId: "quiz" }, {
+    async submission() { return { ...graded, submissionReason: "tab_switch_limit" }; },
+  });
+  assert.equal(page.focusAttributes.size, 0);
+  await page.button("Start Assessment").props.onClick(); await page.flush();
+  assert.equal(page.focusAttributes.get("data-examination-active"), "true");
+  assert.equal(page.button("Assessments").props.hidden, true);
+  assert.equal(page.button("Assessments").props.disabled, true);
+  assert.ok(page.find(node => node.type === "form"));
+  await page.exitFullscreen();
+  assert.equal(page.find(node => node.type === "FullscreenWarningOverlay").props.warning.count, 1);
+  assert.equal(page.find(node => node.type === "AssessmentResults"), undefined);
+  await page.exitFullscreen();
+  assert.equal(page.find(node => node.type === "FullscreenWarningOverlay").props.warning.count, 2);
+  await page.exitFullscreen();
+  assert.equal(page.find(node => node.type === "AssessmentResults").props.submissionId, "saved");
+  assert.equal(page.focusAttributes.size, 0);
+  page.unmount();
+});
+
+test("saved automatic submission results display the required notification and time-expiry reason", async () => {
+  for (const [reason, notification] of [["tab_switch_limit", "Your assessment has been automatically submitted because you left the assessment page."],
+    ["time_expired", "Your assessment has been automatically submitted because the assessment time expired."]]) {
+    const saved = { ...graded, submissionReason: reason };
+    const page = await mount("AssessmentResults", "AssessmentResults", saved, { submissionId: "saved", initialSubmission: saved });
+    assert.ok(page.allText().includes(notification));
+    assert.equal(page.find(node => node.props.role === "status" && page.text(node) === notification).type, "p");
+    page.unmount();
+  }
 });
 
 test("results poll through grading and overall feedback without hiding available scores or questions", async () => {
@@ -321,7 +413,7 @@ test("Start blocks duplicate clicks and the timer catches up after skipped backg
     await start.props.onClick(); assert.equal(starts, 1);
     release(attempt); await pending; await page.flush();
     assert.ok(page.find((node) => node.type === "textarea"));
-    assert.match(page.allText(), /30:00/); assert.equal(page.intervals.size, 2);
+    assert.match(page.allText(), /30:00/); assert.equal(page.intervals.size, 3);
     monotonic = 65000;
     for (const callback of page.intervals) await callback();
     await page.flush();
@@ -329,21 +421,15 @@ test("Start blocks duplicate clicks and the timer catches up after skipped backg
   } finally { page?.unmount(); mock.restoreAll(); }
 });
 
-test("refresh resumes the original timer and locally saved answers through instructions", async () => {
-  const base = Date.parse("2026-11-01T10:00:00Z");
-  const storage = new Map(); let elapsed = 0;
-  const overrides = { async startAssessment() { return { _id: "persistent-session", startedAt: new Date(base).toISOString(), expiresAt: new Date(base + 1800000).toISOString(), serverNow: new Date(base + elapsed).toISOString() }; } };
-  let page = await mount("StudentAssessments", "StudentAssessments", [assessment], { initialAssessmentId: "quiz" }, overrides, storage);
-  await page.button("Start Assessment").props.onClick(); await page.flush();
-  page.find((node) => node.type === "textarea").props.onChange({ target: { value: "Saved answer" } }); await page.flush();
-  assert.equal(JSON.parse(storage.get("gradesense-assessment-draft:persistent-session")).answers.question, "Saved answer");
-  page.unmount(); elapsed = 300000;
-  page = await mount("StudentAssessments", "StudentAssessments", [assessment], { initialAssessmentId: "quiz" }, overrides, storage);
-  assert.ok(page.button("Start Assessment")); assert.equal(page.intervals.size, 1);
-  await page.button("Start Assessment").props.onClick(); await page.flush();
-  assert.equal(page.find((node) => node.type === "textarea").props.value, "Saved answer");
-  assert.match(page.allText(), /25:00/);
-  page.unmount();
+test("leaving an active assessment submits instead of returning to an editable attempt",async()=>{
+ const page=await mount("StudentAssessments","StudentAssessments",[assessment],{initialAssessmentId:"quiz"},{async submission(){return {...graded,submissionReason:"tab_switch_limit"};}});
+ assert.ok(page.allText().includes("IMPORTANT NOTICE:"));
+ assert.ok(page.allText().includes("If you switch tabs or leave the assessment page, your assessment will automatically be submitted and marked as finished."));
+ await page.button("Start Assessment").props.onClick(); await page.flush();
+ page.find(node=>node.type==="textarea").props.onChange({target:{value:"Saved answer"}}); await page.flush();
+ page.button("Assessments").props.onClick(); await page.flush();
+ assert.equal(page.find(node=>node.type==="AssessmentResults").props.submissionId,"saved");
+ assert.equal(page.find(node=>node.type==="textarea"),undefined); page.unmount();
 });
 
 test("instructions reflect configured windows, multiple attempts and navigation rules", async () => {

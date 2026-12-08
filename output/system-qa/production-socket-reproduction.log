@@ -1,0 +1,41 @@
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (2.366ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.3541ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (1.0349ms)
+✔ QA: generated all/none-of-the-above choices are rejected (0.5146ms)
+✔ QA: generated identification questions cannot ask to define their own answer term (0.6242ms)
+✔ QA: configured passing marks are used for initial and recalculated submission totals (0.4048ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.373ms)
+✔ QA: malformed cached authentication data cannot crash the application (367.8056ms)
+✔ QA: cached users without a session token cannot enter the dashboard (7.0343ms)
+✔ QA: rejected saved sessions clear cached identity and return to login (3.6514ms)
+✖ QA: socket URLs preserve api-prefixed production hostnames (2.2838ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 904.3576
+
+✖ failing tests:
+
+test at tests\systemQaRegression.test.js:102:1
+✖ QA: socket URLs preserve api-prefixed production hostnames (2.2838ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https:/.example.invalid/api'
+  - 'https://api.example.invalid'
+            ^
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\systemQaRegression.test.js:110:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https:/.example.invalid/api',
+    expected: 'https://api.example.invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -28,6 +28,13 @@ function Dashboard() {
   const [submissionAssessmentId, setSubmissionAssessmentId] = useState("");
   const [assessmentSubjectId, setAssessmentSubjectId] = useState("");
   const [notificationLink, setNotificationLink] = useState(null);
+  const [verificationLink, setVerificationLink] = useState(() => window.location.hash.startsWith("#verify-email") ? window.location.hash : "");
+
+  useEffect(() => {
+    const checkVerificationLink = () => setVerificationLink(window.location.hash.startsWith("#verify-email") ? window.location.hash : "");
+    window.addEventListener("hashchange", checkVerificationLink);
+    return () => window.removeEventListener("hashchange", checkVerificationLink);
+  }, []);
 
   function navigateFromNotification(notification) {
     const target = notificationTarget(notification);
@@ -45,7 +52,7 @@ function Dashboard() {
     setShowPrivacy(["teacher", "student"].includes(user.role) && !sessionStorage.getItem(`privacy_seen_${user.id}`));
   }, [user]);
 
-  if (!user) return <Login />;
+  if (!user || verificationLink) return <Login key={verificationLink || "auth"} onVerificationReturn={() => setVerificationLink("")} />;
 
   const pages = {
     admin: {

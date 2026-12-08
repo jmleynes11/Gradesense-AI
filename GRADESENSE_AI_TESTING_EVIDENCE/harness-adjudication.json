@@ -1,0 +1,10 @@
+{
+  "case": "UI-010",
+  "originalHarnessStatus": "FAIL",
+  "reviewedStatus": "PASS",
+  "reason": "Harness compared title with case-sensitive Quiz Arena. Captured DOM contains TEACHER QUIZ ARENA and QUIZ ARENA, controls are visible, and loading indicator is absent. Existing screenshot UI-011_Quiz_Arena_Ready.png independently inspected. No application change or retest.",
+  "originalActual": {
+    "body": "Dashboard\nSubjects\nAssessments\nAI Quiz Generator\nQuiz Game\nAnalytics\nReports\nSettings\nQT\n\nQA teacher\n\nTeacher\n\nLogout\n\nDashboard / Quiz Game\n\nQuiz Game\nQT\n\nQA teacher\n\nTeacher\n\nGRADESENSE\n\nTEACHER QUIZ ARENA\nGame Lobby\n+ Create Quiz Game\nBack to GradeSense\n\nTEACHER ARENA CONTROL\n\nQUIZ ARENA\n\nCreate, publish, monitor, and rank gamified multiple-choice challenges.\n\n0\n\nQUIZ GAMES CREATED\n\n0\n\nTOTAL PLAYERS\n\n0\n\nAVERAGE SCORE\n\n0\n\nTOP SCORE\n\nCREATED QUIZ GAMES\nCREATE QUIZ GAME\nNo quiz games created yet.",
+    "heading": "Quiz Arena"
+  }
+}

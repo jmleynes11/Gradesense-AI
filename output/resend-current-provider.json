@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-12",
+  "keyLoadedFromBackendEnv": true,
+  "inheritedKeyOverride": false,
+  "senderMatchesRequestedTestSender": true,
+  "tests": [
+    {
+      "label": "official_delivery_simulator",
+      "status": "accepted",
+      "category": "accepted"
+    },
+    {
+      "label": "invalid_api_key",
+      "status": "failed",
+      "providerStatus": 401,
+      "providerError": "validation_error",
+      "category": "provider_rejected"
+    },
+    {
+      "label": "unauthorized_recipient",
+      "providerStatus": 403,
+      "providerError": "validation_error",
+      "recipientRestricted": true,
+      "status": "failed"
+    },
+    {
+      "label": "authorized_account_recipient",
+      "status": "accepted"
+    }
+  ],
+  "authorizedRecipientTest": "accepted",
+  "deliveryEvent": null,
+  "receiptLookupError": "restricted_api_key"
+}

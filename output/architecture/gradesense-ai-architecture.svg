@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1410" viewBox="0 0 1800 1410" role="img" aria-labelledby="title desc"><title id="title">GradeSense AI system architecture</title><desc id="desc">React browser client connects to an Express modular monolith over REST and Socket.IO. The server uses MongoDB, local uploads, Groq with OpenAI fallback, and Resend email. Background tasks run inside the API process.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71849c"/></marker><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f75"/></marker><marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7452ac"/></marker></defs><g font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="1800" height="1410" rx="0" fill="#f8fafd" stroke="#f8fafd"/>
+<text x="48" y="65" fill="#18283f" font-size="40" font-weight="700">GradeSense AI</text>
+<text x="48" y="105" fill="#56677e" font-size="21" font-weight="400">System architecture · current repository implementation</text>
+<text x="1455" y="65" fill="#56677e" font-size="16" font-weight="650">SOURCE-BASED VIEW</text>
+<text x="1455" y="95" fill="#56677e" font-size="17" font-weight="400">07 November 2026</text>
+<rect x="40" y="155" width="360" height="895" rx="14" fill="#eef4ff" stroke="#d7e0ec"/>
+<rect x="490" y="155" width="800" height="895" rx="14" fill="#f0f5fb" stroke="#d7e0ec"/>
+<rect x="1380" y="155" width="380" height="895" rx="14" fill="#f3f0f9" stroke="#d7e0ec"/>
+<text x="62" y="195" fill="#235cc4" font-size="17" font-weight="700">01  USERS &amp; BROWSER</text>
+<text x="512" y="195" fill="#235cc4" font-size="17" font-weight="700">02  NODE.JS / EXPRESS BACKEND</text>
+<text x="1402" y="195" fill="#7452ac" font-size="17" font-weight="700">03  EXTERNAL SERVICES</text>
+<rect x="62" y="225" width="316" height="80" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="62" y="239" width="4" height="52" rx="2" fill="#235cc4"/>
+<text x="82" y="258" fill="#235cc4" font-size="21" font-weight="650">Administrator</text>
+<text x="82" y="288" fill="#56677e" font-size="17" font-weight="400">Users, audit logs, monitoring</text>
+<rect x="62" y="320" width="316" height="80" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="62" y="334" width="4" height="52" rx="2" fill="#235cc4"/>
+<text x="82" y="353" fill="#235cc4" font-size="21" font-weight="650">Teacher</text>
+<text x="82" y="383" fill="#56677e" font-size="17" font-weight="400">Subjects, quizzes, review, reports</text>
+<rect x="62" y="415" width="316" height="80" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="62" y="429" width="4" height="52" rx="2" fill="#235cc4"/>
+<text x="82" y="448" fill="#235cc4" font-size="21" font-weight="650">Student</text>
+<text x="82" y="478" fill="#56677e" font-size="17" font-weight="400">Assessments, games, grades</text>
+<path d="M 378 360 H 390" fill="none" stroke="#71849c" stroke-width="2.4"/>
+<path d="M 378 455 H 390" fill="none" stroke="#71849c" stroke-width="2.4"/>
+<path d="M 378 265 H 390 V 520 H 220 V 540" fill="none" stroke="#71849c" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="62" y="545" width="316" height="220" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="62" y="559" width="4" height="192" rx="2" fill="#235cc4"/>
+<text x="82" y="578" fill="#235cc4" font-size="21" font-weight="650">React + Vite SPA</text>
+<text x="82" y="608" fill="#56677e" font-size="17" font-weight="400">Role-specific dashboards</text>
+<text x="82" y="633" fill="#56677e" font-size="17" font-weight="400">AuthContext + Fetch API</text>
+<text x="82" y="658" fill="#56677e" font-size="17" font-weight="400">JWT stored in localStorage</text>
+<text x="82" y="683" fill="#56677e" font-size="17" font-weight="400">Lesson / answer file uploads</text>
+<text x="82" y="708" fill="#56677e" font-size="17" font-weight="400">client/src</text>
+<path d="M 378 600 H 443 V 280 H 520" fill="none" stroke="#71849c" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<text x="410" y="475" fill="#235cc4" font-size="15" font-weight="550">REST /api</text>
+<rect x="62" y="810" width="316" height="100" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="62" y="824" width="4" height="72" rx="2" fill="#087f75"/>
+<text x="82" y="843" fill="#087f75" font-size="21" font-weight="650">Socket.IO client</text>
+<text x="82" y="873" fill="#56677e" font-size="17" font-weight="400">Student notification events</text>
+<text x="82" y="898" fill="#56677e" font-size="17" font-weight="400">JWT-authenticated connection</text>
+<path d="M 220 765 V 810" fill="none" stroke="#087f75" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#teal)"/>
+<rect x="520" y="225" width="730" height="110" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="520" y="239" width="4" height="82" rx="2" fill="#235cc4"/>
+<text x="540" y="258" fill="#235cc4" font-size="21" font-weight="650">HTTP API + access controls</text>
+<text x="540" y="288" fill="#56677e" font-size="17" font-weight="400">Express routes → controllers → services</text>
+<text x="540" y="313" fill="#56677e" font-size="17" font-weight="400">Bearer JWT · role authorization · validation · upload / rate limits</text>
+<path d="M 885 335 V 375" fill="none" stroke="#71849c" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="520" y="380" width="350" height="112" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="520" y="394" width="4" height="84" rx="2" fill="#235cc4"/>
+<text x="540" y="413" fill="#235cc4" font-size="21" font-weight="650">Teaching &amp; assessment</text>
+<text x="540" y="443" fill="#56677e" font-size="17" font-weight="400">Subjects, enrollment, questions</text>
+<text x="540" y="468" fill="#56677e" font-size="17" font-weight="400">Draft → teacher publish → access</text>
+<rect x="900" y="380" width="350" height="112" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="900" y="394" width="4" height="84" rx="2" fill="#235cc4"/>
+<text x="920" y="413" fill="#235cc4" font-size="21" font-weight="650">Authentication &amp; accounts</text>
+<text x="920" y="443" fill="#56677e" font-size="17" font-weight="400">Password → email OTP → JWT</text>
+<text x="920" y="468" fill="#56677e" font-size="17" font-weight="400">Signup email-link verification</text>
+<rect x="520" y="520" width="350" height="112" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="520" y="534" width="4" height="84" rx="2" fill="#235cc4"/>
+<text x="540" y="553" fill="#235cc4" font-size="21" font-weight="650">Submissions &amp; reports</text>
+<text x="540" y="583" fill="#56677e" font-size="17" font-weight="400">Objective scoring, teacher review</text>
+<text x="540" y="608" fill="#56677e" font-size="17" font-weight="400">Analytics · PDF / XLSX exports</text>
+<rect x="900" y="520" width="350" height="112" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="900" y="534" width="4" height="84" rx="2" fill="#235cc4"/>
+<text x="920" y="553" fill="#235cc4" font-size="21" font-weight="650">Games &amp; notifications</text>
+<text x="920" y="583" fill="#56677e" font-size="17" font-weight="400">Quiz attempts and leaderboards</text>
+<text x="920" y="608" fill="#56677e" font-size="17" font-weight="400">Announcements and student alerts</text>
+<path d="M 885 632 V 675" fill="none" stroke="#71849c" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<rect x="520" y="680" width="730" height="117" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="520" y="694" width="4" height="89" rx="2" fill="#235cc4"/>
+<text x="540" y="713" fill="#235cc4" font-size="21" font-weight="650">Document processing &amp; AI orchestration</text>
+<text x="540" y="743" fill="#56677e" font-size="17" font-weight="400">PDF / DOCX / PPTX / TXT → extract → analyze → generate draft</text>
+<text x="540" y="768" fill="#56677e" font-size="17" font-weight="400">Rubric-based essay grading · overall feedback · output validation</text>
+<rect x="520" y="835" width="350" height="100" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="520" y="849" width="4" height="72" rx="2" fill="#087f75"/>
+<text x="540" y="868" fill="#087f75" font-size="21" font-weight="650">Socket.IO server</text>
+<text x="540" y="898" fill="#56677e" font-size="17" font-weight="400">Authenticated student rooms</text>
+<text x="540" y="923" fill="#56677e" font-size="17" font-weight="400">Persist alert, then emit event</text>
+<path d="M 378 860 H 520" fill="none" stroke="#087f75" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#teal)"/>
+<text x="406" y="842" fill="#087f75" font-size="15" font-weight="550">events</text>
+<rect x="900" y="835" width="350" height="165" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="900" y="849" width="4" height="137" rx="2" fill="#235cc4"/>
+<text x="920" y="868" fill="#235cc4" font-size="21" font-weight="650">In-process background tasks</text>
+<text x="920" y="898" fill="#56677e" font-size="17" font-weight="400">Essay grading / recovery</text>
+<text x="920" y="923" fill="#56677e" font-size="17" font-weight="400">MongoDB-backed grading leases</text>
+<text x="920" y="948" fill="#56677e" font-size="17" font-weight="400">Deadline reminder timer</text>
+<text x="920" y="973" fill="#56677e" font-size="17" font-weight="400">Process-local provider queues</text>
+<text x="520" y="1018" fill="#18283f" font-size="17" font-weight="600">Mongoose models + service-level database access</text>
+<text x="520" y="1040" fill="#56677e" font-size="14" font-weight="400">One API process; logical modules shown within this boundary.</text>
+<rect x="1402" y="380" width="336" height="112" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="1402" y="394" width="4" height="84" rx="2" fill="#7452ac"/>
+<text x="1422" y="413" fill="#7452ac" font-size="21" font-weight="650">Resend email API</text>
+<text x="1422" y="443" fill="#56677e" font-size="17" font-weight="400">Login OTP delivery</text>
+<text x="1422" y="468" fill="#56677e" font-size="17" font-weight="400">Public signup verification links</text>
+<path d="M 1250 435 H 1402" fill="none" stroke="#7452ac" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#purple)"/>
+<text x="1299" y="420" fill="#7452ac" font-size="15" font-weight="550">email</text>
+<rect x="1402" y="680" width="336" height="100" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="1402" y="694" width="4" height="72" rx="2" fill="#7452ac"/>
+<text x="1422" y="713" fill="#7452ac" font-size="21" font-weight="650">Groq API · primary</text>
+<text x="1422" y="743" fill="#56677e" font-size="17" font-weight="400">Quiz generation, essay grading</text>
+<text x="1422" y="768" fill="#56677e" font-size="17" font-weight="400">Assessment feedback</text>
+<rect x="1402" y="850" width="336" height="100" rx="14" fill="#ffffff" stroke="#d7e0ec"/>
+<rect x="1402" y="864" width="4" height="72" rx="2" fill="#7452ac"/>
+<text x="1422" y="883" fill="#7452ac" font-size="21" font-weight="650">OpenAI API · fallback</text>
+<text x="1422" y="913" fill="#56677e" font-size="17" font-weight="400">Used on eligible primary failures</text>
+<text x="1422" y="938" fill="#56677e" font-size="17" font-weight="400">Provider-specific credentials</text>
+<path d="M 1250 732 H 1402" fill="none" stroke="#7452ac" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#purple)"/>
+<text x="1296" y="716" fill="#7452ac" font-size="15" font-weight="550">AI calls</text>
+<path d="M 1570 780 V 850" fill="none" stroke="#7452ac" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
+<text x="1587" y="821" fill="#7452ac" font-size="15" font-weight="550">fallback</text>
+<text x="1402" y="1000" fill="#56677e" font-size="16" font-weight="400">Provider calls originate on the server.</text>
+<path d="M 690 1050 V 1150" fill="none" stroke="#71849c" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<text x="708" y="1110" fill="#56677e" font-size="15" font-weight="550">read / write</text>
+<path d="M 1100 1050 V 1150" fill="none" stroke="#71849c" stroke-width="2.4" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<text x="1118" y="1110" fill="#56677e" font-size="15" font-weight="550">file I/O</text>
+<text x="512" y="1120" fill="#235cc4" font-size="17" font-weight="700">04  PERSISTENCE</text>
+<rect x="490" y="1155" width="390" height="154" rx="14" fill="#effaf7" stroke="#d7e0ec"/>
+<rect x="490" y="1169" width="4" height="126" rx="2" fill="#087f75"/>
+<text x="510" y="1188" fill="#087f75" font-size="21" font-weight="650">MongoDB via Mongoose</text>
+<text x="510" y="1218" fill="#56677e" font-size="17" font-weight="400">Users · subjects · assessments</text>
+<text x="510" y="1243" fill="#56677e" font-size="17" font-weight="400">Questions · submissions · feedback</text>
+<text x="510" y="1268" fill="#56677e" font-size="17" font-weight="400">Games · notifications · audit logs</text>
+<text x="510" y="1293" fill="#56677e" font-size="17" font-weight="400">OTP · pending logins · rate limits</text>
+<rect x="900" y="1155" width="390" height="154" rx="14" fill="#effaf7" stroke="#d7e0ec"/>
+<rect x="900" y="1169" width="4" height="126" rx="2" fill="#087f75"/>
+<text x="920" y="1188" fill="#087f75" font-size="21" font-weight="650">Local filesystem</text>
+<text x="920" y="1218" fill="#56677e" font-size="17" font-weight="400">backend/uploads/</text>
+<text x="920" y="1243" fill="#56677e" font-size="17" font-weight="400">Profile photos · supporting files</text>
+<text x="920" y="1268" fill="#56677e" font-size="17" font-weight="400">Generated PDF / XLSX reports</text>
+<text x="920" y="1293" fill="#56677e" font-size="17" font-weight="400">AI lesson uploads cleaned after use</text>
+<text x="48" y="1358" fill="#56677e" font-size="17" font-weight="400">Arrows show principal integrations; responses follow the same connection. Dashed arrow = provider fallback.</text>
+<text x="48" y="1386" fill="#56677e" font-size="16" font-weight="400">Logical architecture only. Hosting, reverse proxy, TLS termination, and database location are not specified by this repository.</text>
+</g></svg>

@@ -1,0 +1,27 @@
+✔ bullet/line-based lessons retain boundaries and complete readable model text (10.6138ms)
+✔ longer lessons retain facts beyond the original twelve selected concepts (0.4292ms)
+✔ oversized documents are rejected instead of silently truncated (1.0344ms)
+✔ empty and unreadable content have controlled document errors (0.5552ms)
+✔ valid Unicode lesson text is not rejected by an ASCII-only readability check (0.2464ms)
+✔ UTF-8 TXT is extracted once as text, and binary disguised as TXT is rejected (12.0449ms)
+✔ PPTX ZIP/XML is decoded to plain lesson text in slide-number order (8.419ms)
+✔ DOCX compressed document is decoded into readable lesson paragraphs (184.2042ms)
+✔ one-slide PPTX paragraphs and encoded XML characters remain readable (4.705ms)
+✔ text-based PDF is extracted and the parser resources are released (269.7502ms)
+✔ corrupt PDF and DOCX have controlled extraction errors before AI requests (8.7316ms)
+▶ BUG-004 upload API and frontend regression
+  ✔ unsupported extensions return 400 validation JSON before generation (46.7594ms)
+  ✔ authorization still precedes upload validation (6.1596ms)
+  ✔ PDF, DOCX, PPTX and TXT remain accepted, including uppercase extensions (45.7761ms)
+  ✔ 10 MiB upload limit and 413 response remain unchanged (131.247ms)
+  ✔ real client API renders the server error and allows file removal and retry (151.0307ms)
+  ✔ rejected and oversized uploads leave no files behind (0.6962ms)
+✔ BUG-004 upload API and frontend regression (536.726ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1211.5532

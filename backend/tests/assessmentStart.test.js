@@ -1,3 +1,4 @@
+const { mockAssessmentSession } = require("./helpers/assessmentSession");
 const { test, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const Assessment = require("../models/Assessment");
@@ -22,6 +23,7 @@ function query(value, calls = []) {
 function request() { return { user: { _id: student, role: "student" }, params: { id: assessmentId }, query: {}, body: {} }; }
 function response() { return { status(code) { this.statusCode = code; return this; }, json(body) { this.body = body; return this; } }; }
 function assigned(item = assessment, submissions = []) {
+  mock.method(AssessmentSession, "findOne", async () => null);
   mock.method(Subject, "find", () => query([{ _id: subject }]));
   mock.method(Assessment, "findOne", (filter) => {
     assert.equal(filter._id, assessmentId);
@@ -62,7 +64,7 @@ test("first start records the server clock; concurrent clicks and refreshes reta
   const update = mock.method(AssessmentSession, "findOneAndUpdate", async (key, changes, options) => {
     assert.deepEqual(key, { assessment: assessmentId, student });
     assert.deepEqual(Object.keys(changes), ["$setOnInsert"]);
-    assert.equal(options.upsert, true); assert.equal(options.new, true);
+    assert.equal(options.upsert, true); assert.equal(options.returnDocument, "after");
     stored ||= { _id: "session", ...changes.$setOnInsert };
     return stored;
   });
@@ -91,6 +93,7 @@ test("a competing insert resumes the saved session instead of producing a second
 });
 
 test("start rechecks deadlines, availability, teacher closure, and prior submissions before writing", async () => {
+  mock.method(AssessmentSession, "findOne", async () => null);
   mock.timers.enable({ apis: ["Date"], now: now.getTime() });
   let item = assessment, submissions = [];
   mock.method(Subject, "find", () => query([{ _id: subject }]));
@@ -139,7 +142,7 @@ test("submission requires a started session and ignores forged client start and 
   mock.method(Subject, "exists", async () => true);
   mock.method(Submission, "findOne", async () => null);
   let session = null;
-  mock.method(AssessmentSession, "findOne", async () => session);
+  mockAssessmentSession(mock, () => session);
   const create = mock.method(Submission, "create", async (data) => new Submission(data));
   mock.method(require("../services/submissionGrading"), "publishResult", async () => {});
   const req = { ...request(), params: { assessmentId }, body: { answers: [], startedAt: "2099-01-01", timeExpired: false } };

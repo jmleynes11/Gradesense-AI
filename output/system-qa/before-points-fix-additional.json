@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EXTRA-04",
+    "title": "Game maximum points include speed and streak bonuses",
+    "status": "FAIL",
+    "error": "Expected values to be strictly equal:\n\n100 !== 150\n"
+  },
+  {
+    "id": "EXTRA-01",
+    "title": "Quiz Game reorder cannot remove all questions",
+    "status": "PASS"
+  },
+  {
+    "id": "EXTRA-02",
+    "title": "Referenced teacher account cannot be deleted",
+    "status": "PASS"
+  },
+  {
+    "id": "EXTRA-03",
+    "title": "Removing a game question cleans its unreferenced document",
+    "status": "PASS"
+  }
+]

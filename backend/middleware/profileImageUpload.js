@@ -34,7 +34,7 @@ const profileImageUpload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
   fileFilter(req, file, cb) {
-    if (!imageTypes[file.mimetype]) return cb(new Error("Profile image must be a JPG, PNG, or WEBP file."));
+    if (!imageTypes[file.mimetype]) return cb(Object.assign(new Error("Profile image must be a JPG, PNG, or WEBP file."), { status: 400, code: "UNSUPPORTED_IMAGE_TYPE" }));
     cb(null, true);
   }
 });

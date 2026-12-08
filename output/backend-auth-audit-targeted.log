@@ -1,0 +1,120 @@
+✔ public teacher/student signup sends a unique hashed expiring token without issuing a session (197.3608ms)
+✔ invalid email formats are rejected by public signup and resend before database writes or email (4.6042ms)
+✖ pending registrations cannot log in; signup verification enables password-only login (341.4822ms)
+✔ expired, invalid, replayed and concurrent tokens never verify an account twice (155.3626ms)
+✔ resend enforces the account cooldown atomically, replaces the token and leaves exempt accounts unchanged (85.4658ms)
+✔ existing accounts and admin-created accounts of every role remain exempt without schema defaults or migrations (558.8014ms)
+✔ missing email configuration creates no public account; delivery failure leaves a recoverable unverified account (138.1845ms)
+✔ SMTP uses configured TLS, sender and frontend base URL without leaking the token into request URLs (1.8192ms)
+✔ bad SMTP/URL configuration and SMTP rejections return safe errors (1.619ms)
+✔ configuration diagnostics identify missing settings, TLS port mismatches and unsafe production URLs (1.101ms)
+✔ SMTP authentication, connection and delivery failures have distinct safe codes and redacted logs (1.2091ms)
+✔ retrying a pending public signup offers resend without replacing its password or creating a duplicate (135.8104ms)
+✔ HTTP signup, verify, login and session routes work together; rate limits leave ordinary login unaffected (641.5434ms)
+✔ fresh login mounts stay empty after an earlier form was filled; visibility preserves manual input (406.4722ms)
+✔ login becomes busy immediately, blocks rapid/repeated submits and stays busy through success (7.4572ms)
+✔ credential, disabled-account, network, server and timeout errors restore the form and allow retry (14.7467ms)
+✔ browser logout sends the stored bearer token before clearing local auth state (23.8459ms)
+✔ browser logout clears local state on failure and reports unsuccessful server revocation (2.2262ms)
+✔ login uses a 30-second timeout and restores the UI when the transport aborts (3.0462ms)
+✔ password login persists JWT and selects each role dashboard without OTP (19.9346ms)
+✔ secure code generator always returns six digits and preserves leading zeroes (9.1985ms)
+✔ only keyed HMAC, identity, purpose, attempts and timestamps are persisted (8.8579ms)
+✔ correct code succeeds once; replay fails; consumed record still enforces cooldown (4.3491ms)
+✔ malformed codes never reserve an attempt (2.6233ms)
+✔ fifth wrong attempt kills code even if sixth is correct; fifth correct attempt is allowed (5.4607ms)
+✔ expiry accepts at 4:59 and rejects at 5:01 and exactly the deadline without relying on cleanup (2.6865ms)
+✔ purpose and pending registration are isolated, including hash namespace (2.2732ms)
+✔ replacement invalidates old code and resets attempts (2.3366ms)
+✔ concurrent valid requests consume once; concurrent wrong requests cannot exceed cap (4.1586ms)
+✔ concurrent resends send one email and return authoritative cooldown; replacement allowed at 60s (3.3499ms)
+✔ Resend returned errors and thrown errors remove only the failed issuance and never expose secrets (32.2847ms)
+✔ delayed email failure cannot delete a newer OTP (4.0738ms)
+✔ official Resend SDK receives both email parts, configured sender and safe subject in one send (3.4285ms)
+✔ HTML/text template escapes values, includes shared expiry, and has no external resources or code in subject (1.9329ms)
+✔ startup rejects missing variables, short secrets and malformed senders (3.329ms)
+✔ pending JWT is denied by protected API routes and notification sockets before user lookup (6.8191ms)
+✖ HTTP registration sends one email; code finalizes signup without a session; password login needs no OTP (247.6405ms)
+✔ HTTP send failure returns generic 503 and removes record; absent pending state cannot send (30.2047ms)
+✔ pending registration outlives OTP expiry, permits resend, and dies at its own expiry without renewal (44.8348ms)
+✔ HTTP per-user limits are shared between pending registrations; send and verify counters are independent (92.0135ms)
+✔ HTTP per-IP caps aggregate across accounts: 20 sends/hour and 30 verifications/15 minutes (239.2095ms)
+✔ OTP input strips non-digits and limits length; submit requires six digits and blocks concurrent requests (402.3861ms)
+✔ resend countdown catches up after background pause and uses server retry duration (2.8046ms)
+✔ 429 uses server countdown; generic verification errors expose no provider details and allow retry (8.5857ms)
+✔ verification and send rate limits stay independent in the UI; expired pending state explains link recovery (1.1302ms)
+✔ teacher and student signup require explicit boolean agreement before any lookup or creation (15.4553ms)
+✔ accepted signup records a server timestamp while verification is pending (11.2816ms)
+✔ signup alone shows one unchecked required agreement above Register with separate legal links (242.7868ms)
+✔ legal-document return links open the signup form with its existing agreement validation (2.3193ms)
+✔ unchecked agreement shows the exact message and blocks registration until checked (2.8345ms)
+✔ signup required-field errors prevent lookups and writes (6.4776ms)
+✔ signup enforces the existing eight-character password minimum before database access (1.0864ms)
+✔ signup accepts eight-character passwords without adding composition rules or trimming them (9.1999ms)
+✔ signup normalizes email before lookup and rejects an existing account with the exact message (2.5817ms)
+✔ signup stores the normalized email (2.2507ms)
+✔ signup catches duplicate-email races rejected by the existing database unique index (1.2537ms)
+✔ signup does not misreport unrelated database failures as duplicate email (1.5297ms)
+✔ frontend signup validation rejects each blank required field and student-only requirements (8.3039ms)
+✔ frontend signup password validation uses the same minimum without trimming the password (1.2011ms)
+✔ backend signup rejects password mismatches before database access, preserving case and whitespace (1.5956ms)
+✔ frontend signup requires confirmation and rejects nonidentical passwords (2.8638ms)
+✔ signup rejects missing, blank, and non-string name parts before database access (5.4616ms)
+✔ teacher and student signup persist separate trimmed names, full display name, and hashed password (355.4936ms)
+✔ existing registration restrictions still apply (1.3721ms)
+✔ schema requires both name parts for new accounts and rejects clearing either part (9.5519ms)
+✔ completed OTP login and session reads retain full names for new and legacy accounts (87.9982ms)
+✔ profile changes persist both parts and synchronize every full-name display (2.2941ms)
+✔ admin creation, edits, and account toggles preserve names and existing passwords (94.1766ms)
+✔ legacy accounts can save unrelated changes without inventing name parts (1.2815ms)
+✔ legacy full-name editing endpoints keep separate fields consistent (2.0519ms)
+✔ profile and admin editors preserve multiword fields and prefill legacy names (4.3796ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 69
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3586.7717
+
+✖ failing tests:
+
+test at tests\emailVerification.test.js:114:1
+✖ pending registrations cannot log in; signup verification enables password-only login (341.4822ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZjAyYWM1MWI3NDIxYTQ2NTRlNGJjOCIsInJvbGUiOiJ0ZWFjaGVyIiwic3RhZ2UiOiJhdXRoZW50aWNhdGVkIiwiaWF0IjoxNzk0MTI0NDg2LCJleHAiOjE3OTQ3MjkyODYsImp0aSI6Ijk2OTVjMzU0LWMwMGMtNGJkOS1iNGM1LTc3ODFiODIwZjgxOCJ9.2r7EwfW_jCzjN2gQQCD1XsrtdW4AoZev_agcF9U1jvE'
+  - undefined
+  
+      at TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\emailVerification.test.js:130:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZjAyYWM1MWI3NDIxYTQ2NTRlNGJjOCIsInJvbGUiOiJ0ZWFjaGVyIiwic3RhZ2UiOiJhdXRoZW50aWNhdGVkIiwiaWF0IjoxNzk0MTI0NDg2LCJleHAiOjE3OTQ3MjkyODYsImp0aSI6Ijk2OTVjMzU0LWMwMGMtNGJkOS1iNGM1LTc3ODFiODIwZjgxOCJ9.2r7EwfW_jCzjN2gQQCD1XsrtdW4AoZev_agcF9U1jvE',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\otp.test.js:295:1
+✖ HTTP registration sends one email; code finalizes signup without a session; password login needs no OTP (247.6405ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(user.lastLoginAt)
+  
+      at C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\otp.test.js:333:64
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async httpApp (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\otp.test.js:291:9)
+      at async TestContext.<anonymous> (C:\Users\jmley\Desktop\Gradesense-AI\backend\tests\otp.test.js:296:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

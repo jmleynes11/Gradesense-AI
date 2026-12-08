@@ -51,7 +51,7 @@ async function dashboard(req, res) {
     pendingAssessments: Math.max(assessments.length - submissions.length, 0),
     recentFeedback: feedback,
     recommendations,
-    scores: submissions.map((item) => ({ title: item.assessment?.title, subject: item.assessment?.subject, percentage: item.percentage }))
+    scores: graded.map((item) => ({ title: item.assessment?.title, subject: item.assessment?.subject, percentage: item.percentage }))
   });
 }
 
@@ -139,20 +139,28 @@ async function startAssessment(req, res) {
   const submissions = await Submission.find(key).select("status");
   const now = new Date();
   const access = assessmentStartAccess(assessment, submissions, now);
+  // A deadline blocks new attempts, but an existing attempt must remain
+  // recoverable so its saved answers can be finalized and results retrieved.
+  if (!access.canStart && !submissions.length && assessment.status === "published"
+    && (!assessment.startDate || now >= new Date(assessment.startDate))) {
+    const existing = await AssessmentSession.findOne(key);
+    if (existing) return res.json(require("../services/assessmentAttemptService").snapshot(existing, assessment));
+  }
   if (!access.canStart) return res.status(403).json({ message: access.startBlockedReason });
   const duration = Number(assessment.durationMinutes ?? 30);
   if (!Number.isFinite(duration) || duration <= 0) return res.status(400).json({ message: "The assessment duration is invalid. Contact your teacher." });
   let session;
   try {
     session = await AssessmentSession.findOneAndUpdate(key, { $setOnInsert: {
-      ...key, startedAt: now, expiresAt: new Date(now.getTime() + duration * 60000),
-    } }, { upsert: true, new: true, setDefaultsOnInsert: true });
+      ...key, startedAt: now, expiresAt: new Date(Math.min(now.getTime() + duration * 60000,
+        assessment.endDate || assessment.dueDate ? +new Date(assessment.endDate || assessment.dueDate) : Infinity)),
+    } }, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true });
   } catch (error) {
     if (error.code !== 11000) throw error;
     session = await AssessmentSession.findOne(key);
     if (!session) throw error;
   }
-  res.json({ _id: session._id, startedAt: session.startedAt, expiresAt: session.expiresAt, serverNow: new Date() });
+  res.json(require("../services/assessmentAttemptService").snapshot(session, assessment));
 }
 
 async function gradeHistory(req, res) {

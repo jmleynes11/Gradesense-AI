@@ -1,0 +1,6 @@
+page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:5173/
+Call log:
+[2m  - navigating to "http://127.0.0.1:5173/", waiting until "networkidle"[22m
+
+    at ui (C:\Users\jmley\Desktop\Gradesense-AI\output\qa-report\run-system-tests.cjs:142:13)
+    at async main (C:\Users\jmley\Desktop\Gradesense-AI\output\qa-report\run-system-tests.cjs:119:2)

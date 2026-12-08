@@ -1,4 +1,4 @@
-const jwt = require("jsonwebtoken");
+const { verifySessionToken } = require("../services/sessionRevocation");
 const User = require("../models/User");
 
 async function protect(req, res, next) {
@@ -8,12 +8,14 @@ async function protect(req, res, next) {
 
     if (!token) return res.status(401).json({ message: "No token provided" });
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "dev_secret");
+    const decoded = await verifySessionToken(token);
     const user = await User.findById(decoded.id);
 
     if (!user || !user.isActive) return res.status(401).json({ message: "User not authorized" });
 
     req.user = user;
+    req.authToken = token;
+    req.authClaims = decoded;
     next();
   } catch (error) {
     res.status(401).json({ message: "Invalid token" });

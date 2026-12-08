@@ -13,7 +13,7 @@ async function run() {
     const subject = await Subject.findOneAndUpdate(
       { teacher: legacy.teacher, name: legacy.subject },
       { $setOnInsert: { code: `LEGACY-${String(legacy._id).slice(-6)}` }, $addToSet: { students: { $each: legacy.students || [] } } },
-      { new: true, upsert: true },
+      { returnDocument: 'after', upsert: true },
     );
     await Assessment.updateMany({ class: legacy._id, $or: [{ subjectRef: { $exists: false } }, { subjectRef: null }] }, { $set: { subjectRef: subject._id, subject: subject.name } });
     await QuizGame.updateMany({ class: legacy._id, $or: [{ subjectRef: { $exists: false } }, { subjectRef: null }] }, { $set: { subjectRef: subject._id, subject: subject.name } });

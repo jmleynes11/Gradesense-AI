@@ -81,7 +81,7 @@ test("both download endpoints require a valid assessment and scope database read
   const create = mock.method(Report, "create", async (item) => item);
   for (const [handler, type] of [[controller.pdfReport, "pdf"], [controller.excelReport, "excel"]]) {
     const req = { user: { _id: teacherId }, query: { assessmentId, timeZone: "Asia/Manila" } };
-    const res = { download(filePath, fileName) { this.filePath = filePath; this.fileName = fileName; generated.push(filePath); } };
+    const res = { set() {}, download(filePath, fileName) { this.filePath = filePath; this.fileName = fileName; generated.push(filePath); } };
     await handler(req, res);
     assert.deepEqual(findAssessment.mock.calls.at(-1).arguments[0], { _id: assessmentId, teacher: teacherId });
     assert.deepEqual(findSubmissions.mock.calls.at(-1).arguments[0], { assessment: assessmentId });

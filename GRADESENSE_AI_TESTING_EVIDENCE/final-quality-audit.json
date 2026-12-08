@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-08T01:40:59.352761+00:00",
+  "caseIdsUnique": true,
+  "planned": 153,
+  "executed": 142,
+  "pass": 134,
+  "fail": 8,
+  "notTested": 11,
+  "passRate": 94.37,
+  "allExecutedCasesReferenceExistingEvidence": true,
+  "approvalFieldsBlank": true,
+  "templatePackagePartsPreservedExceptDocumentXML": true,
+  "templateTables": 24,
+  "landscapeSections": 1,
+  "renderedPages": 80,
+  "changedPagesAfterFinalWordingCorrection": [
+    6
+  ],
+  "sourceFilesCompared": 211,
+  "sourceFilesChangedSinceInspection": [],
+  "visualReview": "Pages 1\u201380 inspected; final methodology wording separately rendered and inspected."
+}

@@ -1,0 +1,90 @@
+{
+  "note": "These cases were initially pending in the ledger and were subsequently executed for the first time. No application correction or failed-case retest occurred.",
+  "records": [
+    {
+      "id": "TC-F-041",
+      "category": "Functional",
+      "module": "Quiz Arena",
+      "objective": "Delete game through API",
+      "preconditions": "Configured local API with disposable QA fixtures; no existing user records targeted.",
+      "input": {},
+      "steps": [
+        "Delete game through API",
+        "Inspect HTTP response and, where stated, query the fixture record in MongoDB."
+      ],
+      "expected": "Observe implemented behavior",
+      "actual": "Original game was removed by fixture cleanup after browser transport failure; DELETE game endpoint was not exercised.",
+      "status": "NOT TESTED",
+      "evidence": "test-results.json",
+      "timestamp": "2026-11-08T01:10:34.851Z"
+    },
+    {
+      "id": "DB-010",
+      "category": "Database",
+      "module": "Quiz Arena",
+      "objective": "Verify API game cascade deletion",
+      "preconditions": "Configured local API with disposable QA fixtures; no existing user records targeted.",
+      "input": {},
+      "steps": [
+        "Verify API game cascade deletion",
+        "Inspect HTTP response and, where stated, query the fixture record in MongoDB."
+      ],
+      "expected": "Observe implemented behavior",
+      "actual": "No DELETE game API call was executed; fixture cleanup used direct scoped deletion.",
+      "status": "NOT TESTED",
+      "evidence": "test-results.json",
+      "timestamp": "2026-11-08T01:10:34.864Z"
+    },
+    {
+      "id": "TC-F-046",
+      "category": "Functional",
+      "module": "Grading",
+      "objective": "Live essay/coding submission and human scoring comparison",
+      "preconditions": "Configured local API with disposable QA fixtures; no existing user records targeted.",
+      "input": {},
+      "steps": [
+        "Live essay/coding submission and human scoring comparison",
+        "Inspect HTTP response and, where stated, query the fixture record in MongoDB."
+      ],
+      "expected": "Observe implemented behavior",
+      "actual": "Objective assessment tested; essay and coding workflows not executed live. Automated coverage is separate.",
+      "status": "NOT TESTED",
+      "evidence": "test-results.json",
+      "timestamp": "2026-11-08T01:10:34.966Z"
+    },
+    {
+      "id": "TC-F-047",
+      "category": "Functional",
+      "module": "Profile",
+      "objective": "Profile image and password change",
+      "preconditions": "Configured local API with disposable QA fixtures; no existing user records targeted.",
+      "input": {},
+      "steps": [
+        "Profile image and password change",
+        "Inspect HTTP response and, where stated, query the fixture record in MongoDB."
+      ],
+      "expected": "Observe implemented behavior",
+      "actual": "Not exercised in running application; automated coverage is separate.",
+      "status": "NOT TESTED",
+      "evidence": "test-results.json",
+      "timestamp": "2026-11-08T01:10:34.978Z"
+    },
+    {
+      "id": "TC-F-048",
+      "category": "Functional",
+      "module": "Announcements",
+      "objective": "Announcement send and socket reconnect",
+      "preconditions": "Configured local API with disposable QA fixtures; no existing user records targeted.",
+      "input": {},
+      "steps": [
+        "Announcement send and socket reconnect",
+        "Inspect HTTP response and, where stated, query the fixture record in MongoDB."
+      ],
+      "expected": "Observe implemented behavior",
+      "actual": "Notification reads exercised; sending, marking read and realtime reconnect not executed.",
+      "status": "NOT TESTED",
+      "evidence": "test-results.json",
+      "timestamp": "2026-11-08T01:10:34.989Z"
+    }
+  ]
+}

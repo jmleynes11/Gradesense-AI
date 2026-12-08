@@ -1,0 +1,26 @@
+const {q,ui}=require('./supplement-tests.cjs');const fs=require('node:fs');const path=require('node:path');const add=q.add;q.add=(id,...args)=>q.results.some(r=>r.id===id)?q.results.find(r=>r.id===id):add(id,...args);
+async function finish(){await q.mongoose.connect(process.env.MONGO_URI,{autoIndex:false});for(const role of ['teacher','student','admin']){const u=await q.User.create({firstName:'QA',lastName:role,email:q.runId+'-'+role+'@example.invalid',password:q.password,role,studentNumber:role==='student'?q.runId:''});q.users[role]=u;q.fixtureIds.push(String(u._id));q.tokens[role]=require('../../backend/services/authSession').signSession(u);}
+const s=await q.http('POST','/api/subjects',{name:q.runId+' UI Subject',code:q.runId.toUpperCase()},'teacher');const sid=s.data._id;await q.http('POST','/api/subjects/'+sid+'/students',{studentId:String(q.users.student._id)},'teacher');const a=await q.http('POST','/api/assessments',{title:q.runId+' UI Quiz',subjectRef:sid,dueDate:new Date(Date.now()+7*86400000).toISOString(),assessmentType:'quiz'},'teacher');const aid=a.data._id;const question=await q.http('POST','/api/questions',{assessment:aid,type:'multiple_choice',text:'What is the unit of current?',choices:['Ampere','Volt','Ohm','Watt'],answerKey:'Ampere',points:10},'teacher');await q.http('POST','/api/assessments/'+aid+'/publish',{},'teacher');await q.http('POST','/api/student/assessments/'+aid+'/start',{},'student');await q.http('POST','/api/submissions/'+aid,{answers:[{question:question.data._id,answer:'Ampere'}]},'student');
+await ui();
+await q.api('TC-F-042','Functional','Assessment','Delete disposable assessment','DELETE','/api/assessments/'+aid,undefined,'teacher','200 cascade deletion',r=>r.status===200);
+await q.dbcase('DB-011','Deleted assessment/questions/submission absent','All cascade record counts zero',async()=>{const counts=await Promise.all([q.Assessment.countDocuments({_id:aid}),q.Question.countDocuments({assessment:aid}),q.Submission.countDocuments({assessment:aid})]);return{pass:counts.every(n=>n===0),actual:{assessmentQuestionSubmissionCounts:counts}};});
+await q.api('TC-F-043','Functional','Subjects','Delete disposable subject with no assessment','DELETE','/api/subjects/'+sid,undefined,'teacher','200 Subject deleted.',r=>r.status===200);
+await q.dbcase('DB-015','Deleted subject absent','Zero matching records',async()=>({pass:await q.Subject.countDocuments({_id:sid})===0,actual:{remaining:await q.Subject.countDocuments({_id:sid})}}));
+for(const [id,cat,mod,obj,reason]of [
+['TC-F-041','Functional','Quiz Arena','Delete game through API','Original game was removed by fixture cleanup after browser transport failure; DELETE game endpoint was not exercised.'],
+['DB-010','Database','Quiz Arena','Verify API game cascade deletion','No DELETE game API call was executed; fixture cleanup used direct scoped deletion.'],
+['TC-F-044','Functional','Authentication','Complete email OTP login','No controlled mailbox or actual OTP supplied. Full-session fixtures do not establish completed email login.'],
+['TC-F-045','Functional','Registration','Complete signup email verification','Signup preflight failed with EMAIL_CONFIG_INVALID; verified mailbox flow unavailable.'],
+['API-005','API','AI Generator','External timeout and rate-limit response','No real provider fault injection or uncontrolled rate-limit calls; isolated suite results are separate.'],
+['PT-005','Performance','Capacity','Concurrent-user handling','Sequential single-user measurements only; no isolated load-test database or capacity target.'],
+['PT-006','Performance','Reliability','Long-duration availability','Brief test window cannot establish uptime or endurance.'],
+['DB-012','Database','Recovery','Backup/recovery','Only mock endpoints exist; no functional backup or recovery mechanism.'],
+['REG-001','Regression','Retesting','Post-correction regression','No application corrections implemented; no post-correction retest executed.'],
+['TC-F-046','Functional','Grading','Live essay/coding submission and human scoring comparison','Objective assessment tested; essay and coding workflows not executed live. Automated coverage is separate.'],
+['TC-F-047','Functional','Profile','Profile image and password change','Not exercised in running application; automated coverage is separate.'],
+['TC-F-048','Functional','Announcements','Announcement send and socket reconnect','Notification reads exercised; sending, marking read and realtime reconnect not executed.'],
+['COMP-003','Compatibility','Firefox','Firefox execution','Firefox not executed in this browser setup.'],
+['COMP-004','Compatibility','Safari','Safari execution','No macOS/iOS Safari environment available.'],
+['COMP-005','Compatibility','Physical devices','Physical phone tablet laptop execution','Desktop-hosted browsers and viewport emulation only; no separate physical devices exercised.']])q.nt(id,cat,mod,obj,reason);
+}
+finish().catch(e=>{console.error('FINISH_ERROR',e.stack);process.exitCode=1}).finally(async()=>{q.save();await q.model('Notification').deleteMany({student:{$in:q.fixtureIds}});await q.cleanup();console.log('FINAL_COUNTS',JSON.stringify(q.results.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{})))});

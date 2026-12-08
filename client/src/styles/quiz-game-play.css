@@ -1,0 +1,38 @@
+/* Create Quiz Game player only. No teacher, assessment or shared surface rules. */
+.quiz-game-play .game-intro {
+  display: flex; min-height: min(65vh, 540px); flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px; text-align: center;
+  background: radial-gradient(ellipse at center, #ff6b0015, transparent 65%);
+}
+.quiz-game-play .game-intro p { color: #ffb36b; font-weight: 800; letter-spacing: .18em; }
+.quiz-game-play .game-countdown { font-size: clamp(88px, 18vw, 160px); line-height: 1.1; color: #fff; animation: gameCountdown 1s ease-out both; }
+.quiz-game-play .game-question-intro h2 { font-size: clamp(30px, 6vw, 52px); font-weight: 900; animation: gameReveal 180ms ease-out both; }
+.quiz-game-play .arena-question { animation: gameReveal 160ms ease-out both; }
+.quiz-game-play .arena-gameplay { animation: gameReveal 160ms ease-out both; }
+.quiz-game-play .game-time-track { height: 6px; overflow: hidden; border-radius: 8px; margin-top: 14px; background: #343943; }
+.quiz-game-play .game-time-track > div { height: 100%; transform-origin: left; transition: transform 100ms linear, background-color 600ms ease; }
+.quiz-game-play .arena-gameplay[data-urgent] .arena-hud { animation: gameUrgency 1s ease-in-out infinite; }
+.quiz-game-play .arena-choice { touch-action: manipulation; transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+.quiz-game-play .arena-choice:focus-visible { outline: 2px solid #ffb36b; outline-offset: 3px; }
+.quiz-game-play .arena-choice:active:not(:disabled) { transform: scale(.985); }
+.quiz-game-play .arena-choice[data-answer-state="locked"] { opacity: .55; }
+.quiz-game-play .arena-choice[data-answer-state="pending"] { animation: gameSelected 180ms ease-out; }
+.quiz-game-play .game-score-float { position: fixed; z-index: 40; top: 24%; right: max(20px, calc((100vw - 1000px) / 2)); display: grid; gap: 4px; padding: 12px 16px; border: 1px solid #ffb36b60; border-radius: 12px; background: #14171bee; color: #ffb36b; pointer-events: none; animation: gameScoreFloat 1100ms ease-out both; }
+.quiz-game-play .game-score-float strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.quiz-game-play .game-combo-award { font-size: 12px; font-weight: 700; color: #c4b5fd; }
+.quiz-game-play .arena-completion { animation: gameReveal 300ms ease-out both; }
+.quiz-game-play .arena-completion > svg { animation: gameSelected 450ms ease-out both; }
+.quiz-game-play .arena-result-metrics > div { animation: gameReveal 300ms ease-out both; }
+.quiz-game-play .arena-result-metrics > div:nth-child(2n) { animation-delay: 60ms; }
+.quiz-game-play .arena-result-metrics > div:nth-child(3n) { animation-delay: 120ms; }
+@keyframes gameCountdown { 0% { opacity: 0; transform: scale(.75); } 20%, 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes gameReveal { from { transform: translateY(5px); } to { transform: translateY(0); } }
+@keyframes gameSelected { from { transform: scale(.98); } 60% { transform: scale(1.02); } to { transform: scale(1); } }
+@keyframes gameUrgency { 50% { box-shadow: 0 0 0 2px #ff9f9f20, 0 0 24px #ff6b000d; } }
+@keyframes gameScoreFloat { 0% { opacity: 0; transform: translateY(12px) scale(.95); } 15%, 65% { opacity: 1; } 100% { opacity: 0; transform: translateY(-35px) scale(1); } }
+@media (max-width: 639px) { .quiz-game-play .game-score-float { top: auto; bottom: 20px; right: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .quiz-game-play .game-intro *, .quiz-game-play .arena-question, .quiz-game-play .arena-gameplay[data-urgent] .arena-hud,
+  .quiz-game-play .game-score-float, .quiz-game-play .arena-completion, .quiz-game-play .arena-completion *,
+  .quiz-game-play .arena-choice, .quiz-game-play .game-time-track > div { animation: none !important; transition: none !important; }
+}

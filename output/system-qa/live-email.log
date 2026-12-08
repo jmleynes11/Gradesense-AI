@@ -1,0 +1,12 @@
+[
+  {
+    "id": "LIVE-EMAIL-CONFIG",
+    "status": "BLOCKED",
+    "providerError": {
+      "name": "restricted_api_key",
+      "statusCode": 401
+    },
+    "verifiedDomainCount": null,
+    "deliveryVerified": false
+  }
+]

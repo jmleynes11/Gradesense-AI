@@ -1,0 +1,11 @@
+{
+  "runId": "qa-1794099816968",
+  "started": "2026-11-08T01:03:36.969Z",
+  "localTime": "Sunday, November 8, 2026 at 9:03:36 AM GMT+8",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "logicalCpus": 12,
+  "memoryBytes": 8341741568,
+  "node": "v24.22.1"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "BR-01",
+    "title": "Incorrect password displays Invalid credentials and restores Login",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-02",
+    "title": "Teacher password login renders the teacher dashboard",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-03",
+    "title": "Privacy notice can be dismissed for teacher and student",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-04",
+    "title": "Create Subject form saves Browser QA Subject and displays success/list entry",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-05",
+    "title": "Teacher dashboard subject count updates from two to three after browser save",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-06",
+    "title": "Assessment navigation loads existing drafts, published records and creation form",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-07",
+    "title": "Teacher Quiz Game lobby displays four games, one player and 150 top/average points",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-08",
+    "title": "Teacher logout returns to the login page",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-09",
+    "title": "Student login renders only the student navigation",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-10",
+    "title": "Student dashboard displays the saved 80% result",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-11",
+    "title": "Grade History displays 8/10 and 80%",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-12",
+    "title": "Assessment instructions display one item, five points, five minutes and one attempt",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-13",
+    "title": "Student selects Ampere, submits, and sees 5/5 and 100%",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-14",
+    "title": "Dashboard recomputes the weighted average to 87% after the new result",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-15",
+    "title": "Previously completed game has a disabled COMPLETED control",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-16",
+    "title": "Two-second game expires, resumes the same interrupted attempt, completes at 0/1, and stays locked in the lobby",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-17",
+    "title": "Admin login displays admin-only navigation",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-18",
+    "title": "Admin User Management loads teacher/student/admin records and its form",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-19",
+    "title": "Desktop 1280x800 and mobile 390x844 layouts have equal document client/scroll widths (1265/1265 and 375/375)",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  },
+  {
+    "id": "BR-20",
+    "title": "Browser warning/error console inspection returns no entries after the tested workflows",
+    "status": "PASS",
+    "method": "Real in-app browser UI; observed DOM/AX state; screenshots for layout; console inspected"
+  }
+]

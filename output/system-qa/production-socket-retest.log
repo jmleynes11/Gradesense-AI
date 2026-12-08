@@ -1,0 +1,31 @@
+✔ identical active GET requests share transport and a later read fetches fresh data (42.3583ms)
+✔ mutation requests are never merged (3.1225ms)
+✔ PDF and Excel requests include only the selected assessment and browser time zone (49.6211ms)
+✔ failed reads are cleared and can be retried (2.9815ms)
+✔ requests from different signed-in sessions are never shared (3.4039ms)
+✔ copied bearer token returns 401 after successful logout; other sessions remain valid (2337.2852ms)
+✔ legacy JWT without jti is revoked; failed writes do not report successful logout (29.0035ms)
+✔ expired and pending tokens fail; revocation lookup failure denies access (12.1862ms)
+✔ logged-out token also fails notification socket authentication (10.7644ms)
+✔ PDF and Excel bytes require owner authentication; generated files have no public uploads URL (250.1915ms)
+✔ legacy uploads reports are private, including encoded paths; only the owner can download (38.943ms)
+✔ stored report downloads cannot escape report directories and profile photos remain public (16.7898ms)
+✔ QA: objective grading preserves symbols, decimal points, and Unicode distinctions (1.179ms)
+✔ QA: valid symbol-distinct choices retain their exact answer key (0.3803ms)
+✔ QA: invalid True/False keys and nonpositive points cannot be saved (0.8029ms)
+✔ QA: generated all/none-of-the-above choices are rejected (0.5703ms)
+✔ QA: generated identification questions cannot ask to define their own answer term (0.6421ms)
+✔ QA: configured passing marks are used for initial and recalculated submission totals (0.432ms)
+✔ QA: API errors map validation/conflicts safely without leaking database details (0.4097ms)
+✔ QA: malformed cached authentication data cannot crash the application (261.1505ms)
+✔ QA: cached users without a session token cannot enter the dashboard (4.2568ms)
+✔ QA: rejected saved sessions clear cached identity and return to login (3.85ms)
+✔ QA: socket URLs preserve api-prefixed production hostnames (5.1997ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4064.154

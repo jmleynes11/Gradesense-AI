@@ -1,0 +1,45 @@
+[Quiz AI provider] {
+  event: 'primary_selected',
+  requestId: '03d06018-adf9-4f17-afff-6ce9bdeac795',
+  provider: 'groq',
+  model: 'openai/gpt-oss-20b'
+}
+[Quiz AI provider] {
+  event: 'lesson_payload_prepared',
+  requestId: '03d06018-adf9-4f17-afff-6ce9bdeac795',
+  lessonTokens: 113,
+  requestedQuestions: 5,
+  payloadCharacters: 3396,
+  outputTokenLimit: 1200
+}
+[Quiz AI provider] {
+  event: 'provider_succeeded',
+  requestId: '03d06018-adf9-4f17-afff-6ce9bdeac795',
+  provider: 'groq',
+  elapsedMs: 1252,
+  tokenUsage: {
+    queue_time: 0.284146097,
+    prompt_tokens: 1356,
+    prompt_time: 0.067280989,
+    completion_tokens: 480,
+    completion_time: 0.531294317,
+    total_tokens: 1836,
+    total_time: 0.598575306,
+    completion_tokens_details: { reasoning_tokens: 17 }
+  }
+}
+[Quiz AI provider] {
+  event: 'operation_finished',
+  requestId: '03d06018-adf9-4f17-afff-6ce9bdeac795',
+  finalProvider: 'groq',
+  elapsedMs: 1253,
+  tokenUsage: { prompt: 1356, completion: 480, total: 1836 },
+  usageIncomplete: false
+}
+[
+  {
+    "id": "LIVE-QUIZ",
+    "status": "REVIEW_REQUIRED",
+    "provider": "groq_generated"
+  }
+]

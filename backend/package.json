@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "diagnose:essay": "node utils/diagnoseEssayAi.js",
+    "diagnose:email": "node utils/diagnoseEmail.js",
     "seed": "node utils/seed.js",
     "migrate:subjects": "node utils/migrateClassesToSubjects.js",
     "dev": "nodemon server.js",
@@ -16,7 +17,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "adm-zip": "^0.5.17",
+    "adm-zip": "^0.6.1",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -28,6 +29,7 @@
     "mongodb": "^7.3.0",
     "mongoose": "^9.7.1",
     "multer": "^2.0.2",
+    "nodemailer": "^10.3.1",
     "openai": "^6.15.0",
     "p-queue": "^9.3.0",
     "pdf-parse": "^2.4.5",
