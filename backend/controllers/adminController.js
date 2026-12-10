@@ -1,9 +1,22 @@
+const mongoose = require("mongoose");
 const User = require("../models/User");
 const Assessment = require("../models/Assessment");
+const AssessmentSession = require("../models/AssessmentSession");
 const Submission = require("../models/Submission");
 const Subject = require("../models/Subject");
+const Class = require("../models/Class");
+const Student = require("../models/Student");
+const Question = require("../models/Question");
 const QuizGame = require("../models/QuizGame");
+const QuizGameAttempt = require("../models/QuizGameAttempt");
+const QuizGameQuestion = require("../models/QuizGameQuestion");
+const Feedback = require("../models/Feedback");
+const Report = require("../models/Report");
+const Announcement = require("../models/Announcement");
+const Notification = require("../models/Notification");
 const AuditLog = require("../models/AuditLog");
+const Otp = require("../models/Otp");
+const PendingAuth = require("../models/PendingAuth");
 const logAction = require("../utils/audit");
 const { verifyConfiguration } = require("../services/openaiService");
 const { validEmail } = require("../utils/emailVerification");
@@ -98,20 +111,76 @@ async function updateUser(req, res) {
   });
 }
 
+async function hasUserReferences(userId, session) {
+  const references = [
+    [Subject, ["teacher", "students"]],
+    [Class, ["teacher", "students"]],
+    [Student, ["user"]],
+    [Assessment, ["teacher", "versionHistory.changedBy"]],
+    [AssessmentSession, ["student"]],
+    [Submission, ["student", "gradedBy", "modifiedBy", "answers.plagiarismReport.matchingStudent"]],
+    [Feedback, ["student"]],
+    [Question, ["teacher"]],
+    [QuizGame, ["teacher"]],
+    [QuizGameAttempt, ["student"]],
+    [QuizGameQuestion, ["createdBy"]],
+    [Report, ["teacher", "student"]],
+    [Announcement, ["teacher", "students"]],
+    [Notification, ["student"]],
+  ];
+  // Run sequentially because MongoDB does not support parallel operations in a transaction.
+  for (const [model, fields] of references) {
+    const [field] = fields;
+    const filter = fields.length === 1 ? { [field]: userId } : { $or: fields.map((path) => ({ [path]: userId })) };
+    if (await model.exists(filter).session(session)) return true;
+  }
+  return false;
+}
+
 async function deleteUser(req, res) {
-  const references = await Promise.all([
-    Subject.exists({ $or: [{ teacher: req.params.id }, { students: req.params.id }] }),
-    Assessment.exists({ teacher: req.params.id }), Submission.exists({ student: req.params.id }),
-    QuizGame.exists({ teacher: req.params.id }),
-    require("../models/Question").exists({ teacher: req.params.id }),
-    require("../models/QuizGameAttempt").exists({ student: req.params.id }),
-    require("../models/Class").exists({ $or: [{ teacher: req.params.id }, { students: req.params.id }] }),
-  ]);
-  if (references.some(Boolean)) return res.status(409).json({ message: "This account has academic records. Disable it instead of deleting it." });
-  const user = await User.findByIdAndDelete(req.params.id);
-  if (!user) return res.status(404).json({ message: "User not found" });
-  await logAction(req, "delete_user", "admin", `Deleted ${req.params.id}`);
-  res.json({ message: "User deleted" });
+  if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+    return res.status(400).json({ message: "Invalid user ID.", code: "INVALID_ID" });
+  }
+  const userId = new mongoose.Types.ObjectId(req.params.id);
+  if (userId.equals(req.user._id)) {
+    return res.status(409).json({ message: "You cannot delete your own administrator account.", code: "SELF_DELETE" });
+  }
+
+  try {
+    await User.db.transaction(async (session) => {
+      const target = await User.exists({ _id: userId }).session(session);
+      if (!target) throw Object.assign(new Error("User not found."), { status: 404 });
+      if (await hasUserReferences(userId, session)) {
+        throw Object.assign(new Error("This account is linked to academic or activity records. Use Disable to preserve those records."), {
+          status: 409, code: "USER_HAS_PROTECTED_RECORDS",
+        });
+      }
+
+      // Lock the active administrator who is making the request. They must remain
+      // eligible at commit, even if two administrators try to delete each other.
+      const actor = await User.updateOne({
+        _id: req.user._id,
+        role: "admin",
+        $or: [{ isActive: true }, { isActive: { $exists: false } }],
+      }, { $inc: { __v: 1 } }, { session, timestamps: false });
+      if (!actor.matchedCount) {
+        throw Object.assign(new Error("Your account is no longer an active administrator."), { status: 403 });
+      }
+
+      const deletion = await User.deleteOne({ _id: userId }, { session });
+      if (!deletion.deletedCount) throw Object.assign(new Error("User not found."), { status: 404 });
+      await Otp.deleteMany({ user: userId }, { session });
+      await PendingAuth.deleteMany({ user: userId }, { session });
+      // Preserve earlier audit events and identify the deleted account by ID only.
+      await AuditLog.create([{ actor: req.user._id, action: "delete_user", module: "admin", details: `Deleted user ${userId}` }], { session });
+    });
+  } catch (error) {
+    if (error.code === 20) {
+      return res.status(503).json({ message: "Account deletion requires a MongoDB deployment that supports transactions.", code: "DELETE_UNAVAILABLE" });
+    }
+    throw error;
+  }
+  res.json({ message: "User deleted." });
 }
 
 async function monitoring(req, res) {

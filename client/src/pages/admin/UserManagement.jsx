@@ -1,10 +1,11 @@
 import LoadingState from "../../components/LoadingState";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Panel from "../../components/Panel";
 import SimpleTable from "../../components/SimpleTable";
 import { api } from "../../services/api";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { nameFields } from "../../services/userName";
+import { useAuth } from "../../context/AuthContext";
 
 const emptyForm = {
   firstName: "",
@@ -15,21 +16,77 @@ const emptyForm = {
   studentNumber: "",
   isActive: true
 };
+const userDeletedMessage = "User deleted.";
 
 function sortByName(users = []) {
   return [...users].sort((left, right) => String(left.name || "").localeCompare(String(right.name || ""), undefined, { sensitivity: "base" }));
 }
 
 export default function UserManagement() {
+  const { user: currentUser } = useAuth();
   const { data, setData, loading, error: loadError } = useAsyncData(api.users, []);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const deleteDialog = useRef(null);
+  const deleteInFlight = useRef(false);
+  const statusMessage = useRef(null);
+
+  useEffect(() => {
+    if (!deleteTarget) return;
+    const dialog = deleteDialog.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [deleteTarget]);
+
+  useEffect(() => {
+    if (!deleteTarget && message === userDeletedMessage) statusMessage.current?.focus();
+  }, [deleteTarget, message]);
+
+  function requestDelete(user) {
+    setDeleteError("");
+    setDeleteTarget(user);
+  }
+
+  function cancelDelete() {
+    if (!deleteInFlight.current) setDeleteTarget(null);
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget || deleteInFlight.current) return;
+    const { _id: id } = deleteTarget;
+    deleteInFlight.current = true;
+    setDeleting(true);
+    setDeleteError("");
+    setMessage("");
+    setError("");
+
+    try {
+      await api.deleteUser(id);
+      setData((users) => users.filter((item) => item._id !== id));
+      if (editingId === id) resetForm();
+      setMessage(userDeletedMessage);
+      try {
+        setData(await api.users());
+      } catch {
+        setError("The user was deleted, but the user list could not be refreshed.");
+      }
+      setDeleteTarget(null);
+    } catch (err) {
+      setDeleteError(err.message || "The user could not be deleted.");
+    } finally {
+      deleteInFlight.current = false;
+      setDeleting(false);
+    }
+  }
 
   async function toggle(user) {
     const updated = await api.updateUser(user._id, { isActive: !user.isActive });
-    setData(sortByName(data.map((item) => item._id === user._id ? updated : item)));
+    setData((users) => sortByName(users.map((item) => item._id === user._id ? updated : item)));
   }
 
   function edit(user) {
@@ -73,11 +130,11 @@ export default function UserManagement() {
 
       if (editingId) {
         const updated = await api.updateUser(editingId, payload);
-        setData((data || []).map((item) => item._id === editingId ? updated : item).sort((left, right) => String(left.name || "").localeCompare(String(right.name || ""), undefined, { sensitivity: "base" })));
+        setData((users) => sortByName(users.map((item) => item._id === editingId ? updated : item)));
         setMessage("User updated.");
       } else {
         const created = await api.createUser(payload);
-        setData(sortByName([created, ...(data || [])]));
+        setData((users) => sortByName([created, ...users]));
         setMessage("User added.");
       }
 
@@ -92,11 +149,14 @@ export default function UserManagement() {
   const adminUsers = sortByName((data || []).filter((user) => user.role === "admin"));
   const actionColumn = {
     key: "actions",
-    label: "Action",
+    label: "Actions",
     render: (row) => (
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button className="btn-neutral px-3 py-2 text-xs" onClick={() => edit(row)} type="button">Edit</button>
         <button className="btn-neutral px-3 py-2 text-xs" onClick={() => toggle(row)} type="button">{row.isActive ? "Disable" : "Enable"}</button>
+        {row._id !== currentUser?.id && (
+          <button className="btn-neutral border-red-200 px-3 py-2 text-xs text-red-700 hover:enabled:border-red-300 hover:enabled:bg-red-50" onClick={() => requestDelete(row)} type="button">Delete</button>
+        )}
       </div>
     )
   };
@@ -121,8 +181,8 @@ export default function UserManagement() {
       <form className="mb-6 grid items-end gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3" onSubmit={submit}>
         <div className="md:col-span-2 xl:col-span-3">
           <h3 className="text-sm font-semibold">{editingId ? "Edit User" : "Add User"}</h3>
-          {message && <p className="mt-2 rounded bg-green-50 p-2 text-sm text-green-700">{message}</p>}
-          {error && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-700">{error}</p>}
+          {message && <p className="mt-2 rounded bg-green-50 p-2 text-sm text-green-700" ref={statusMessage} role="status" tabIndex={-1}>{message}</p>}
+          {error && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-700" role="alert">{error}</p>}
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="label">First Name<input className="field" aria-label="First Name" placeholder="First Name" name="firstName" autoComplete="given-name" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} required /></label>
@@ -162,6 +222,27 @@ export default function UserManagement() {
           </section>
         )}
       </div>
+      <dialog
+        aria-labelledby="delete-user-title"
+        aria-describedby="delete-user-warning delete-user-identity"
+        className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/40 sm:p-6"
+        ref={deleteDialog}
+        onCancel={(event) => { event.preventDefault(); cancelDelete(); }}
+      >
+        <h2 className="text-lg font-semibold" id="delete-user-title">Delete user account</h2>
+        <p className="mt-2 text-sm text-slate-700" id="delete-user-warning">This permanently deletes the account and cannot be undone.</p>
+        <div className="mt-4 break-words rounded-lg bg-slate-50 p-3 text-sm" id="delete-user-identity">
+          <p className="font-semibold">{deleteTarget?.name}</p>
+          <p className="text-slate-600">{deleteTarget?.email}</p>
+        </div>
+        {deleteError && <p className="mt-4 rounded bg-red-50 p-2 text-sm text-red-700" role="alert">{deleteError}</p>}
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
+          <button className="btn-neutral disabled:opacity-50" disabled={deleting} onClick={cancelDelete} type="button">Cancel</button>
+          <button className="btn-neutral border-red-700 bg-red-700 text-white hover:enabled:border-red-800 hover:enabled:bg-red-800 disabled:opacity-50" disabled={deleting} onClick={confirmDelete} type="button">
+            {deleting ? "Deleting…" : "Confirm Delete"}
+          </button>
+        </div>
+      </dialog>
     </Panel>
   );
 }

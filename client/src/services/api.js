@@ -162,6 +162,7 @@ export const api = {
   users: () => request("/admin/users"),
   createUser: (data) => request("/admin/users", { method: "POST", body: JSON.stringify(data) }),
   updateUser: (id, data) => request(`/admin/users/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteUser: (id) => request(`/admin/users/${encodeURIComponent(id)}`, { method: "DELETE" }),
   auditLogs: () => request("/admin/audit-logs"),
   monitoring: () => request("/admin/monitoring"),
   pdfReport: (assessmentId) => request(`/reports/pdf?${new URLSearchParams({ assessmentId, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })}`),
