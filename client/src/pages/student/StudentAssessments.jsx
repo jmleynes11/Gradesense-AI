@@ -202,9 +202,22 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   useEffect(() => {
     if (!selected) return;
     setQuestionIndex(0);
-    setResult(studentAssessmentSubmission(selected).resultsAvailable ? selected.previousSubmission : null);
+    const state = studentAssessmentSubmission(selected);
+    setResult(state.resultsAvailable && !state.retakeAvailable ? selected.previousSubmission : null);
     setMessage("");
   }, [selected?._id]);
+
+  useEffect(() => {
+    if (!session || !selected || session.reopenRound === undefined) return;
+    if (selected.status === "published" && (selected.reopeningRound ?? null) === session.reopenRound) return;
+    monitor.current?.stop();
+    examination.current?.stop();
+    setFullscreenWarning(null);
+    setWarningCount(0);
+    setSession(null);
+    setSelectedId("");
+    setMessage("The assessment window ended. Open the assessment to check its current availability.");
+  }, [session, selected?.status, selected?.reopeningRound]);
 
   useEffect(() => {
     if (!selected || !session || result || isClosed) return undefined;
@@ -280,7 +293,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
       const resumedAnswers = (attempt.draftRevision || 0) > 0 ? savedAnswers : draft?.answers || savedAnswers;
       setAnswers((current) => ({ ...current, [selected._id]: resumedAnswers }));
       setQuestionIndex(Math.min(Math.max(0, draft?.questionIndex || 0), Math.max(0, (detail.questions?.length || 1) - 1)));
-      setLockedByAssessment((current) => ({ ...current, [selected._id]: draft?.lockedIndex ?? current[selected._id] ?? -1 }));
+      setLockedByAssessment((current) => ({ ...current, [selected._id]: draft?.lockedIndex ?? -1 }));
       setAssessmentDetail(detail);
       setWarningCount(0);
       setAttemptLocked(["submitting", "submitted"].includes(attempt.status) || attempt.violationCount >= 3);
@@ -314,7 +327,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
     setWarningCount(0);
     setAttemptLocked(true);
     setResult(submission);
-    setData((current) => (current || []).map((item) => item._id === selected._id ? { ...item, studentStatus: "Completed", attemptsUsed: 1, canSubmit: false, previousSubmission: submission } : item));
+    setData((current) => (current || []).map((item) => item._id === selected._id ? { ...item, studentStatus: "Completed", attemptsUsed: submission.attemptNumber ?? 1, canSubmit: false, previousSubmission: submission } : item));
     setSelectedId("");
     setSession(null);
     setQuestionIndex(0);
@@ -337,7 +350,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   }
 
   function goPrevious() {
-    if (!isClosed && selected.lockPreviousQuestions && questionIndex - 1 <= lockedIndex) return;
+    if (selected.allowPreviousQuestions === false || (!isClosed && selected.lockPreviousQuestions && questionIndex - 1 <= lockedIndex)) return;
     setQuestionIndex((index) => Math.max(index - 1, 0));
   }
 
@@ -361,6 +374,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
 
     const body = new FormData();
     body.append("answers", JSON.stringify((selected.questions || []).map((question) => ({ question: question._id, answer: selectedAnswers[question._id] }))));
+    body.append("attemptId", session._id);
     body.append("startedAt", session.startedAt);
     body.append("timeExpired", timeExpired ? "true" : "false");
 
@@ -375,7 +389,8 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
     } catch (error) {
       // Recover a saved submission after a lost response or a duplicate request.
       try {
-        const saved = error.submissionId ? await api.submission(error.submissionId) : (await api.studentAssessment(selected._id)).previousSubmission;
+        const current = error.submissionId ? { submissionId: error.submissionId } : await api.assessmentAttempt(selected._id, session._id);
+        const saved = current.submissionId ? await api.submission(current.submissionId) : null;
         if (saved?._id && ["submitted", "graded"].includes(saved.status)) showResults(saved);
         else setMessage(error.message);
       } catch {
@@ -389,7 +404,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
 
   if (result?._id) return <AssessmentResults key={result._id} submissionId={result._id} initialSubmission={result} onBack={() => { setResult(null); setSelectedId(""); onBack?.(); }} />;
   if (detailLoading) return <LoadingState label="Loading assessment instructions" />;
-  if (selected && !session) return <AssessmentInstructions assessment={selected} starting={starting} message={message} onBack={backToAssessments} onStart={startAssessment} />;
+  if (selected && !session) return <AssessmentInstructions assessment={selected} starting={starting} message={message} onBack={backToAssessments} onStart={startAssessment} onViewPrevious={() => setResult(selected.previousSubmission)} />;
   if (selected) {
     return (
       <div className={`mx-auto space-y-5 ${session ? "assessment-taking w-full" : "max-w-5xl"}`}>
@@ -414,13 +429,13 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
           <div className="grid gap-3 md:grid-cols-3">
             <p><span className="font-bold text-slate-950">{formatType(selected.assessmentType)}</span> - {selected.numberOfQuestions} questions</p>
             <p>Due: <span className="font-bold text-slate-950">{selected.dueDate ? new Date(selected.dueDate).toLocaleDateString() : "No due date"}</span></p>
-            <p>Attempts: <span className="font-bold text-slate-950">{selected.attemptLimit > 0 ? `${selected.attemptsUsed || 0}/${selected.attemptLimit}` : `${selected.attemptsUsed || 0}/Unlimited`}</span></p>
+            <p>Attempts: <span className="font-bold text-slate-950">{selected.reopeningRound ? (selected.attemptsUsed || 0) + 1 : selected.attemptLimit > 0 ? `${selected.attemptsUsed || 0}/${selected.attemptLimit}` : `${selected.attemptsUsed || 0}/Unlimited`}</span></p>
           </div>
           {selected.instructions && <p className="mt-2">{selected.instructions}</p>}
         </div>
         {fullscreenNotice && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-3 text-sm text-brand-700">{fullscreenNotice}</p>}
         {message && <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{message}</div>}
-        {isClosed && <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">This assessment is {selected.studentStatus.toLowerCase()}. Questions and any recorded result are available for viewing only.</div>}
+        {isClosed && <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">This assessment is {selected.studentStatus.toLowerCase()}. Any recorded result remains available in Grade History.</div>}
         {isClosed && selected.previousSubmission && <div className="grid gap-3 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-900 md:grid-cols-3"><p>Score: {displayScore(selected.previousSubmission, selected.previousSubmission.totalPossiblePoints || selected.totalPoints)}</p><p>Percentage: {displayPercentage(selected.previousSubmission)}</p><p>Submitted: {selected.previousSubmission.submittedAt ? new Date(selected.previousSubmission.submittedAt).toLocaleString() : "Recorded"}</p></div>}
         {warningCount > 0 && <AssessmentIntegrityDialog count={warningCount} onClose={() => setWarningCount(0)} />}
         {fullscreenWarning && <FullscreenWarningOverlay warning={fullscreenWarning} onContinue={async () => {
@@ -430,7 +445,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
         }} />}
         {attemptLocked && !isClosed && <p role="status" className="rounded-lg border border-[#FFD0A8] bg-[#FFF3E8] p-3 text-sm text-brand-700">Your attempt is locked. Submission and synchronization will retry automatically.</p>}
         <form className="space-y-4" onSubmit={submit}>
-          {currentQuestion && (
+          {!isClosed && currentQuestion && (
             <div className="premium-card-elevated p-5 md:p-8" key={currentQuestion._id}>
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <StatusBadge value={formatType(currentQuestion.type)} />
@@ -442,7 +457,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
             </div>
           )}
           <div className="flex flex-wrap justify-between gap-2">
-            <button className="btn-neutral flex items-center gap-2 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50" disabled={questionIndex === 0 || (!isClosed && selected.lockPreviousQuestions && questionIndex - 1 <= lockedIndex)} onClick={goPrevious} type="button">
+            <button className="btn-neutral flex items-center gap-2 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50" disabled={questionIndex === 0 || selected.allowPreviousQuestions === false || (!isClosed && selected.lockPreviousQuestions && questionIndex - 1 <= lockedIndex)} onClick={goPrevious} type="button">
               <ArrowLeft size={16} />
               Previous
             </button>
@@ -471,7 +486,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
           className="premium-card p-5 text-left transition hover:-translate-y-0.5 hover:border-[#FFE4CC] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
           disabled={state.hasSubmitted && !state.resultsAvailable}
           key={assessment._id}
-          onClick={() => state.resultsAvailable ? setResult(state.submission) : !state.hasSubmitted && setSelectedId(assessment._id)}
+          onClick={() => state.retakeAvailable || !state.hasSubmitted ? setSelectedId(assessment._id) : state.resultsAvailable && setResult(state.submission)}
           type="button"
         >
           <div className="flex items-start justify-between gap-3">
@@ -479,13 +494,13 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
               <h3 className="font-semibold text-slate-900">{assessment.title}</h3>
               <p className="mt-1 text-sm text-slate-600">{formatType(assessment.assessmentType)}</p>
             </div>
-            <StatusBadge value={assessment.studentStatus} label={state.submissionStatus} />
+            <div className="flex flex-wrap justify-end gap-1">{assessment.lifecycleStatus && <StatusBadge value={assessment.lifecycleStatus} />}<StatusBadge value={assessment.studentStatus} label={state.submissionStatus} /></div>
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
             <div><dt className="text-slate-500">Questions</dt><dd className="font-medium">{assessment.numberOfQuestions}</dd></div>
-            <div><dt className="text-slate-500">Due Date</dt><dd className="font-medium">{assessment.dueDate ? new Date(assessment.dueDate).toLocaleDateString() : "None"}</dd></div>
+            <div><dt className="text-slate-500">Due Date</dt><dd className="font-medium">{assessment.dueDate ? new Date(assessment.dueDate).toLocaleString() : "None"}</dd></div>
             <div><dt className="text-slate-500">Duration</dt><dd className="font-medium">{assessment.durationMinutes || 30} min</dd></div>
-            <div><dt className="text-slate-500">Attempts</dt><dd className="font-medium">{assessment.attemptsUsed || 0}/{assessment.attemptLimit > 0 ? assessment.attemptLimit : "Unlimited"}</dd></div>
+            <div><dt className="text-slate-500">Attempts</dt><dd className="font-medium">{assessment.reopeningRound ? assessment.attemptsUsed : `${assessment.attemptsUsed || 0}/${assessment.attemptLimit > 0 ? assessment.attemptLimit : "Unlimited"}`}</dd></div>
           </dl>
           <span className="mt-4 block text-sm font-bold text-brand-700">{state.actionLabel}</span>
         </button>

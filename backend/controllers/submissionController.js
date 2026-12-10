@@ -12,6 +12,8 @@ const logAction = require("../utils/audit");
 const { sortStudents } = require("../utils/studentSort");
 const { objectId } = require("../utils/queryOptions");
 const { studentAssessmentStatus } = require("../services/studentAssessmentStatus");
+const { attemptKey, assessmentRound, lifecycleStatus } = require("../services/assessmentAvailability");
+const { assessmentForSession } = require("../services/assessmentEditing");
 const attemptService = require("../services/assessmentAttemptService");
 const { assessmentSubmissionRows } = require("../services/assessmentSubmissionRows");
 const overallFeedback = require("../services/overallAssessmentFeedback");
@@ -84,27 +86,30 @@ async function submitAssessment(req, res) {
   const assessment = await Assessment.findById(req.params.assessmentId).populate("questions");
   if (!assessment) return res.status(404).json({ message: "Assessment not found" });
   if (assessment.status !== "published") return res.status(400).json({ message: "Only published assessments can be submitted." });
-  const enrolled = await Subject.exists({ _id: assessment.subjectRef, students: req.user._id });
+  const enrolled = await Subject.exists({ _id: assessment.subjectRef, students: req.user._id, archived: { $ne: true } });
   if (!enrolled) return res.status(403).json({ message: "You are not assigned to this assessment's subject." });
-  const now = new Date();
-  const availability = studentAssessmentStatus(assessment, [], now);
-  if (!availability.canSubmit && assessment.startDate && now < new Date(assessment.startDate)) {
+  if (assessment.startDate && new Date() < new Date(assessment.startDate)) {
     return res.status(400).json({ message: "Assessment has not started yet." });
   }
-  if (!availability.canSubmit && !await AssessmentSession.exists({ assessment: assessment._id, student: req.user._id })) {
+
+  const key = attemptKey(assessment, req.user._id);
+  const session = await AssessmentSession.findOne(key);
+  if (!session && lifecycleStatus(assessment) === "closed") {
     return res.status(400).json({ message: "Assessment is already closed." });
   }
-
-  const existingSubmission = await Submission.findOne({ assessment: assessment._id, student: req.user._id });
+  const existingSubmission = await Submission.findOne(key);
   if (existingSubmission) {
-    return res.status(403).json({ message: "You have already submitted this assessment.", submissionId: existingSubmission._id });
+    return res.status(403).json({ message: "You have already submitted during this assessment window.", submissionId: existingSubmission._id });
   }
-
-  const session = await AssessmentSession.findOne({ assessment: assessment._id, student: req.user._id });
-  if (!session) return res.status(403).json({ message: "Start the assessment from its instructions page before submitting." });
+  if (!session || session.status === "cancelled"
+    || ((assessmentRound(assessment) !== null || req.body.attemptId) && String(session._id) !== req.body.attemptId)) {
+    return res.status(403).json({ message: "Start the assessment from its instructions page before submitting." });
+  }
   try {
-    const submission = await attemptService.submit(assessment, session, req.body, req.file?.path, true);
-    res.status(201).json({ ...submissionResult(submission, assessment), ...studentAssessmentStatus(assessment, [submission]),
+    const attemptAssessment = await assessmentForSession(assessment, session);
+    const submission = await attemptService.submit(attemptAssessment, session, req.body, req.file?.path, true);
+    res.status(201).json({ ...submissionResult(submission, attemptAssessment), ...studentAssessmentStatus(assessment, [submission]),
+      attemptsUsed: submission.attemptNumber ?? 1,
       totalPoints: submission.totalPossiblePoints,
       numberCorrect: submission.answers.filter(item => item.isCorrect).length,
       numberIncorrect: submission.answers.filter(item => item.isCorrect === false).length });

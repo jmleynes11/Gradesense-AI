@@ -29,7 +29,7 @@ const assessmentSchema = new mongoose.Schema(
     totalPoints: { type: Number, default: 0 },
     status: {
       type: String,
-      enum: ["draft", "published", "closed", "archived"],
+      enum: ["draft", "published", "closed", "completed", "archived"],
       default: "draft",
     },
     isPublished: { type: Boolean, default: false },
@@ -88,8 +88,13 @@ const assessmentSchema = new mongoose.Schema(
       total: Number,
     },
     publishedAt: Date,
+    reopening: {
+      round: Number,
+      allowFirstAttempt: Boolean,
+      allowRetake: Boolean,
+    },
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 assessmentSchema.index({ teacher: 1, pdfHash: 1 }, { name: "teacher_pdfHash_present_unique", unique: true, partialFilterExpression: { pdfHash: { $type: "string" } } });

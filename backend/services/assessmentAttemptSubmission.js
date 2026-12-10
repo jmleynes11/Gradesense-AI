@@ -2,6 +2,7 @@
 const Submission = require("../models/Submission");
 const grading = require("./submissionGrading");
 const { gradeAnswer, pendingEssayAnswer, summarizeSubmission, aiGradingStatus } = require("./submissionService");
+const { attemptKey } = require("./assessmentAvailability");
 
 async function storeSubmission(assessment, session, supportingDocument) {
   const rawAnswers = session.draftAnswers || [];
@@ -40,7 +41,8 @@ async function storeSubmission(assessment, session, supportingDocument) {
       totalPossiblePoints: totals.totalPossiblePoints,
       passingMark: assessment.passingMark ?? 75,
       passStatus: totals.passStatus,
-      attemptNumber: 1,
+      attemptNumber: session.attemptNumber ?? 1,
+      allowAnswerReview: assessment.allowAnswerReview !== false,
       questionSequence: rawAnswers.map((item) => String(item.question)),
       startedAt: session.startedAt,
       timeExpired: session.submissionReason === "time_expired",
@@ -57,13 +59,12 @@ async function storeSubmission(assessment, session, supportingDocument) {
   let submission;
   try {
     submission = await Submission.create({
-      assessment: assessment._id,
-      student: session.student,
+      ...attemptKey(assessment, session.student, session.reopenRound ?? null),
       ...submissionData,
     });
   } catch (error) {
     if (error.code === 11000) {
-      const existing = await Submission.findOne({ assessment: assessment._id, student: session.student });
+      const existing = await Submission.findOne(attemptKey(assessment, session.student, session.reopenRound ?? null));
       if (existing) return existing;
       throw Object.assign(new Error("You have already submitted this assessment."), { status: 403 });
     }

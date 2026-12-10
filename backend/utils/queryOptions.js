@@ -17,7 +17,7 @@ function objectId(value, name = "identifier") {
   return value;
 }
 
-const assessmentListFields = "title description subject subjectRef assessmentType status isPublished generationId dueDate startDate endDate durationMinutes attemptLimit totalPoints questions difficulty createdAt updatedAt publishedAt";
+const assessmentListFields = "title description subject subjectRef assessmentType status isPublished generationId dueDate startDate endDate durationMinutes attemptLimit totalPoints questions difficulty createdAt updatedAt publishedAt reopening __v";
 const assessmentDetailExclusions = "-lessonContent -originalAiVersion -teacherModifiedVersion -versionHistory -answerKey";
 
 module.exports = { pagination, objectId, assessmentListFields, assessmentDetailExclusions };

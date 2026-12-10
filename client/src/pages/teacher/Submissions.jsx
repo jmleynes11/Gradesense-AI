@@ -146,6 +146,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
           <div><p className="text-slate-500">Submitted</p><p className="font-medium">{formatDate(selected.submittedAt || selected.createdAt)}</p></div>
           <div><p className="text-slate-500">Status</p><p className="font-medium">{formatStatus(selected.status)}</p></div>
           <div><p className="text-slate-500">Tab-switch violations</p><p className="font-medium">{selected.violationCount || 0}</p></div>
+          <div><p className="text-slate-500">Attempt</p><p className="font-medium">{selected.attemptNumber ?? 1}</p></div>
           <div><p className="text-slate-500">Submission reason</p><p className="font-medium">{selected.submissionReason === "tab_switch_limit" ? "Automatically Submitted – Tab-Switch Limit Reached" : selected.submissionReason === "time_expired" || selected.timeExpired ? "Automatically Submitted – Time Expired" : "Normal Submission"}</p></div>
           <div><p className="text-slate-500">Score</p><p className="font-medium">{displayScore(selected)}</p></div>
           <div><p className="text-slate-500">Percentage</p><p className="font-medium">{displayPercentage(selected)}</p></div>
@@ -337,6 +338,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
           { key: "studentNumber", label: "Student Number", render: (row) => row.student?.studentNumber || "None" },
           { key: "subject", label: "Subject", render: (row) => row.assessment?.subject || "Unassigned" },
           { key: "assessment", label: "Assessment", render: (row) => row.assessment?.title || "Assessment" },
+          { key: "attemptNumber", label: "Attempt", render: (row) => row.status === "not_submitted" ? "—" : (row.attemptNumber ?? 1) },
           { key: "submittedAt", label: "Submitted", render: (row) => row.status === "not_submitted" ? "Not recorded" : formatDate(row.submittedAt || row.createdAt) },
           { key: "status", label: "Status", render: (row) => formatStatus(row.status) },
           { key: "score", label: "Total Score", render: (row) => row.status === "not_submitted" ? "Not submitted" : displayScore(row) },

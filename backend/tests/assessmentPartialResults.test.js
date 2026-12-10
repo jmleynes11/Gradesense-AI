@@ -228,7 +228,7 @@ test("BUG-008 pending code is excluded from assessment totals and analytics unti
   mock.method(Assessment, "findOne", () => query({ ...db.assessment, subjectRef: { students: [student] } }));
   mock.method(Submission, "find", (filter) => {
     const current = { ...db.read().toObject(), student, assessment: db.assessment };
-    const baseline = { ...current, _id: "baseline", assessment: { ...db.assessment, title: "Previously graded" },
+    const baseline = { ...current, _id: "baseline", assessment: { ...db.assessment, _id: "baseline-assessment", title: "Previously graded" },
       status: "graded", score: 1, finalScore: 1, percentage: 50, finalPercentage: 50 };
     const records = filter.assessment === assessmentId ? [current] : [baseline, current];
     return query(records.filter((item) => !filter.status || item.status === filter.status));

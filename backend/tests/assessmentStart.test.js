@@ -62,7 +62,7 @@ test("first start records the server clock; concurrent clicks and refreshes reta
   assigned();
   let stored;
   const update = mock.method(AssessmentSession, "findOneAndUpdate", async (key, changes, options) => {
-    assert.deepEqual(key, { assessment: assessmentId, student });
+    assert.deepEqual(key, { assessment: assessmentId, student, reopenRound: null });
     assert.deepEqual(Object.keys(changes), ["$setOnInsert"]);
     assert.equal(options.upsert, true); assert.equal(options.returnDocument, "after");
     stored ||= { _id: "session", ...changes.$setOnInsert };
@@ -81,7 +81,7 @@ test("first start records the server clock; concurrent clicks and refreshes reta
   assert.equal(resumed.body.expiresAt.getTime(), first.body.expiresAt.getTime());
   assert.ok(resumed.body.serverNow > resumed.body.expiresAt);
   assert.equal(update.mock.callCount(), 3); assert.equal(create.mock.callCount(), 0);
-  assert.ok(AssessmentSession.schema.indexes().some(([key, options]) => key.assessment === 1 && key.student === 1 && options.unique));
+  assert.ok(AssessmentSession.schema.indexes().some(([key, options]) => key.assessment === 1 && key.student === 1 && key.reopenRound === 1 && options.unique));
 });
 
 test("a competing insert resumes the saved session instead of producing a second attempt", async () => {

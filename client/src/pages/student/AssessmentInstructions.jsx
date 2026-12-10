@@ -4,16 +4,18 @@ function formatDate(value) {
   return value ? new Date(value).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" }) : "No deadline";
 }
 
-export default function AssessmentInstructions({ assessment, starting, message, onBack, onStart }) {
+export default function AssessmentInstructions({ assessment, starting, message, onBack, onStart, onViewPrevious }) {
   const duration = Number(assessment.durationMinutes ?? 30);
   const type = (assessment.assessmentType || "").replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
   const rules = ["Read each question carefully before answering."];
   if (duration > 0) rules.push("Complete the assessment within the allotted time.");
   if (assessment.endDate || assessment.dueDate) rules.push("Submit your answers before the submission deadline.");
-  if (assessment.attemptLimit === 1) rules.push("Once submitted, this assessment cannot be retaken because only one attempt is allowed.");
+  if (assessment.reopeningRound) rules.push("You may submit once during this reopening.");
+  else if (assessment.attemptLimit === 1) rules.push("Once submitted, this assessment cannot be retaken because only one attempt is allowed.");
   rules.push("Keep the assessment page active until you submit.", "Ensure that your answers are complete before submitting.");
 
-  if (assessment.lockPreviousQuestions) rules.push("After moving to the next question, you cannot change previous answers.");
+  if (assessment.allowPreviousQuestions === false) rules.push("After moving to the next question, you cannot return to previous questions.");
+  else if (assessment.lockPreviousQuestions) rules.push("After moving to the next question, you cannot change previous answers.");
   const deadlineExtended = assessment.endDate && assessment.dueDate && new Date(assessment.endDate) > new Date(assessment.dueDate);
   return (
     <div className="mx-auto max-w-4xl space-y-5">
@@ -26,7 +28,7 @@ export default function AssessmentInstructions({ assessment, starting, message, 
           <div className="rounded-xl border border-[#FFE4CC] bg-[#FFF3E8] p-4"><dt className="flex items-center gap-2 text-sm font-semibold text-brand-700"><Clock size={18} aria-hidden="true" />Time Duration</dt><dd className="mt-2 text-2xl font-black text-slate-950">{duration} {duration === 1 ? "minute" : "minutes"}</dd></div>
           <div><dt className="text-sm text-slate-500">Total Points</dt><dd className="mt-1 font-bold text-slate-900">{assessment.totalPoints ?? "Not available"}</dd></div>
           <div><dt className="text-sm text-slate-500">Due Date</dt><dd className="mt-1 font-bold text-slate-900">{formatDate(assessment.dueDate)}</dd></div>
-          <div><dt className="text-sm text-slate-500">Allowed Attempts</dt><dd className="mt-1 font-bold text-slate-900">{assessment.attemptLimit > 0 ? `${assessment.attemptLimit} ${assessment.attemptLimit === 1 ? "attempt" : "attempts"}` : "Unlimited"}</dd></div>
+          <div><dt className="text-sm text-slate-500">Allowed Attempts</dt><dd className="mt-1 font-bold text-slate-900">{assessment.reopeningRound ? "1 per reopening" : assessment.attemptLimit > 0 ? `${assessment.attemptLimit} ${assessment.attemptLimit === 1 ? "attempt" : "attempts"}` : "Unlimited"}</dd></div>
           <div><dt className="text-sm text-slate-500">Assessment Type</dt><dd className="mt-1 font-bold text-slate-900">{type}</dd></div>
           <div><dt className="text-sm text-slate-500">Grading Method</dt><dd className="mt-1 font-bold text-slate-900">AI-powered grading with GradeSense AI</dd></div>
           {assessment.startDate && <div><dt className="text-sm text-slate-500">Available From</dt><dd className="mt-1 font-bold text-slate-900">{formatDate(assessment.startDate)}</dd></div>}
@@ -57,7 +59,8 @@ export default function AssessmentInstructions({ assessment, starting, message, 
       {message && <p className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert">{message}</p>}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
         <button className="btn-neutral flex items-center justify-center gap-2 px-5 py-3 disabled:opacity-50" disabled={starting} onClick={onBack} type="button"><ArrowLeft size={18} />Back to Assessments</button>
-        <button className="btn-primary flex items-center justify-center gap-2 px-5 py-3 disabled:cursor-not-allowed disabled:opacity-50" disabled={starting || (!assessment.hasActiveAttempt && (assessment.canStart === false || assessment.canSubmit === false))} onClick={onStart} type="button">{starting ? "Starting Assessment…" : "Start Assessment"}<ArrowRight size={18} /></button>
+        {assessment.reopeningRound && assessment.previousSubmission && <button className="btn-neutral px-5 py-3" disabled={starting} onClick={onViewPrevious} type="button">View Previous Result</button>}
+        <button className="btn-primary flex items-center justify-center gap-2 px-5 py-3 disabled:cursor-not-allowed disabled:opacity-50" disabled={starting || (!assessment.hasActiveAttempt && (assessment.canStart === false || assessment.canSubmit === false))} onClick={onStart} type="button">{starting ? "Starting Assessment…" : assessment.studentStatus === "Retake Available" ? "Start Retake" : "Start Assessment"}<ArrowRight size={18} /></button>
       </div>
     </div>
   );

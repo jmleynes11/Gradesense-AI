@@ -22,6 +22,8 @@ export default function GradeHistory({ initialSubmissionId = "", initialAssessme
     <Panel title="Grade History">
       <SimpleTable columns={[
         { key: "assessment", label: "Assessment", render: (row) => row.assessment?.title },
+        { key: "attemptNumber", label: "Attempt", render: (row) => row.attemptNumber ?? 1 },
+        { key: "submittedAt", label: "Submitted", render: (row) => row.submittedAt ? new Date(row.submittedAt).toLocaleString() : "—" },
         { key: "score", label: "Score", render: (row) => displayScore(row) },
         { key: "percentage", label: "Percentage", render: (row) => displayPercentage(row) },
         { key: "status", label: "Status" },

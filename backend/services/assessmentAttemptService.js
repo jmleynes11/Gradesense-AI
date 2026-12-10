@@ -2,13 +2,15 @@ const AssessmentSession = require("../models/AssessmentSession");
 const Assessment = require("../models/Assessment");
 const Submission = require("../models/Submission");
 const { storeSubmission, publishSubmission } = require("./assessmentAttemptSubmission");
+const { assessmentDeadline, assessmentRound, attemptKey } = require("./assessmentAvailability");
+const { assessmentForSession } = require("./assessmentEditing");
 
 function failure(message, status = 409, code = "ATTEMPT_CHANGED") {
   return Object.assign(new Error(message), { status, code });
 }
 
 function deadline(assessment, session) {
-  const closing = assessment.endDate || assessment.dueDate;
+  const closing = assessmentDeadline(assessment);
   return new Date(Math.min(+new Date(session.expiresAt), closing ? +new Date(closing) : Infinity));
 }
 
@@ -23,7 +25,7 @@ function version(field, value) {
 
 function activeFilter(session) {
   return { _id: session._id, student: session.student, assessment: session.assessment,
-    status: { $nin: ["submitting", "submitted"] },
+    status: { $nin: ["submitting", "submitted", "cancelled"] },
     $and: [version("draftRevision", session.draftRevision), version("violationCount", session.violationCount), version("fullscreenExitCount", session.fullscreenExitCount)] };
 }
 
@@ -49,14 +51,15 @@ function parseAnswers(assessment, input) {
 
 function snapshot(session, assessment) {
   return { _id: session._id, startedAt: session.startedAt, expiresAt: deadline(assessment, session),
-    serverNow: new Date(), status: session.status || "active", draftAnswers: session.draftAnswers || [],
+    serverNow: new Date(), status: session.status || "active", reopenRound: session.reopenRound ?? null,
+    draftAnswers: session.draftAnswers || [],
     draftRevision: session.draftRevision || 0, violationCount: session.violationCount || 0,
     fullscreenExitCount: session.fullscreenExitCount || 0, fullscreenWarningUntil: session.fullscreenWarningUntil,
     submissionReason: session.submissionReason, submissionId: session.submission };
 }
 
 async function finish(assessment, session, supportingDocument, deferPublish = false) {
-  const key = { assessment: assessment._id, student: session.student };
+  const key = attemptKey(assessment, session.student, session.reopenRound ?? null);
   let submission = await Submission.findOne(key);
   if (!submission) {
     submission = await storeSubmission(assessment, session, supportingDocument);
@@ -68,6 +71,7 @@ async function finish(assessment, session, supportingDocument, deferPublish = fa
 
 async function submit(assessment, session, body = {}, supportingDocument, deferPublish = false) {
   if (["submitting", "submitted"].includes(session.status)) return finish(assessment, session, supportingDocument, deferPublish);
+  if (session.status === "cancelled") throw failure("This assessment attempt is closed.", 403);
   const submissionReason = reason(assessment, session);
   let draftAnswers = session.draftAnswers || [];
   if (submissionReason === "normal") {
@@ -89,6 +93,7 @@ async function submit(assessment, session, body = {}, supportingDocument, deferP
 }
 
 async function state(assessment, session) {
+  if (session.status === "cancelled") throw failure("This assessment attempt is closed.", 403);
   if (session.status === "submitted") return snapshot(session, assessment);
   if (session.status === "submitting" || reason(assessment, session) !== "normal") {
     const submission = await submit(assessment, session);
@@ -149,7 +154,13 @@ async function recoverDueAttempts() {
   for (const session of rows) {
     try {
       const assessment = await Assessment.findById(session.assessment).populate("questions");
-      if (assessment) await state(assessment, session);
+      if (!assessment) continue;
+      if (session.status === "active" && (assessment.status !== "published"
+        || (session.reopenRound ?? null) !== assessmentRound(assessment))) {
+        await AssessmentSession.updateOne({ _id: session._id, status: "active" }, { $set: { status: "cancelled" } });
+        continue;
+      }
+      await state(await assessmentForSession(assessment, session), session);
     } catch (error) { console.error("Assessment finalization retry failed:", error.message); }
   }
 }

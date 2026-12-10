@@ -77,6 +77,8 @@ const submissionSchema = new mongoose.Schema(
     status: { type: String, enum: ["pending", "submitted", "graded"], default: "pending" },
     teacherOverrideScore: Number,
     attemptNumber: { type: Number, default: 1 },
+    reopenRound: Number,
+    allowAnswerReview: Boolean,
     questionSequence: [String],
     startedAt: Date,
     timeExpired: { type: Boolean, default: false },
@@ -117,7 +119,7 @@ const submissionSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-submissionSchema.index({ assessment: 1, student: 1 }, { unique: true });
+submissionSchema.index({ assessment: 1, student: 1, reopenRound: 1 }, { unique: true });
 submissionSchema.index({ student: 1, status: 1, assessment: 1 });
 
 module.exports = mongoose.model("Submission", submissionSchema);

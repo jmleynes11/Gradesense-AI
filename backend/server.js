@@ -19,9 +19,8 @@ const databaseReady = connectDB().then(async () => {
   await require("./models/PendingAuth").createIndexes();
   await require("./models/OtpRateLimit").createIndexes();
   await require("./models/RevokedToken").createIndexes();
+  await require("./utils/assessmentAttemptIndexes").ensureAssessmentAttemptIndexes();
   startSubmissionGrading();
-  await require("./models/AssessmentSession").createIndexes();
-  await require("./models/Submission").createIndexes();
   require("./services/assessmentAttemptService").startAssessmentAttemptRecovery();
   startNotificationReminders();
 });

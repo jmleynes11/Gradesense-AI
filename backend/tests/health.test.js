@@ -20,9 +20,10 @@ test("the Express entry point serves GET /api/health under a single API prefix",
   const database = require.resolve("../config/db");
   require(database);
   t.mock.method(require.cache[database], "exports", async () => {});
-  for (const name of ["Otp", "PendingAuth", "OtpRateLimit", "RevokedToken", "AssessmentSession", "Submission"]) {
+  for (const name of ["Otp", "PendingAuth", "OtpRateLimit", "RevokedToken"]) {
     t.mock.method(require(`../models/${name}`), "createIndexes", async () => {});
   }
+  t.mock.method(require("../utils/assessmentAttemptIndexes"), "ensureAssessmentAttemptIndexes", async () => {});
   t.mock.method(require("../services/submissionGrading"), "startSubmissionGrading", () => {});
   t.mock.method(require("../services/assessmentAttemptService"), "startAssessmentAttemptRecovery", () => {});
   t.mock.method(require("../services/notificationReminders"), "startNotificationReminders", () => {});

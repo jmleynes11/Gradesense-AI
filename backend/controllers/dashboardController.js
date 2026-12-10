@@ -1,6 +1,8 @@
 const Assessment = require("../models/Assessment");
 const Submission = require("../models/Submission");
 const Subject = require("../models/Subject");
+const { latestAttempts, lifecycleStatus, visibleStatuses } = require("../services/assessmentAvailability");
+const { studentAssessmentStatus } = require("../services/studentAssessmentStatus");
 
 const completedStatuses = new Set(["submitted", "graded"]);
 
@@ -34,22 +36,32 @@ async function studentDashboard(req, res) {
   const subjects = await Subject.find({ students: req.user._id, archived: { $ne: true } })
     .select("name code").lean();
   const subjectIds = subjects.map((subject) => subject._id);
-  const assessments = await Assessment.find({ subjectRef: { $in: subjectIds }, status: { $in: ["published", "closed"] } })
-    .select("title subject assessmentType dueDate endDate startDate subjectRef totalPoints status isPublished")
+  const assessments = await Assessment.find({ subjectRef: { $in: subjectIds }, status: { $in: visibleStatuses } })
+    .select("title subject assessmentType dueDate endDate startDate subjectRef totalPoints status isPublished reopening")
     .sort({ dueDate: 1, createdAt: 1 }).lean();
   const assessmentIds = assessments.map((assessment) => assessment._id);
   const submissions = await Submission.find({ student: req.user._id, assessment: { $in: assessmentIds } })
-    .select("assessment status score finalScore percentage finalPercentage totalPossiblePoints").lean();
+    .select("assessment status score finalScore percentage finalPercentage totalPossiblePoints attemptNumber reopenRound").lean();
 
-  const submissionByAssessment = new Map(submissions.map((submission) => [String(submission.assessment), submission]));
-  const graded = submissions.filter((submission) => submission.status === "graded");
+  const attemptsByAssessment = new Map();
+  for (const submission of submissions) {
+    const key = String(submission.assessment);
+    if (!attemptsByAssessment.has(key)) attemptsByAssessment.set(key, []);
+    attemptsByAssessment.get(key).push(submission);
+  }
+  const completed = latestAttempts(submissions.filter((submission) => completedStatuses.has(submission.status)));
+  const graded = latestAttempts(submissions.filter((submission) => submission.status === "graded"));
   const allPoints = graded.map(pointsForSubmission).filter(Boolean);
   const currentAverage = allPoints.length
     ? rounded((allPoints.reduce((total, item) => total + item.earned, 0) / allPoints.reduce((total, item) => total + item.possible, 0)) * 100)
     : 0;
   const now = new Date();
   const upcomingAssessments = assessments
-    .filter((assessment) => assessment.status === "published" && !submissionByAssessment.has(String(assessment._id)))
+    .filter((assessment) => {
+      const attempts = attemptsByAssessment.get(String(assessment._id)) || [];
+      if (!assessment.reopening?.round) return assessment.status === "published" && !attempts.length;
+      return studentAssessmentStatus(assessment, attempts, now).canSubmit;
+    })
     .map((assessment) => {
       const deadline = assessment.endDate || assessment.dueDate;
       return {
@@ -59,6 +71,7 @@ async function studentDashboard(req, res) {
         assessmentType: assessment.assessmentType,
         dueDate: assessment.dueDate,
         endDate: assessment.endDate,
+        lifecycleStatus: lifecycleStatus(assessment, now),
         isOverdue: Boolean(deadline && new Date(deadline) < now),
       };
     })
@@ -92,7 +105,7 @@ async function studentDashboard(req, res) {
 
   res.json({
     currentAverage,
-    completedAssessments: submissions.filter((submission) => completedStatuses.has(submission.status)).length,
+    completedAssessments: completed.length,
     pendingAssessments: upcomingAssessments.length,
     academicStatus: currentAverage >= 75 ? "Passing" : "At Risk",
     performanceTrend: "Not available",
@@ -108,19 +121,19 @@ async function teacherDashboard(req, res) {
     .select("name students").lean();
   const subjectIds = subjects.map((subject) => subject._id);
   const assessments = await Assessment.find({ teacher: req.user._id, subjectRef: { $in: subjectIds } })
-    .select("title subjectRef assessmentType status isPublished passingMark").lean();
+    .select("title subjectRef assessmentType status isPublished passingMark dueDate endDate").lean();
   const assessmentIds = assessments.map((assessment) => assessment._id);
   const submissions = await Submission.find({ assessment: { $in: assessmentIds } })
     .populate("student", "name email profileImage")
-    .select("assessment student status score finalScore percentage finalPercentage totalPossiblePoints").lean();
+    .select("assessment student status score finalScore percentage finalPercentage totalPossiblePoints passStatus passingMark attemptNumber").lean();
 
   const subjectById = new Map(subjects.map((subject) => [String(subject._id), subject]));
   const assessmentById = new Map(assessments.map((assessment) => [String(assessment._id), assessment]));
-  const validGraded = submissions.filter((submission) => {
+  const validGraded = latestAttempts(submissions.filter((submission) => {
     if (submission.status !== "graded" || !submission.student) return false;
     const assessment = assessmentById.get(String(submission.assessment));
     return assessment && subjectById.get(String(assessment.subjectRef))?.students.some((student) => String(student) === String(submission.student._id)) && pointsForSubmission(submission);
-  });
+  }));
 
   const studentScores = new Map();
   const percentages = [];
@@ -139,7 +152,7 @@ async function teacherDashboard(req, res) {
     percentages.push(percentage);
     totalEarned += points.earned;
     totalPossible += points.possible;
-    if (percentage >= Number(assessment.passingMark ?? 75)) passed += 1;
+    if (percentage >= Number(submission.passingMark ?? assessment.passingMark ?? 75)) passed += 1;
   }
   const rankedStudents = [...studentScores.values()]
     .filter((row) => row.possible > 0)
@@ -152,7 +165,7 @@ async function teacherDashboard(req, res) {
     .sort((a, b) => b.average - a.average || a.name.localeCompare(b.name));
   const topStudents = rankedStudents.slice(0, 5);
 
-  const publishedAssessments = assessments.filter((assessment) => assessment.status === "published");
+  const publishedAssessments = assessments.filter((assessment) => lifecycleStatus(assessment) === "active");
   const submittedByAssessment = new Map();
   for (const submission of submissions) {
     if (!completedStatuses.has(submission.status)) continue;

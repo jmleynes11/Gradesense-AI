@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import LoadingState from "../../components/LoadingState";
 import Panel from "../../components/Panel";
-import SimpleTable from "../../components/SimpleTable";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { api } from "../../services/api";
 import PageHeader from "../../components/PageHeader";
@@ -51,6 +50,29 @@ function normalizeQuestion(question) {
   };
 }
 
+const assessmentTypes = ["quiz", "seatwork", "assignment", "exam", "activity", "programming"];
+const editFields = ["title", "description", "instructions", "subjectRef", "dueDate", "startDate", "endDate",
+  "assessmentType", "difficulty", "passingMark", "durationMinutes", "attemptLimit", "allowPreviousQuestions",
+  "lockPreviousQuestions", "randomizeQuestions", "randomizeChoices", "allowAnswerReview"];
+const actionCopy = {
+  save: { title: "Save Assessment Changes", description: "Confirm the updated assessment settings and questions.", success: "Assessment changes saved." },
+  close: { title: "Close Assessment", description: "Students will no longer be able to start or submit this assessment.", success: "Assessment closed." },
+  reopen: { title: "Reopen Assessment", success: "Assessment reopened." },
+  complete: { title: "Mark Assessment Completed", description: "Students will see this assessment as completed.", success: "Assessment marked completed." },
+};
+
+function statusOf(assessment) {
+  const deadline = assessment.endDate || assessment.dueDate;
+  if (assessment.status === "published" && deadline && Date.now() > Date.parse(deadline)) return "closed";
+  return assessment.lifecycleStatus || assessment.status;
+}
+
+function localDateInput(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  return new Date(+date - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
 export default function Assessments({ initialSubjectId = "", onViewSubmissions }) {
   const subjects = useAsyncData(api.subjectDashboard, []);
   const [subjectFilter, setSubjectFilter] = useState("");
@@ -87,11 +109,20 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
   const [confirm, setConfirm] = useState(null);
   const [adding, setAdding] = useState(false);
   const [newQuestion, setNewQuestion] = useState(createBlankQuestion);
-  const [questionDrafts, setQuestionDrafts] = useState({});
+  const [initialReview, setInitialReview] = useState(null);
+  const [action, setAction] = useState(null);
+  const [actionBusy, setActionBusy] = useState(false);
+  const [actionError, setActionError] = useState("");
+  const [notice, setNotice] = useState("");
+  const actionDialog = useRef(null);
+  const editorDirty = review !== initialReview;
+
+  useEffect(() => {
+    if (action && !actionDialog.current?.open) actionDialog.current?.showModal();
+  }, [action]);
   const [deletingId, setDeletingId] = useState("");
   const [deleteCandidate, setDeleteCandidate] = useState(null);
   const [regeneratingId, setRegeneratingId] = useState("");
-  const [savingQuestion, setSavingQuestion] = useState(false);
 
   // Keep typing events inside editor controls. This deliberately does not call
   // preventDefault, so Space continues to insert a normal space character.
@@ -109,7 +140,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     const subjectId = String(item.subjectRef?._id || item.subjectRef || "");
     const isAiGenerated = Boolean(item.generationId || item.originalAiVersion);
     if (subjectFilter && subjectId !== subjectFilter) return false;
-    if (assessmentFilter === "published") return item.status === "published";
+    if (["active", "closed", "completed"].includes(assessmentFilter)) return statusOf(item) === assessmentFilter;
     if (assessmentFilter === "draft") return item.status === "draft";
     if (assessmentFilter === "ai_review") return isAiGenerated && item.status === "draft";
     return true;
@@ -118,6 +149,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
   async function create(event) {
     event.preventDefault();
     setMessage("");
+    setNotice("");
     if (!form.title.trim() || !form.subjectRef || !form.dueDate) {
       setMessage("Title, subject, and submission date are required.");
       return;
@@ -125,7 +157,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     try {
       const item = await api.createAssessment(form);
       updateAssessmentRows((rows) => [item, ...rows]);
-      setMessage("Assessment created successfully.");
+      setNotice("Assessment created successfully.");
       setForm((current) => ({ ...current, title: "", description: "", subjectRef: "", dueDate: "" }));
     } catch (error) {
       console.error("Assessment draft creation failed:", error);
@@ -139,11 +171,11 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     setMessage("");
     setConfirm(null);
     setAdding(false);
-    setQuestionDrafts({});
+    setNotice("");
     setNewQuestion(createBlankQuestion());
     try {
       const item = await api.assessment(id);
-      if (reviewRequest.current === requestId) setReview(item);
+      if (reviewRequest.current === requestId) { setReview(item); setInitialReview(item); }
     } catch (error) {
       if (reviewRequest.current === requestId) setMessage(error.message);
     } finally {
@@ -151,93 +183,39 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     }
   }
 
-  async function saveAssessment(field, value) {
-    const updated = await api.updateAssessment(review._id, { [field]: value });
-    setReview({ ...review, ...updated });
-    updateAssessmentRows((rows) => rows.map((item) => item._id === updated._id ? updated : item));
+  function changeField(field, value) {
+    setReview((current) => ({ ...current, [field]: value }));
   }
 
-  function draftFor(question) {
-    return questionDrafts[question._id] || question;
+  function changeDate(field, value) {
+    changeField(field, value ? new Date(value).toISOString() : null);
   }
 
   function updateQuestionDraft(question, patch) {
-    setQuestionDrafts((current) => ({
-      ...current,
-      [question._id]: normalizeQuestionPatch({ ...(current[question._id] || question), ...patch }, patch)
-    }));
+    setReview((current) => ({ ...current, questions: current.questions.map((item) => item === question
+      ? normalizeQuestionPatch({ ...item, ...patch }, patch)
+      : item) }));
   }
 
-  async function saveQuestion(question) {
-    try {
-      const draft = normalizeQuestion(draftFor(question));
-      const updated = await api.updateQuestion(question._id, draft);
-      setReview((current) => ({ ...current, questions: current.questions.map((item) => item._id === question._id ? updated : item) }));
-      setQuestionDrafts((current) => {
-        const next = { ...current };
-        delete next[question._id];
-        return next;
-      });
-      setMessage("Question saved.");
-    } catch (error) {
-      console.error("Question update failed:", error);
-      setMessage(error.message || "Question update failed.");
-    }
-  }
-
-  async function addQuestion(event) {
+  function addQuestion(event) {
     event.preventDefault();
-    if (savingQuestion) return;
-    const question = normalizeQuestion({ ...newQuestion, assessment: review._id, subject: review.subject });
-    if (!question.text) {
+    if (!newQuestion.text.trim()) {
       setMessage("Question text is required.");
       return;
     }
-    if (["multiple_choice", "true_false", "identification"].includes(question.type) && !String(question.answerKey || "").trim()) {
-      setMessage("Answer key is required.");
-      return;
-    }
-    if (question.type === "multiple_choice" && (question.choices || []).length !== 4) {
-      setMessage("Multiple choice questions need exactly four choices.");
-      return;
-    }
-    if (review.questions.some((item) => item.text.trim() === question.text.trim())) {
-      setMessage("This question already exists in the assessment.");
-      return;
-    }
-    setSavingQuestion(true);
+    changeField("questions", [...review.questions, { ...newQuestion, _editorKey: crypto.randomUUID() }]);
+    setNewQuestion(createBlankQuestion());
+    setAdding(false);
     setMessage("");
-    try {
-      const created = await api.createQuestion(question);
-      setReview((current) => ({ ...current, questions: [...current.questions, created] }));
-      setNewQuestion(createBlankQuestion());
-      setMessage("Question added successfully.");
-    } catch (error) {
-      console.error("Question creation failed:", error);
-      setMessage(error.message || "Question creation failed.");
-    } finally {
-      setSavingQuestion(false);
-    }
-  }
-
-  async function duplicateQuestion(id) {
-    const created = await api.duplicateQuestion(id);
-    setReview({ ...review, questions: [...review.questions, created] });
   }
 
   async function regenerateQuestion(id) {
-    if (regeneratingId) return;
     setRegeneratingId(id);
     setMessage("");
     try {
-      const updated = await api.regenerateQuestion(id);
-      setReview({ ...review, questions: review.questions.map((item) => item._id === id ? updated : item) });
-      setQuestionDrafts((current) => {
-        const next = { ...current };
-        delete next[id];
-        return next;
-      });
-      setMessage("Question regenerated.");
+      await api.regenerateQuestion(id);
+      await openReview(review._id);
+      setNotice("Question regenerated.");
     } catch (error) {
       setMessage(error.message || "Question regeneration failed.");
     } finally {
@@ -245,10 +223,50 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     }
   }
 
-  async function deleteQuestion(id) {
-    if (!window.confirm("Delete this question?")) return;
-    await api.deleteQuestion(id);
-    setReview({ ...review, questions: review.questions.filter((item) => item._id !== id) });
+  function askForAction(kind, item) {
+    setActionError("");
+    setNotice("");
+    setAction({ kind, item, deadline: "", allowFirstAttempt: true, allowRetake: false });
+  }
+
+  async function confirmAction(event) {
+    event.preventDefault();
+    if (actionBusy) return;
+    setActionBusy(true);
+    setActionError("");
+    const { kind, item } = action;
+    try {
+      let updated;
+      if (kind === "save") {
+        const changes = Object.fromEntries(editFields.filter((field) => review[field] !== initialReview[field])
+          .map((field) => [field, review[field]]));
+        if (review.questions !== initialReview.questions) {
+          changes.questions = review.questions.map((question) => initialReview.questions.includes(question)
+            ? { _id: question._id }
+            : normalizeQuestion(question));
+        }
+        updated = await api.updateAssessment(item._id, { ...changes, expectedVersion: initialReview.__v ?? 0 });
+      } else if (kind === "reopen") {
+        updated = await api.reopenAssessment(item._id, {
+          dueDate: new Date(action.deadline).toISOString(), allowFirstAttempt: action.allowFirstAttempt, allowRetake: action.allowRetake,
+          expectedVersion: item.__v ?? 0,
+        });
+      } else {
+        updated = await api.updateAssessment(item._id, { status: kind === "close" ? "closed" : "completed", expectedVersion: item.__v ?? 0 });
+      }
+      if (review?._id === updated._id) {
+        setReview(updated);
+        setInitialReview(updated);
+      }
+      updateAssessmentRows((rows) => rows.map((row) => row._id === updated._id ? { ...row, ...updated } : row));
+      setNotice(actionCopy[kind].success);
+      setMessage("");
+      setAction(null);
+    } catch (error) {
+      setActionError(error.message || "Unable to update the assessment.");
+    } finally {
+      setActionBusy(false);
+    }
   }
 
   function requestDelete(assessment) {
@@ -267,7 +285,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       updateAssessmentRows((rows) => rows.filter((item) => item._id !== id));
       if (review?._id === id) setReview(null);
       setDeleteCandidate(null);
-      setMessage("Assessment deleted successfully.");
+      setNotice("Assessment deleted successfully.");
     } catch (error) {
       setMessage(error.message || "Assessment deletion failed.");
     } finally {
@@ -299,8 +317,8 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       <div className="mt-2 space-y-2">
         {choices.map((choice, choiceIndex) => (
           <div className="flex gap-2" key={choiceIndex}>
-            <input checked={question.answerKey === choice && !!choice} onChange={() => onPatch({ answerKey: choice })} type="radio" />
-            <input className="flex-1 rounded border px-3 py-2" value={choice} onKeyDown={keepTextEntryLocal} onChange={(e) => {
+            <input checked={question.answerKey === choice && !!choice} onChange={() => onPatch({ answerKey: choice })} aria-label={`Mark choice ${choiceIndex + 1} correct`} type="radio" />
+            <input className="min-w-0 flex-1 rounded border px-3 py-2" value={choice} onKeyDown={keepTextEntryLocal} onChange={(e) => {
               const nextChoices = [...choices];
               const previous = nextChoices[choiceIndex];
               nextChoices[choiceIndex] = e.target.value;
@@ -321,7 +339,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     if (question.type === "multiple_choice") return choiceControls(question, onPatch);
     if (question.type === "true_false") {
       return (
-        <select className="rounded border px-3 py-2" value={question.answerKey || "true"} onChange={(e) => onPatch({ answerKey: e.target.value })}>
+        <select className="rounded border px-3 py-2" value={String(question.answerKey || "true").toLowerCase()} onChange={(e) => onPatch({ answerKey: e.target.value })}>
           <option value="true">True</option>
           <option value="false">False</option>
         </select>
@@ -358,13 +376,12 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     return <input className="rounded border px-3 py-2" value={question.answerKey || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ answerKey: e.target.value })} placeholder="Expected answer" />;
   }
 
-  async function moveQuestion(index, direction) {
+  function moveQuestion(index, direction) {
     const next = [...review.questions];
     const target = index + direction;
     if (target < 0 || target >= next.length) return;
     [next[index], next[target]] = [next[target], next[index]];
-    setReview({ ...review, questions: next });
-    await api.reorderQuestions(review._id, next.map((item) => item._id));
+    changeField("questions", next);
   }
 
   async function showPublishConfirm() {
@@ -391,10 +408,12 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     setPublishing(true);
     try {
       const updated = await api.publishAssessment(review._id);
-      setReview({ ...review, ...updated });
+      const saved = { ...review, ...updated };
+      setReview(saved);
+      setInitialReview(saved);
       updateAssessmentRows((rows) => rows.map((item) => item._id === updated._id ? updated : item));
       setConfirm(null);
-      setMessage("Assessment published successfully.");
+      setNotice("Assessment published successfully.");
     } catch (error) {
       console.error("Assessment publication failed:", error);
       setMessage(error.message || "Assessment publication failed.");
@@ -403,24 +422,66 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     }
   }
 
+  const lifecycleActions = (item) => {
+    const status = statusOf(item);
+    return <>
+      {status === "active" && <button className="btn-neutral px-3 py-2 text-xs" onClick={() => askForAction("close", item)} type="button">Close</button>}
+      {["closed", "completed"].includes(status) && <button className="btn-primary px-3 py-2 text-xs" onClick={() => askForAction("reopen", item)} type="button">Reopen</button>}
+      {status === "closed" && <button className="btn-neutral px-3 py-2 text-xs" onClick={() => askForAction("complete", item)} type="button">Mark Completed</button>}
+    </>;
+  };
+  const actionModal = action && (
+    <dialog ref={actionDialog} aria-labelledby="assessment-action-title" className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl bg-white p-6 shadow-xl backdrop:bg-slate-950/40"
+      onCancel={(event) => { event.preventDefault(); if (!actionBusy) setAction(null); }}>
+      <form className="space-y-4" onSubmit={confirmAction}>
+        <h2 id="assessment-action-title" className="text-lg font-black text-slate-950">{actionCopy[action.kind].title}</h2>
+        <p className="break-words text-sm font-semibold text-slate-900">{action.item.title}</p>
+        {actionCopy[action.kind].description && <p className="text-sm text-slate-600">{actionCopy[action.kind].description}</p>}
+        {action.kind === "reopen" && <fieldset disabled={actionBusy} className="space-y-3">
+          <label className="label">New submission deadline
+            <input required type="datetime-local" className="field" value={action.deadline}
+              onChange={(event) => setAction({ ...action, deadline: event.target.value })} />
+          </label>
+          <legend className="mb-2 text-sm font-semibold">Students allowed one submission during this reopening</legend>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={action.allowFirstAttempt}
+            onChange={(event) => setAction({ ...action, allowFirstAttempt: event.target.checked })} /> Students who have not submitted</label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={action.allowRetake}
+            onChange={(event) => setAction({ ...action, allowRetake: event.target.checked })} /> Students who already submitted</label>
+        </fieldset>}
+        {actionError && <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">{actionError}</p>}
+        <div className="flex flex-wrap justify-end gap-2">
+          <button className="btn-neutral px-4 py-2 text-sm" disabled={actionBusy} onClick={() => setAction(null)} type="button">Cancel</button>
+          <button className="btn-primary px-4 py-2 text-sm" disabled={actionBusy || (action.kind === "reopen" && !action.allowFirstAttempt && !action.allowRetake)} type="submit">{actionBusy ? "Saving…" : actionCopy[action.kind].title}</button>
+        </div>
+      </form>
+    </dialog>
+  );
+  const feedback = <>
+    {notice && <p role="status" className="mb-4 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-800">{notice}</p>}
+    {message && <p role="alert" className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{message}</p>}
+  </>;
+
   if (reviewLoading) return <LoadingState label="Loading assessment questions" />;
   if (review) {
     return (
       <div className="space-y-6">
+      {actionModal}
       <PageHeader
         eyebrow="Assessment Builder"
         title={review.title || "Teacher Review Page"}
-        description="Review, edit, regenerate, and publish the assessment. AI assists; the teacher remains the final authority."
-        actions={<StatusBadge value={review.status} />}
+        description="Edit questions, assessment settings, and the submission schedule."
+        actions={<StatusBadge value={statusOf(review)} />}
       />
       <Panel title="Assessment Editor" eyebrow="Teacher authority">
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          <button className="btn-neutral px-3 py-2 text-sm" onClick={() => setReview(null)} type="button">Back</button>
+          <button className="btn-neutral px-3 py-2 text-sm" onClick={() => { setReview(null); setInitialReview(null); }} type="button">Back</button>
           <button className="btn-secondary px-3 py-2 text-sm" onClick={() => setAdding(!adding)} type="button">Add Question</button>
-          <button className="btn-neutral px-3 py-2 text-sm" onClick={restoreReview} type="button">Restore Original AI Version</button>
-          <button className="btn-primary px-3 py-2 text-sm" disabled={publishing || confirmLoading || review.status === "published"} onClick={showPublishConfirm} type="button">{publishing ? "Publishing…" : confirmLoading ? "Preparing summary…" : "Publish Assessment"}</button>
+          {review.status === "draft" && review.generationId && <button className="btn-neutral px-3 py-2 text-sm" disabled={editorDirty} onClick={restoreReview} type="button">Restore Original AI Version</button>}
+          <button className="btn-primary px-3 py-2 text-sm" disabled={!editorDirty || adding || !!regeneratingId} onClick={() => askForAction("save", review)} type="button">Save Changes</button>
+          {review.status === "draft" && <button className="btn-secondary px-3 py-2 text-sm" disabled={editorDirty || adding || publishing || confirmLoading} onClick={showPublishConfirm} type="button">{publishing ? "Publishing…" : confirmLoading ? "Preparing summary…" : "Publish Assessment"}</button>}
+          {!editorDirty && lifecycleActions(review)}
         </div>
-        {message && <p className="mb-4 rounded bg-slate-100 p-2 text-sm">{message}</p>}
+        {feedback}
         {adding && (
           <form className="mb-5 rounded-lg border border-[#FFE4CC] bg-[#FFF8F2] p-4" onSubmit={addQuestion}>
             <div className="grid gap-3 md:grid-cols-4">
@@ -433,7 +494,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
               </select>
               <input className="field" min="1" type="number" value={newQuestion.points} onChange={(e) => updateNewQuestion({ points: Number(e.target.value) })} />
               <div className="flex gap-2">
-                <button className="btn-primary px-3 py-2 text-sm" disabled={savingQuestion} type="submit">{savingQuestion ? "Saving..." : "Save Question"}</button>
+                <button className="btn-primary px-3 py-2 text-sm" type="submit">Add Question</button>
                 <button className="btn-neutral px-3 py-2 text-sm" onClick={() => setAdding(false)} type="button">Cancel</button>
               </div>
               <textarea className="field md:col-span-4" rows="2" value={newQuestion.text} onKeyDown={keepTextEntryLocal} onChange={(e) => updateNewQuestion({ text: e.target.value })} placeholder="Question text" />
@@ -457,51 +518,54 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
           </div>
         )}
         <div className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 md:grid-cols-2">
-          <input className="field" value={review.title} onKeyDown={keepTextEntryLocal} onChange={(e) => saveAssessment("title", e.target.value)} placeholder="Assessment title" />
-          <select className="field" value={review.subjectRef?._id || review.subjectRef || ""} onChange={(e) => saveAssessment("subjectRef", e.target.value)}>
-            {(subjects.data || []).map((subject) => <option key={subject._id} value={subject._id}>{subject.name}</option>)}
-          </select>
-          <input className="field" type="date" value={review.dueDate?.slice(0, 10) || ""} onChange={(e) => saveAssessment("dueDate", e.target.value)} />
-          <textarea className="field md:col-span-2" rows="3" value={review.instructions || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => saveAssessment("instructions", e.target.value)} />
-          <input className="field" min="1" type="number" value={review.durationMinutes || 30} onChange={(e) => saveAssessment("durationMinutes", Number(e.target.value))} />
-          <select className="field" value={review.attemptLimit ?? 1} onChange={(e) => saveAssessment("attemptLimit", Number(e.target.value))}>
-            <option value="1">One Attempt</option>
-            <option value="2">Two Attempts</option>
-            <option value="3">Three Attempts</option>
-            <option value="0">Unlimited</option>
-          </select>
-          <label className="flex items-center gap-2 rounded border px-3 py-2 text-sm">
-            <input checked={!!review.lockPreviousQuestions} onChange={(e) => saveAssessment("lockPreviousQuestions", e.target.checked)} type="checkbox" />
-            Lock Previous Questions
+          <label className="label">Assessment title<input className="field" value={review.title} onChange={(event) => changeField("title", event.target.value)} /></label>
+          <label className="label">Subject
+            <select className="field" disabled={review.status !== "draft"} value={review.subjectRef?._id || review.subjectRef || ""} onChange={(event) => changeField("subjectRef", event.target.value)}>
+              {(subjects.data || []).map((subject) => <option key={subject._id} value={subject._id}>{subject.name}</option>)}
+            </select>
           </label>
-          <label className="flex items-center gap-2 rounded border px-3 py-2 text-sm">
-            <input checked={review.randomizeQuestions !== false} onChange={(e) => saveAssessment("randomizeQuestions", e.target.checked)} type="checkbox" />
-            Randomize Questions
-          </label>
-          <label className="flex items-center gap-2 rounded border px-3 py-2 text-sm">
-            <input checked={review.randomizeChoices !== false} onChange={(e) => saveAssessment("randomizeChoices", e.target.checked)} type="checkbox" />
-            Randomize Choices
-          </label>
+          <label className="label md:col-span-2">Description<textarea className="field" rows="2" value={review.description || ""} onChange={(event) => changeField("description", event.target.value)} /></label>
+          <label className="label md:col-span-2">Instructions<textarea className="field" rows="3" value={review.instructions || ""} onChange={(event) => changeField("instructions", event.target.value)} /></label>
+          {[[ "dueDate", "Submission deadline" ], [ "startDate", "Available from" ], [ "endDate", "Late submission deadline" ]].map(([field, label]) =>
+            <label className="label" key={field}>{label}<input className="field" type="datetime-local" value={localDateInput(review[field])} onChange={(event) => changeDate(field, event.target.value)} /></label>)}
+          <label className="label">Duration (minutes)<input className="field" min="1" max="1440" type="number" value={review.durationMinutes ?? 30} onChange={(event) => changeField("durationMinutes", Number(event.target.value))} /></label>
+          <label className="label">Attempt limit<select className="field" value={review.attemptLimit ?? 1} onChange={(event) => changeField("attemptLimit", Number(event.target.value))}>
+            <option value="1">One Attempt</option><option value="2">Two Attempts</option><option value="3">Three Attempts</option><option value="0">Unlimited</option>
+            {review.attemptLimit > 3 && <option value={review.attemptLimit}>{review.attemptLimit} Attempts</option>}
+          </select></label>
+          <label className="label">Passing mark (%)<input className="field" min="0" max="100" step="any" type="number" value={review.passingMark ?? 75} onChange={(event) => changeField("passingMark", Number(event.target.value))} /></label>
+          <label className="label">Assessment type<select className="field capitalize" value={review.assessmentType} onChange={(event) => changeField("assessmentType", event.target.value)}>
+            {assessmentTypes.map((type) => <option className="capitalize" key={type} value={type}>{type}</option>)}
+          </select></label>
+          <label className="label">Difficulty<select className="field capitalize" value={review.difficulty || "medium"} onChange={(event) => changeField("difficulty", event.target.value)}>
+            {["easy", "medium", "hard"].map((level) => <option className="capitalize" key={level} value={level}>{level}</option>)}
+          </select></label>
+          {[[ "allowPreviousQuestions", "Allow previous questions" ], [ "lockPreviousQuestions", "Lock previous questions" ],
+            [ "randomizeQuestions", "Randomize questions" ], [ "randomizeChoices", "Randomize choices" ], [ "allowAnswerReview", "Allow answer review" ]].map(([field, label]) => (
+            <label className="flex items-center gap-2 rounded border px-3 py-2 text-sm" key={field}>
+              <input checked={field === "lockPreviousQuestions" ? !!review[field] : review[field] !== false} onChange={(event) => changeField(field, event.target.checked)} type="checkbox" />
+              {label}
+            </label>
+          ))}
         </div>
         <div className="mt-4 space-y-3">
           {review.questions.map((question, index) => {
-            const draft = draftFor(question);
+            const draft = question;
             return (
-              <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm" key={question._id}>
+              <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm" key={question._id || question._editorKey}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-700">Question {index + 1}</p>
                     <p className="text-sm text-slate-500">{draft.points || 1} point(s)</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => moveQuestion(index, -1)} type="button">Up</button>
-                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => moveQuestion(index, 1)} type="button">Down</button>
-                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => duplicateQuestion(question._id)} type="button">Duplicate</button>
-                  <button className="btn-neutral px-3 py-2 text-xs" disabled={regeneratingId === question._id || draft.type !== "multiple_choice"} onClick={() => regenerateQuestion(question._id)} type="button">
-                    {regeneratingId === question._id ? "Regenerating..." : "Regenerate Question"}
-                  </button>
-                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => saveQuestion(question)} type="button">Save</button>
-                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => deleteQuestion(question._id)} type="button">Delete</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" disabled={index === 0} onClick={() => moveQuestion(index, -1)} type="button">Up</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" disabled={index === review.questions.length - 1} onClick={() => moveQuestion(index, 1)} type="button">Down</button>
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => changeField("questions", [...review.questions, { ...question, _id: undefined, _editorKey: crypto.randomUUID(), text: question.text + " (Copy)" }])} type="button">Duplicate</button>
+                  {review.status === "draft" && question._id && <button className="btn-neutral px-3 py-2 text-xs" disabled={editorDirty || !!regeneratingId || draft.type !== "multiple_choice"} onClick={() => regenerateQuestion(question._id)} type="button">
+                    {regeneratingId === question._id ? "Regenerating…" : "Regenerate Question"}
+                  </button>}
+                  <button className="btn-neutral px-3 py-2 text-xs" onClick={() => changeField("questions", review.questions.filter((item) => item !== question))} type="button">Delete</button>
                   </div>
                 </div>
                 <div className="grid gap-2 md:grid-cols-4">
@@ -529,6 +593,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
 
   return (
     <div className="space-y-6">
+    {actionModal}
     <PageHeader
       eyebrow="Assessments"
       title="Assessment Management"
@@ -583,9 +648,9 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
         </label>
         <button className="btn-primary px-3 py-2" type="submit">Create Draft</button>
       </form>
-      {message && <p className={`mb-4 rounded border p-2 text-sm ${message === "Assessment created successfully." ? "border-green-200 bg-green-50 text-green-800" : "border-slate-200 bg-slate-100"}`} role="status">{message}</p>}
+      {feedback}
       <div className="mb-4 flex flex-wrap gap-2">
-        {[ ["all", "All"], ["published", "Published"], ["draft", "Drafts"], ["ai_review", "AI Review"] ].map(([value, label]) => <button className={`rounded-lg border px-3 py-2 text-sm font-bold ${assessmentFilter === value ? "border-[#FF6B00] bg-[#FFF3E8] text-brand-700" : "border-slate-200 text-slate-600"}`} key={value} onClick={() => { setPage(1); setAssessmentFilter(value); }} type="button">{label}</button>)}
+        {[["all", "All"], ["active", "Active"], ["draft", "Drafts"], ["closed", "Closed"], ["completed", "Completed"], ["ai_review", "AI Review"]].map(([value, label]) => <button className={`rounded-lg border px-3 py-2 text-sm font-bold ${assessmentFilter === value ? "border-[#FF6B00] bg-[#FFF3E8] text-brand-700" : "border-slate-200 text-slate-600"}`} key={value} onClick={() => { setPage(1); setAssessmentFilter(value); }} type="button">{label}</button>)}
       </div>
       <select aria-label="Filter assessments by subject" className="field mb-4 max-w-sm" value={subjectFilter} onChange={(e) => { setPage(1); setSubjectFilter(e.target.value); }}>
         <option value="">All subjects</option>
@@ -594,10 +659,11 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       {assessments.loading ? <LoadingState label="Loading assessments" /> : assessments.error ? <LoadingState error={assessments.error} /> : <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {visibleAssessments.map((row) => {
           const isAiGenerated = Boolean(row.generationId || row.originalAiVersion);
+          const deadline = row.endDate || row.dueDate;
           return <article className="premium-card p-5" key={row._id}>
-            <div className="flex items-start justify-between gap-3"><div><h3 className="font-black text-slate-950">{row.title}</h3><p className="mt-1 text-sm text-slate-500">{row.subject}</p></div><StatusBadge value={row.status} /></div>
-            <dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-slate-500">Source</dt><dd className="font-semibold">{isAiGenerated ? "AI Generated" : "Manual"}</dd></div><div><dt className="text-slate-500">Questions</dt><dd className="font-semibold">{row.questions?.length || 0}</dd></div><div><dt className="text-slate-500">Created</dt><dd className="font-semibold">{row.createdAt ? new Date(row.createdAt).toLocaleDateString() : "None"}</dd></div><div><dt className="text-slate-500">Due</dt><dd className="font-semibold">{row.dueDate ? new Date(row.dueDate).toLocaleDateString() : "None"}</dd></div></dl>
-            <div className="mt-5 flex flex-wrap gap-2"><button className="btn-secondary min-h-0 px-2 py-1 text-xs" onClick={() => openReview(row._id)} type="button">{row.status === "published" ? "View / Edit" : isAiGenerated ? "Review" : "Continue Setup"}</button><button className="btn-neutral min-h-0 px-2 py-1 text-xs" onClick={() => onViewSubmissions?.(row._id)} type="button">Submissions</button><button className="rounded border border-red-300 px-2 py-1 text-xs text-red-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={!!deletingId} onClick={() => requestDelete(row)} type="button">Delete</button></div>
+            <div className="flex items-start justify-between gap-3"><div><h3 className="font-black text-slate-950">{row.title}</h3><p className="mt-1 text-sm text-slate-500">{row.subject}</p></div><StatusBadge value={statusOf(row)} /></div>
+            <dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-slate-500">Source</dt><dd className="font-semibold">{isAiGenerated ? "AI Generated" : "Manual"}</dd></div><div><dt className="text-slate-500">Questions</dt><dd className="font-semibold">{row.questions?.length || 0}</dd></div><div><dt className="text-slate-500">Created</dt><dd className="font-semibold">{row.createdAt ? new Date(row.createdAt).toLocaleDateString() : "None"}</dd></div><div><dt className="text-slate-500">Deadline</dt><dd className="font-semibold">{deadline ? new Date(deadline).toLocaleString() : "None"}</dd></div></dl>
+            <div className="mt-5 flex flex-wrap gap-2"><button className="btn-secondary min-h-0 px-2 py-1 text-xs" onClick={() => openReview(row._id)} type="button">Edit</button>{lifecycleActions(row)}<button className="btn-neutral min-h-0 px-2 py-1 text-xs" onClick={() => onViewSubmissions?.(row._id)} type="button">Submissions</button><button className="rounded border border-red-300 px-2 py-1 text-xs text-red-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={!!deletingId} onClick={() => requestDelete(row)} type="button">Delete</button></div>
           </article>;
         })}
       </div>}

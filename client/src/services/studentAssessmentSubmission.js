@@ -6,9 +6,10 @@ export function studentAssessmentSubmission(assessment, submissions) {
     : assessment.previousSubmission;
   const hasSubmitted = ["submitted", "graded"].includes(submission?.status);
   const resultsAvailable = hasSubmitted && Boolean(submission._id);
+  const retakeAvailable = Boolean(assessment.reopeningRound && assessment.canSubmit && hasSubmitted);
   return {
-    submission, hasSubmitted, resultsAvailable,
-    submissionStatus: hasSubmitted ? "Submitted" : "Not Submitted",
-    actionLabel: !hasSubmitted ? "Open Assessment" : resultsAvailable ? "View Results" : "Submitted",
+    submission, hasSubmitted, resultsAvailable, retakeAvailable,
+    submissionStatus: retakeAvailable ? "Retake Available" : hasSubmitted ? "Submitted" : "Not Submitted",
+    actionLabel: retakeAvailable ? "Retake Assessment" : !hasSubmitted ? "Open Assessment" : resultsAvailable ? "View Results" : "Submitted",
   };
 }

@@ -1,5 +1,6 @@
 const { randomUUID } = require("node:crypto");
 const Assessment = require("../models/Assessment");
+const Question = require("../models/Question");
 const Submission = require("../models/Submission");
 const Feedback = require("../models/Feedback");
 const { gradeAnswer, summarizeFinalSubmission } = require("./submissionService");
@@ -37,9 +38,16 @@ async function processSubmission(id) {
   if (!submission) return;
   const assessment = await Assessment.findById(submission.assessment).populate("questions");
   if (!assessment) return;
+  const questions = new Map(assessment.questions.map((question) => [String(question._id), question]));
+  const retiredIds = submission.answers.filter((answer) => answer.questionType === "essay" && !questions.has(String(answer.question)))
+    .map((answer) => answer.question);
+  if (retiredIds.length) {
+    const retired = await Question.find({ assessment: assessment._id, _id: { $in: retiredIds } });
+    for (const question of retired) questions.set(String(question._id), question);
+  }
   for (const answer of submission.answers) {
     if (answer.aiStatus !== "processing") continue;
-    const question = assessment.questions.find((item) => String(item._id) === String(answer.question));
+    const question = questions.get(String(answer.question));
     let graded;
     try {
       if (!question) throw new Error("Question unavailable");

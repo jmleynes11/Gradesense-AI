@@ -2,6 +2,7 @@ const Assessment = require("../models/Assessment");
 const Subject = require("../models/Subject");
 const Submission = require("../models/Submission");
 const { notifyStudents } = require("./notificationService");
+const { studentAssessmentStatus } = require("./studentAssessmentStatus");
 
 const reminderWindowMs = 24 * 60 * 60 * 1000;
 
@@ -17,17 +18,25 @@ async function createDeadlineReminders(studentId, now = new Date()) {
       { endDate: null, dueDate: { $gt: now, $lte: new Date(now.getTime() + reminderWindowMs) } },
     ],
     $and: [{ $or: [{ startDate: null }, { startDate: { $lte: now } }] }],
-  }).select("_id title subjectRef endDate dueDate").lean();
+  }).select("_id title subjectRef status startDate endDate dueDate reopening").lean();
   if (!assessments.length) return;
   const submitted = await Submission.find({
     assessment: { $in: assessments.map((assessment) => assessment._id) },
     ...(studentId ? { student: studentId } : {}),
-  }).select("assessment student").lean();
-  const completed = new Set(submitted.map((submission) => `${submission.assessment}:${submission.student}`));
+  }).select("assessment student status reopenRound").lean();
+  const attempts = new Map();
+  for (const submission of submitted) {
+    const key = `${submission.assessment}:${submission.student}`;
+    if (!attempts.has(key)) attempts.set(key, []);
+    attempts.get(key).push(submission);
+  }
   for (const assessment of assessments) {
     const deadline = new Date(assessment.endDate || assessment.dueDate);
-    const recipients = (byId.get(String(assessment.subjectRef))?.students || []).filter((student) =>
-      (!studentId || String(student) === String(studentId)) && !completed.has(`${assessment._id}:${student}`));
+    const recipients = (byId.get(String(assessment.subjectRef))?.students || []).filter((student) => {
+      const history = attempts.get(`${assessment._id}:${student}`) || [];
+      const allowed = assessment.reopening?.round ? studentAssessmentStatus(assessment, history, now).canSubmit : !history.length;
+      return (!studentId || String(student) === String(studentId)) && allowed;
+    });
     await notifyStudents(recipients, {
       subject: assessment.subjectRef, assessment: assessment._id, type: "assessments",
       eventKey: `assessment:deadline:${assessment._id}:${deadline.toISOString()}`,

@@ -2,6 +2,7 @@ import LoadingState from "../../components/LoadingState";
 import { useMemo } from "react";
 import StatCard from "../../components/StatCard";
 import Panel from "../../components/Panel";
+import StatusBadge from "../../components/StatusBadge";
 import { api } from "../../services/api";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import PageHeader from "../../components/PageHeader";
@@ -60,7 +61,7 @@ export default function StudentDashboard({ onNavigate }) {
               const deadline = assessment.endDate || assessment.dueDate;
               return <div className="flex flex-wrap items-center justify-between gap-4 py-4 first:pt-0 last:pb-0" key={assessment._id}>
                 <div className="min-w-0"><p className="font-semibold text-slate-950">{assessment.title}</p><p className="mt-1 text-sm text-slate-600">{assessment.subject} · {formatType(assessment.assessmentType)}</p></div>
-                <div className="flex flex-wrap items-center gap-3 text-sm"><div className="text-right"><p className="font-medium text-slate-800">{deadline ? new Date(deadline).toLocaleString() : "No due date"}</p><p className={assessment.isOverdue ? "font-semibold text-red-600" : "text-slate-500"}>{relativeDeadline(deadline, assessment.isOverdue)}</p></div><button className="btn-primary px-3 py-2 text-sm" onClick={() => onNavigate?.("My Assessments")} type="button">Open</button></div>
+                <div className="flex flex-wrap items-center gap-3 text-sm">{assessment.lifecycleStatus && <StatusBadge value={assessment.lifecycleStatus} />}<div className="text-right"><p className="font-medium text-slate-800">{deadline ? new Date(deadline).toLocaleString() : "No due date"}</p><p className={assessment.isOverdue ? "font-semibold text-red-600" : "text-slate-500"}>{relativeDeadline(deadline, assessment.isOverdue)}</p></div><button className="btn-primary px-3 py-2 text-sm" onClick={() => onNavigate?.("My Assessments")} type="button">Open</button></div>
               </div>;
             })}
           </div>

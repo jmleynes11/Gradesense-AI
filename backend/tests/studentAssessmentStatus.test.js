@@ -157,7 +157,7 @@ test("submission before deadline persists Completed and blocks a second submissi
 });
 
 test("server rejects unavailable submissions regardless of the student's supplied clock", async () => {
-  mock.method(AssessmentSession, "exists", async () => false);
+  mock.method(AssessmentSession, "findOne", async () => null);
   mock.timers.enable({ apis: ["Date"], now: after.getTime() });
   let item = assessment;
   mock.method(Assessment, "findById", () => query(item));

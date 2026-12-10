@@ -98,7 +98,7 @@ export class AssessmentAttemptMonitor {
   async synchronize() {
     try {
       if (this.conflicted) {
-        await this.accept(await this.api.assessmentAttempt(this.assessmentId));
+        await this.accept(await this.api.assessmentAttempt(this.assessmentId, this.attempt._id));
         if (!this.completed) this.onError("Saved answers changed in another assessment window. Reload this page to resume the saved attempt. Your unsynchronized draft is retained locally.");
         return this.completed || false;
       }
@@ -128,7 +128,7 @@ export class AssessmentAttemptMonitor {
         if (event.kind === "fullscreen" && !state.submissionId) this.onWarning(state);
 
       }
-      if (!this.completed && !this.disposed) await this.accept(await this.api.assessmentAttempt(this.assessmentId));
+      if (!this.completed && !this.disposed) await this.accept(await this.api.assessmentAttempt(this.assessmentId, this.attempt._id));
       return true;
     } catch (error) {
       if (this.disposed) return false;
@@ -137,7 +137,7 @@ export class AssessmentAttemptMonitor {
         // Preserve unsynced local data rather than overwriting a different page's
         // saved work. The next sync rechecks whether a submission already exists.
         try {
-          const state = await this.api.assessmentAttempt(this.assessmentId);
+          const state = await this.api.assessmentAttempt(this.assessmentId, this.attempt._id);
           await this.accept(state);
           if (error.code === "VIOLATION_CONFLICT") {
             // Another page recorded a departure; rebase unsent events only.

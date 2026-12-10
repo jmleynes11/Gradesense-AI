@@ -5,15 +5,16 @@ const { summarizeFinalSubmission } = require("./submissionService");
 function submissionResult(submission, assessment, role = "student") {
   const result = submission.toObject ? submission.toObject() : { ...submission };
   if (role !== "student") return result;
+  const allowAnswerReview = submission.allowAnswerReview ?? (assessment.allowAnswerReview !== false);
   result.assessment = {
     _id: assessment._id, title: assessment.title, subject: assessment.subject,
     subjectRef: assessment.subjectRef, assessmentType: assessment.assessmentType,
-    totalPoints: assessment.totalPoints, allowAnswerReview: assessment.allowAnswerReview !== false,
+    totalPoints: submission.totalPossiblePoints ?? assessment.totalPoints, allowAnswerReview,
   };
   delete result.gradingLeaseUntil;
   delete result.gradingLeaseOwner;
   delete result.overallFeedback;
-  result.answers = assessment.allowAnswerReview === false ? [] : (result.answers || []).map((answer) => ({
+  result.answers = !allowAnswerReview ? [] : (result.answers || []).map((answer) => ({
     question: answer.question?._id || answer.question,
     questionType: answer.questionType, questionText: answer.questionText,
     correctAnswer: answer.correctAnswer, pointsPossible: answer.pointsPossible,

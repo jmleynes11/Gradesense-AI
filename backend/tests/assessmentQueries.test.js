@@ -187,7 +187,7 @@ test("student summaries never populate questions; detail remains enrollment/stat
   await studentController.assignedAssessments(request, res());
   const filter = find.mock.calls.at(-1).arguments[0];
   assert.deepEqual(filter.subjectRef, { $in: [subject] });
-  assert.deepEqual(filter.status, { $in: ["published", "closed"] });
+  assert.deepEqual(filter.status, { $in: ["published", "closed", "completed"] });
   const selected = detailQuery.calls.find((call) => call[0] === "populate" && call[1] === "questions")[2];
   assert.equal(selected.includes("answerKey"), false);
   assert.equal(selected.includes("suggestedAnswer"), false);

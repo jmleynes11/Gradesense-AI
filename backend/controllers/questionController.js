@@ -14,7 +14,7 @@ async function editableAssessment(id, teacher) {
   if (!id) return null;
   const assessment = await Assessment.findOne({ _id: id, teacher });
   if (!assessment) throw httpError("Assessment not found.", 404);
-  if (assessment.status === "published") throw httpError("Published assessment questions cannot be changed. Close the assessment first.", 400);
+  if (assessment.status !== "draft") throw httpError("Use the assessment editor to change questions after publication.", 400);
   return assessment;
 }
 
@@ -26,6 +26,7 @@ async function refreshAssessmentTotal(assessmentId, userId, action) {
   assessment.teacherModifiedVersion = assessmentSnapshot(assessment);
   await Assessment.updateOne({ _id: assessmentId, teacher: userId }, {
     $set: { totalPoints: assessment.totalPoints, teacherModifiedVersion: assessment.teacherModifiedVersion },
+    $inc: { __v: 1 },
     $push: { versionHistory: { action, changedBy: userId, createdAt: new Date(), snapshot: assessmentSnapshot(assessment) } },
   });
   await notifyAssessmentUpdated(assessment, [action, assessment.updatedAt, assessment.teacherModifiedVersion]);
@@ -45,6 +46,7 @@ async function createQuestion(req, res) {
     const assessment = await editableAssessment(payload.assessment, req.user._id);
     if (!assessment) return res.status(404).json({ message: "Assessment not found." });
     const duplicate = await Question.exists({
+      _id: { $in: assessment.questions },
       assessment: assessment._id,
       teacher: req.user._id,
       text: payload.text,
@@ -113,7 +115,7 @@ async function reorderQuestions(req, res) {
   await Promise.all(
     orderedQuestionIds.map((id, index) => Question.findOneAndUpdate({ _id: id, teacher: req.user._id }, { order: index + 1 }))
   );
-  await Assessment.updateOne({ _id: req.params.assessmentId, teacher: req.user._id }, { $set: { questions: orderedQuestionIds } });
+  await Assessment.updateOne({ _id: req.params.assessmentId, teacher: req.user._id }, { $set: { questions: orderedQuestionIds }, $inc: { __v: 1 } });
   await refreshAssessmentTotal(req.params.assessmentId, req.user._id, "questions_reordered");
   res.json({ message: "Questions reordered" });
 }

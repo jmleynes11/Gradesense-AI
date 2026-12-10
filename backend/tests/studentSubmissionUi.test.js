@@ -463,6 +463,39 @@ test("unavailable cards still open instructions with a disabled Start button and
   page.unmount();
 });
 
+test("reopening allows an eligible student to start a fresh retake while preserving access to the prior result", async () => {
+  const reopened = { ...assessment, studentStatus: "Retake Available", reopeningRound: 2, attemptsUsed: 1, previousSubmission: graded };
+  const page = await mount("StudentAssessments", "StudentAssessments", [reopened], {}, {
+    async assessmentInstructions() { return { ...reopened, questions: undefined }; },
+    async studentAssessment() { return reopened; },
+    async startAssessment() {
+      const now = new Date();
+      return { _id: "retake", reopenRound: 2, startedAt: now.toISOString(), serverNow: now.toISOString(),
+        expiresAt: new Date(+now + 1800000).toISOString(), draftAnswers: [] };
+    },
+    async submitAssessment(id, body) {
+      assert.equal(id, "quiz");
+      assert.equal(body.get("attemptId"), "retake");
+      return { ...graded, _id: "second-result", attemptNumber: 2 };
+    },
+  });
+  const card = page.find((node) => node.type === "button" && page.text(node).includes("Retake Assessment"));
+  card.props.onClick();
+  await page.flush();
+  assert.ok(page.button("View Previous Result"));
+  assert.equal(page.find((node) => node.type === "AssessmentResults"), undefined);
+  await page.button("Start Retake").props.onClick();
+  await page.flush();
+  const answer = page.find((node) => node.type === "textarea");
+  assert.equal(answer.props.value, "");
+  answer.props.onChange({ target: { value: "New answer" } });
+  await page.flush();
+  await page.find((node) => node.type === "form").props.onSubmit({ preventDefault() {} });
+  await page.flush();
+  assert.equal(page.find((node) => node.type === "AssessmentResults").props.submissionId, "second-result");
+  page.unmount();
+});
+
 test("a deadline passing while instructions are open is rechecked at Start without exposing questions", async () => {
   let reads = 0;
   const page = await mount("StudentAssessments", "StudentAssessments", [assessment], { initialAssessmentId: "quiz" }, {
