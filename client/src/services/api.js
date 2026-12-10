@@ -1,4 +1,44 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+function configuredApiRoot(value, production) {
+  try {
+    const url = new URL(value);
+    if (url.username || url.password || url.search || url.hash) return null;
+    const pathname = url.pathname.replace(/\/+$/, "");
+    if (pathname && pathname !== "/api") return null;
+    const hostname = url.hostname.replace(/\.$/, "");
+    if (production && /^(?:localhost|.*\.localhost|127\..*|0\.0\.0\.0|\[::1\]|\[::\])$/.test(hostname)) return null;
+    if (url.protocol === "https:" || (!production && url.protocol === "http:")) return url.origin;
+  } catch {
+    // Missing or malformed configuration is reported when a request is made.
+  }
+  return null;
+}
+
+const configuredUrl = import.meta.env.VITE_API_URL?.trim();
+export const API_ROOT = configuredApiRoot(
+  configuredUrl || (import.meta.env.DEV ? "http://localhost:5000/api" : ""),
+  import.meta.env.PROD,
+);
+const API_URL = API_ROOT ? `${API_ROOT}/api` : null;
+
+const endpointNotFound = "API endpoint not found. Check the API URL and deployed backend version.";
+const backendUnavailable = "The API is unavailable. Check your connection and try again.";
+
+async function authNetworkError(cause) {
+  if (globalThis.location?.origin && globalThis.location.origin !== API_ROOT) {
+    // A failed cross-origin fetch can mean a network failure or a blocked preflight.
+    const healthUrl = `${API_URL}/health`;
+    const probe = { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(4000) };
+    try {
+      await fetch(healthUrl, { ...probe, headers: { "Content-Type": "application/json" } });
+    } catch {
+      const response = await fetch(healthUrl, { ...probe, mode: "no-cors" }).catch(() => null);
+      if (response?.type === "opaque") {
+        return Object.assign(new Error("The browser could not read the API response. Check the backend CORS settings for this site.", { cause }), { code: "API_CORS_BLOCKED" });
+      }
+    }
+  }
+  return Object.assign(new Error(backendUnavailable, { cause }), { code: "API_UNAVAILABLE" });
+}
 
 function token() {
   return localStorage.getItem("gradesense_token");
@@ -18,6 +58,10 @@ function request(path, options = {}) {
 }
 
 async function performRequest(path, options = {}) {
+  if (!API_URL) {
+    throw Object.assign(new Error("The API URL is missing or invalid. Check the site's VITE_API_URL setting."), { code: "API_CONFIG_INVALID" });
+  }
+  const isAuth = path.startsWith("/auth/");
   const isForm = options.body instanceof FormData;
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
@@ -26,15 +70,30 @@ async function performRequest(path, options = {}) {
       ...(token() ? { Authorization: `Bearer ${token()}` } : {}),
       ...options.headers
     }
+  }).catch(async (error) => {
+    if (isAuth && error instanceof TypeError) throw await authNetworkError(error);
+    throw error;
   });
 
+  const contentType = response.headers.get("content-type") || "";
+  const isJson = contentType.includes("application/json");
+  if (isAuth && (response.status === 404 || (response.ok && contentType.includes("text/html")))) {
+    throw Object.assign(new Error(endpointNotFound), { status: response.status, code: "API_ENDPOINT_NOT_FOUND" });
+  }
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Request failed" }));
-    throw Object.assign(new Error(error.message || "Request failed"), { status: response.status, code: error.code, submissionId: error.submissionId, retryAfter: error.retryAfter || Number(response.headers.get("Retry-After")) || 0 });
+    const error = await response.json().catch(() => null);
+    const emailFailure = typeof error?.code === "string" && error.code.startsWith("EMAIL_");
+    const unavailable = isAuth && response.status >= 500 && !emailFailure;
+    throw Object.assign(new Error(unavailable ? backendUnavailable : error?.message || "Request failed"), {
+      status: response.status,
+      code: unavailable ? "API_UNAVAILABLE" : error?.code,
+      submissionId: error?.submissionId,
+      retryAfter: error?.retryAfter || Number(response.headers.get("Retry-After")) || 0,
+    });
   }
 
-  const contentType = response.headers.get("content-type") || "";
-  if (contentType.includes("application/json")) return response.json();
+  if (isJson) return response.json();
+  if (isAuth) throw Object.assign(new Error("The API returned an unexpected response."), { code: "API_RESPONSE_INVALID" });
   return response.blob();
 }
 
@@ -139,7 +198,7 @@ export const api = {
 export function mediaUrl(filePath) {
   if (!filePath) return "";
   if (/^https?:\/\//i.test(filePath)) return filePath;
-  return `${API_URL.replace(/\/api\/?$/, "")}${filePath}`;
+  return API_ROOT ? `${API_ROOT}${filePath}` : "";
 }
 
 export function saveBlob(blob, fileName) {

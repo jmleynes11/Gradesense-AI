@@ -22,7 +22,7 @@ export default function EmailVerification({ onLogin }) {
     }).catch((err) => {
       if (!active) return;
       setStatus(err.code === "VERIFICATION_EXPIRED" ? "expired" : err.code === "INVALID_VERIFICATION_TOKEN" ? "invalid" : "error");
-      setMessage(err.status ? err.message : "Unable to verify your email. Check your connection and try again.");
+      setMessage(err.status || err.code ? err.message : "Unable to verify your email. Check your connection and try again.");
     });
     return () => { active = false; };
   }, [token, attempt]);

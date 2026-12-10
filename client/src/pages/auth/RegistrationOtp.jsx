@@ -26,8 +26,9 @@ export default function RegistrationOtp({ pending, onBack, onVerified }) {
       setNow(Date.now());
       setError(`Too many requests. Try again in ${err.retryAfter} seconds.`);
     } else if (err.status === 401) setError("Your registration verification expired or is complete. Use the link in your verification email or return to login to request a new email.");
-    else if (err.status >= 500 || err instanceof TypeError || ["TimeoutError", "AbortError"].includes(err.name)) setError("Unable to complete the request. Please try again later.");
-    else setError("Invalid or expired code");
+    else if (err.status === 400 && operation === "verify") setError("Invalid or expired code");
+    else if ((err.status >= 500 && !err.code) || err instanceof TypeError || ["TimeoutError", "AbortError"].includes(err.name)) setError("Unable to complete the request. Please try again later.");
+    else setError(err.message);
   }
 
   async function submit(event) {

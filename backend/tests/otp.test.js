@@ -357,7 +357,10 @@ test("HTTP send failure returns generic 503 and removes record; absent pending s
     mock.method(console, "error", () => {});
     const result = await post("otp/send", {}, pendingToken);
     assert.equal(result.status, 503); assert.equal(otpRows.size, 0);
-    assert.equal((await result.json()).message, "Unable to send a code. Please try again later.");
+    assert.deepEqual(await result.json(), {
+      code: "EMAIL_DELIVERY_FAILED",
+      message: "Unable to send the verification email. Please try again later.",
+    });
   });
 });
 
@@ -384,7 +387,9 @@ test("pending registration outlives OTP expiry, permits resend, and dies at its 
     assert.equal((await post("otp/send", {}, token)).status, 200);
     const oldCode = deliveries[0].code;
     now += OTP_TTL_MINUTES * 60000 + 1000;
-    assert.equal((await post("otp/verify", { code: oldCode }, token)).status, 400);
+    const expired = await post("otp/verify", { code: oldCode }, token);
+    assert.equal(expired.status, 400);
+    assert.equal((await expired.json()).code, "OTP_INVALID_OR_EXPIRED");
     assert.equal((await post("otp/send", {}, token)).status, 200);
     assert.equal(pending.expiresAt.getTime(), expiresAt);
     pending.expiresAt = new Date(0);

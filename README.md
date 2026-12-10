@@ -1,5 +1,32 @@
 # GradeSense AI
 
+## Netlify and Express deployment
+
+Deploy the `backend` directory as a Node web service. The repository uses Render in its deployment instructions. Use Node 24, `npm ci` as the build command, and `npm start` as the start command. Express already listens on the host-provided `PORT` and uses port 5000 during local development. Set the backend host's HTTP health check to `/api/health`. The health endpoint confirms Express is serving requests after startup. It does not test email delivery.
+
+| Backend environment variable | Production value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `FRONTEND_URL` | Public HTTPS URL of the Netlify frontend. Its origin is allowed by CORS and the URL is used in verification emails. |
+| `MONGO_URI` | Existing MongoDB connection URI. The service needs access to the current database and permission to create indexes. |
+| `JWT_SECRET` | Existing session signing secret |
+| `OTP_SECRET` | Existing OTP secret with at least 32 random bytes encoded as hex |
+| `BREVO_API_KEY` | Brevo transactional API key |
+| `BREVO_SENDER_EMAIL` | Verified Brevo sender address |
+| `BREVO_SENDER_NAME` | Sender display name, such as `GradeSense AI` |
+| `PORT` | Supplied by the hosting platform |
+
+Keep the backend's existing AI settings for grading and quiz generation. `APP_NAME` is optional. No `SMTP_*` variables are required for the active Brevo registration, link verification, and OTP flow. Run `npm run diagnose:email` in the backend environment to validate configuration. Confirm sender acceptance and inbox delivery with a controlled test registration.
+
+[netlify.toml](netlify.toml) sets the production `VITE_API_URL` to `https://gradesense-ai-7emr.onrender.com/api`, builds from `client` with Node 24, and publishes `dist`. Vite embeds the URL at build time, so changing it requires a new Netlify build. Local `npm run dev` continues to default to `http://localhost:5000/api`.
+
+1. Deploy the updated backend using its existing database and secrets. Confirm `GET /api/health` on the backend origin returns HTTP 200 with `{"service":"gradesense-api"}`.
+2. Send an `OPTIONS /api/auth/otp/verify` preflight to the backend with the exact Netlify `Origin`, `Access-Control-Request-Method: POST`, and `Access-Control-Request-Headers: authorization, content-type`. Expect HTTP 204 and an `Access-Control-Allow-Origin` matching that origin.
+3. Trigger a fresh Netlify build with `VITE_API_URL` set. Confirm browser Network requests target the Express host under `/api/auth/`.
+4. Register a controlled student or teacher account. Check inbox delivery, confirm password login returns `EMAIL_VERIFICATION_REQUIRED` while verification is pending, and check that an invalid or expired OTP is rejected. Resend the OTP and complete verification with the newest code. Repeat with a separate signup to test `Resend verification email` and the one-time link. Confirm login and session restoration after verification.
+
+An API 404 on a registered route points to the wrong host or prefix, or a backend release missing the route. Compare the full request URL and response in DevTools Network with the deployed service. Browsers may hide the details of CORS and network failures from Fetch. Use the DevTools preflight and the direct health request to distinguish the causes.
+
 ## Registration email verification through Brevo
 
 Student and teacher registration use the existing shared OTP flow. The backend sends HTML and plain text through the Brevo Transactional Email API using Node's built-in fetch (Node 18 or later). No frontend credentials or UI changes are required. The Resend dependency and active configuration have been removed. The legacy Nodemailer fallback for verification links remains available when no Brevo settings are present; application startup requires Brevo for registration OTP.

@@ -55,13 +55,13 @@ export default function Login({ onVerificationReturn } = {}) {
         setVerificationNotice({ email: form.email.trim().toLowerCase(), message: err.message });
         setMode("login");
       }
-      else if (!isLogin && (["TimeoutError", "AbortError"].includes(err.name) || err instanceof TypeError)) {
-        setError("Unable to reach the registration server. Check your connection and try again.");
+      else if (!isLogin && (["API_UNAVAILABLE", "API_CORS_BLOCKED"].includes(err.code) || ["TimeoutError", "AbortError"].includes(err.name) || err instanceof TypeError)) {
+        setError(err.code ? err.message : "Unable to reach the registration server. Check your connection and try again.");
         setVerificationNotice({ email: form.email.trim().toLowerCase(), message: "If your account was created before the connection failed, request another verification email below. Retrying registration will not replace your account." });
       }
       else if (isLogin && err.code === "EMAIL_VERIFICATION_REQUIRED") setVerificationNotice({ email: form.email, message: err.message });
       else if (isLogin && ["TimeoutError", "AbortError"].includes(err.name)) setError("Login timed out. Please try again.");
-      else if (isLogin && (err instanceof TypeError || err.status >= 500)) setError("Unable to log in right now. Check your connection and try again.");
+      else if (isLogin && (err instanceof TypeError || (err.status >= 500 && !err.code))) setError("Unable to log in right now. Check your connection and try again.");
       else setError(err.message);
     } finally {
       // AuthProvider switches to the role dashboard on success; stay busy until then.

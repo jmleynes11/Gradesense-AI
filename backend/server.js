@@ -11,6 +11,7 @@ const { startNotificationReminders } = require("./services/notificationReminders
 dotenv.config({ path: path.join(__dirname, ".env") });
 require("./config/otp").assertOtpConfigured();
 const { startSubmissionGrading } = require("./services/submissionGrading");
+const frontendOrigin = process.env.NODE_ENV === "production" ? new URL(process.env.FRONTEND_URL).origin : "*";
 
 const databaseReady = connectDB().then(async () => {
   // Ensure shared limiter and expiry indexes also exist when autoIndex is disabled.
@@ -27,7 +28,10 @@ const databaseReady = connectDB().then(async () => {
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: frontendOrigin === "*" ? "*" : (origin, callback) => callback(null, origin === frontendOrigin),
+  exposedHeaders: ["Retry-After"],
+}));
 app.use(express.json({ limit: "5mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use((req, res, next) => { req.body ??= {}; next(); });
@@ -53,13 +57,16 @@ app.use("/api/reports", require("./routes/reportRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/quiz-games", require("./routes/quizGameRoutes"));
 
+app.use("/api", (req, res) => {
+  res.status(404).json({ code: "API_ENDPOINT_NOT_FOUND", message: "API endpoint not found." });
+});
 app.use(require("./middleware/errorHandler"));
 
 const PORT = process.env.PORT || 5000;
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: "*" }
+  cors: { origin: frontendOrigin }
 });
 initNotifications(io);
 

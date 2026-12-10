@@ -1,0 +1,10 @@
+[build]
+  base = "client"
+  command = ': "${VITE_API_URL:?Set VITE_API_URL in the Netlify build environment}" && npm run build'
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[context.production.environment]
+  VITE_API_URL = "https://gradesense-ai-7emr.onrender.com/api"

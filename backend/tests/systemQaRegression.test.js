@@ -102,10 +102,13 @@ test("QA: rejected saved sessions clear cached identity and return to login", as
 test("QA: socket URLs preserve api-prefixed production hostnames", async () => {
   const fs = require("node:fs/promises"), path = require("node:path");
   const original = await fs.readFile(path.join(__dirname, "../../client/src/services/socket.js"), "utf8");
+  const apiSource = await fs.readFile(path.join(__dirname, "../../client/src/services/api.js"), "utf8");
+  const socketSource = original.replace(/^import .*;\r?\n/gm, "").replace("export function", "function");
   for (const [api, expected] of [["https://api.example.invalid/api", "https://api.example.invalid"], ["https://school.example.invalid/api/", "https://school.example.invalid"], ["http://localhost:5000/api", "http://localhost:5000"]]) {
     let actual;
-    const source = original.replace(/^import .*;\r?\n/gm, "").replace(/import\.meta\.env/g, JSON.stringify({ VITE_API_URL: api })).replace("export function", "function");
-    const connect = new Function("io", "localStorage", `${source}; return connectStudentSocket;`)((url) => { actual = url; return { on() {} }; }, { getItem: () => "synthetic" });
+    const source = apiSource.replaceAll("import.meta.env", JSON.stringify({ VITE_API_URL: api, PROD: api.startsWith("https:") }));
+    const { API_ROOT } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+    const connect = new Function("io", "localStorage", "API_ROOT", `${socketSource}; return connectStudentSocket;`)((url) => { actual = url; return { on() {} }; }, { getItem: () => "synthetic" }, API_ROOT);
     connect("student", () => {});
     assert.equal(actual, expected);
   }

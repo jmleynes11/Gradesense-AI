@@ -21,7 +21,7 @@ export default function ResendVerification({ email = "" }) {
       const data = await api.resendVerification(address.trim().toLowerCase());
       setMessage(data.message);
     } catch (err) {
-      setError(err.status ? err.message : "Unable to request a verification email. Check your connection and try again.");
+      setError(err.status || err.code ? err.message : "Unable to request a verification email. Check your connection and try again.");
     } finally {
       pending.current = false; setSending(false);
     }
