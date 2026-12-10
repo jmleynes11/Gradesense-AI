@@ -37,6 +37,10 @@ app.get("/", (req, res) => {
   res.send("GradeSense AI API is running");
 });
 
+app.get("/api/health", (req, res) => {
+  res.set("Cache-Control", "no-store").json({ service: "gradesense-api" });
+});
+
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/subjects", require("./routes/subjectRoutes"));
 app.use("/api/assessments", require("./routes/assessmentRoutes"));
