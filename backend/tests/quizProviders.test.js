@@ -18,6 +18,7 @@ const question = {
   points: 1, difficulty: "medium",
 };
 const settings = { difficulty: "medium", counts: { multiple_choice: 1 } };
+const mixedSettings = { difficulty: "medium", counts: { multiple_choice: 10, true_false: 10, identification: 5, essay: 3 } };
 const complete = (questions = [question], finish = "stop") => ({
   choices: [{ finish_reason: finish, message: { content: JSON.stringify({ questions }) } }],
   usage: { prompt_tokens: 100, completion_tokens: 50, total_tokens: 150 },
@@ -133,6 +134,78 @@ test("generation accepts a readable bullet lesson without sentence-ending punctu
   const bullets = lesson.split(". ").map((line) => line.replace(/\.$/, "")).join("\n");
   assert.equal((await generateQuiz(bullets, settings)).aiStatus, "groq_generated");
   assert.equal(fallback.mock.callCount(), 0);
+});
+
+test("repeated passages do not make a short lesson sufficient for a large quiz", async () => {
+  const repeated = Array.from({ length: 20 }, () => lesson).join("\n");
+  await assert.rejects(generateQuiz(repeated, mixedSettings), (error) => {
+    assert.equal(error.status, 422);
+    assert.equal(error.code, "LESSON_INSUFFICIENT_CONTENT");
+    assert.match(error.message, /28 questions.*provide more lesson content or request fewer questions/i);
+    return true;
+  });
+  assert.equal(primary.mock.callCount(), 0);
+  assert.equal(fallback.mock.callCount(), 0);
+});
+
+test("a short lesson can still generate a suitably small quiz", async () => {
+  const source = "Wind turbines produce electricity.";
+  const settings = { counts: { identification: 1 } };
+  const item = { type: "identification", text: "What machines use wind to produce electricity?",
+    answerKey: "Wind turbines", sourceEvidence: source };
+  primary.mock.mockImplementation(async () => complete([item]));
+  const result = await generateQuiz(source, settings);
+  assert.equal(result.questions[0].answerKey, item.answerKey);
+  assert.equal(primary.mock.callCount(), 1);
+});
+
+test("a reworded question using the same evidence and answer is replaced during repair", async () => {
+  const duplicate = { ...question, type: "identification", text: "Name the renewable source produced by sunlight." };
+  const replacement = { ...duplicate, text: "Which energy source comes from moving water?",
+    sourceEvidence: "Hydro energy comes from moving water.", answerKey: "Hydro energy" };
+  primary.mock.mockImplementationOnce(async () => complete([question, duplicate]));
+  primary.mock.mockImplementation(async () => complete([replacement]));
+  const result = await generateQuiz(lesson, { counts: { multiple_choice: 1, identification: 1 } });
+  assert.deepEqual(result.questions.map(({ text }) => text), [question.text, replacement.text]);
+  assert.equal(primary.mock.callCount(), 2);
+  assert.equal(fallback.mock.callCount(), 0);
+});
+
+test("an incomplete grounded set has actionable feedback after bounded fallback", async () => {
+  primary.mock.mockImplementation(async () => complete([question, question]));
+  fallback.mock.mockImplementation(async () => complete([question]));
+  await assert.rejects(generateQuiz(lesson, { counts: { multiple_choice: 2 } }), (error) => {
+    assert.equal(error.status, 502);
+    assert.equal(error.code, "AI_QUIZ_INCOMPLETE");
+    assert.match(error.message, /provide more lesson content or request fewer questions/i);
+    return true;
+  });
+  assert.equal(primary.mock.callCount(), 2);
+  assert.equal(fallback.mock.callCount(), 2);
+});
+
+test("punctuation and case cannot make a repeated true-or-false question distinct", async () => {
+  const statement = "Wind turbines convert wind energy into electricity.";
+  const item = { type: "true_false", text: statement, sourceEvidence: statement, answerKey: "True" };
+  const variants = [item, { ...item, text: "Wind turbines, convert WIND energy into electricity!" }];
+  const replacement = { ...item, text: "Hydro energy comes from moving water.", sourceEvidence: "Hydro energy comes from moving water." };
+  primary.mock.mockImplementationOnce(async () => complete(variants));
+  primary.mock.mockImplementation(async () => complete([replacement]));
+  const result = await generateQuiz(lesson, { counts: { true_false: 2 } });
+  assert.deepEqual(result.questions.map(({ text }) => text), [item.text, replacement.text]);
+  assert.equal(primary.mock.callCount(), 2);
+});
+
+test("shared words alone do not ground a fabricated quote or answer", async () => {
+  const alteredQuote = { ...question, sourceEvidence: "Solar panels convert sunlight into electricity on Mars." };
+  const alteredAnswer = { ...question, correctAnswer: "Solar energy on Mars", answerKey: "Solar energy on Mars" };
+  primary.mock.mockImplementationOnce(async () => complete([alteredQuote]));
+  primary.mock.mockImplementation(async () => complete([alteredAnswer]));
+  const result = await generateQuiz(lesson, settings);
+  assert.equal(result.aiStatus, "openai_generated");
+  assert.equal(result.questions[0].answerKey, question.answerKey);
+  assert.equal(primary.mock.callCount(), 2);
+  assert.equal(fallback.mock.callCount(), 1);
 });
 
 test("authentication and policy errors cannot be disguised as JSON-generation errors", async () => {
@@ -413,31 +486,66 @@ test("compatible nullable fields and correctAnswer-only MC output do not trigger
 });
 
 test("28 mixed questions normalize compatible representations without fallback", async () => {
-  const questions = [];
-  for (let index = 0; index < 10; index += 1) questions.push({ ...question,
-    text: `Which renewable energy source comes from sunlight in example ${index}?`,
-    correctAnswer: `Solar energy example ${index}`,
-    distractors: [`Wind energy example ${index}`, `Hydro energy example ${index}`, `Geothermal energy example ${index}`],
-    answerKey: undefined, choices: null, points: "1",
-  });
-  for (let index = 0; index < 10; index += 1) questions.push({ ...question,
-    type: "true_false", text: `Wind turbines convert wind energy into electricity in example ${index}.`,
-    answerKey: true, correctAnswer: null, choices: null, distractors: null,
-  });
-  for (let index = 0; index < 5; index += 1) questions.push({ ...question,
-    type: "identification", text: `Which energy source comes from moving water in example ${index}?`,
-    answerKey: "Hydro energy", correctAnswer: null, choices: null, distractors: null, acceptableAnswers: null,
-  });
-  for (let index = 0; index < 3; index += 1) questions.push({ ...question,
-    type: "essay", text: `Compare solar energy and wind energy conversion in example ${index}.`,
-    answerKey: "Solar panels and wind turbines convert renewable energy into electricity.",
-    suggestedAnswer: undefined, correctAnswer: null, choices: null, distractors: null,
-    rubric: { keyPoints: ["Solar panels convert sunlight.", "Wind turbines convert wind energy."], criteria: null, contentAccuracy: "40", understanding: "30", organization: "20", grammarClarity: "10" },
-  });
+  const technologies = [
+    ["A photovoltaic cell", "converts sunlight directly into electricity"],
+    ["A wind turbine", "extracts kinetic energy from moving air"],
+    ["A hydroelectric dam", "stores water above the turbines"],
+    ["A heat pump", "transfers heat between places"],
+    ["A biomass digester", "converts organic waste into methane"],
+    ["A generator", "turns mechanical energy into electrical energy"],
+    ["A transformer", "changes alternating voltage for transmission"],
+    ["A battery", "stores energy chemically for later use"],
+    ["A transmission cable", "carries electricity over long distances"],
+    ["An anemometer", "measures wind speed"],
+  ];
+  const statements = [
+    "The amount of sunlight varies throughout the day.",
+    "Wind speeds can vary between seasons.",
+    "Cloud cover reduces the sunlight reaching solar panels.",
+    "Tidal energy uses changes in ocean water level.",
+    "Geothermal plants use heat from deep inside Earth.",
+    "A reservoir can store water for later electricity generation.",
+    "Pumped storage moves water uphill when electricity is abundant.",
+    "Solar thermal collectors capture sunlight as heat.",
+    "A grid control system balances supply and demand.",
+    "A microgrid can operate independently from the wider grid.",
+  ];
+  const terms = [
+    ["Capacity factor", "compares actual production with maximum possible production"],
+    ["Peak demand", "is the highest electrical load over a specified period"],
+    ["Curtailment", "is a deliberate reduction in electricity generation"],
+    ["Voltage", "is the electric potential difference between two points"],
+    ["Electrolysis", "uses electricity to split water into hydrogen and oxygen"],
+  ];
+  const multipleChoice = technologies.map(([answer, detail], index) => ({
+    ...question, text: `Which device ${detail}?`, correctAnswer: answer, answerKey: undefined, choices: null, points: "1",
+    distractors: [1, 2, 3].map((offset) => technologies[(index + offset) % technologies.length][0]),
+    sourceEvidence: `${answer} ${detail}.`,
+  }));
+  const trueFalse = statements.map((text) => ({
+    type: "true_false", text, sourceEvidence: text, answerKey: true, correctAnswer: null, choices: null, distractors: null,
+  }));
+  const identification = terms.map(([answerKey, detail]) => ({
+    type: "identification", text: `What term ${detail}?`, sourceEvidence: `${answerKey} ${detail}.`,
+    answerKey, correctAnswer: null, choices: null, distractors: null, acceptableAnswers: null,
+  }));
+  const essays = [
+    ["Explain how pumped storage prepares water for later electricity generation.", 6],
+    ["Describe why a microgrid can continue operating during a wider grid outage.", 9],
+    ["Explain how clouds affect solar generation.", 2],
+  ].map(([text, evidenceIndex]) => ({
+    type: "essay", text, sourceEvidence: statements[evidenceIndex], answerKey: statements[evidenceIndex],
+    correctAnswer: null, choices: null, distractors: null,
+    rubric: { keyPoints: [statements[evidenceIndex]], criteria: null, contentAccuracy: "40", understanding: "30", organization: "20", grammarClarity: "10" },
+  }));
+  const questions = [...multipleChoice, ...trueFalse, ...identification, ...essays];
+  const source = questions.map(({ sourceEvidence }) => sourceEvidence).join("\n");
   primary.mock.mockImplementation(async () => complete(questions));
-  const result = await generateQuiz(lesson, { difficulty: "medium", counts: { multiple_choice: 10, true_false: 10, identification: 5, essay: 3 } });
+  const result = await generateQuiz(source, mixedSettings);
   assert.equal(result.questions.length, 28);
-  assert.equal(result.questions.filter((item) => item.type === "essay").length, 3);
+  for (const [type, count] of Object.entries(mixedSettings.counts)) {
+    assert.equal(result.questions.filter((item) => item.type === type).length, count);
+  }
   assert.equal(result.questions.find((item) => item.type === "essay").rubric.contentAccuracy, 40);
   assert.equal(result.questions.find((item) => item.type === "true_false").answerKey, "True");
   assert.equal(primary.mock.callCount(), 1);
@@ -504,6 +612,31 @@ test("HTTP generation extracts an upload once through fallback and returns the e
   assert.equal(db.create.mock.calls[0].arguments[0].isPublished, false);
   assert.equal(req.listenerCount("aborted"), 0);
   assert.equal(res.listenerCount("close"), 0);
+});
+
+test("HTTP generation explains an insufficient upload without calling providers or saving a draft", async () => {
+  const db = persistenceMocks();
+  const documents = require("../services/documentProcessingService");
+  const extraction = mock.method(documents, "processUploadedDocument", async () => ({ text: lesson, metadata: { source: "pdf" } }));
+  delete require.cache[require.resolve("../controllers/aiController")];
+  const { generateQuizFromContent } = require("../controllers/aiController");
+  const req = Object.assign(new EventEmitter(), {
+    body: { ...db.args.body, multipleChoiceCount: 10, trueFalseCount: 10, identificationCount: 5, essayCount: 3 },
+    user: { _id: db.args.teacherId }, file: { originalname: "short-lesson.pdf" },
+  });
+  const res = Object.assign(new EventEmitter(), {
+    status(value) { this.statusCode = value; return this; },
+    json(value) { this.payload = value; this.writableEnded = true; return this; },
+  });
+  await generateQuizFromContent(req, res);
+  assert.equal(res.statusCode, 422);
+  assert.equal(res.payload.code, "LESSON_INSUFFICIENT_CONTENT");
+  assert.match(res.payload.message, /28 questions.*provide more lesson content or request fewer questions/i);
+  assert.equal(extraction.mock.callCount(), 1);
+  assert.equal(primary.mock.callCount(), 0);
+  assert.equal(fallback.mock.callCount(), 0);
+  assert.equal(db.create.mock.callCount(), 0);
+  assert.equal(db.insert.mock.callCount(), 0);
 });
 
 test("HTTP both-provider failure returns a displayable error and performs no writes", async () => {

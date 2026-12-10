@@ -70,6 +70,15 @@ test("UTF-8 TXT is extracted once as text, and binary disguised as TXT is reject
   await withFile(Buffer.from(lesson + "\0binary"), ".txt", (file) => assert.rejects(processUploadedDocument(file), { status: 422, code: "DOCUMENT_UNREADABLE" }));
 });
 
+test("short readable uploads are passed to lesson analysis", async () => {
+  const source = "Wind turbines produce electricity.";
+  await withFile(Buffer.from(source), ".txt", async (file) => {
+    const processed = await processUploadedDocument(file);
+    assert.equal(processed.text, source);
+    assert.deepEqual(analyzeLesson(processed.text).sourceSentences, [source]);
+  });
+});
+
 test("PPTX ZIP/XML is decoded to plain lesson text in slide-number order", async () => {
   const zip = new AdmZip();
   zip.addFile("ppt/slides/slide10.xml", Buffer.from(`<p:sld><a:t>${lines[2]}</a:t></p:sld>`));

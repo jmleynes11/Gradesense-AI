@@ -209,6 +209,7 @@ async function generateValidatedQuiz(completionRequest, validateResponse, contex
         if (classifyFailure(error) !== "invalid_response" || Date.now() >= fallbackDeadline) throw error;
         const repair = (error.quizRepair?.questions.length || 0) > (bestRepair?.questions.length || 0) ? error.quizRepair : bestRepair;
         if (!repair) throw error;
+        bestRepair = repair;
         const recovery = buildRecoveryRequest(payload, repair, config.recoveryExtraMc);
         log("openai_partial_recovery", context, { retainedQuestions: repair.questions.length, missingCounts: repair.missingCounts });
         return await attempt("openai", recovery.request, recovery.context, fallbackDeadline);
@@ -224,7 +225,11 @@ async function generateValidatedQuiz(completionRequest, validateResponse, contex
         timeout: "AI_PROVIDER_TIMEOUT",
         policy: "AI_CONTENT_POLICY",
       };
-      const failure = aiError(codes[category] || "AI_PROVIDERS_FAILED", category === "timeout" ? 504 : category === "policy" ? 422 : 503);
+      const incomplete = category === "invalid_response"
+        && (bestRepair || error.validation?.stage === "question_integrity" || error.validation?.receivedCount > 0);
+      const failure = incomplete
+        ? aiError("AI_QUIZ_INCOMPLETE", 502)
+        : aiError(codes[category] || "AI_PROVIDERS_FAILED", category === "timeout" ? 504 : category === "policy" ? 422 : 503);
       failure.cause = new AggregateError([primaryFailure, error], "Both quiz providers failed");
       throw failure;
     }

@@ -4,7 +4,6 @@ const AdmZip = require("adm-zip");
 
 const SUPPORTED_EXTENSIONS = new Set([".pdf", ".docx", ".pptx", ".txt"]);
 const MAX_EXTRACTED_CHARS = 25000;
-const MIN_CONTENT_CHARS = 80;
 
 function createHttpError(message, status = 400, details = {}) {
   const error = new Error(message);
@@ -64,7 +63,7 @@ function cleanExtractedText(text = "") {
 }
 
 function validateProcessedText(text, sourceType) {
-  if (!text || text.length < MIN_CONTENT_CHARS) {
+  if (!text) {
     throw createHttpError(
       `The uploaded ${sourceType} does not contain enough readable lesson text.`,
       422,

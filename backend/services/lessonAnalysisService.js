@@ -5,6 +5,7 @@ const MAX_SUMMARY_SENTENCES = 4;
 const MAX_KEY_CONCEPTS = 12;
 const MAX_IMPORTANT_SENTENCES = 16;
 const MAX_KEYWORDS = 20;
+const wordSegmenter = new Intl.Segmenter(undefined, { granularity: "word" });
 
 const STOP_WORDS = new Set([
   "about",
@@ -48,9 +49,27 @@ function cleanText(content = "") {
 
 function splitSentences(content = "") {
   return String(content)
-    .split(/(?<=[.!?])\s+|\r?\n+/)
+    .split(/(?<=[.!?])\s+|(?<=[。！？])\s*|\r?\n+/u)
     .map(cleanText)
-    .filter((item) => item.length >= 25);
+    .filter((item) => item.length >= 25 || (item.match(/[\p{L}\p{N}]+/gu) || []).length >= 4);
+}
+
+function estimateQuizQuestionCapacity(sentences) {
+  const passages = new Set(sentences.map((sentence) => sentence.normalize("NFKC").toLowerCase()
+    .replace(/^(?:[-*•]|\d+[.)])\s+/u, "")
+    .replace(/[.!?。！？]+$/u, "").trim()));
+
+  // A brief passage can support more than one question. Longer, denser
+  // passages get more room. This estimate only screens clear mismatches.
+  let capacity = 0;
+  for (const passage of passages) {
+    const words = new Set();
+    for (const { segment, isWordLike } of wordSegmenter.segment(passage)) {
+      if (isWordLike) words.add(segment);
+    }
+    if (words.size) capacity += Math.max(2, Math.ceil(words.size / 8));
+  }
+  return capacity;
 }
 
 function tokenize(content = "") {
@@ -91,8 +110,8 @@ function analyzeLesson(content = "") {
   }
 
   const sentences = splitSentences(content);
-  if (sentences.length < 2) {
-    throw createHttpError("Lesson content is too short to generate a reliable quiz.", 422, {
+  if (!sentences.length) {
+    throw createHttpError("This lesson has too little readable material to generate a quiz. Provide more lesson content.", 422, {
       code: "LESSON_TOO_SHORT",
     });
   }
@@ -145,5 +164,6 @@ module.exports = {
   analyzeLesson,
   cleanText,
   compactLessonForAi,
+  estimateQuizQuestionCapacity,
   splitSentences,
 };

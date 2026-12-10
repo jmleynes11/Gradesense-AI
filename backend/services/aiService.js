@@ -4,9 +4,11 @@ const {
   analyzeLesson,
   cleanText,
   compactLessonForAi,
+  estimateQuizQuestionCapacity,
   splitSentences,
 } = require("./lessonAnalysisService");
 
+const { normalizeAnswer } = require("./gradingService");
 const { gradeEssay } = require("./essayGradingService");
 const { generateValidatedQuiz } = require("./quizProviderService");
 const { aiError, providerIdentifier } = require("./aiRequestPolicy");
@@ -44,6 +46,8 @@ function generationError(error, requestId) {
     message = "The AI generation request timed out. Please try again.";
   } else if (code === "INVALID_AI_RESPONSE") {
     message = "The AI returned an invalid response. Please try again.";
+  } else if (code === "AI_QUIZ_INCOMPLETE") {
+    message = "The AI could not generate the full set of distinct, lesson-supported questions. Provide more lesson content or request fewer questions.";
   } else if (code === "AI_REQUEST_CANCELLED") {
     message = "Quiz generation was cancelled.";
   } else if (status === 413 && code === "rate_limit_exceeded") {
@@ -58,20 +62,14 @@ function generationError(error, requestId) {
   return mapped;
 }
 
-function supportInLesson(content, ...values) {
-  const lower = cleanText(content).toLowerCase();
-  return values.filter(Boolean).every((value) => {
-    const tokens = (
-      String(value)
-        .toLowerCase()
-        .match(/[a-z0-9][a-z0-9-]{3,}/g) || []
-    ).filter(
-      (token) => !["true", "false", "answer", "question"].includes(token),
-    );
-    if (!tokens.length) return true;
-    const hits = tokens.filter((token) => lower.includes(token)).length;
-    return hits >= Math.min(2, tokens.length);
-  });
+function lessonQuoteKey(value) {
+  const text = normalizeAnswer(value).replace(/[“”]/gu, '"').replace(/[‘’]/gu, "'");
+  // Preserve signs and decimals. Token boundaries prevent partial-word matches.
+  return text.match(/[+\u2212-]?\p{N}+(?:[.,]\p{N}+)*|[\p{L}\p{M}][\p{L}\p{M}\p{N}]*|[^\s]/gu)?.join(" ") || "";
+}
+
+function questionQuoteKey(value) {
+  return lessonQuoteKey(normalizeAnswer(value).replace(/^["“]([\s\S]*)["”]$/u, "$1").replace(/[.!?。！？]+$/u, ""));
 }
 
 function normalizeCounts(counts = {}) {
@@ -212,7 +210,7 @@ function fallbackQuiz(content, settings = {}) {
   return finalizeGeneratedAssessment({
     questions,
     analysis,
-    settings,
+    settings: { ...settings, content },
     unsupportedRequests,
   });
 }
@@ -251,41 +249,40 @@ function finalizeGeneratedAssessment({
 }) {
   const seenQuestions = new Set();
   const seenMultipleChoiceSets = new Set();
-  const normalizedQuestions = questions
+  const seenEvidenceAnswers = new Set();
+  const lesson = " " + lessonQuoteKey(settings.content) + " ";
+  const supported = questions
     .map((question, index) => normalizeQuestion(question, index, unsupportedRequests))
     .filter(Boolean)
     .filter((question) => {
-      const key = normalizeKey(question.text);
+      const key = normalizeAnswer(question.text).replace(/[^\p{L}\p{M}\p{N}\p{S}-]+/gu, " ").trim();
+      const evidence = questionQuoteKey(question.sourceEvidence);
+      const hasTextAnswer = ["multiple_choice", "identification"].includes(question.type);
+      const answer = hasTextAnswer ? questionQuoteKey(question.answerKey) : null;
+      if (!/[\p{L}\p{N}]/u.test(evidence) || !lesson.includes(" " + evidence + " ")
+        || (hasTextAnswer && (!answer || !lesson.includes(" " + answer + " ")))) {
+        unsupportedRequests.push("Question removed because its answer or quoted evidence failed lesson relevance validation.");
+        return false;
+      }
       if (!key || seenQuestions.has(key)) {
         unsupportedRequests.push(`Duplicate question removed: ${question.text || "Untitled question"}`);
         return false;
       }
-      seenQuestions.add(key);
-      return true;
-    })
-    .filter((question) => {
-      if (question.type !== "multiple_choice") return true;
-      const signature = choiceSetSignature(question);
-      if (seenMultipleChoiceSets.has(signature)) {
+      const evidenceAnswer = hasTextAnswer ? JSON.stringify([evidence, answer]) : null;
+      if (evidenceAnswer && seenEvidenceAnswers.has(evidenceAnswer)) {
+        unsupportedRequests.push("Duplicate question removed because it reused the same lesson evidence and answer.");
+        return false;
+      }
+      const choiceSet = question.type === "multiple_choice" ? choiceSetSignature(question) : null;
+      if (choiceSet && seenMultipleChoiceSets.has(choiceSet)) {
         unsupportedRequests.push(`Multiple choice question removed because it reused another question's complete choice set: ${question.text}`);
         return false;
       }
-      seenMultipleChoiceSets.add(signature);
+      seenQuestions.add(key);
+      if (evidenceAnswer) seenEvidenceAnswers.add(evidenceAnswer);
+      if (choiceSet) seenMultipleChoiceSets.add(choiceSet);
       return true;
     });
-
-  const supported = normalizedQuestions.filter((question) =>
-    supportInLesson(
-      settings.content,
-      question.sourceEvidence || question.text,
-      question.answerKey,
-    ),
-  );
-  const removed = normalizedQuestions.length - supported.length;
-  if (removed)
-    unsupportedRequests.push(
-      `${removed} unsupported question(s) were removed by lesson relevance validation.`,
-    );
 
   return {
     generationId: crypto.randomUUID(),
@@ -356,6 +353,13 @@ async function generateQuizFromLessonAnalysis(analysis, settings = {}) {
     || (settings.difficulty && !["easy", "medium", "hard"].includes(settings.difficulty))) {
     throw Object.assign(new Error("Invalid quiz counts or difficulty."), { status: 400, code: "INVALID_QUIZ_REQUEST" });
   }
+  if (requestedTotal > 1) {
+    const capacity = estimateQuizQuestionCapacity(analysis.sourceSentences || splitSentences(fullSettings.content));
+    if (requestedTotal > capacity) {
+      const message = `This lesson has too little distinct material for ${requestedTotal} questions. Provide more lesson content or request fewer questions. Try ${capacity} or fewer with this material.`;
+      throw Object.assign(aiError("LESSON_INSUFFICIENT_CONTENT", 422), { message });
+    }
+  }
   const completionRequest = {
     response_format: { type: "json_object" },
     max_completion_tokens: Math.max(1200, requestedTotal * 160 + counts.essay * 200),
@@ -374,7 +378,9 @@ async function generateQuizFromLessonAnalysis(analysis, settings = {}) {
           "Exactly one option may be correct. Algebraically equivalent formulas count as the same correct answer and must never be used as distractors. Match the form requested by the stem: a question asking for quantities needs quantities, not a formula statement. Never use All of the above or None of the above.",
           "Store the correct answer as the answer text value, never as A, B, C, or D.",
           "Use type values multiple_choice, true_false, identification, or essay exactly, and return exactly the requested count for each type.",
+          "Test a distinct detail in each question. Avoid paraphrasing a question or asking for the same answer using the same evidence in another question type.",
           "For multiple_choice, answerKey must equal correctAnswer. For true_false, answerKey must be the string True or False. For identification, answerKey must be the expected answer text.",
+          "Use a verbatim lesson term or short phrase for multiple-choice and identification answers.",
           "Omit fields that do not apply instead of returning null. Use numeric points and rubric weights, and the requested difficulty.",
           "For true_false, generate one unambiguous lesson-grounded statement, one correct answer, and a feedback explanation. The application supplies choices [True, False]. False statements must contain one specific plausible factual error.",
           "For identification, generate a definition, function, characteristic, example, or process description with one clear answer. Include acceptableAnswers only for explicitly valid formatting or naming variants.",
