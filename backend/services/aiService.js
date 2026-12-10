@@ -9,7 +9,7 @@ const {
 
 const { gradeEssay } = require("./essayGradingService");
 const { generateValidatedQuiz } = require("./quizProviderService");
-const { aiError, getQuizConfig } = require("./aiRequestPolicy");
+const { aiError, providerIdentifier } = require("./aiRequestPolicy");
 const { inspectQuizResponse, invalidQuiz } = require("./quizResponseValidation");
 const {
   choiceSetSignature,
@@ -26,11 +26,11 @@ const QUESTION_TYPES = [
   "essay",
 ];
 
-function generationError(error) {
+function generationError(error, requestId) {
   const status = error?.status;
-  const code = error?.code || error?.error?.code;
+  const code = providerIdentifier(error?.code || error?.error?.code);
   let message = "AI generation is temporarily unavailable. Please try again in a moment.";
-  if (["GROQ_API_KEY_MISSING", "AI_CONFIGURATION_INVALID", "OPENAI_API_KEY_MISSING", "OPENAI_MODEL_UNAVAILABLE"].includes(code) || status === 401 || status === 403 || status === 400 || status === 404) {
+  if (["GROQ_API_KEY_MISSING", "AI_CONFIGURATION_INVALID", "OPENAI_API_KEY_MISSING", "OPENAI_MODEL_UNAVAILABLE", "AI_FALLBACK_CONFIGURATION_INVALID"].includes(code) || status === 401 || status === 403 || status === 400 || status === 404) {
     message = "AI generation is currently unavailable because the AI service is not properly configured.";
   } else if (code === "AI_FALLBACK_QUOTA_EXHAUSTED") {
     message = "Quiz generation could not complete, and the OpenAI fallback has exhausted its API credit or quota.";
@@ -38,7 +38,7 @@ function generationError(error) {
     message = "AI generation has reached the configured API usage limit. Please check the OpenAI API usage or billing settings.";
   } else if (code === "OPENAI_TOKEN_RATE_LIMIT") {
     message = "AI generation is temporarily token-rate-limited. Please try again shortly.";
-  } else if (code === "OPENAI_REQUEST_RATE_LIMIT" || status === 429) {
+  } else if (["OPENAI_REQUEST_RATE_LIMIT", "AI_FALLBACK_RATE_LIMITED"].includes(code) || status === 429) {
     message = "AI generation is temporarily rate-limited. Please try again shortly.";
   } else if (["AI_TOTAL_TIMEOUT", "AI_PROVIDER_TIMEOUT", "OPENAI_TIMEOUT"].includes(code) || /timeout|timed out/i.test(error?.message || "")) {
     message = "The AI generation request timed out. Please try again.";
@@ -52,6 +52,8 @@ function generationError(error) {
   const mapped = new Error(message);
   mapped.status = status >= 400 && status < 600 ? status : 503;
   mapped.code = code || "AI_GENERATION_UNAVAILABLE";
+  mapped.requestId = requestId;
+  if (code === "AI_CONFIGURATION_INVALID") mapped.setting = error.setting;
   mapped.cause = error;
   return mapped;
 }
@@ -356,7 +358,7 @@ async function generateQuizFromLessonAnalysis(analysis, settings = {}) {
   }
   const completionRequest = {
     response_format: { type: "json_object" },
-    max_completion_tokens: Math.min(getQuizConfig().maxOutputTokens, Math.max(1200, requestedTotal * 160 + counts.essay * 200)),
+    max_completion_tokens: Math.max(1200, requestedTotal * 160 + counts.essay * 200),
     messages: [
       {
         role: "system",
@@ -480,9 +482,10 @@ async function generateQuizFromLessonAnalysis(analysis, settings = {}) {
     }
     return finalAssessment;
   }
+  const requestId = crypto.randomUUID();
   try {
     return await generateValidatedQuiz(completionRequest, validateResponse, {
-      requestId: crypto.randomUUID(),
+      requestId,
       signal: settings.signal,
       lessonTokens: estimateTokens(aiLesson.lessonText),
       requestedQuestions: requestedTotal,
@@ -490,7 +493,7 @@ async function generateQuizFromLessonAnalysis(analysis, settings = {}) {
       difficulty: settings.difficulty || "medium",
     });
   } catch (error) {
-    throw generationError(error);
+    throw generationError(error, requestId);
   }
 }
 

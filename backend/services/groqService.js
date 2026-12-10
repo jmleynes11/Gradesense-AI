@@ -1,7 +1,7 @@
 const OpenAI = require("openai");
 const PQueue = require("p-queue").default;
-const { aiError, throwIfCancelled } = require("./aiRequestPolicy");
-const { STRICT_MODELS, buildQuizOutputSchema, adaptStrictQuizResponse } = require("./quizOutputSchema");
+const { aiError, providerIdentifier, throwIfCancelled } = require("./aiRequestPolicy");
+const { STRICT_MODELS, buildQuizOutputSchema, withStrictQuizOutput, adaptStrictQuizResponse } = require("./quizOutputSchema");
 
 const queue = new PQueue({ concurrency: 1 });
 let client;
@@ -37,13 +37,9 @@ async function createCompletion(payload, context) {
   // Strict generation handles shape/counts; semantic quiz validation stays shared.
   // GPT-OSS supports reasoning_effort, but not reasoning_format.
   const request = {
-    ...payload,
+    ...(structured ? withStrictQuizOutput(payload, format) : payload),
     model,
     response_format: format,
-    messages: structured ? [...payload.messages, {
-      role: "user",
-      content: "Follow the supplied JSON schema exactly. Return questions as an object grouped into the requested question types, with exactly the requested number in each type's array. Use exactly three distractors for each multiple-choice question and a nonempty rubric.keyPoints array for each essay. Every question, including each essay, requires sourceEvidence quoted from lessonText. Do not add fields outside the schema.",
-    }] : payload.messages,
     ...(["openai/gpt-oss-20b", "openai/gpt-oss-120b"].includes(model)
       ? { reasoning_effort: context.reasoningEffort || "low" } : {}),
   };
@@ -68,9 +64,10 @@ async function createCompletion(payload, context) {
     if (parsed.refusal || parsed.message?.refusal) throw aiError("AI_CONTENT_POLICY", 422);
     // A provider schema failure can contain a complete JSON partial quiz. Keep
     // it only as a candidate; the application still validates every question.
+    const providerRequestId = providerIdentifier(error.request_id || error.headers?.get?.("x-groq-request-id"));
     console.info("[Quiz AI provider]", { event: "provider_json_candidate", requestId: context.requestId,
-      provider: "groq", status: error.status, code, providerRequestId: error.request_id });
-    response = { usageUnavailable: true, choices: [{ finish_reason: "stop", message: { content: JSON.stringify(parsed) } }] };
+      provider: "groq", status: error.status, code, providerRequestId });
+    response = { _request_id: providerRequestId, usageUnavailable: true, choices: [{ finish_reason: "stop", message: { content: JSON.stringify(parsed) } }] };
     return structured ? adaptStrictQuizResponse(response, format, true) : response;
   }
   return structured ? adaptStrictQuizResponse(response, format) : response;

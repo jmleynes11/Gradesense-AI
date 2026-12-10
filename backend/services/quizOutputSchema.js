@@ -55,6 +55,15 @@ function buildQuizOutputSchema(counts, difficulty = "medium") {
   };
 }
 
+function withStrictQuizOutput(payload, format) {
+  const [systemMessage, ...messages] = payload.messages;
+  const instruction = "Follow the supplied JSON schema exactly. Return questions grouped by type, with the requested number in each array. Use the three named distractor fields for each multiple-choice question. Use an empty acceptableAnswers array if there are no valid variants. Every question, including each essay, requires verbatim lesson evidence. Keep explanations brief.";
+  const strictMessages = systemMessage?.role === "system"
+    ? [{ ...systemMessage, content: `${systemMessage.content} ${instruction}` }, ...messages]
+    : [{ role: "system", content: instruction }, ...payload.messages];
+  return { ...payload, response_format: format, messages: strictMessages };
+}
+
 function adaptStrictQuizResponse(response, format, allowPartial = false) {
   const choice = response.choices?.[0];
   if (choice?.finish_reason !== "stop" || choice.message?.refusal || typeof choice.message?.content !== "string") return response;
@@ -76,9 +85,10 @@ function adaptStrictQuizResponse(response, format, allowPartial = false) {
   }) };
   return {
     ...response,
+    _request_id: response._request_id,
     choices: response.choices.map((item, index) => index === 0
       ? { ...item, message: { ...item.message, content: JSON.stringify(adapted) } } : item),
   };
 }
 
-module.exports = { STRICT_MODELS, buildQuizOutputSchema, adaptStrictQuizResponse };
+module.exports = { STRICT_MODELS, buildQuizOutputSchema, withStrictQuizOutput, adaptStrictQuizResponse };

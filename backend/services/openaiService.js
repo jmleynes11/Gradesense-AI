@@ -1,6 +1,7 @@
 const OpenAI = require("openai");
 const queue = require("./openAiQueue");
 const { throwIfCancelled } = require("./aiRequestPolicy");
+const { buildQuizOutputSchema, withStrictQuizOutput, adaptStrictQuizResponse } = require("./quizOutputSchema");
 
 let client;
 let lastRequest = null;
@@ -67,11 +68,15 @@ async function createCompletion(payload, context = {}) {
   // Quiz fallback is bounded by its coordinator; retain legacy essay-grading retries.
   if (context.singleAttempt) {
     const openaiClient = getClient();
-    return queue.add(
+    const model = getModel();
+    const format = context.quizGeneration && context.questionCounts && /^gpt-4o-mini(?:-2024-07-18)?$/.test(model)
+      ? buildQuizOutputSchema(context.questionCounts, context.difficulty) : null;
+    const request = format ? withStrictQuizOutput(payload, format) : payload;
+    const response = await queue.add(
       () => {
         throwIfCancelled(context.signal);
         return openaiClient.chat.completions.create(
-          { ...payload, model: getModel() },
+          { ...request, model },
           {
             signal: context.signal,
             timeout: context.timeoutMs,
@@ -81,6 +86,7 @@ async function createCompletion(payload, context = {}) {
       },
       { signal: context.signal },
     );
+    return format ? adaptStrictQuizResponse(response, format, true) : response;
   }
   const maxAttempts = 2;
   const startedAt = Date.now();

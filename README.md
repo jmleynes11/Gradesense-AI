@@ -14,6 +14,8 @@ Deploy the `backend` directory as a Node web service. The repository uses Render
 | `BREVO_API_KEY` | Brevo transactional API key |
 | `BREVO_SENDER_EMAIL` | Verified Brevo sender address |
 | `BREVO_SENDER_NAME` | Sender display name, such as `GradeSense AI` |
+| `GROQ_API_KEY` | Groq API key for quiz generation |
+| `OPENAI_API_KEY` | OpenAI API key with access to the configured fallback model and available API credit |
 | `PORT` | Supplied by the hosting platform |
 
 Keep the backend's existing AI settings for grading and quiz generation. `APP_NAME` is optional. No `SMTP_*` variables are required for the active Brevo registration, link verification, and OTP flow. Run `npm run diagnose:email` in the backend environment to validate configuration. Confirm sender acceptance and inbox delivery with a controlled test registration.
@@ -234,13 +236,14 @@ Set these in the cloud host's backend secret/environment settings or local `back
 | `OPENAI_API_KEY` | `your_openai_key` | Required for automatic fallback and existing OpenAI grading |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Existing fallback/grading model |
 | `AI_QUIZ_TOTAL_TIMEOUT_MS` | `65000` | Total AI operation budget, including queues, waits, validation, and both providers |
-| `AI_QUIZ_REQUEST_TIMEOUT_MS` | `20000` | Maximum queue/network duration per provider attempt |
+| `AI_QUIZ_REQUEST_TIMEOUT_MS` | `20000` | Maximum queue/network duration per Groq attempt |
+| `AI_QUIZ_OPENAI_TIMEOUT_MS` | `40000` | Combined OpenAI budget for fallback and repair, capped by the remaining total budget |
 | `AI_QUIZ_RETRY_DELAY_MS` | `500` | Groq retry delay when Retry-After is absent |
 | `AI_QUIZ_MAX_RETRY_DELAY_MS` | `1500` | Maximum acceptable Retry-After before skipping retry |
 | `AI_QUIZ_MAX_OUTPUT_TOKENS` | `8000` | Output ceiling; actual limit scales with question/essay counts |
 | `AI_QUIZ_RECOVERY_EXTRA_MC` | `2` | Reserve MC candidates during partial recovery; only the requested valid count is returned |
 
-Timeouts and the output ceiling must be positive integers. Retry delays and reserve MC candidates may be zero. Configure the total budget to leave enough time for OpenAI after Groq; a retry requires room for two more full provider attempts. The default primary GPT-OSS model uses low reasoning effort to reduce output overhead. The completion-token limit includes model reasoning where applicable.
+Timeouts and the output ceiling must be positive integers. Retry delays and reserve MC candidates may be zero. A Groq retry requires time for another Groq attempt and a full OpenAI attempt. The default primary GPT-OSS model uses low reasoning effort to reduce output overhead. The completion-token limit includes model reasoning where applicable.
 
 ### Fallback and validation policy
 
@@ -249,15 +252,16 @@ Timeouts and the output ceiling must be positive integers. Retry delays and rese
 - Empty, malformed, truncated, or schema/relevance-invalid quiz output permits at most one Groq recovery using the original prepared lesson and a short correction instruction. Invalid output then switches to OpenAI. Transport retry and output recovery share the same two-attempt Groq limit.
 - Groq HTTP 400 with the specific `json_validate_failed` code is a generated-output failure. It gets at most one recovery in JSON object mode using the same prepared lesson and application validation. If it still fails, OpenAI is called once. Authentication and policy checks take precedence over output recovery.
 - Other HTTP 400 responses, HTTP 401/403/404/422, missing credentials, unsupported parameters/models, programming errors, and explicit content-policy refusals do not activate fallback.
-- OpenAI receives one attempt with the original prepared messages and the same validation. Both-provider failure returns HTTP 503 with the existing `{ message, code }` error shape. Total budget exhaustion returns HTTP 504.
+- OpenAI receives the complete lesson and uses the same validation. If Groq provided a valid subset, OpenAI generates candidates for the missing question types and the application validates the merged quiz. An incomplete quiz with a validated subset can get one OpenAI repair within the remaining fallback budget. Both-provider failure keeps the `{ message, code }` error shape. OpenAI timeout or total budget exhaustion returns HTTP 504.
 - OpenAI credit exhaustion is classified as `quota`, not transient rate limiting. Exhausted fallback credit/quota returns HTTP 503 with `AI_FALLBACK_QUOTA_EXHAUSTED` and an explicit message.
+- OpenAI authentication, missing credentials, and invalid model configuration return HTTP 503 with `AI_FALLBACK_CONFIGURATION_INVALID`. Fallback rate limits return HTTP 503 with `AI_FALLBACK_RATE_LIMITED`.
 - HTTP disconnects abort active/queued AI work and prevent fallback. Identical concurrent draft requests share one generation; each caller may cancel independently, and the operation aborts when all callers disconnect. Persistence starts only after validated generation and a cancellation check.
 
-Groq GPT-OSS 20B/120B use a compact strict JSON Schema with one array per requested question type, exact array lengths, and three required distractor slots per multiple-choice question. Each question definition is referenced once per type, reducing provider prompt overhead compared with one schema slot per question. The adapter converts groups/distractor objects to the existing arrays and uses the group as the authoritative question type. Exact counts, choices, answer keys, uniqueness, and lesson grounding remain application checks. Other Groq models and OpenAI retain JSON object mode. Sources: [Groq structured output](https://console.groq.com/docs/structured-outputs), [Groq OpenAI compatibility](https://console.groq.com/docs/openai), [Groq reasoning parameters](https://console.groq.com/docs/reasoning).
+Groq GPT-OSS 20B/120B and the default OpenAI fallback model use a strict JSON Schema with one array per requested question type, exact array lengths, and three required distractor slots per multiple-choice question. Each question definition is referenced once per type. The adapter converts groups and distractor objects to the existing arrays. Exact counts, choices, answer keys, uniqueness, and lesson grounding remain application checks. Other configured models use JSON object mode. [Groq structured outputs](https://console.groq.com/docs/structured-outputs) · [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 
 When `400/json_validate_failed` includes parsable `failed_generation`, its output is considered a candidate only: every item still passes shared structure and integrity validation. Refusals and malformed JSON are never salvaged. Valid questions are retained, and the single recovery request asks only for missing/rejected types using the same prepared lesson. A configurable small reserve of MC candidates helps replace repeated choice sets without a third provider call. Surplus items are discarded only when all requested types/counts can be satisfied by validated questions. Wrong distractors need not be true facts quoted from the lesson; the correct answer and source evidence must remain grounded, and four unique options and choice-set uniqueness are still enforced. No provider response is persisted before final validation. Errors that omit token usage are marked `usageIncomplete` in logs; reported totals include only available usage.
 
-Server logs under `[Quiz AI provider]` record provider/model selection, failure category/status/code/type/cause and original stack frames, provider request IDs, retry/fallback activation, elapsed duration, available token usage, and final provider. Validation issue paths/rules also appear in the flat `validationIssues` string so the default Node console depth cannot collapse them into `[Object]`. Provider bodies and messages are omitted because they can echo lesson text. SDK debug logging is disabled for these clients. The response structure is retained, with `aiStatus` reporting `groq_generated` or the existing `openai_generated`; no frontend changes are required. The existing admin AI diagnostic continues to inspect OpenAI only; inspect backend logs for Groq diagnostics.
+Server logs under `[Quiz AI provider]` record provider and model, attempt budgets and duration, failure classification and status, provider request IDs when available, and token usage. Match the `requestId` on a `[Quiz generation]` failure to its provider attempts. Validation diagnostics show counts, field paths, and rules. Logging excludes raw provider messages, stacks, and bodies, which can echo lesson text or credentials. SDK debug logging is disabled for these clients.
 
 ### Testing and cloud deployment
 

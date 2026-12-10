@@ -30,6 +30,7 @@ const savedEnv = { ...process.env };
 beforeEach(() => {
   process.env.AI_QUIZ_TOTAL_TIMEOUT_MS = "500";
   process.env.AI_QUIZ_REQUEST_TIMEOUT_MS = "100";
+  process.env.AI_QUIZ_OPENAI_TIMEOUT_MS = "100";
   process.env.AI_QUIZ_RETRY_DELAY_MS = "0";
   process.env.AI_QUIZ_MAX_RETRY_DELAY_MS = "10";
   primary = mock.method(groq, "createCompletion", async () => complete());
@@ -259,6 +260,52 @@ test("invalid OpenAI response ends the operation without recursive fallback", as
   assert.equal(fallback.mock.callCount(), 1);
 });
 
+test("OpenAI has time to complete only the missing questions after a partial Groq result", async () => {
+  process.env.AI_QUIZ_REQUEST_TIMEOUT_MS = "20";
+  process.env.AI_QUIZ_OPENAI_TIMEOUT_MS = "200";
+  primary.mock.mockImplementationOnce(async () => complete([question]));
+  primary.mock.mockImplementation(async () => { throw failure(503); });
+  const identification = {
+    type: "identification", text: "What renewable energy comes from moving water?",
+    answerKey: "Hydro energy", sourceEvidence: "Hydro energy comes from moving water.",
+  };
+  fallback.mock.mockImplementation(async (payload, context) => {
+    const data = JSON.parse(payload.messages[1].content);
+    assert.deepEqual(data.requestedQuestionCounts, { multiple_choice: 0, true_false: 0, identification: 1, essay: 0 });
+    assert.deepEqual(data.existingQuestionTexts, [question.text]);
+    assert.equal(context.requestedQuestions, 1);
+    assert.ok(context.timeoutMs > 100 && context.timeoutMs <= 200);
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    return complete([identification]);
+  });
+  const result = await generateQuiz(lesson, { counts: { multiple_choice: 1, identification: 1 } });
+  assert.equal(result.aiStatus, "openai_generated");
+  assert.deepEqual(result.questions.map(({ text, type }) => ({ text, type })), [question, identification].map(({ text, type }) => ({ text, type })));
+  assert.equal(primary.mock.callCount(), 2);
+  assert.equal(fallback.mock.callCount(), 1);
+});
+
+test("one OpenAI repair fills missing questions within the original fallback deadline", async () => {
+  primary.mock.mockImplementation(async () => { throw failure(429); });
+  const identification = {
+    type: "identification", text: "What renewable energy comes from moving water?",
+    answerKey: "Hydro energy", sourceEvidence: "Hydro energy comes from moving water.",
+  };
+  fallback.mock.mockImplementationOnce(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    return complete([question]);
+  });
+  fallback.mock.mockImplementation(async (payload, context) => {
+    assert.equal(context.questionCounts.identification, 1);
+    assert.equal(context.questionCounts.multiple_choice, 0);
+    assert.ok(context.timeoutMs < fallback.mock.calls[0].arguments[1].timeoutMs);
+    return complete([identification]);
+  });
+  const result = await generateQuiz(lesson, { counts: { multiple_choice: 1, identification: 1 } });
+  assert.deepEqual(result.questions.map(({ text }) => text), [question.text, identification.text]);
+  assert.equal(fallback.mock.callCount(), 2);
+});
+
 test("pre-cancelled and in-progress cancelled requests do not fallback", async () => {
   const cancelled = new AbortController();
   cancelled.abort(aiError("AI_REQUEST_CANCELLED", 499));
@@ -307,17 +354,18 @@ test("cancellation during Retry-After wait does not initiate another provider at
   assert.equal(fallback.mock.callCount(), 0);
 });
 
-test("diagnostic logs retain original identifiers and stack frames without lesson or keys", async () => {
+test("diagnostic logs retain provider identifiers without messages, stack strings or credentials", async () => {
   process.env.GROQ_API_KEY = "mock-secret";
   primary.mock.mockImplementation(async () => {
-    throw Object.assign(new Error(`${lesson} mock-secret`), { status: 429, code: "rate_limit_exceeded", request_id: "provider-request-1" });
+    throw Object.assign(new Error(`${lesson} mock-secret\n    at mock-secret`), { status: 429, code: "rate_limit_exceeded", request_id: "provider-request-1", param: "mock-secret" });
   });
   await generateQuiz(lesson, settings);
   const records = console.info.mock.calls.map((call) => call.arguments[1]);
   const failed = records.find((record) => record.event === "provider_failed");
   assert.equal(failed.code, "rate_limit_exceeded");
   assert.equal(failed.providerRequestId, "provider-request-1");
-  assert.ok(failed.stackFrames.length > 0);
+  assert.equal(failed.stackFrames, undefined);
+  assert.equal(failed.parameter, undefined);
   assert.equal(records.at(-1).finalProvider, "openai");
   assert.equal(JSON.stringify(records).includes(lesson), false);
   assert.equal(JSON.stringify(records).includes("mock-secret"), false);
@@ -656,4 +704,8 @@ test("SDK clients send strict Groq schema and isolated keys/endpoints without re
   await assert.rejects(groq.createCompletion(payload, context), { status: 400, code: "json_validate_failed" });
   nextError = { code: "json_validate_failed", message: "Generated JSON does not match schema", failed_generation: JSON.stringify({ refusal: "blocked", questions: [] }) };
   await assert.rejects(groq.createCompletion(payload, context), { code: "AI_CONTENT_POLICY" });
+  const fallbackResponse = await openai.createCompletion(payload, { ...context, quizGeneration: true });
+  assert.equal(calls.at(-1).body.response_format.type, "json_schema");
+  assert.equal(calls.at(-1).body.messages[0].role, "system");
+  assert.deepEqual(JSON.parse(fallbackResponse.choices[0].message.content).questions, [question]);
 });

@@ -62,12 +62,14 @@ async function generateQuizFromContent(req, res) {
       elapsedMs: Date.now() - startedAt,
       status: error.status,
       code: error.code,
-      message: error.message,
+      requestId: error.requestId,
+      setting: error.setting,
+      errorType: error.name,
     });
 
     if (cancellation.signal.aborted || res.destroyed) return;
     return res.status(error.status || 500).json({
-      message: error.message || "Quiz generation failed",
+      message: (error.requestId || error.status < 500 ? error.message : null) || "Quiz generation failed",
       code: error.code,
     });
   } finally {
