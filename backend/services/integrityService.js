@@ -35,7 +35,7 @@ async function analyzePlagiarism({ Submission, questionId, assessmentId, student
     assessment: assessmentId,
     student: { $ne: studentId },
     "answers.question": questionId,
-  }).populate("student", "name email");
+  }).populate("student", "_id");
 
   let best = {
     similarityPercentage: 0,
@@ -52,7 +52,6 @@ async function analyzePlagiarism({ Submission, questionId, assessmentId, student
       best = {
         similarityPercentage: percent,
         matchingStudent: submission.student?._id,
-        matchingStudentName: submission.student?.name || submission.student?.email || "Unknown student",
         highlightedText: matchingPhrases(answer, match?.answer || ""),
         status: riskFromSimilarity(percent),
       };

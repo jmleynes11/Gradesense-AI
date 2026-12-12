@@ -3,12 +3,11 @@ const { revokeSessionToken } = require("../services/sessionRevocation");
 const { OTP_TTL_MINUTES, PENDING_AUTH_MINUTES } = require("../config/otp");
 const { randomUUID } = require("node:crypto");
 const otpService = require("../services/otpService");
-const fs = require("fs/promises");
-const path = require("path");
 const User = require("../models/User");
 const logAction = require("../utils/audit");
 const emailService = require("../services/emailService");
 const { validEmail, createVerification } = require("../utils/emailVerification");
+const { profilePhotoPath, removeStoredFile } = require("../utils/storedFiles");
 
 function publicUser(user) {
   return {
@@ -27,11 +26,7 @@ function publicUser(user) {
 }
 
 async function removeProfilePhoto(profileImage) {
-  if (!profileImage || !profileImage.startsWith("/uploads/profile-photos/")) return;
-  const fileName = path.basename(profileImage);
-  await fs.unlink(path.join(__dirname, "../uploads/profile-photos", fileName)).catch((error) => {
-    if (error.code !== "ENOENT") throw error;
-  });
+  await removeStoredFile(profilePhotoPath(profileImage));
 }
 
 async function register(req, res) {
@@ -97,8 +92,7 @@ async function login(req, res) {
   const { password } = req.body;
   if (!email || typeof password !== "string" || !password) return res.status(401).json({ message: "Invalid credentials" });
   const user = await User.findOne({ email }).select("+password +emailVerificationRequired +emailVerified");
-  if (!user || !(await user.matchPassword(password))) return res.status(401).json({ message: "Invalid credentials" });
-  if (!user.isActive) return res.status(401).json({ message: "Invalid credentials" });
+  if (!user?.isActive || user.deletedAt || !(await user.matchPassword(password))) return res.status(401).json({ message: "Invalid credentials" });
   if (user.role !== "admin" && user.emailVerificationRequired === true && user.emailVerified !== true) {
     return res.status(403).json({ code: "EMAIL_VERIFICATION_REQUIRED", message: "Your email address has not been verified yet. Please check your inbox or request a new verification email." });
   }
@@ -111,7 +105,7 @@ async function login(req, res) {
 async function completeLogin(req, res) {
   req.user.lastLoginAt = new Date();
   await req.user.save();
-  await logAction(req, "login", "auth", `${req.user.email} logged in`);
+  await logAction(req, "login", "auth");
   res.json({ token: authSession.signSession(req.user), user: publicUser(req.user) });
 }
 
@@ -130,9 +124,14 @@ async function updateProfileImage(req, res) {
 
   const previousImage = req.user.profileImage;
   req.user.profileImage = `/uploads/profile-photos/${req.file.filename}`;
-  await req.user.save();
+  try {
+    await req.user.save();
+  } catch (error) {
+    await removeProfilePhoto(req.user.profileImage);
+    throw error;
+  }
   await removeProfilePhoto(previousImage);
-  await logAction(req, "update_profile_image", "auth", `${req.user.email} updated profile image`);
+  await logAction(req, "update_profile_image", "auth");
   res.json({ user: publicUser(req.user) });
 }
 
@@ -141,7 +140,7 @@ async function removeProfileImage(req, res) {
   req.user.profileImage = "";
   await req.user.save();
   await removeProfilePhoto(previousImage);
-  await logAction(req, "remove_profile_image", "auth", `${req.user.email} removed profile image`);
+  await logAction(req, "remove_profile_image", "auth");
   res.json({ user: publicUser(req.user) });
 }
 
@@ -165,7 +164,7 @@ async function updateProfile(req, res) {
   req.user.lastName = profile.lastName;
   req.user.email = profile.email;
   await req.user.save();
-  await logAction(req, "update_profile", "auth", `${req.user.email} updated profile details`);
+  await logAction(req, "update_profile", "auth");
   res.json({ user: publicUser(req.user) });
 }
 
@@ -181,7 +180,7 @@ async function changePassword(req, res) {
 
   user.password = newPassword;
   await user.save();
-  await logAction(req, "change_password", "auth", `${user.email} changed password`);
+  await logAction(req, "change_password", "auth");
   res.json({ message: "Password changed successfully." });
 }
 

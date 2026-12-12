@@ -189,4 +189,4 @@ async function buildExcelReport(data) {
   return { fileName, filePath };
 }
 
-module.exports = { buildPdfReport, buildExcelReport };
+module.exports = { buildPdfReport, buildExcelReport, reportDir, reportDate };

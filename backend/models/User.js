@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 
 function requiresNameParts() {
   // Existing accounts may still have only a full name until their name is edited.
-  return this.isNew || this.firstName !== undefined || this.lastName !== undefined;
+  return !this.deletedAt && (this.isNew || this.firstName !== undefined || this.lastName !== undefined);
 }
 
 const userSchema = new mongoose.Schema(
@@ -12,12 +12,13 @@ const userSchema = new mongoose.Schema(
     firstName: { type: String, trim: true, required: requiresNameParts },
     lastName: { type: String, trim: true, required: requiresNameParts },
     email: { type: String, required: true, unique: true, lowercase: true },
-    password: { type: String, required: true, select: false },
-    role: { type: String, enum: ["admin", "teacher", "student"], default: "student" },
+    password: { type: String, required() { return !this.deletedAt; }, select: false },
+    role: { type: String, enum: ["admin", "teacher", "student", "deleted"], default: "student" },
     subject: String,
     studentNumber: { type: String, trim: true, default: "" },
     profileImage: { type: String, default: "" },
     isActive: { type: Boolean, default: true },
+    deletedAt: Date,
     agreementAcceptedAt: Date,
     // No defaults: legacy and administrator-created accounts stay exempt.
     emailVerificationRequired: { type: Boolean, select: false },
@@ -42,6 +43,8 @@ userSchema.pre("validate", function syncName() {
 });
 
 userSchema.pre("save", async function hashPassword() {
+  // A request that read the account before deletion cannot write its identity back.
+  if (!this.isNew) this.$where = { ...this.$where, deletedAt: { $exists: false } };
   if (!this.isModified("password")) return;
 
   const salt = await bcrypt.genSalt(10);

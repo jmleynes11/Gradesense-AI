@@ -6,20 +6,20 @@ const active = new Set();
 const leaseMs = 90000;
 
 function feedbackInput(submission, assessment = {}) {
+  const answerReviewEnabled = submission.allowAnswerReview ?? (assessment.allowAnswerReview !== false);
   return {
     title: assessment.title, assessmentType: assessment.assessmentType,
-    answerReviewEnabled: assessment.allowAnswerReview !== false,
+    answerReviewEnabled,
     score: submission.finalScore ?? submission.score,
     percentage: submission.finalPercentage ?? submission.percentage,
     totalPossiblePoints: submission.totalPossiblePoints,
-    teacherComments: submission.teacherComments,
+    teacherComments: answerReviewEnabled ? submission.teacherComments : undefined,
     answers: (submission.answers || []).map((answer) => ({
       id: String(answer.question?._id || answer.question), type: answer.questionType,
-      question: answer.questionText, answer: answer.answer, correctAnswer: answer.correctAnswer,
       score: answer.finalScore ?? answer.score, pointsPossible: answer.pointsPossible,
-      feedback: answer.feedback, teacherFeedback: answer.teacherFeedback,
-      criteria: answer.rubricBreakdown, strengths: answer.strengths,
-      weaknesses: answer.weaknesses, suggestions: answer.suggestions,
+      ...(answerReviewEnabled && { question: answer.questionText, answer: answer.answer, correctAnswer: answer.correctAnswer,
+        feedback: answer.feedback, teacherFeedback: answer.teacherFeedback, criteria: answer.rubricBreakdown,
+        strengths: answer.strengths, weaknesses: answer.weaknesses, suggestions: answer.suggestions }),
     })),
   };
 }

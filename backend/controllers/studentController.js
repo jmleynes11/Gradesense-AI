@@ -9,6 +9,8 @@ const { studentAssessmentStatus } = require("../services/studentAssessmentStatus
 const { assessmentStartAccess } = require("../services/assessmentStartAccess");
 const { assessmentDeadline, assessmentRound, attemptKey, latestAttempts, lifecycleStatus, visibleStatuses } = require("../services/assessmentAvailability");
 const { assessmentForSession, assessmentVersion } = require("../services/assessmentEditing");
+const { attemptGrade, assessmentGrade, gradeFields, id, subjectTotals } = require("../services/gradeReportData");
+const { gradeFilters, matchesGrade, gradePage } = require("../utils/gradeReportFilters");
 const studentQuestionFields = "type text choices points difficulty order programming.language programming.allowedLanguages programming.starterCode programming.sampleInput programming.sampleOutput programming.timeLimitSeconds";
 
 function seededShuffle(items, seed) {
@@ -182,9 +184,47 @@ async function startAssessment(req, res) {
 }
 
 async function gradeHistory(req, res) {
+  if (req.query.view === "report") return gradeHistoryReport(req, res);
   const submissions = await Submission.find({ student: req.user._id, status: { $in: ["submitted", "graded"] } }).select("assessment score percentage finalScore finalPercentage totalPossiblePoints gradedPointsEarned gradedPossiblePoints gradedQuestionCount pendingQuestionCount aiGradingStatus gradedBy status submittedAt attemptNumber").populate("assessment", "title subject").sort({ submittedAt: -1 }).lean();
   const feedback = await Feedback.find({ student: req.user._id });
   res.json({ submissions, feedback });
+}
+
+async function gradeHistoryReport(req, res) {
+  const filters = gradeFilters(req.query);
+  const submissions = await Submission.find({ student: req.user._id, status: { $in: ["submitted", "graded"] } })
+    .select(gradeFields).populate("assessment", "title subject subjectRef assessmentType status publishedAt isPublished")
+    .sort({ submittedAt: -1, attemptNumber: -1, _id: -1 }).lean();
+  const subjectOptions = new Map();
+  const assessmentOptions = new Map();
+  const selectedSubjectAttempts = new Map();
+  const items = [];
+  const match = matchesGrade(filters);
+  for (const submission of submissions) {
+    const assessment = submission.assessment;
+    const subjectId = id(assessment?.subjectRef);
+    if (subjectId) subjectOptions.set(subjectId, assessment.subject);
+    if (assessment && (!filters.subject || filters.subject === subjectId)) {
+      assessmentOptions.set(id(assessment), { _id: id(assessment), title: assessment.title });
+    }
+    if (filters.subject && filters.subject !== subjectId) continue;
+    if (filters.subject) {
+      const key = id(assessment);
+      if (!selectedSubjectAttempts.has(key)) selectedSubjectAttempts.set(key, []);
+      selectedSubjectAttempts.get(key).push(submission);
+    }
+    if (filters.assessment && filters.assessment !== id(assessment)) continue;
+    if (filters.assessmentType && filters.assessmentType !== assessment?.assessmentType) continue;
+    const grade = attemptGrade(submission);
+    if (!match(grade.status, grade.submittedAt)) continue;
+    items.push({ ...grade, title: assessment?.title || "Assessment", subject: assessment?.subject, assessmentId: id(assessment) });
+  }
+  const overall = filters.subject ? subjectTotals([...selectedSubjectAttempts.values()]
+    .map((attempts) => assessmentGrade(attempts[0].assessment, attempts))) : null;
+  res.set("Cache-Control", "private, no-store");
+  res.json({ ...gradePage(items, req.query), overall, options: {
+    subjects: [...subjectOptions].map(([_id, name]) => ({ _id, name })), assessments: [...assessmentOptions.values()],
+  } });
 }
 
 module.exports = { dashboard, assignedAssessments, startAssessment, gradeHistory };

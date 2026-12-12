@@ -11,7 +11,7 @@ async function protect(req, res, next) {
     const decoded = await verifySessionToken(token);
     const user = await User.findById(decoded.id);
 
-    if (!user || !user.isActive) return res.status(401).json({ message: "User not authorized" });
+    if (!user?.isActive || user.deletedAt) return res.status(401).json({ message: "User not authorized" });
 
     req.user = user;
     req.authToken = token;

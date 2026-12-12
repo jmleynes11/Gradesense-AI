@@ -6,6 +6,7 @@ const { PDFParse } = require("pdf-parse");
 const Assessment = require("../models/Assessment");
 const Submission = require("../models/Submission");
 const Report = require("../models/Report");
+const User = require("../models/User");
 const { assessmentReportData } = require("../services/assessmentReportData");
 const { buildPdfReport, buildExcelReport } = require("../services/reportService");
 const controller = require("../controllers/reportController");
@@ -79,6 +80,7 @@ test("both download endpoints require a valid assessment and scope database read
   const findAssessment = mock.method(Assessment, "findOne", () => query(assessment));
   const findSubmissions = mock.method(Submission, "find", () => query(records));
   const create = mock.method(Report, "create", async (item) => item);
+  mock.method(User, "exists", async () => null);
   for (const [handler, type] of [[controller.pdfReport, "pdf"], [controller.excelReport, "excel"]]) {
     const req = { user: { _id: teacherId }, query: { assessmentId, timeZone: "Asia/Manila" } };
     const res = { set() {}, download(filePath, fileName) { this.filePath = filePath; this.fileName = fileName; generated.push(filePath); } };

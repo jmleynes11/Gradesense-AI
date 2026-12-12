@@ -10,6 +10,7 @@ import Assessments from "./pages/teacher/Assessments";
 import AIGenerator from "./pages/teacher/AIGenerator";
 import TeacherQuizGame from "./pages/teacher/TeacherQuizGame";
 import Submissions from "./pages/teacher/Submissions";
+import GradeReports from "./pages/teacher/GradeReports";
 import Announcements from "./pages/teacher/Announcements";
 import Subjects from "./pages/teacher/Subjects";
 import StudentDashboard from "./pages/student/StudentDashboard";
@@ -27,6 +28,7 @@ function Dashboard() {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [submissionAssessmentId, setSubmissionAssessmentId] = useState("");
   const [assessmentSubjectId, setAssessmentSubjectId] = useState("");
+  const [reportSubjectId, setReportSubjectId] = useState("");
   const [notificationLink, setNotificationLink] = useState(null);
   const [verificationLink, setVerificationLink] = useState(() => window.location.hash.startsWith("#verify-email") ? window.location.hash : "");
 
@@ -62,7 +64,7 @@ function Dashboard() {
     },
     teacher: {
       Dashboard: <TeacherDashboard onNavigate={setActive} />,
-      Subjects: <Subjects onNavigate={setActive} onCreateAssessment={(subjectId) => {
+      Subjects: <Subjects onNavigate={(page, subjectId) => { setReportSubjectId(subjectId || ""); setActive(page); }} onCreateAssessment={(subjectId) => {
         setAssessmentSubjectId(subjectId);
         setActive("Assessments");
       }} onViewSubmissions={(assessmentId) => {
@@ -76,7 +78,8 @@ function Dashboard() {
       "AI Quiz Generator": <AIGenerator />,
       "Quiz Game": <TeacherQuizGame onExit={() => setActive("Dashboard")} />,
       Analytics: <Submissions assessmentId={submissionAssessmentId} onClearAssessment={() => setSubmissionAssessmentId("")} />,
-      Reports: <Announcements />,
+      "Grade Reports": <GradeReports key={reportSubjectId} initialSubjectId={reportSubjectId} />,
+      Announcements: <Announcements />,
       Settings: <ProfileSettings />,
       "Profile Settings": <ProfileSettings />
     },
@@ -95,7 +98,7 @@ function Dashboard() {
   };
 
   return (
-    <DashboardLayout active={active} setActive={user.role === "student" ? navigate : setActive} onNotificationNavigate={navigateFromNotification}>
+    <DashboardLayout active={active} setActive={user.role === "student" ? navigate : (page) => { setReportSubjectId(""); setActive(page); }} onNotificationNavigate={navigateFromNotification}>
       {showPrivacy && (
         <DataPrivacyNotice
           role={user.role}

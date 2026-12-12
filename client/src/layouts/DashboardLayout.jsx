@@ -9,7 +9,7 @@ import { api } from "../services/api";
 
 const nav = {
   admin: [["Dashboard", LayoutDashboard], ["Users", Users], ["Audit Logs", Shield]],
-  teacher: [["Dashboard", LayoutDashboard], ["Subjects", BookOpen], ["Assessments", ClipboardList], ["AI Quiz Generator", Bot], ["Quiz Game", Gamepad2], ["Analytics", BarChart3], ["Reports", BookOpen], ["Settings", Settings]],
+  teacher: [["Dashboard", LayoutDashboard], ["Subjects", BookOpen], ["Assessments", ClipboardList], ["AI Quiz Generator", Bot], ["Quiz Game", Gamepad2], ["Analytics", BarChart3], ["Announcements", ClipboardList], ["Settings", Settings]],
   student: [["Dashboard", LayoutDashboard], ["My Subjects", BookOpen], ["My Assessments", ClipboardList], ["Quiz Games", Gamepad2], ["Grades & Feedback", BookOpen], ["Leaderboard", Trophy], ["Settings", Settings]]
 };
 

@@ -19,7 +19,7 @@ const foreign = "507f1f77bcf86cd799439012";
 const student = "507f1f77bcf86cd799439013";
 const assessmentId = "507f1f77bcf86cd799439014";
 const reportId = "507f1f77bcf86cd799439015";
-let revoked, reports, files, server, base;
+let revoked, reports, photos, files, server, base;
 function query(value) {
   const result = { then(resolve, reject) { return Promise.resolve(value).then(resolve, reject); } };
   for (const method of ["select", "populate", "lean", "sort"]) result[method] = () => result;
@@ -31,7 +31,7 @@ const account = (id) => ({ _id: id, role: id === student ? "student" : "teacher"
 
 beforeEach(async () => {
   // No dotenv, database connection, background workers, or existing report reads.
-  revoked = new Map(); reports = new Map(); files = [];
+  revoked = new Map(); reports = new Map(); photos = new Set(); files = [];
   mock.method(RevokedToken, "exists", async ({ _id }) => revoked.has(_id) ? { _id } : null);
   mock.method(RevokedToken, "updateOne", async (filter, update, options) => {
     assert.equal(options.upsert, true);
@@ -39,6 +39,7 @@ beforeEach(async () => {
     return { acknowledged: true };
   });
   mock.method(User, "findById", (id) => query([owner, foreign, student].includes(id) ? account(id) : null));
+  mock.method(User, "exists", async (filter) => photos.has(filter.profileImage) ? { _id: owner } : null);
   mock.method(Assessment, "findOne", (filter) => query(filter._id === assessmentId && String(filter.teacher) === owner
     ? { _id: assessmentId, title: "Synthetic assessment", subject: "Synthetic subject", subjectRef: { students: [] }, totalPoints: 10 } : null));
   mock.method(Submission, "find", () => query([]));
@@ -48,7 +49,7 @@ beforeEach(async () => {
   });
   mock.method(Report, "findOne", (filter) => {
     const report = reports.get(filter._id);
-    return query(report && report.teacher === String(filter.teacher) ? report : null);
+    return query(report && !report.invalidatedAt && report.teacher === String(filter.teacher) ? report : null);
   });
   const app = express();
   app.use(express.json());
@@ -176,13 +177,28 @@ test("legacy uploads reports are private, including encoded paths; only the owne
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
 });
 
-test("stored report downloads cannot escape report directories and profile photos remain public", async () => {
+test("stored reports stay private and only photos attached to accounts are public", async () => {
   const fileName = `synthetic-photo-${randomUUID()}.png`;
   const filePath = path.resolve(__dirname, "../uploads/profile-photos", fileName);
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   await fs.writeFile(filePath, "synthetic photo fixture"); files.push(filePath);
-  assert.equal((await get(`/uploads/profile-photos/${fileName}`)).status, 200);
+  const photoUrl = `/uploads/profile-photos/${fileName}`;
+  photos.add(photoUrl);
+  assert.equal((await get(photoUrl)).status, 200);
+  photos.delete(photoUrl);
+  assert.equal((await get(photoUrl)).status, 404);
   reports.set(reportId, { _id: reportId, teacher: owner, filePath, fileName });
   assert.equal((await get(`/api/reports/${reportId}/download`, signSession(account(owner)))).status, 404);
   assert.equal((await get("/api/reports/not-an-id/download", signSession(account(owner)))).status, 400);
+});
+
+test("an invalidated export stays unavailable even if the file still exists", async () => {
+  const fileName = "synthetic-invalidated-" + randomUUID() + ".pdf";
+  const filePath = path.resolve(__dirname, "../private/reports", fileName);
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, "%PDF synthetic report fixture");
+  files.push(filePath);
+  reports.set(reportId, { _id: reportId, teacher: owner, filePath, fileName, invalidatedAt: new Date() });
+  const response = await get("/api/reports/" + reportId + "/download", signSession(account(owner)));
+  assert.equal(response.status, 404);
 });

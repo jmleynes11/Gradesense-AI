@@ -17,6 +17,7 @@ const emptyForm = {
   isActive: true
 };
 const userDeletedMessage = "User deleted.";
+const userDisabledMessage = "Account disabled.";
 
 function sortByName(users = []) {
   return [...users].sort((left, right) => String(left.name || "").localeCompare(String(right.name || ""), undefined, { sensitivity: "base" }));
@@ -30,7 +31,7 @@ export default function UserManagement() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [deleting, setDeleting] = useState(false);
+  const [pendingAccountAction, setPendingAccountAction] = useState(null);
   const [deleteError, setDeleteError] = useState("");
   const deleteDialog = useRef(null);
   const deleteInFlight = useRef(false);
@@ -44,7 +45,7 @@ export default function UserManagement() {
   }, [deleteTarget]);
 
   useEffect(() => {
-    if (!deleteTarget && message === userDeletedMessage) statusMessage.current?.focus();
+    if (!deleteTarget && (message.startsWith(userDeletedMessage) || message === userDisabledMessage)) statusMessage.current?.focus();
   }, [deleteTarget, message]);
 
   function requestDelete(user) {
@@ -56,37 +57,47 @@ export default function UserManagement() {
     if (!deleteInFlight.current) setDeleteTarget(null);
   }
 
-  async function confirmDelete() {
+  async function confirmAccountAction(action) {
     if (!deleteTarget || deleteInFlight.current) return;
     const { _id: id } = deleteTarget;
+    const disable = action === "disable";
     deleteInFlight.current = true;
-    setDeleting(true);
+    setPendingAccountAction(action);
     setDeleteError("");
     setMessage("");
     setError("");
 
     try {
-      await api.deleteUser(id);
-      setData((users) => users.filter((item) => item._id !== id));
-      if (editingId === id) resetForm();
-      setMessage(userDeletedMessage);
-      try {
-        setData(await api.users());
-      } catch {
-        setError("The user was deleted, but the user list could not be refreshed.");
+      if (disable) {
+        await setAccountActive(deleteTarget, false);
+        setMessage(userDisabledMessage);
+      } else {
+        const result = await api.deleteUser(id);
+        setData((users) => users.filter((item) => item._id !== id));
+        setMessage(result.cleanupPending ? "User deleted. Some stored files still require cleanup." : userDeletedMessage);
+        try {
+          setData(await api.users());
+        } catch {
+          setError("The user was deleted, but the user list could not be refreshed.");
+        }
       }
+      if (editingId === id) resetForm();
       setDeleteTarget(null);
     } catch (err) {
-      setDeleteError(err.message || "The user could not be deleted.");
+      setDeleteError(err.message || (disable ? "The account could not be disabled." : "The user could not be deleted."));
     } finally {
       deleteInFlight.current = false;
-      setDeleting(false);
+      setPendingAccountAction(null);
     }
   }
 
-  async function toggle(user) {
-    const updated = await api.updateUser(user._id, { isActive: !user.isActive });
+  async function setAccountActive(user, isActive) {
+    const updated = await api.updateUser(user._id, { isActive });
     setData((users) => sortByName(users.map((item) => item._id === user._id ? updated : item)));
+  }
+
+  async function toggle(user) {
+    await setAccountActive(user, !user.isActive);
   }
 
   function edit(user) {
@@ -224,22 +235,26 @@ export default function UserManagement() {
       </div>
       <dialog
         aria-labelledby="delete-user-title"
-        aria-describedby="delete-user-warning delete-user-identity"
+        aria-describedby="disable-user-description delete-user-warning delete-user-identity"
         className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/40 sm:p-6"
         ref={deleteDialog}
         onCancel={(event) => { event.preventDefault(); cancelDelete(); }}
       >
         <h2 className="text-lg font-semibold" id="delete-user-title">Delete user account</h2>
-        <p className="mt-2 text-sm text-slate-700" id="delete-user-warning">This permanently deletes the account and cannot be undone.</p>
+        <p className="mt-2 text-sm text-slate-700" id="disable-user-description"><strong>Disable Account</strong> blocks login and preserves the account, submissions, scores, and academic history.</p>
+        <p className="mt-2 text-sm text-slate-700" id="delete-user-warning"><strong>Permanently Delete</strong> removes personal account information and keeps required academic history under an anonymized identity. This action cannot be undone.</p>
         <div className="mt-4 break-words rounded-lg bg-slate-50 p-3 text-sm" id="delete-user-identity">
           <p className="font-semibold">{deleteTarget?.name}</p>
           <p className="text-slate-600">{deleteTarget?.email}</p>
         </div>
         {deleteError && <p className="mt-4 rounded bg-red-50 p-2 text-sm text-red-700" role="alert">{deleteError}</p>}
         <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <button className="btn-neutral disabled:opacity-50" disabled={deleting} onClick={cancelDelete} type="button">Cancel</button>
-          <button className="btn-neutral border-red-700 bg-red-700 text-white hover:enabled:border-red-800 hover:enabled:bg-red-800 disabled:opacity-50" disabled={deleting} onClick={confirmDelete} type="button">
-            {deleting ? "Deleting…" : "Confirm Delete"}
+          <button className="btn-neutral disabled:opacity-50" autoFocus disabled={!!pendingAccountAction} onClick={cancelDelete} type="button">Cancel</button>
+          <button className="btn-primary disabled:opacity-50" disabled={!!pendingAccountAction || deleteTarget?.isActive === false} onClick={() => confirmAccountAction("disable")} type="button">
+            {pendingAccountAction === "disable" ? "Disabling…" : "Disable Account"}
+          </button>
+          <button className="btn-neutral border-red-700 bg-red-700 text-white hover:enabled:border-red-800 hover:enabled:bg-red-800 disabled:opacity-50" disabled={!!pendingAccountAction} onClick={() => confirmAccountAction("delete")} type="button">
+            {pendingAccountAction === "delete" ? "Deleting…" : "Permanently Delete"}
           </button>
         </div>
       </dialog>

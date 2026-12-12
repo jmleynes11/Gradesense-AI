@@ -28,6 +28,10 @@ function notifyReadState(student) {
   io?.to(`student:${student}`).emit("notification:changed");
 }
 
+function disconnectStudentNotifications(student) {
+  io?.in(`student:${student}`).disconnectSockets(true);
+}
+
 async function notifyStudents(students, payload) {
   const ids = [...new Set(students.map((student) => String(student?._id || student)).filter(Boolean))];
   if (!ids.length) return [];
@@ -58,4 +62,4 @@ async function notifyStudents(students, payload) {
   return rows;
 }
 
-module.exports = { initNotifications, notifyStudents, notifyReadState };
+module.exports = { initNotifications, notifyStudents, notifyReadState, disconnectStudentNotifications };

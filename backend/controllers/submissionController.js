@@ -17,6 +17,7 @@ const { assessmentForSession } = require("../services/assessmentEditing");
 const attemptService = require("../services/assessmentAttemptService");
 const { assessmentSubmissionRows } = require("../services/assessmentSubmissionRows");
 const overallFeedback = require("../services/overallAssessmentFeedback");
+const { attemptGrade } = require("../services/gradeReportData");
 
 async function listSubmissions(req, res) {
   const filter = {};
@@ -48,8 +49,8 @@ async function listSubmissions(req, res) {
   res.json(req.user.role === "teacher" ? assessmentSubmissionRows(visible, owned) : sortStudents(visible));
 }
 
-async function respondWithSubmission(req, res, retryFeedback = false, attempt = 0) {
-  const submission = await Submission.findById(req.params.id)
+async function respondWithSubmission(req, res, retryFeedback = false, attempt = 0, gradeReport = false) {
+  const query = Submission.findById(req.params.id)
     .populate("student", "name email studentNumber")
     .populate({
       path: "assessment",
@@ -57,7 +58,9 @@ async function respondWithSubmission(req, res, retryFeedback = false, attempt = 
       populate: { path: "subjectRef", select: "name code" },
     })
     .populate("answers.question")
+    .populate("answers.plagiarismReport.matchingStudent", "name")
     .populate("gradedBy modifiedBy", "name");
+  const submission = await (gradeReport ? query.lean() : query);
 
   if (!submission) return res.status(404).json({ message: "Submission not found" });
   if (req.user.role === "teacher" && String(submission.assessment?.teacher) !== String(req.user._id)) {
@@ -67,11 +70,15 @@ async function respondWithSubmission(req, res, retryFeedback = false, attempt = 
     return res.status(403).json({ message: "Not authorized to view this submission." });
   }
 
-  if (!await refreshSavedTotals(submission)) {
+  if (!gradeReport && !await refreshSavedTotals(submission)) {
     if (attempt < 2) return respondWithSubmission(req, res, retryFeedback, attempt + 1);
     return res.status(409).json({ message: "Grading changed while loading results. Reload the saved results." });
   }
   const result = submissionResult(submission, submission.assessment || {}, req.user.role);
+  if (gradeReport) {
+    result.reportGrade = attemptGrade(submission);
+    result.overallFeedback = overallFeedback.overallFeedbackState(submission, submission.assessment || {});
+  }
   if (req.user.role === "student") {
     if (retryFeedback && !overallFeedback.readyForFeedback(submission)) return res.status(400).json({ message: "Overall feedback is available after grading and any required teacher review are complete." });
     result.overallFeedback = overallFeedback.queueOverallFeedback(submission, submission.assessment || {}, retryFeedback);
@@ -80,6 +87,7 @@ async function respondWithSubmission(req, res, retryFeedback = false, attempt = 
 }
 
 async function getSubmission(req, res) { return respondWithSubmission(req, res); }
+async function getReportSubmission(req, res) { return respondWithSubmission(req, res, false, 0, true); }
 async function retryOverallFeedback(req, res) { return respondWithSubmission(req, res, true); }
 
 async function submitAssessment(req, res) {
@@ -228,4 +236,4 @@ async function updateAnswerOverride(req, res, attempt = 0) {
   res.json(submission);
 }
 
-module.exports = { listSubmissions, getSubmission, retryOverallFeedback, submitAssessment, overrideScore, updateAnswerOverride };
+module.exports = { listSubmissions, getSubmission, getReportSubmission, retryOverallFeedback, submitAssessment, overrideScore, updateAnswerOverride };

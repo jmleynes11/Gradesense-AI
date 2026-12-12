@@ -39,7 +39,7 @@ function pointsPossible(answer) {
   return Number(answer.pointsPossible || answer.question?.points || 0);
 }
 
-export default function Submissions({ assessmentId = "", onClearAssessment }) {
+export default function Submissions({ assessmentId = "", onClearAssessment, reviewSubmissionId = "", onBackFromReview }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -51,7 +51,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
   const [savingAnswerId, setSavingAnswerId] = useState("");
   const [assessmentStatus, setAssessmentStatus] = useState(null);
   const [subjectFilter, setSubjectFilter] = useState("");
-  const subjects = useAsyncData(api.subjectDashboard, []);
+  const subjects = useAsyncData(() => reviewSubmissionId ? [] : api.subjectDashboard(), [reviewSubmissionId]);
 
   async function loadSubmissions() {
     const requestId = ++loadSequence.current;
@@ -68,8 +68,9 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
   }
 
   useEffect(() => {
-    loadSubmissions();
-  }, [assessmentId]);
+    if (reviewSubmissionId) openSubmission(reviewSubmissionId);
+    else loadSubmissions();
+  }, [assessmentId, reviewSubmissionId]);
 
   async function download(type) {
     if (downloading) return;
@@ -86,7 +87,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
     setMessage("");
     setDetailLoading(true);
     try {
-      const detail = await api.submission(id);
+      const detail = await (reviewSubmissionId ? api.gradeReportSubmission(id) : api.submission(id));
       setSelected(detail);
       setAnswerEdits({});
     } catch (error) { setMessage(error.message); }
@@ -114,7 +115,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
         teacherFeedback: edit.teacherFeedback ?? answer.teacherFeedback ?? "",
         feedback: answer.feedback,
       });
-      const detail = await api.submission(updated._id);
+      const detail = await (reviewSubmissionId ? api.gradeReportSubmission(updated._id) : api.submission(updated._id));
       setSelected(detail);
       setRows((current) => current.map((row) => row._id === detail._id ? detail : row));
       setAnswerEdits((current) => {
@@ -131,12 +132,26 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
   }
 
   if (detailLoading) return <LoadingState label="Loading submission answers" />;
+  if (reviewSubmissionId && !selected) return <div className="space-y-3">
+    <button className="btn-neutral px-3 py-2 text-sm" onClick={onBackFromReview} type="button">Back to Report</button>
+    <LoadingState label="Loading submission answers" error={message} />
+  </div>;
   if (selected) {
     return (
       <Panel title="Submission Review">
         <div className="mb-4 flex flex-wrap gap-2">
-          <button className="btn-neutral px-3 py-2 text-sm" onClick={() => { setSelected(null); loadSubmissions(); }} type="button">Back to Submissions</button>
+          <button className="btn-neutral px-3 py-2 text-sm" onClick={onBackFromReview || (() => { setSelected(null); loadSubmissions(); })} type="button">{onBackFromReview ? "Back to Report" : "Back to Submissions"}</button>
         </div>
+
+        {selected.teacherComments && <p className="mb-4 whitespace-pre-wrap rounded border p-3 text-sm"><strong>Teacher feedback</strong><br />{selected.teacherComments}</p>}
+        {selected.overallFeedback?.status === "completed" && <div className="mb-4 rounded border border-brand-100 bg-brand-50 p-4 text-sm">
+          <h3 className="font-semibold">Overall AI Feedback</h3>
+          <p className="mt-1 whitespace-pre-wrap">{selected.overallFeedback.summary}</p>
+          {[["Strengths", selected.overallFeedback.strengths], ["Areas for Improvement", selected.overallFeedback.weaknesses],
+            ["Recommendations", selected.overallFeedback.recommendations]].map(([label, items]) => !!items?.length && <div className="mt-2" key={label}>
+            <p className="font-semibold">{label}</p><ul className="list-disc pl-5">{items.map((item, index) => <li key={index}>{item}</li>)}</ul>
+          </div>)}
+        </div>}
         {message && <p className="mb-4 rounded bg-slate-100 p-2 text-sm">{message}</p>}
         <div className="mb-4 grid gap-3 rounded border border-slate-200 bg-slate-50 p-4 text-sm md:grid-cols-4">
           <div><p className="text-slate-500">Student</p><p className="font-medium">{selected.student?.name || "Unknown"}</p></div>
@@ -148,8 +163,8 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
           <div><p className="text-slate-500">Tab-switch violations</p><p className="font-medium">{selected.violationCount || 0}</p></div>
           <div><p className="text-slate-500">Attempt</p><p className="font-medium">{selected.attemptNumber ?? 1}</p></div>
           <div><p className="text-slate-500">Submission reason</p><p className="font-medium">{selected.submissionReason === "tab_switch_limit" ? "Automatically Submitted – Tab-Switch Limit Reached" : selected.submissionReason === "time_expired" || selected.timeExpired ? "Automatically Submitted – Time Expired" : "Normal Submission"}</p></div>
-          <div><p className="text-slate-500">Score</p><p className="font-medium">{displayScore(selected)}</p></div>
-          <div><p className="text-slate-500">Percentage</p><p className="font-medium">{displayPercentage(selected)}</p></div>
+          <div><p className="text-slate-500">Score</p><p className="font-medium">{selected.reportGrade?.earned == null ? displayScore(selected) : `${selected.reportGrade.earned}/${selected.reportGrade.possible}`}</p></div>
+          <div><p className="text-slate-500">Percentage</p><p className="font-medium">{selected.reportGrade ? (selected.reportGrade.percentage == null ? "—" : `${selected.reportGrade.percentage.toFixed(2)}%`) : displayPercentage(selected)}</p></div>
           <div><p className="text-slate-500">Pass/Fail</p><p className="font-medium">{formatStatus(selected.passStatus)}</p></div>
           <div><p className="text-slate-500">Graded</p><p className="font-medium">{formatDate(selected.gradedAt)}</p></div>
           <div><p className="text-slate-500">Graded By</p><p className="font-medium">{selected.gradedBy?.name || "System"}</p></div>
@@ -201,7 +216,9 @@ export default function Submissions({ assessmentId = "", onClearAssessment }) {
                   )}
                   <div>
                     <p className="text-slate-500">Score Earned</p>
-                    <p className="mt-1 font-medium">{["pending_review", "failed"].includes(answer.aiStatus) ? "Pending teacher review" : `${answer.finalScore ?? answer.score ?? 0}/${possible}`}</p>
+                    <p className="mt-1 font-medium">{answer.aiStatus === "processing" ? "Pending grading"
+                      : ["pending_review", "failed"].includes(answer.aiStatus) ? "Pending teacher review"
+                      : Number.isFinite(answer.finalScore ?? answer.score) ? `${answer.finalScore ?? answer.score}/${possible}` : "Score unavailable"}</p>
                   </div>
                   {isEssay && (
                     <div>

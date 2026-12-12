@@ -97,6 +97,16 @@ async function performRequest(path, options = {}) {
   return response.blob();
 }
 
+function reportQuery(params) {
+  const query = new URLSearchParams({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+  Object.entries(params || {}).forEach(([key, value]) => { if (value !== "" && value != null) query.set(key, value); });
+  return query;
+}
+
+function gradebookPath(subjectId, studentId) {
+  return `/reports/subjects/${encodeURIComponent(subjectId)}/gradebook${studentId ? `/students/${encodeURIComponent(studentId)}` : ""}`;
+}
+
 export const api = {
   me: () => request("/auth/me"),
   logout: () => request("/auth/logout", { method: "POST", signal: AbortSignal.timeout(15000) }),
@@ -155,7 +165,7 @@ export const api = {
   assessmentAttempt: (id, attemptId) => request(`/student/assessments/${encodeURIComponent(id)}/attempt${attemptId ? `?attemptId=${encodeURIComponent(attemptId)}` : ""}`, { signal: AbortSignal.timeout(15000) }),
   saveAssessmentDraft: (id, data) => request(`/student/assessments/${encodeURIComponent(id)}/attempt/draft`, { method: "PUT", body: JSON.stringify(data), signal: AbortSignal.timeout(15000) }),
   recordAssessmentViolation: (id, data) => request(`/student/assessments/${encodeURIComponent(id)}/attempt/violations`, { method: "POST", keepalive: true, body: JSON.stringify(data), signal: AbortSignal.timeout(15000) }),
-  studentHistory: () => request("/student/history"),
+  studentHistory: (params) => request(params ? `/student/history?${reportQuery({ ...params, view: "report" })}` : "/student/history"),
   submitAssessment: (id, formData) => request(`/submissions/${id}`, { method: "POST", body: formData }),
   overrideSubmission: (id, data) => request(`/submissions/${id}/override`, { method: "PATCH", body: JSON.stringify(data) }),
   overrideSubmissionAnswer: (id, questionId, data) => request(`/submissions/${id}/answers/${questionId}/override`, { method: "PATCH", body: JSON.stringify(data) }),
@@ -168,6 +178,11 @@ export const api = {
   monitoring: () => request("/admin/monitoring"),
   pdfReport: (assessmentId) => request(`/reports/pdf?${new URLSearchParams({ assessmentId, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })}`),
   excelReport: (assessmentId) => request(`/reports/excel?${new URLSearchParams({ assessmentId, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })}`),
+  gradebook: (subjectId, studentId, params) => request(`${gradebookPath(subjectId, studentId)}${params ? `?${reportQuery(params)}` : ""}`),
+  gradebookExport: (subjectId, studentId, format, params) => request(`${gradebookPath(subjectId, studentId)}/export/${format}?${reportQuery(params)}`),
+  gradeReports: (params) => request(`/reports/grades?${reportQuery(params)}`),
+  gradeReportsExport: (params, format) => request(`/reports/grades/${format}?${reportQuery(params)}`),
+  gradeReportSubmission: (id) => request(`/reports/grades/submissions/${encodeURIComponent(id)}`),
   notifications: (type = "") => request(`/notifications${type ? `?type=${type}` : ""}`),
   markNotificationRead: (id) => request(`/notifications/${id}/read`, { method: "PATCH" }),
   markAllNotificationsRead: () => request("/notifications/read-all", { method: "PATCH" }),

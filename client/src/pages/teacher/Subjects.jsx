@@ -5,6 +5,7 @@ import PageHeader from "../../components/PageHeader";
 import Panel from "../../components/Panel";
 import SimpleTable from "../../components/SimpleTable";
 import { useAsyncData } from "../../hooks/useAsyncData";
+import SubjectGradebook from "./SubjectGradebook";
 import { api } from "../../services/api";
 import { assessmentStudentName as studentName } from "../../services/assessmentStudentName";
 import { subjectSubmissionProgress } from "../../services/subjectSubmissionProgress";
@@ -64,7 +65,7 @@ function SubjectDetails({ subjectId, onBack, onNavigate, onCreateAssessment, onV
   async function refreshDetails() { details.setData(await api.subjectDetails(subjectId)); }
   async function assignStudent(event) { event.preventDefault(); try { await api.addStudentToSubject(subjectId, studentId); setStudentId(""); setStudentSearch(""); setAssignmentMessage("Student assigned to subject."); await refreshDetails(); } catch (error) { setAssignmentMessage(error.message); } }
   async function removeStudent(student) { try { await api.removeStudentFromSubject(subjectId, student._id); setAssignmentMessage("Student removed from direct subject assignment."); await refreshDetails(); } catch (error) { setAssignmentMessage(error.message); } }
-  const tabs = ["Overview", "Students", "Assessments", "Reports"];
+  const tabs = ["Overview", "Students", "Assessments", "Gradebook", "Reports"];
   return <div className="space-y-6">
     <PageHeader title={subject.name} description={subject.code} eyebrow="Subject details" actions={<><button className="btn-neutral px-4 py-2" onClick={onBack} type="button">Back to Subjects</button><button className="btn-primary px-4 py-2" onClick={() => onNavigate("AI Quiz Generator")} type="button">Generate AI Quiz</button></>} />
     <div className="flex gap-2 overflow-x-auto border-b border-slate-200 pb-2">{tabs.map((item) => <button className={`shrink-0 rounded-lg px-3 py-2 text-sm font-bold ${tab === item ? "bg-[#FFF3E8] text-brand-700" : "text-slate-600"}`} key={item} onClick={() => setTab(item)} type="button">{item}</button>)}</div>
@@ -95,7 +96,8 @@ function SubjectDetails({ subjectId, onBack, onNavigate, onCreateAssessment, onV
       <Panel title="Students"><div className="[&_table]:table-fixed [&_td]:break-words"><SimpleTable columns={[{ key: "name", label: "Student", render: studentName }, { key: "email", label: "Email" }, { key: "averageScore", label: "Average Score", render: (row) => row.averageScore == null ? "Not available" : `${row.averageScore}%` }, { key: "studentNumber", label: "Student Number" }, { key: "action", label: "Action", render: (row) => <button className="rounded border px-2 py-1 text-xs" onClick={() => removeStudent(row)} type="button">Remove</button> }]} rows={directlyAssignedStudents} /></div></Panel>
     </>}
     {tab === "Assessments" && <Panel title="Subject Assessments" actions={<button className="btn-primary px-3 py-2 text-sm" onClick={() => onCreateAssessment(subjectId)} type="button">Create Assessment</button>}><SimpleTable columns={[{ key: "title", label: "Assessment" }, { key: "assessmentType", label: "Type" }, { key: "subject", label: "Subject" }, { key: "dueDate", label: "Due Date", render: (row) => row.dueDate ? new Date(row.dueDate).toLocaleDateString() : "None" }, { key: "status", label: "Status" }, { key: "submissions", label: "Submissions", render: (row) => subjectSubmissionProgress(row._id, data.students, data.submissions) }, { key: "action", label: "Submitted Quizzes", render: (row) => <button className="btn-neutral min-h-0 px-2 py-1 text-xs" onClick={() => onViewSubmissions(row._id)} type="button">View Submissions</button> }]} rows={data.assessments} /></Panel>}
-    {tab === "Reports" && <Panel title="Subject Reports" actions={<button className="btn-secondary px-3 py-2 text-sm" onClick={() => onNavigate("Analytics")} type="button">Open Analytics</button>}><p className="text-sm text-slate-600">Average performance is based on graded submissions associated with this subject.</p>{summary.averageScore != null && <p className="mt-3 text-2xl font-black text-slate-950">{summary.averageScore}%</p>}</Panel>}
+    {tab === "Gradebook" && <SubjectGradebook key={subjectId} subjectId={subjectId} />}
+    {tab === "Reports" && <SubjectGradebook key={`${subjectId}-reports`} subjectId={subjectId} report onOpenCentral={() => onNavigate("Grade Reports", subjectId)} />}
   </div>;
 }
 

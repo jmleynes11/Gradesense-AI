@@ -4,7 +4,15 @@ const { summarizeFinalSubmission } = require("./submissionService");
 // Students receive saved answer snapshots, never live answer keys or AI errors.
 function submissionResult(submission, assessment, role = "student") {
   const result = submission.toObject ? submission.toObject() : { ...submission };
-  if (role !== "student") return result;
+  if (role !== "student") {
+    if (result.answers) result.answers = result.answers.map((answer) => {
+      const report = answer.plagiarismReport;
+      const student = report?.matchingStudent;
+      if (!student?.name) return answer;
+      return { ...answer, plagiarismReport: { ...report, matchingStudent: student._id, matchingStudentName: student.name } };
+    });
+    return result;
+  }
   const allowAnswerReview = submission.allowAnswerReview ?? (assessment.allowAnswerReview !== false);
   result.assessment = {
     _id: assessment._id, title: assessment.title, subject: assessment.subject,
