@@ -47,7 +47,7 @@ async function mount(overrides = {}) {
 test("each card retains VIEW GAME styling and destination while results and leaderboard load their selected games", async () => {
   const ui = await mount();
   assert.equal(ui.buttons("VIEW GAME").length, 2);
-  assert.equal(ui.buttons("VIEW GAME")[0].props.className, "rounded-xl bg-[#FF6B00] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D94F00]");
+  assert.match(ui.buttons("VIEW GAME")[0].props.className, /\bbg-brand-600\b.*\btext-white\b/);
   await ui.click("VIEW RESULTS");
   assert.deepEqual(ui.calls, [["results", "one"]]);
   assert.match(ui.text(), /Recorded Student/);

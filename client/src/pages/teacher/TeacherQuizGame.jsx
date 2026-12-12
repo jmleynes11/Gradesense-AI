@@ -83,7 +83,7 @@ function ArenaLoading({ label = "Loading Quiz Arena..." }) {
       ))}
       <div className="arena-loading-content relative w-[min(92vw,520px)] text-center">
         <BrandLogo variant="icon" className="mx-auto mb-6 h-16 w-16 rounded-2xl bg-white object-contain p-1 shadow-[0_0_40px_rgba(255,107,0,0.4)]" />
-        <h1 className="mt-2 text-4xl font-black tracking-wide md:text-6xl">QUIZ ARENA</h1>
+        <p className="mt-2 text-4xl font-black tracking-wide md:text-6xl">QUIZ ARENA</p>
         <div className="mx-auto mt-8 grid h-32 w-32 place-items-center rounded-full border border-[#FF6B00]/40 bg-[#111]/80 shadow-[0_0_50px_rgba(255,107,0,0.25)]">
           <div className="grid h-24 w-24 animate-spin place-items-center rounded-full border-4 border-[#FF6B00] border-t-transparent">
             <Gamepad2 className="animate-pulse text-[#FFB36B]" size={34} />
@@ -367,7 +367,8 @@ export default function TeacherQuizGame({ onExit }) {
     return (
       <div className="arena-table-wrap overflow-x-auto rounded-2xl border border-white/10 bg-[#101010] p-4" role="region" aria-label="Quiz game leaderboard table" tabIndex={0}>
         <table className="w-full min-w-[500px] text-left text-sm">
-          <thead className="text-xs uppercase text-slate-400"><tr>{["Rank", "Student", "Score", "Accuracy", "Time"].map((head) => <th className="border-b border-white/10 p-3" key={head}>{head}</th>)}</tr></thead>
+          <caption className="sr-only">Quiz game leaderboard</caption>
+          <thead className="text-xs uppercase text-slate-400"><tr>{["Rank", "Student", "Score", "Accuracy", "Time"].map((head) => <th scope="col" className="border-b border-white/10 p-3" key={head}>{head}</th>)}</tr></thead>
           <tbody>
             {leaderboard.map((row) => (
               <tr key={row._id}>
@@ -431,7 +432,7 @@ export default function TeacherQuizGame({ onExit }) {
           </div>
         </header>
 
-        <main className="arena-main mx-auto max-w-7xl px-4 py-6 md:px-8">
+        <div className="arena-main mx-auto max-w-7xl px-4 py-6 md:px-8">
           {message && <div role="status" aria-live="polite" className="arena-message mb-4 rounded-xl border border-[#FF6B00]/35 bg-[#FF6B00]/10 p-3 text-sm font-black text-[#FFB36B]">{message}</div>}
           {deleteTarget && (
             <div className="mb-4 rounded-2xl border border-red-400/30 bg-[#1a0d0d] p-4 shadow-2xl">
@@ -503,7 +504,7 @@ export default function TeacherQuizGame({ onExit }) {
                           <div><dt className="text-slate-400">Top Score</dt><dd className="font-black text-[#FFB36B]">{game.highestScore}</dd></div>
                         </dl>
                         <div className="mt-5 grid gap-2">
-                          <button className="rounded-xl bg-[#FF6B00] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D94F00]" onClick={() => loadGame(game._id)} type="button">VIEW GAME</button>
+                          <button className="arena-primary rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-black text-white hover:bg-brand-700" onClick={() => loadGame(game._id)} type="button">VIEW GAME</button>
                           <div className="grid grid-cols-2 gap-2">
                             <button className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black text-slate-100 hover:bg-white/10" onClick={() => openResults(game._id)} type="button">VIEW RESULTS</button>
                             {game.status !== "completed" && <button className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black text-slate-100 hover:bg-white/10" onClick={() => openLeaderboard(game._id)} type="button">LEADERBOARD</button>}
@@ -658,7 +659,8 @@ export default function TeacherQuizGame({ onExit }) {
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101010] p-4">
                   <div className="arena-table-wrap overflow-x-auto" role="region" aria-label="Quiz game results table" tabIndex={0}>
                     <table className="w-full min-w-[820px] text-left text-sm">
-                      <thead className="text-xs uppercase text-slate-400"><tr>{["Rank", "Student", "Status", "Score", "Correct", "Accuracy", "Best Combo", "Time", "Date", "Answers"].map((head) => <th className="border-b border-white/10 p-2" key={head}>{head}</th>)}</tr></thead>
+                      <caption className="sr-only">Quiz game student results</caption>
+                      <thead className="text-xs uppercase text-slate-400"><tr>{["Rank", "Student", "Status", "Score", "Correct", "Accuracy", "Best Combo", "Time", "Date", "Answers"].map((head) => <th scope="col" className="border-b border-white/10 p-2" key={head}>{head}</th>)}</tr></thead>
                       <tbody>
                         {(results.results || []).map((row) => (
                           <tr key={row._id}>
@@ -722,7 +724,7 @@ export default function TeacherQuizGame({ onExit }) {
               {renderLeaderboard()}
             </section>
           )}
-        </main>
+        </div>
       </div>
     </div>
   );

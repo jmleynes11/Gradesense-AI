@@ -1,6 +1,7 @@
 import LoadingState from "../../components/LoadingState";
 import { useEffect, useRef, useState } from "react";
 import Panel from "../../components/Panel";
+import PageHeader from "../../components/PageHeader";
 import SimpleTable from "../../components/SimpleTable";
 import { api } from "../../services/api";
 import { useAsyncData } from "../../hooks/useAsyncData";
@@ -186,9 +187,11 @@ export default function UserManagement() {
     actionColumn
   ];
 
-  if (loading || loadError) return <LoadingState label="Loading records" error={loadError} />;
+  if (loading || loadError) return <LoadingState pageTitle="User Management" label="Loading records" error={loadError} />;
   return (
-    <Panel title="User Management">
+    <>
+    <PageHeader title="User Management" />
+    <Panel title="Accounts">
       <form className="mb-6 grid items-end gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3" onSubmit={submit}>
         <div className="md:col-span-2 xl:col-span-3">
           <h3 className="text-sm font-semibold">{editingId ? "Edit User" : "Add User"}</h3>
@@ -220,23 +223,23 @@ export default function UserManagement() {
       <div className="space-y-6">
         <section>
           <h3 className="mb-3 text-sm font-semibold text-slate-900">Teacher Users</h3>
-          <SimpleTable columns={teacherColumns} rows={teacherUsers} />
+          <SimpleTable name="Teacher users" columns={teacherColumns} rows={teacherUsers} />
         </section>
         <section>
           <h3 className="mb-3 text-sm font-semibold text-slate-900">Student Users</h3>
-          <SimpleTable columns={studentColumns} rows={studentUsers} />
+          <SimpleTable name="Student users" columns={studentColumns} rows={studentUsers} />
         </section>
         {adminUsers.length > 0 && (
           <section>
             <h3 className="mb-3 text-sm font-semibold text-slate-900">Administrator Users</h3>
-            <SimpleTable columns={teacherColumns} rows={adminUsers} />
+            <SimpleTable name="Administrator users" columns={teacherColumns} rows={adminUsers} />
           </section>
         )}
       </div>
       <dialog
         aria-labelledby="delete-user-title"
         aria-describedby="disable-user-description delete-user-warning delete-user-identity"
-        className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/40 sm:p-6"
+        className="workspace-dialog"
         ref={deleteDialog}
         onCancel={(event) => { event.preventDefault(); cancelDelete(); }}
       >
@@ -259,5 +262,6 @@ export default function UserManagement() {
         </div>
       </dialog>
     </Panel>
+    </>
   );
 }

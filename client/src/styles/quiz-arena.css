@@ -6,7 +6,7 @@
   --arena-muted: #adb5c2;
   --arena-orange: #ff6b00;
   --arena-orange-soft: #ffb36b;
-  --arena-action: #c44b08;
+  --arena-action: var(--brand-solid);
   background: var(--arena-bg);
   color: #f7f8fa;
   color-scheme: dark;
@@ -107,7 +107,7 @@
 .quiz-arena .arena-primary:not(:disabled), .quiz-arena .arena-main button[class~="bg-brand-600"]:not(:disabled), .quiz-arena .arena-main button[class~="bg-[#FF6B00]"]:not(:disabled) {
   background: var(--arena-action); color: #fff; box-shadow: 0 4px 12px #c44b081c;
 }
-.quiz-arena .arena-primary:hover:not(:disabled), .quiz-arena .arena-main button[class~="bg-[#FF6B00]"]:hover:not(:disabled) { background: #a83d05; }
+.quiz-arena .arena-primary:hover:not(:disabled), .quiz-arena .arena-main button[class~="bg-[#FF6B00]"]:hover:not(:disabled) { background: var(--brand-dark); }
 .quiz-arena .arena-nav > button[aria-current] { background: #ff6b001a; color: #ffc28e; box-shadow: inset 0 -2px var(--arena-orange); }
 
 /* Compact, stable score/timer layout; these styles never drive timer state. */

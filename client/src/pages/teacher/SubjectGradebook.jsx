@@ -27,7 +27,7 @@ function Performance({ row, open }) {
       <StatCard label="Graded Assessments Included" value={totals.graded} helper={`${totals.pending} pending · ${totals.unsubmitted} unsubmitted`} />
     </div>
     <Panel title="Assessment Results">
-      <SimpleTable columns={[
+      <SimpleTable name="Student assessment results" columns={[
         { key: "title", label: "Assessment" },
         { key: "earned", label: "Earned Points", render: (row) => gradePoints(row.contribution?.earned) },
         { key: "possible", label: "Possible Points", render: (row) => gradePoints(row.possible) },
@@ -38,7 +38,7 @@ function Performance({ row, open }) {
       ]} rows={results} />
     </Panel>
     <Panel title="Attempt History">
-      <SimpleTable columns={[
+      <SimpleTable name="Student attempt history" columns={[
         { key: "title", label: "Assessment" }, { key: "attemptNumber", label: "Attempt" },
         { key: "submittedAt", label: "Completed", render: (row) => gradeDate(row.submittedAt) },
         { key: "score", label: "Score", render: (row) => row.earned == null ? "—" : `${row.earned}/${row.possible}` },
@@ -80,7 +80,7 @@ export default function SubjectGradebook({ subjectId, report = false, onOpenCent
     finally { setDownloading(""); }
   }
 
-  if (submissionId) return <Submissions reviewSubmissionId={submissionId} key={submissionId} onBackFromReview={() => {
+  if (submissionId) return <Submissions embedded reviewSubmissionId={submissionId} key={submissionId} onBackFromReview={() => {
     setSubmissionId(""); setRevision((current) => current + 1);
   }} />;
 
@@ -143,7 +143,7 @@ export default function SubjectGradebook({ subjectId, report = false, onOpenCent
             </select></label>}
           </div>
           <p className="text-xs text-slate-600">{report ? "Summary cards cover the full subject. Exports follow the student table’s filters and sort order." : "Subject grades use all eligible assessments. Exports include the complete gradebook."}</p>
-          {loading || error || !book ? <LoadingState label="Loading subject grades" error={error} /> : <SimpleTable columns={columns} rows={rows} />}
+          {loading || error || !book ? <LoadingState label="Loading subject grades" error={error} /> : <SimpleTable name={report ? "Overall subject grades" : "Subject gradebook"} columns={columns} rows={rows} />}
         </div>}
     </Panel>
   </div>;

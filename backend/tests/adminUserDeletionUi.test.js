@@ -22,7 +22,7 @@ async function mount(action) {
       if (props?.ref && type === "dialog") props.ref.current = dialog;
       return { type, props: props || {}, children: children.flat(Infinity) };
     },
-    Panel: "Panel", SimpleTable: "SimpleTable", useAuth: () => ({ user: { id: "admin" } }),
+    React: { Fragment: "Fragment" }, PageHeader: "PageHeader", Panel: "Panel", SimpleTable: "SimpleTable", useAuth: () => ({ user: { id: "admin" } }),
     useAsyncData: () => ({ data: users, setData: (next) => { users = typeof next === "function" ? next(users) : next; } }),
     api: {
       async updateUser(id, updates) { calls.push(["update", id, updates]); return action("update", { ...target, ...updates }); },

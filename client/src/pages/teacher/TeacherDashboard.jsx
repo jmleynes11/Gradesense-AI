@@ -9,10 +9,6 @@ import UserAvatar from "../../components/UserAvatar";
 import { BarChart3, ClipboardCheck, GraduationCap, Users } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
-function Metric({ label, value }) {
-  return <div className="rounded-lg border border-slate-200 p-4"><p className="text-sm text-slate-500">{label}</p><p className="mt-1 text-2xl font-black text-slate-950">{value === null || value === undefined ? "No data yet" : `${value}%`}</p></div>;
-}
-
 function SubmissionList({ subjects, emptyMessage }) {
   if (!subjects.length) return <p className="text-sm text-slate-500">{emptyMessage}</p>;
   return <div className="space-y-4">{subjects.map((subject, index) => (
@@ -30,7 +26,7 @@ export default function TeacherDashboard({ onNavigate }) {
   const risks = data?.riskCategories || {};
   const insights = data?.insights;
 
-  if (loading || error) return <LoadingState label="Loading dashboard" error={error} />;
+  if (loading || error) return <LoadingState pageTitle="Teacher Dashboard" label="Loading dashboard" error={error} />;
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Teacher Dashboard" title={fullName ? `Welcome back, ${fullName}.` : "Welcome back!"} description="Here's what's happening across your subjects today." />
@@ -47,7 +43,12 @@ export default function TeacherDashboard({ onNavigate }) {
       </Panel>
 
       <Panel title="Assessment Insights" eyebrow="Assessment results">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"><Metric label="Average Score" value={insights?.averageScore} /><Metric label="Passing Rate" value={insights?.passingRate} /><Metric label="Completion Rate" value={insights?.completionRate} /><Metric label="Highest Score" value={insights?.highestScore} /><Metric label="Lowest Score" value={insights?.lowestScore} /></div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {[["Average Score", insights?.averageScore], ["Passing Rate", insights?.passingRate], ["Completion Rate", insights?.completionRate],
+            ["Highest Score", insights?.highestScore], ["Lowest Score", insights?.lowestScore]].map(([label, value]) => (
+            <StatCard key={label} label={label} value={value == null ? "No data yet" : `${value}%`} />
+          ))}
+        </div>
       </Panel>
 
       <div className="grid gap-6 xl:grid-cols-2">
@@ -56,7 +57,16 @@ export default function TeacherDashboard({ onNavigate }) {
       </div>
 
       <Panel title="At-Risk Students" eyebrow="Needs attention">
-        <div className="overflow-x-auto"><table className="data-table w-full min-w-[480px] text-left text-sm"><thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-3 py-3">Student</th><th className="px-3 py-3">Average</th><th className="px-3 py-3">Status</th></tr></thead><tbody className="divide-y divide-slate-100">{(risks.atRisk || []).slice(0, 6).map((student) => <tr key={student._id}><td className="px-3 py-3 font-semibold text-slate-950">{student.name}</td><td className="px-3 py-3 font-bold text-slate-950">{student.average}%</td><td className="px-3 py-3"><StatusBadge value="At Risk" /></td></tr>)}</tbody></table>{!(risks.atRisk || []).length && <div className="py-8 text-center text-sm text-slate-500">No at-risk students currently flagged.</div>}</div>
+        <div className="overflow-x-auto" role="region" aria-label="At-risk students" tabIndex={0}>
+          <table className="data-table w-full min-w-[480px] text-left text-sm">
+            <caption className="sr-only">At-risk students</caption>
+            <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+              <tr>{["Student", "Average", "Status"].map((label) => <th scope="col" className="px-3 py-3" key={label}>{label}</th>)}</tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">{(risks.atRisk || []).slice(0, 6).map((student) => <tr key={student._id}><td className="px-3 py-3 font-semibold text-slate-950">{student.name}</td><td className="px-3 py-3 font-bold text-slate-950">{student.average}%</td><td className="px-3 py-3"><StatusBadge value="At Risk" /></td></tr>)}</tbody>
+          </table>
+          {!(risks.atRisk || []).length && <div className="py-8 text-center text-sm text-slate-500">No at-risk students currently flagged.</div>}
+        </div>
       </Panel>
 
       <Panel title="Student Risk Categories" eyebrow="Distribution"><div className="grid gap-4 md:grid-cols-3">{[["At Risk", risks.atRisk || [], "border-red-200 bg-red-50"], ["Average", risks.average || [], "border-amber-200 bg-amber-50"], ["Excellent", risks.excellent || [], "border-green-200 bg-green-50"]].map(([label, students, style]) => <div className={`rounded-lg border p-4 ${style}`} key={label}><div className="mb-2 flex items-center justify-between"><h3 className="font-semibold">{label}</h3><span className="text-sm">{students.length}</span></div></div>)}</div></Panel>

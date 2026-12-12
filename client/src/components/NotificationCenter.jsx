@@ -78,9 +78,11 @@ export default function NotificationCenter({ onNavigate }) {
   useEffect(() => {
     if (!open) return undefined;
     function close(event) {
-      if (event.type === "keydown" ? event.key === "Escape" : !rootRef.current?.contains(event.target)) {
+      const escape = event.type === "keydown" && event.key === "Escape" && !event.defaultPrevented;
+      if (escape || (event.type === "pointerdown" && !rootRef.current?.contains(event.target))) {
         openRef.current = false;
         setOpen(false);
+        if (escape && rootRef.current?.contains(document.activeElement)) rootRef.current.querySelector("button")?.focus();
       }
     }
     document.addEventListener("pointerdown", close);
@@ -137,7 +139,7 @@ export default function NotificationCenter({ onNavigate }) {
         <div id="student-notifications" role="region" aria-label="Student notifications" className="premium-card-elevated fixed left-4 right-4 top-20 z-40 flex max-h-[calc(100dvh-6rem)] flex-col overflow-hidden sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[420px]">
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 p-4">
             <div>
-              <h3 className="font-bold text-slate-950">Notifications</h3>
+              <h2 className="font-bold text-slate-950">Notifications</h2>
               <p className="text-xs text-slate-500">Subjects, assessments, games, and feedback</p>
             </div>
             <button className="shrink-0 text-xs font-bold text-brand-700 disabled:opacity-50" disabled={markingAll || !unread} onClick={markAllRead} type="button">Mark all as read</button>

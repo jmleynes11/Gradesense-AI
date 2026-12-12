@@ -7,7 +7,7 @@ import PageHeader from "../../components/PageHeader";
 import StatusBadge from "../../components/StatusBadge";
 import { Bot, CheckCircle2, FileText, Loader2, Sparkles, Trash2, UploadCloud } from "lucide-react";
 
-export default function AIGenerator() {
+export default function AIGenerator({ initialSubjectId = "" } = {}) {
   const subjects = useAsyncData(api.subjectDashboard, []);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -18,7 +18,7 @@ export default function AIGenerator() {
   const [form, setForm] = useState({
     title: "",
     assessmentType: "quiz",
-    subjectRef: "",
+    subjectRef: initialSubjectId,
     dueDate: "",
     instructions: "Answer all questions using the uploaded lesson material.",
     teacherPrompt: "",
@@ -76,7 +76,7 @@ export default function AIGenerator() {
     if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
-  if (subjects.loading || subjects.error) return <LoadingState label="Loading subjects" error={subjects.error} />;
+  if (subjects.loading || subjects.error) return <LoadingState pageTitle="AI Quiz Generator" label="Loading subjects" error={subjects.error} />;
   return (
     <div className="space-y-6">
       <PageHeader
@@ -92,7 +92,7 @@ export default function AIGenerator() {
             <label className="grid cursor-pointer place-items-center rounded-lg border-2 border-dashed border-[#FFE4CC] bg-[#FFF3E8] px-6 py-10 text-center transition hover:border-[#FF6B00]">
               <UploadCloud className="mb-3 text-[#FF6B00]" size={34} />
               <span className="text-base font-black text-slate-950">Drop your lesson materials here</span>
-              <span className="mt-1 text-sm text-slate-500">PDF, DOCX, PPTX, or TXT</span>
+              <span className="mt-1 text-sm text-slate-600">PDF, DOCX, PPTX, or TXT</span>
               <input ref={fileInputRef} className="sr-only" name="lessonFile" type="file" accept=".pdf,.docx,.pptx,.txt" onChange={(event) => setLessonFile(event.target.files?.[0] || null)} />
             </label>
             {lessonFile && (

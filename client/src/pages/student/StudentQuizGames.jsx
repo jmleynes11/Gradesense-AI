@@ -59,7 +59,7 @@ function ArenaLoading({ label = "Loading Quiz Arena..." }) {
       ))}
       <div className="arena-loading-content relative w-[min(92vw,520px)] text-center">
         <BrandLogo variant="icon" className="mx-auto mb-6 h-16 w-16 rounded-2xl bg-white object-contain p-1 shadow-[0_0_40px_rgba(255,107,0,0.4)]" />
-        <h1 className="mt-2 text-4xl font-black tracking-wide md:text-6xl">QUIZ ARENA</h1>
+        <p className="mt-2 text-4xl font-black tracking-wide md:text-6xl">QUIZ ARENA</p>
         <div className="mx-auto mt-8 grid h-32 w-32 place-items-center rounded-full border border-[#FF6B00]/40 bg-[#111]/80 shadow-[0_0_50px_rgba(255,107,0,0.25)]">
           <div className="grid h-24 w-24 animate-spin place-items-center rounded-full border-4 border-[#FF6B00] border-t-transparent">
             <Gamepad2 className="animate-pulse text-[#FFB36B]" size={34} />
@@ -102,7 +102,7 @@ function TimerRing({ total, remaining }) {
   );
 }
 
-export default function StudentQuizGames({ initialView = "dashboard", initialGameId = "" }) {
+export default function StudentQuizGames({ initialView = "dashboard", initialGameId = "", initialSubjectId = "", subjectName = "" }) {
   const [dashboard, setDashboard] = useState({ games: [], stats: {}, recentGames: [] });
   const [session, setSession] = useState(null);
   const [index, setIndex] = useState(0);
@@ -140,6 +140,7 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
   const playedAnswerRef = useRef("");
   const current = session?.game.questions[index];
   const total = session?.game.questions.length || 0;
+  const lobbyGames = (dashboard.games || []).filter((game) => !initialSubjectId || game.subjectRef === initialSubjectId);
   const leaderboardGames = Array.from(new Map([
     ...(dashboard.games || []),
     ...(dashboard.recentGames || []).map((attempt) => attempt.quizGame),
@@ -542,7 +543,7 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
           </div>
         </header>
 
-        <main className="arena-main mx-auto max-w-7xl px-4 py-6 md:px-8">
+        <div className="arena-main mx-auto max-w-7xl px-4 py-6 md:px-8">
           {message && <div role="alert" className="arena-message mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm font-bold text-red-200">{message}</div>}
           {view === "countdown" && <section className="game-intro" role="status" aria-live="polite" aria-label="Game starting">
             <p>GET READY</p><strong key={countdown} className="game-countdown">{countdown}</strong><p>QUESTION 1</p>
@@ -575,14 +576,17 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
 
               <section>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-2xl font-black">AVAILABLE GAMES</h2>
+                  <div>
+                    <h2 className="text-2xl font-black">AVAILABLE GAMES</h2>
+                    {subjectName && <p className="mt-1 text-sm text-slate-300">{subjectName}</p>}
+                  </div>
                   <div className="flex gap-2">
                     <button className="rounded-lg bg-white/10 px-3 py-2 text-sm font-bold hover:bg-white/15" onClick={() => setView("stats")} type="button">MY STATS</button>
                     <button className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-bold text-white hover:bg-brand-700" onClick={() => setView("leaderboard")} type="button">LEADERBOARD</button>
                   </div>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {(dashboard.games || []).map((game, gameIndex) => (
+                  {lobbyGames.map((game, gameIndex) => (
                     <article id={`quiz-game-${game._id}`} tabIndex={initialGameId === game._id ? -1 : undefined} className="arena-game-card group overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-xl transition hover:-translate-y-1 hover:border-[#FF6B00]/60 hover:shadow-[0_0_38px_rgba(255,107,0,0.16)]" key={game._id}>
                       <div className="arena-card-banner h-32 bg-[radial-gradient(circle_at_30%_20%,rgba(255,107,0,0.45),transparent_26%),linear-gradient(135deg,#1f1f1f,#090909)] p-4">
                         <div className="grid h-16 w-16 place-items-center rounded-2xl bg-black/40 text-[#FFB36B]"><Gamepad2 size={34} /></div>
@@ -602,7 +606,7 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
                           <div className="col-span-2"><dt className="text-slate-400">Status</dt><dd className={game.completed ? "font-bold text-green-200" : "font-bold text-[#FFB36B]"}>{game.completed ? "Completed" : "Ready to play"}</dd></div>
                         </dl>
                         <button
-                          className={`arena-primary mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-black transition ${game.completed ? "cursor-not-allowed bg-green-500/20 text-green-100" : "bg-[#FF6B00] text-white hover:bg-[#D94F00] hover:shadow-[0_0_24px_rgba(255,107,0,0.35)]"}`}
+                          className={`arena-primary mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-black transition ${game.completed ? "cursor-not-allowed bg-green-500/20 text-green-100" : "bg-brand-600 text-white hover:bg-brand-700"}`}
                           disabled={!!game.completed}
                           onClick={() => startGame(game._id).catch((error) => setMessage(error.message))}
                           type="button"
@@ -613,7 +617,7 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
                       </div>
                     </article>
                   ))}
-                  {!dashboard.games?.length && <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-slate-300">No active quiz games are assigned to your class.</div>}
+                  {!lobbyGames.length && <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-slate-300">{initialSubjectId ? "No active quiz games are assigned for this subject." : "No active quiz games are assigned to your class."}</div>}
                 </div>
               </section>
             </div>
@@ -696,8 +700,8 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
               <section className="arena-completion mx-auto max-w-5xl rounded-2xl border border-[#FF6B00]/30 bg-[#101010] p-8 text-center shadow-[0_0_50px_rgba(255,107,0,0.13)]">
                 <Trophy className="mx-auto text-[#FFB36B]" size={72} />
                 <p className="mt-4 text-xs font-black uppercase tracking-[0.22em] text-[#FFB36B]">Challenge Complete</p>
-                <h1 className="mt-2 text-6xl font-black text-white">{result.score}</h1>
-                <p className="text-sm font-black uppercase tracking-[0.22em] text-slate-400">Final Score</p>
+                <p className="mt-2 text-6xl font-black text-white">{result.score}</p>
+                <h2 className="text-sm font-black uppercase tracking-[0.22em] text-slate-400">Final Score</h2>
                 <div className="arena-result-metrics mt-8 grid gap-3 md:grid-cols-5">
                   <div className="rounded-xl bg-white/5 p-4"><p className="text-sm text-slate-400">Correct</p><p className="text-2xl font-black">{result.correctAnswers} / {session.game.questions.length}</p></div>
                   <div className="rounded-xl bg-white/5 p-4"><p className="text-sm text-slate-400">Incorrect Answers</p><p className="text-2xl font-black">{result.incorrectAnswers ?? 0}</p></div>
@@ -761,7 +765,7 @@ export default function StudentQuizGames({ initialView = "dashboard", initialGam
               </div>
             </section>
           )}
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ test("teacher submission review retains student, assessment and grading status w
       status: "graded", violationCount: count, submissionReason: reason, answers: [] };
     const dependencies = {
       h: (type, props, ...children) => ({ type, props: props || {}, children: children.flat(Infinity) }),
-      Panel: "Panel", SimpleTable: "SimpleTable", LoadingState: "LoadingState", api: {}, saveBlob() {},
+      React: { Fragment: "Fragment" }, PageHeader: "PageHeader", Panel: "Panel", SimpleTable: "SimpleTable", LoadingState: "LoadingState", api: {}, saveBlob() {},
       useState(value) { return [index++ === 5 ? selected : value, () => {}]; },
       useRef: () => ({ current: 0 }), useEffect() {}, useAsyncData: () => ({ data: [] }),
       displayScore: () => "5/8", displayPercentage: () => "62.5%", assessmentStudentName: () => "Saved Student",

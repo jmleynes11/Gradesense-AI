@@ -1,7 +1,8 @@
-export default function SimpleTable({ columns, rows }) {
+export default function SimpleTable({ name, columns, rows }) {
   return (
-    <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200 bg-white focus-visible:outline-offset-2" role="region" aria-label="Data table" tabIndex={0}>
+    <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200 bg-white focus-visible:outline-offset-2" role="region" aria-label={name} tabIndex={0}>
       <table className="data-table w-full min-w-[640px] text-left text-sm">
+        <caption className="sr-only">{name}</caption>
         <thead className="sticky top-0 border-b border-slate-200 text-xs uppercase tracking-wide text-slate-600">
           <tr>
             {columns.map((column) => (

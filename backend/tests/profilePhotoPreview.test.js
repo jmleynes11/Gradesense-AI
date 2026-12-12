@@ -11,17 +11,21 @@ async function mount(fileName = "components/ProfilePhotoPreview.jsx", { role = "
     compiled.set(fileName, (await transformWithOxc(source, fileName, { jsx: { runtime: "classic", pragma: "h" } })).code);
   }
   const state = [], effects = [], revoked = [], uploads = [], navigated = [];
-  let index = 0, dirty = false, pendingEffects = [], tree, closed = 0, pickerClicks = 0, blobId = 0;
+  let index = 0, dirty = false, pendingEffects = [], tree, closed = 0, pickerClicks = 0, blobId = 0, focusRestored = 0;
   let user = { id: "student-one", role, name: "Student Preview", email: "student@example.test", profileImage };
   const dialog = { open: false, showModal() { this.open = true; }, close() { this.open = false; } };
   const auth = { get user() { return user; }, updateUser(next) { user = next; dirty = true; }, logout() {} };
+  const listeners = new Map();
+  const desktop = { matches: false, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener: (type) => listeners.delete(type) };
   const h = (type, props, ...children) => {
     if (props?.ref && type === "dialog") props.ref.current = dialog;
     if (props?.ref && type === "input") props.ref.current = { click() { pickerClicks++; } };
+    if (props?.ref && props["aria-controls"] === "workspace-account-actions") props.ref.current = { focus() { focusRestored++; } };
     return { type, props: props || {}, children: children.flat(Infinity) };
   };
   const dependencies = {
-    h, useAuth: () => auth,
+    h, useAuth: () => auth, window: { matchMedia: () => desktop },
+    document: { addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener: (type) => listeners.delete(type) },
     api: { updateProfileImage: async (file) => { uploads.push(file); return upload ? upload(file) : { user: { ...user, profileImage: "/uploads/profile-photos/saved.png" } }; } },
     URL: { createObjectURL: () => `blob:preview-${++blobId}`, revokeObjectURL: (url) => revoked.push(url) },
     useState(initial) {
@@ -34,7 +38,7 @@ async function mount(fileName = "components/ProfilePhotoPreview.jsx", { role = "
       if (!previous || deps.some((value, key) => !Object.is(value, previous.deps[key]))) pendingEffects.push(() => { previous?.cleanup?.(); effects[id] = { deps, cleanup: callback() }; });
     },
   };
-  for (const name of ["UserAvatar", "ProfilePhotoPreview", "NotificationCenter", "BrandLogo", "BarChart3", "BookOpen", "Bot", "ClipboardList", "Gamepad2", "LayoutDashboard", "LogOut", "Menu", "Settings", "Shield", "Trophy", "Users", "X"]) dependencies[name] = name;
+  for (const name of ["UserAvatar", "ProfilePhotoPreview", "ModalDialog", "NotificationCenter", "BrandLogo", "BarChart3", "BookOpen", "Bot", "ChevronDown", "ClipboardList", "Gamepad2", "LayoutDashboard", "LogOut", "Menu", "Settings", "Shield", "Trophy", "Users", "X"]) dependencies[name] = name;
   const componentName = fileName.startsWith("layouts") ? "DashboardLayout" : "ProfilePhotoPreview";
   const Component = new Function(...Object.keys(dependencies), `${compiled.get(fileName)}; return ${componentName};`)(...Object.values(dependencies));
   function render() {
@@ -53,7 +57,7 @@ async function mount(fileName = "components/ProfilePhotoPreview.jsx", { role = "
   const choose = (file) => { const target = { files: [file], value: "selected" }; find((node) => node.type === "input").props.onChange({ target }); assert.equal(target.value, ""); render(); };
   const unmount = () => { for (const effect of effects) effect?.cleanup?.(); };
   render();
-  return { auth, dialog, uploads, revoked, navigated, render, nodes, find, text, button, choose, unmount, get closed() { return closed; }, get pickerClicks() { return pickerClicks; } };
+  return { auth, dialog, uploads, revoked, navigated, render, nodes, find, text, button, choose, unmount, desktop, listeners, get focusRestored() { return focusRestored; }, get closed() { return closed; }, get pickerClicks() { return pickerClicks; } };
 }
 
 test("opening shows a large current avatar and requires a selection before saving", async () => {
@@ -117,18 +121,58 @@ test("a late upload response after unmount cannot replace the next account's pro
 test("student dropdown preview retains account information and account actions", async () => {
   const view = await mount("layouts/DashboardLayout.jsx");
   view.find((node) => node.props["aria-label"] === "Open account menu").props.onClick(); view.render();
-  const menu = view.find((node) => node.props.role === "menu"); assert.match(view.text(menu), /Student Preview/); assert.match(view.text(menu), /student@example.test/);
+  const menu = view.find((node) => node.props["aria-label"] === "Account actions"); assert.match(view.text(menu), /Student Preview/); assert.match(view.text(menu), /student@example.test/);
   const signOut = view.button("Sign out").props.onClick; assert.equal(signOut, view.auth.logout);
   const preview = view.nodes(menu).find((node) => node.type === "button" && node.props["aria-label"] === "Preview profile picture"); preview.props.onClick(); view.render();
   assert.ok(view.find((node) => node.type === "ProfilePhotoPreview")); assert.equal(view.pickerClicks, 0);
   const next = { ...view.auth.user, profileImage: "/uploads/profile-photos/new.png" }; view.auth.updateUser(next); view.render();
   assert.ok(view.nodes().filter((node) => node.type === "UserAvatar").every((node) => node.props.user === next));
+  view.find((node) => node.props["aria-label"] === "Open account menu").props.onClick(); view.render();
   view.button("Account Settings").props.onClick(); view.render(); assert.deepEqual(view.navigated, ["Settings"]); view.unmount();
 });
 
 test("teacher dropdown keeps its existing direct upload action", async () => {
   const view = await mount("layouts/DashboardLayout.jsx", { role: "teacher" });
-  view.find((node) => node.props["aria-haspopup"] === "menu").props.onClick(); view.render();
+  view.find((node) => node.props["aria-label"] === "Open account menu").props.onClick(); view.render();
   view.find((node) => node.props["aria-label"] === "Change profile photo").props.onClick();
   assert.equal(view.pickerClicks, 1); assert.ok(!view.find((node) => node.type === "ProfilePhotoPreview")); view.unmount();
+});
+
+test("Admin account menu and sidebar avatar open the same settings destination", async () => {
+  const view = await mount("layouts/DashboardLayout.jsx", { role: "admin" });
+  const accountButton = view.find((node) => node.props["aria-label"] === "Open account menu");
+  accountButton.props.onClick(); view.render();
+  view.button("Account Settings").props.onClick(); view.render();
+  const sidebarAvatar = view.find((node) => node.type === "button" && node !== accountButton && !node.props["aria-haspopup"] && view.text(node) === "Student Previewadmin");
+  sidebarAvatar.props.onClick(); view.render();
+  assert.deepEqual(view.navigated, ["Settings", "Settings"]);
+  view.unmount();
+});
+
+test("account disclosure closes on Escape and restores trigger focus", async () => {
+  const view = await mount("layouts/DashboardLayout.jsx", { role: "teacher" });
+  const accountButton = () => view.find((node) => node.props["aria-label"] === "Open account menu");
+  accountButton().props.onClick(); view.render();
+  assert.equal(accountButton().props["aria-expanded"], true);
+  const handleKeys = view.find((node) => node.props.onKeyDown).props.onKeyDown;
+  let prevented = false;
+  handleKeys({ key: "Escape", preventDefault() { prevented = true; }, stopPropagation() {} });
+  view.render();
+  assert.equal(prevented, true);
+  assert.equal(view.focusRestored, 1);
+  assert.equal(accountButton().props["aria-expanded"], false);
+  view.unmount();
+});
+
+test("resizing an open mobile drawer to desktop dismisses the modal", async () => {
+  const view = await mount("layouts/DashboardLayout.jsx", { role: "teacher" });
+  const trigger = () => view.find((node) => node.props["aria-label"] === "Open navigation");
+  const drawer = () => view.find((node) => node.type === "ModalDialog");
+  trigger().props.onClick(); view.render();
+  assert.equal(drawer().props.open, true);
+  assert.equal(trigger().props["aria-controls"], drawer().props.id);
+  view.desktop.matches = true; view.listeners.get("change")(); view.render();
+  assert.equal(drawer().props.open, false);
+  assert.equal(trigger().props["aria-expanded"], false);
+  view.unmount();
 });

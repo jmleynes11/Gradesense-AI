@@ -173,7 +173,7 @@ test("teacher submission list scopes ownership in MongoDB before populating resu
 test("student summaries never populate questions; detail remains enrollment/status restricted", async () => {
   mock.method(Subject, "find", () => query([{ _id: subject }]));
   mock.method(Submission, "find", () => query([]));
-  const summaryQuery = query([{ _id: assessment, questions: ["q1"], totalPoints: 1, status: "published" }]);
+  const summaryQuery = query([{ _id: assessment, subjectRef: { _id: subject }, questions: ["q1"], totalPoints: 1, status: "published" }]);
   const find = mock.method(Assessment, "find", () => summaryQuery);
   const request = req({ view: "summary" }); request.user.role = "student";
   const response = res();
@@ -181,6 +181,7 @@ test("student summaries never populate questions; detail remains enrollment/stat
   assert.equal(summaryQuery.calls.some((call) => call[0] === "populate" && call[1] === "questions"), false);
   assert.equal(response.body[0].questions, undefined);
   assert.equal(response.body[0].numberOfQuestions, 1);
+  assert.equal(response.body[0].subjectRef, subject);
   const detailQuery = query([]);
   find.mock.mockImplementation(() => detailQuery);
   request.params = { id: assessment };

@@ -44,7 +44,7 @@ export default function GradeReports({ initialSubjectId = "" }) {
       {message && <p className={`mb-3 text-sm ${message.error ? "text-red-700" : "text-slate-600"}`} role={message.error ? "alert" : "status"}>{message.text}</p>}
       {loading || error ? <LoadingState label="Loading grades" error={error} /> : <>
         <p className="mb-3 text-xs text-slate-600">Completion date and status describe the latest submission. When a retake is pending, the points and percentage show the latest graded attempt.</p>
-        <SimpleTable columns={[
+        <SimpleTable name="Teacher grade reports" columns={[
           { key: "student", label: "Student Name", render: (row) => row.student.name },
           { key: "subject", label: "Subject", render: (row) => row.subject.name },
           { key: "assessment", label: "Assessment", render: (row) => row.assessment.title },

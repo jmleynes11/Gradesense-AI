@@ -97,6 +97,7 @@ async function assignedAssessments(req, res) {
       title: assessment.title,
       assessmentType: assessment.assessmentType,
       subject: assessment.subject,
+      subjectRef: assessment.subjectRef?._id || assessment.subjectRef || null,
       status: assessment.status,
       lifecycleStatus: lifecycleStatus(assessment, now),
       dueDate: assessment.dueDate,

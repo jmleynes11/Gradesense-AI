@@ -42,7 +42,7 @@ export default function StudentDashboard({ onNavigate }) {
   const upcoming = useMemo(() => data?.upcomingAssessments || [], [data]);
   const fullName = user?.name?.trim();
 
-  if (loading || error) return <LoadingState label="Loading dashboard" error={error} />;
+  if (loading || error) return <LoadingState pageTitle="Student Dashboard" label="Loading dashboard" error={error} />;
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Student Dashboard" title={fullName ? `Welcome back, ${fullName}.` : "Welcome back!"} description="Here's your learning progress." />
@@ -61,7 +61,7 @@ export default function StudentDashboard({ onNavigate }) {
               const deadline = assessment.endDate || assessment.dueDate;
               return <div className="flex flex-wrap items-center justify-between gap-4 py-4 first:pt-0 last:pb-0" key={assessment._id}>
                 <div className="min-w-0"><p className="font-semibold text-slate-950">{assessment.title}</p><p className="mt-1 text-sm text-slate-600">{assessment.subject} · {formatType(assessment.assessmentType)}</p></div>
-                <div className="flex flex-wrap items-center gap-3 text-sm">{assessment.lifecycleStatus && <StatusBadge value={assessment.lifecycleStatus} />}<div className="text-right"><p className="font-medium text-slate-800">{deadline ? new Date(deadline).toLocaleString() : "No due date"}</p><p className={assessment.isOverdue ? "font-semibold text-red-600" : "text-slate-500"}>{relativeDeadline(deadline, assessment.isOverdue)}</p></div><button className="btn-primary px-3 py-2 text-sm" onClick={() => onNavigate?.("My Assessments")} type="button">Open</button></div>
+                <div className="flex flex-wrap items-center gap-3 text-sm">{assessment.lifecycleStatus && <StatusBadge value={assessment.lifecycleStatus} />}<div className="text-right"><p className="font-medium text-slate-800">{deadline ? new Date(deadline).toLocaleString() : "No due date"}</p><p className={assessment.isOverdue ? "font-semibold text-red-600" : "text-slate-500"}>{relativeDeadline(deadline, assessment.isOverdue)}</p></div><button className="btn-primary px-3 py-2 text-sm" onClick={() => onNavigate?.("My Assessments", { assessmentId: assessment._id })} type="button">Open</button></div>
               </div>;
             })}
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GradeFilters, GradePagination, GradeStatus, gradeDate, gradePercent, gradePoints } from "../../components/GradeReportControls";
 import LoadingState from "../../components/LoadingState";
+import PageHeader from "../../components/PageHeader";
 import Panel from "../../components/Panel";
 import SimpleTable from "../../components/SimpleTable";
 import { api } from "../../services/api";
@@ -26,7 +27,9 @@ export default function GradeHistory({ initialSubmissionId = "", initialAssessme
     setSubmissionId(""); setRevision((current) => current + 1);
   }} />;
   return (
-    <Panel title="Grade History">
+    <>
+    <PageHeader title="Grade History" />
+    <Panel title="Assessment Grades">
       <GradeFilters filters={filters} options={data?.options} onChange={(key, value) => {
         opened.current = true;
         setPage(1);
@@ -37,7 +40,7 @@ export default function GradeHistory({ initialSubmissionId = "", initialAssessme
           <p className="font-semibold text-brand-700">Overall Subject Grade {gradePercent(data.overall.percentage)}</p>
           <p className="mt-1 text-sm text-slate-700">{data.overall.graded ? `${data.overall.earned}/${data.overall.possible} points across ${data.overall.graded} graded assessment${data.overall.graded === 1 ? "" : "s"}.` : "No graded assessments yet."}</p>
         </div>}
-        <SimpleTable columns={[
+        <SimpleTable name="Assessment grade history" columns={[
           { key: "title", label: "Assessment" }, { key: "subject", label: "Subject" }, { key: "attemptNumber", label: "Attempt" },
           { key: "earned", label: "Earned Points", render: (row) => gradePoints(row.earned) },
           { key: "possible", label: "Possible Points", render: (row) => gradePoints(row.possible) },
@@ -49,5 +52,6 @@ export default function GradeHistory({ initialSubmissionId = "", initialAssessme
         <GradePagination data={data} onPage={setPage} />
       </>}
     </Panel>
+    </>
   );
 }

@@ -346,6 +346,7 @@ async function studentDashboard(req, res) {
           _id: game._id,
           title: game.title,
           subject: game.subject,
+          subjectRef: game.subjectRef,
           numberOfQuestions: game.questions.length,
           timePerQuestion: game.timePerQuestion,
           participants: participantsByGame.get(String(game._id)) || 0,

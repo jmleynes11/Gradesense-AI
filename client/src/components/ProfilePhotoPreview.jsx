@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 import UserAvatar from "./UserAvatar";
 
-export default function ProfilePhotoPreview({ onClose }) {
+export default function ProfilePhotoPreview({ onClose, returnFocusRef }) {
   const { user, updateUser } = useAuth();
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
@@ -16,13 +16,15 @@ export default function ProfilePhotoPreview({ onClose }) {
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    const opener = returnFocusRef?.current;
     mountedRef.current = true;
     dialog.showModal();
     return () => {
       mountedRef.current = false;
       dialog.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, []);
+  }, [returnFocusRef]);
 
   useEffect(() => {
     if (!file) return undefined;
@@ -66,7 +68,7 @@ export default function ProfilePhotoPreview({ onClose }) {
   }
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="profile-photo-title" aria-modal="true" className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-sm overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 text-slate-950 shadow-xl backdrop:bg-slate-950/40" onCancel={(event) => { event.preventDefault(); if (!uploadInFlight.current) onClose(); }}>
+    <dialog ref={dialogRef} aria-labelledby="profile-photo-title" className="workspace-dialog max-w-sm" onCancel={(event) => { event.preventDefault(); if (!uploadInFlight.current) onClose(); }}>
       <h2 className="text-lg font-black" id="profile-photo-title">Profile Picture</h2>
       <div className="mt-5 flex flex-col items-center text-center">
         {preview ? <img className="h-40 w-40 rounded-full object-cover" src={preview} alt="Selected profile picture preview" /> : <UserAvatar user={user} className="h-40 w-40" textClassName="text-4xl" alt="Current profile picture" />}

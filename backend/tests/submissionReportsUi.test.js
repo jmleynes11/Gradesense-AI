@@ -12,7 +12,7 @@ test("report buttons download the assessment being viewed and never export the a
     const calls = [], downloads = [], states = [];
     const h = (type, props, ...children) => ({ type, props: props || {}, children: children.flat(Infinity) });
     const dependencies = {
-      h, Panel: "Panel", SimpleTable: "SimpleTable", LoadingState: "LoadingState",
+      h, React: { Fragment: "Fragment" }, PageHeader: "PageHeader", Panel: "Panel", SimpleTable: "SimpleTable", LoadingState: "LoadingState",
       useState(value) { const index = states.length; states.push(value); return [value, (next) => { states[index] = next; }]; },
       useRef: () => ({ current: 0 }), useEffect() {}, useAsyncData: () => ({ data: [] }),
       api: {
@@ -28,15 +28,17 @@ test("report buttons download the assessment being viewed and never export the a
       if (!node || typeof node !== "object") return [];
       return [...(node.type === "button" ? [node] : []), ...node.children.flatMap(buttons)];
     }
-    for (const label of ["PDF Report", "Excel Report"]) await buttons(tree).find((button) => button.children.includes(label)).props.onClick();
+    const reportButtons = buttons(tree).filter((button) => button.children.some((text) => ["PDF Report", "Excel Report"].includes(text)));
     if (assessmentId) {
+      assert.equal(reportButtons.length, 2);
+      for (const button of reportButtons) await button.props.onClick();
       assert.deepEqual(calls, [["pdf", assessmentId], ["excel", assessmentId]]);
       assert.equal(downloads[0][1], `gradesense-assessment-${assessmentId}.pdf`);
       assert.equal(downloads[1][1], `gradesense-assessment-${assessmentId}.xlsx`);
     } else {
+      assert.deepEqual(reportButtons, []);
       assert.deepEqual(calls, []);
       assert.deepEqual(downloads, []);
-      assert.ok(states.includes("Open an assessment's submissions before generating a report."));
     }
   }
 });

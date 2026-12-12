@@ -32,7 +32,7 @@ test("teacher editing, closing, and reopening wait for confirmation", async () =
   const dependencies = {
     h: (type, props, ...children) => ({ type, props: props || {}, children: children.flat(Infinity) }),
     React: { Fragment: "Fragment" }, api, LoadingState: "LoadingState", Panel: "Panel",
-    PageHeader: "PageHeader", StatusBadge: "StatusBadge", Sparkles: "Sparkles",
+    PageHeader: "PageHeader", StatusBadge: "StatusBadge", Sparkles: "Sparkles", ModalDialog: "ModalDialog",
     useEffect() {}, useMemo: (read) => read(),
     useRef(value) { const index = cursor++; return refs[index] ||= { current: value }; },
     useState(value) {
@@ -55,7 +55,7 @@ test("teacher editing, closing, and reopening wait for confirmation", async () =
     render();
   }
   async function confirm() {
-    const form = nodes(find((node) => node.type === "dialog")).find((node) => node.type === "form");
+    const form = nodes(find((node) => node.type === "ModalDialog")).find((node) => node.type === "form");
     await form.props.onSubmit({ preventDefault() {} });
     render();
   }
@@ -65,6 +65,17 @@ test("teacher editing, closing, and reopening wait for confirmation", async () =
   click("Edit");
   await Promise.resolve();
   render();
+  click("Add Question");
+  const questionLabels = () => nodes(tree).filter((node) => node.type === "label").map(content);
+  assert.ok(questionLabels().some((label) => label === "Question text"));
+  assert.ok(questionLabels().some((label) => label === "Choice 1"));
+  assert.ok(questionLabels().some((label) => label === "Points"));
+  for (const [type, expectedLabel] of [["true_false", "Correct answer"], ["identification", "Expected answer"], ["essay", "Suggested answer"], ["coding", "Programming language"]]) {
+    const typeLabel = find((node) => node.type === "label" && content(node).startsWith("Question type"));
+    change(nodes(typeLabel).find((node) => node.type === "select"), { value: type });
+    assert.ok(questionLabels().some((label) => label.startsWith(expectedLabel)));
+  }
+  click("Cancel");
   change(find((node) => node.type === "input" && node.props.value === original.title), { value: "Revised Number Quiz" });
   assert.equal(writes.length, 0);
   click("Save Changes");

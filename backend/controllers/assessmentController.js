@@ -7,6 +7,7 @@ const { notifyAssessmentUpdated } = require("../services/notificationEvents");
 const { lifecycleStatus, latestAttempts } = require("../services/assessmentAvailability");
 const { editSettings, editQuestions, commitAssessment, pinLegacySessions, assessmentChanged, validateDate } = require("../services/assessmentEditing");
 const { studentAssessmentStatus } = require("../services/studentAssessmentStatus");
+const { detailedAnalytics } = require("../services/assessmentAnalytics");
 const assessmentTypes=new Set(["quiz","seatwork","assignment","exam","activity","programming"]);
 function validateAssessmentPayload(body,{partial=false}={}){const title=String(body.title||"").trim();if(!partial&&!title)throw httpError("Assessment title is required.",400,"MISSING_TITLE");if(!partial&&!body.dueDate)throw httpError("Submission date is required.",400,"MISSING_DUE_DATE");if(body.dueDate&&Number.isNaN(new Date(body.dueDate).getTime()))throw httpError("Submission date is invalid.",400,"INVALID_DUE_DATE");if(body.assessmentType&&!assessmentTypes.has(body.assessmentType))throw httpError("Assessment type is invalid.",400,"INVALID_ASSESSMENT_TYPE");}
 async function assigned(teacher,body){return{subject:await findTeacherSubject(teacher,body.subjectRef)}}
@@ -163,6 +164,10 @@ async function submissionStatus(req, res) {
 }
 async function deleteAssessment(req,res){const result=await deleteAssessmentCascade(req.params.id,req.user._id);if(!result)return res.status(404).json({message:"Assessment not found"});await logAction(req,"delete_assessment","assessments",result.assessment.title);res.json({message:"Assessment deleted",deleted:result.deleted})}
 async function analytics(req, res) {
+  if (req.query?.view === "detail") {
+    res.set("Cache-Control", "private, no-store");
+    return res.json(await detailedAnalytics(req.user._id, req.query));
+  }
   const assessments = await Assessment.find({ teacher: req.user._id }).select("_id").lean();
   const submissions = latestAttempts(await Submission.find({
     assessment: { $in: assessments.map((assessment) => assessment._id) }, status: "graded",

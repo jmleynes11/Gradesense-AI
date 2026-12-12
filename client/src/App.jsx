@@ -6,6 +6,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import UserManagement from "./pages/admin/UserManagement";
 import AuditLogs from "./pages/admin/AuditLogs";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
+import Analytics from "./pages/teacher/Analytics";
 import Assessments from "./pages/teacher/Assessments";
 import AIGenerator from "./pages/teacher/AIGenerator";
 import TeacherQuizGame from "./pages/teacher/TeacherQuizGame";
@@ -24,12 +25,8 @@ import { notificationTarget } from "./services/notificationTarget";
 
 function Dashboard() {
   const { user } = useAuth();
-  const [active, setActive] = useState("Dashboard");
+  const [destination, setDestination] = useState(null);
   const [showPrivacy, setShowPrivacy] = useState(false);
-  const [submissionAssessmentId, setSubmissionAssessmentId] = useState("");
-  const [assessmentSubjectId, setAssessmentSubjectId] = useState("");
-  const [reportSubjectId, setReportSubjectId] = useState("");
-  const [notificationLink, setNotificationLink] = useState(null);
   const [verificationLink, setVerificationLink] = useState(() => window.location.hash.startsWith("#verify-email") ? window.location.hash : "");
 
   useEffect(() => {
@@ -39,66 +36,66 @@ function Dashboard() {
   }, []);
 
   function navigateFromNotification(notification) {
-    const target = notificationTarget(notification);
-    setNotificationLink({ ...target, key: `${notification._id}:${Date.now()}` });
-    setActive(target.page);
+    const { page, ...context } = notificationTarget(notification);
+    navigate(page, { ...context, notificationKey: `${notification._id}:${Date.now()}` });
   }
 
-  function navigate(page) {
-    setNotificationLink(null);
-    setActive(page);
+  function navigate(page, context = {}) {
+    setDestination({ ...context, page, userId: user.id });
+  }
+
+  function openSubmissions(assessmentId = "") {
+    navigate("Submissions", { assessmentId });
   }
 
   useEffect(() => {
-    if (!user) return;
+    if (!user) {
+      setDestination(null);
+      return;
+    }
     setShowPrivacy(["teacher", "student"].includes(user.role) && !sessionStorage.getItem(`privacy_seen_${user.id}`));
   }, [user]);
 
   if (!user || verificationLink) return <Login key={verificationLink || "auth"} onVerificationReturn={() => setVerificationLink("")} />;
 
+  const currentDestination = destination && destination.userId === user.id ? destination : {};
+  const {
+    page: active = "Dashboard", subjectId = "", subjectName = "", assessmentId = "", submissionId,
+    gameId, results, notificationKey,
+  } = currentDestination;
+
   const pages = {
     admin: {
       Dashboard: <AdminDashboard />,
       Users: <UserManagement />,
-      "Audit Logs": <AuditLogs />
+      "Audit Logs": <AuditLogs />,
+      Settings: <ProfileSettings />,
     },
     teacher: {
-      Dashboard: <TeacherDashboard onNavigate={setActive} />,
-      Subjects: <Subjects onNavigate={(page, subjectId) => { setReportSubjectId(subjectId || ""); setActive(page); }} onCreateAssessment={(subjectId) => {
-        setAssessmentSubjectId(subjectId);
-        setActive("Assessments");
-      }} onViewSubmissions={(assessmentId) => {
-        setSubmissionAssessmentId(assessmentId);
-        setActive("Analytics");
-      }} />,
-      Assessments: <Assessments initialSubjectId={assessmentSubjectId} onViewSubmissions={(assessmentId) => {
-        setSubmissionAssessmentId(assessmentId);
-        setActive("Analytics");
-      }} />,
-      "AI Quiz Generator": <AIGenerator />,
-      "Quiz Game": <TeacherQuizGame onExit={() => setActive("Dashboard")} />,
-      Analytics: <Submissions assessmentId={submissionAssessmentId} onClearAssessment={() => setSubmissionAssessmentId("")} />,
-      "Grade Reports": <GradeReports key={reportSubjectId} initialSubjectId={reportSubjectId} />,
+      Dashboard: <TeacherDashboard onNavigate={navigate} />,
+      Subjects: <Subjects onNavigate={navigate} onCreateAssessment={(id) => navigate("Assessments", { subjectId: id })} onViewSubmissions={openSubmissions} />,
+      Assessments: <Assessments initialSubjectId={subjectId} onViewSubmissions={openSubmissions} />,
+      "AI Quiz Generator": <AIGenerator key={subjectId} initialSubjectId={subjectId} />,
+      "Quiz Game": <TeacherQuizGame onExit={() => navigate("Dashboard")} />,
+      Analytics: <Analytics onViewSubmissions={openSubmissions} />,
+      Submissions: <Submissions assessmentId={assessmentId} onClearAssessment={() => openSubmissions()} />,
+      "Grade Reports": <GradeReports key={subjectId} initialSubjectId={subjectId} />,
       Announcements: <Announcements />,
       Settings: <ProfileSettings />,
-      "Profile Settings": <ProfileSettings />
     },
     student: {
       Dashboard: <StudentDashboard onNavigate={navigate} />,
-      "My Subjects": <MySubjects key={notificationLink?.key || "subjects"} initialSubjectId={notificationLink?.subjectId} onNavigate={navigate} />,
-      "My Assessments": <StudentAssessments key={notificationLink?.key || "assessments"} initialAssessmentId={notificationLink?.assessmentId} />,
-      "Quiz Games": <StudentQuizGames key={notificationLink?.key || "games"} initialGameId={notificationLink?.gameId} initialView={notificationLink?.results ? "complete" : "dashboard"} />,
-      "Grades & Feedback": <GradeHistory key={notificationLink?.key || "grades"} initialSubmissionId={notificationLink?.submissionId} initialAssessmentId={notificationLink?.assessmentId} />,
-      Progress: <GradeHistory />,
+      "My Subjects": <MySubjects key={notificationKey || "subjects"} initialSubjectId={subjectId} onNavigate={navigate} />,
+      "My Assessments": <StudentAssessments key={notificationKey || `assessments:${subjectId}:${assessmentId}`} initialAssessmentId={assessmentId} initialSubjectId={subjectId} subjectName={subjectName} />,
+      "Quiz Games": <StudentQuizGames key={notificationKey || `games:${subjectId}`} initialGameId={gameId} initialView={results ? "complete" : "dashboard"} initialSubjectId={subjectId} subjectName={subjectName} />,
+      "Grades & Feedback": <GradeHistory key={notificationKey || "grades"} initialSubmissionId={submissionId} initialAssessmentId={assessmentId} />,
       Leaderboard: <StudentQuizGames initialView="leaderboard" />,
-      Notifications: <StudentDashboard />,
       Settings: <ProfileSettings />,
-      "Profile Settings": <ProfileSettings />
     }
   };
 
   return (
-    <DashboardLayout active={active} setActive={user.role === "student" ? navigate : (page) => { setReportSubjectId(""); setActive(page); }} onNotificationNavigate={navigateFromNotification}>
+    <DashboardLayout active={active} setActive={navigate} onNotificationNavigate={navigateFromNotification}>
       {showPrivacy && (
         <DataPrivacyNotice
           role={user.role}
@@ -108,7 +105,7 @@ function Dashboard() {
           }}
         />
       )}
-      {pages[user.role][active] || pages[user.role].Dashboard}
+      {pages[user.role]?.[active] || <p role="status">This destination is unavailable for your account.</p>}
     </DashboardLayout>
   );
 }

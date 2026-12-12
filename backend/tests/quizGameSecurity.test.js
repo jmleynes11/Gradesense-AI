@@ -11,11 +11,12 @@ const student = "507f1f77bcf86cd799439012";
 const subjectId = "507f1f77bcf86cd799439013";
 const gameId = "507f1f77bcf86cd799439014";
 const response = () => ({ statusCode: 200, status(code) { this.statusCode = code; return this; }, json(body) { this.body = JSON.parse(JSON.stringify(body)); return this; } });
-function query(value, populations = []) {
+function query(value, populations = [], model = QuizGame) {
   return {
     select() { return this; },
+    sort() { return this; },
     populate(path, fields) {
-      assert.ok(QuizGame.schema.path(path), `Unknown game relationship: ${path}`);
+      assert.ok(model.schema.path(path), `Unknown relationship: ${path}`);
       populations.push([path, fields]);
       return this;
     },
@@ -23,6 +24,23 @@ function query(value, populations = []) {
   };
 }
 afterEach(() => mock.restoreAll());
+
+test("student game lobby returns subject IDs within the existing enrollment scope", async () => {
+  mock.method(Subject, "find", (filter) => {
+    assert.deepEqual(filter, { students: student });
+    return query([{ _id: subjectId }]);
+  });
+  mock.method(QuizGame, "find", (filter) => {
+    assert.deepEqual(filter, { subjectRef: { $in: [subjectId] }, status: "active" });
+    return query([{ _id: gameId, subjectRef: subjectId, questions: ["question-id"] }]);
+  });
+  mock.method(QuizGameAttempt, "find", () => query([], [], QuizGameAttempt));
+  mock.method(QuizGameAttempt, "aggregate", async () => []);
+  const res = response();
+  await controller.studentDashboard({ user: { _id: student } }, res);
+  assert.equal(res.body.games[0].subjectRef, subjectId);
+  assert.equal(res.body.games[0].questions, undefined);
+});
 
 test("student attempt start allowlists questions and choices without leaking any answer metadata", async () => {
   const question = new QuizGameQuestion({ questionText: "Voltage source?", createdBy: teacher,

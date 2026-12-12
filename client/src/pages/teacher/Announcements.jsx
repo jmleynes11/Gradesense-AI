@@ -1,6 +1,7 @@
 import LoadingState from "../../components/LoadingState";
 import { useState } from "react";
 import Panel from "../../components/Panel";
+import PageHeader from "../../components/PageHeader";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { api } from "../../services/api";
 
@@ -16,9 +17,11 @@ export default function Announcements() {
     setForm({ subject: "", title: "", message: "" });
   }
 
-  if (subjects.loading || subjects.error) return <LoadingState label="Loading subjects" error={subjects.error} />;
+  if (subjects.loading || subjects.error) return <LoadingState pageTitle="Teacher Announcements" label="Loading subjects" error={subjects.error} />;
   return (
-    <Panel title="Teacher Announcements">
+    <>
+    <PageHeader title="Teacher Announcements" />
+    <Panel title="New Announcement">
       {notice && <p className="mb-3 rounded bg-green-50 p-2 text-sm text-green-700">{notice}</p>}
       <form className="grid max-w-3xl gap-5" onSubmit={submit}>
         <label className="label">Subject
@@ -31,5 +34,6 @@ export default function Announcements() {
         <button className="btn-primary justify-self-start px-5 py-2.5" type="submit">Send Announcement</button>
       </form>
     </Panel>
+    </>
   );
 }

@@ -4,6 +4,7 @@ import SimpleTable from "../../components/SimpleTable";
 import { api, saveBlob } from "../../services/api";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import LoadingState from "../../components/LoadingState";
+import PageHeader from "../../components/PageHeader";
 import { displayScore, displayPercentage } from "../../services/gradeDisplay";
 import { assessmentStudentName } from "../../services/assessmentStudentName";
 
@@ -39,7 +40,7 @@ function pointsPossible(answer) {
   return Number(answer.pointsPossible || answer.question?.points || 0);
 }
 
-export default function Submissions({ assessmentId = "", onClearAssessment, reviewSubmissionId = "", onBackFromReview }) {
+export default function Submissions({ assessmentId = "", onClearAssessment, reviewSubmissionId = "", onBackFromReview, embedded = false }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -73,10 +74,9 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
   }, [assessmentId, reviewSubmissionId]);
 
   async function download(type) {
-    if (downloading) return;
+    if (downloading || !assessmentId) return;
     setDownloading(true);
     try {
-      if (!assessmentId) throw new Error("Open an assessment's submissions before generating a report.");
       const blob = type === "pdf" ? await api.pdfReport(assessmentId) : await api.excelReport(assessmentId);
       saveBlob(blob, `gradesense-assessment-${assessmentId}.${type === "pdf" ? "pdf" : "xlsx"}`);
     } catch (error) { setMessage(error.message); }
@@ -131,14 +131,17 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
     }
   }
 
-  if (detailLoading) return <LoadingState label="Loading submission answers" />;
+  if (detailLoading) return <LoadingState pageTitle={embedded ? "" : "Submission Review"} label="Loading submission answers" />;
   if (reviewSubmissionId && !selected) return <div className="space-y-3">
+    {!embedded && <PageHeader title="Submission Review" />}
     <button className="btn-neutral px-3 py-2 text-sm" onClick={onBackFromReview} type="button">Back to Report</button>
     <LoadingState label="Loading submission answers" error={message} />
   </div>;
   if (selected) {
     return (
-      <Panel title="Submission Review">
+      <>
+      {!embedded && <PageHeader title="Submission Review" />}
+      <Panel title={embedded ? "Submission Review" : "Submission Details"}>
         <div className="mb-4 flex flex-wrap gap-2">
           <button className="btn-neutral px-3 py-2 text-sm" onClick={onBackFromReview || (() => { setSelected(null); loadSubmissions(); })} type="button">{onBackFromReview ? "Back to Report" : "Back to Submissions"}</button>
         </div>
@@ -278,7 +281,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
                         <label className="grid gap-1">
                           <span className="text-slate-500">Assigned Score</span>
                           <input
-                            className="rounded border px-3 py-2"
+                            className="field"
                             max={possible}
                             min="0"
                             step="1"
@@ -290,7 +293,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
                         <label className="grid gap-1 md:col-span-2">
                           <span className="text-slate-500">Teacher Feedback</span>
                           <input
-                            className="rounded border px-3 py-2"
+                            className="field"
                             value={teacherFeedback}
                             onChange={(event) => updateAnswerEdit(id, { teacherFeedback: event.target.value })}
                           />
@@ -318,26 +321,31 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
           })}
         </div>
       </Panel>
+      </>
     );
   }
 
   return (
-    <Panel title="Student Submission Management">
+    <>
+    <PageHeader title="Student Submission Management" />
+    <Panel title="Submissions">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
           <button className="btn-neutral px-3 py-2 text-sm" onClick={loadSubmissions} type="button">Refresh</button>
           {assessmentId && <button className="btn-neutral px-3 py-2 text-sm" onClick={onClearAssessment} type="button">Show All Submissions</button>}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn-neutral px-3 py-2 text-sm" disabled={downloading} onClick={() => download("pdf")} type="button">{downloading ? "Preparing report…" : "PDF Report"}</button>
-          <button className="btn-neutral px-3 py-2 text-sm" disabled={downloading} onClick={() => download("excel")} type="button">{downloading ? "Preparing report…" : "Excel Report"}</button>
+          {assessmentId && <>
+            <button className="btn-neutral px-3 py-2 text-sm" disabled={downloading} onClick={() => download("pdf")} type="button">{downloading ? "Preparing report…" : "PDF Report"}</button>
+            <button className="btn-neutral px-3 py-2 text-sm" disabled={downloading} onClick={() => download("excel")} type="button">{downloading ? "Preparing report…" : "Excel Report"}</button>
+          </>}
         </div>
       </div>
       {message && <p className="mb-4 rounded bg-slate-100 p-2 text-sm">{message}</p>}
-      {!assessmentId && <select aria-label="Filter submissions by subject" className="field mb-4 max-w-sm" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)}>
+      {!assessmentId && <label className="label mb-4 max-w-sm">Filter submissions by subject<select className="field" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)}>
         <option value="">All subjects</option>
         {(subjects.data || []).map((subject) => <option key={subject._id} value={subject.name}>{subject.name}</option>)}
-      </select>}
+      </select></label>}
       {assessmentStatus && <>
         <div className="mb-4 grid gap-3 md:grid-cols-4">
           <div className="rounded border border-slate-200 bg-slate-50 p-3"><p className="text-sm text-slate-500">Total students</p><p className="text-xl font-bold">{assessmentStatus.totalStudents}</p></div>
@@ -350,7 +358,7 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
       {loading ? (
         <p className="text-sm text-slate-600">Loading submissions...</p>
       ) : (
-        <SimpleTable columns={[
+        <SimpleTable name="Student submissions" columns={[
           { key: "student", label: "Student", render: (row) => assessmentStudentName(row.student) },
           { key: "studentNumber", label: "Student Number", render: (row) => row.student?.studentNumber || "None" },
           { key: "subject", label: "Subject", render: (row) => row.assessment?.subject || "Unassigned" },
@@ -364,5 +372,6 @@ export default function Submissions({ assessmentId = "", onClearAssessment, revi
         ]} rows={rows.filter((row) => !subjectFilter || row.assessment?.subject === subjectFilter)} />
       )}
     </Panel>
+    </>
   );
 }

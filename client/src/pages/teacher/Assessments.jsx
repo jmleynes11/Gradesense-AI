@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import LoadingState from "../../components/LoadingState";
 import Panel from "../../components/Panel";
+import ModalDialog from "../../components/ModalDialog";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { api } from "../../services/api";
 import PageHeader from "../../components/PageHeader";
@@ -114,12 +115,9 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
   const [actionBusy, setActionBusy] = useState(false);
   const [actionError, setActionError] = useState("");
   const [notice, setNotice] = useState("");
-  const actionDialog = useRef(null);
+  const assessmentPage = useRef(null);
   const editorDirty = review !== initialReview;
 
-  useEffect(() => {
-    if (action && !actionDialog.current?.open) actionDialog.current?.showModal();
-  }, [action]);
   const [deletingId, setDeletingId] = useState("");
   const [deleteCandidate, setDeleteCandidate] = useState(null);
   const [regeneratingId, setRegeneratingId] = useState("");
@@ -316,14 +314,14 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     return (
       <div className="mt-2 space-y-2">
         {choices.map((choice, choiceIndex) => (
-          <div className="flex gap-2" key={choiceIndex}>
+          <div className="flex items-end gap-2" key={choiceIndex}>
             <input checked={question.answerKey === choice && !!choice} onChange={() => onPatch({ answerKey: choice })} aria-label={`Mark choice ${choiceIndex + 1} correct`} type="radio" />
-            <input className="min-w-0 flex-1 rounded border px-3 py-2" value={choice} onKeyDown={keepTextEntryLocal} onChange={(e) => {
+            <label className="label min-w-0 flex-1">Choice {choiceIndex + 1}<input className="field" value={choice} onKeyDown={keepTextEntryLocal} onChange={(e) => {
               const nextChoices = [...choices];
               const previous = nextChoices[choiceIndex];
               nextChoices[choiceIndex] = e.target.value;
               onPatch({ choices: nextChoices, answerKey: question.answerKey === previous ? e.target.value : question.answerKey });
-            }} placeholder={`Choice ${choiceIndex + 1}`} />
+            }} /></label>
             <button className="btn-neutral px-3 py-2 text-xs" onClick={() => {
               const nextChoices = choices.filter((_, index) => index !== choiceIndex);
               onPatch({ choices: nextChoices, answerKey: question.answerKey === choice ? "" : question.answerKey });
@@ -339,17 +337,17 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     if (question.type === "multiple_choice") return choiceControls(question, onPatch);
     if (question.type === "true_false") {
       return (
-        <select className="rounded border px-3 py-2" value={String(question.answerKey || "true").toLowerCase()} onChange={(e) => onPatch({ answerKey: e.target.value })}>
+        <label className="label">Correct answer<select aria-label="Correct answer" className="field" value={String(question.answerKey || "true").toLowerCase()} onChange={(e) => onPatch({ answerKey: e.target.value })}>
           <option value="true">True</option>
           <option value="false">False</option>
-        </select>
+        </select></label>
       );
     }
     if (question.type === "essay") {
       return (
         <div className="grid gap-2 md:col-span-3">
-          <textarea className="rounded border px-3 py-2" rows="2" value={question.suggestedAnswer || question.answerKey || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ suggestedAnswer: e.target.value, answerKey: e.target.value })} placeholder="Suggested answer" />
-          <textarea className="rounded border px-3 py-2" rows="3" value={(question.rubric?.keyPoints || []).join("\n")} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ rubric: { ...(question.rubric || {}), keyPoints: e.target.value.split(/\r?\n/).map((item) => item.trim()).filter(Boolean) } })} placeholder="Grading criteria / expected key points, one per line" />
+          <label className="label">Suggested answer<textarea className="field" rows="2" value={question.suggestedAnswer || question.answerKey || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ suggestedAnswer: e.target.value, answerKey: e.target.value })} /></label>
+          <label className="label">Grading criteria (one key point per line)<textarea className="field" rows="3" value={(question.rubric?.keyPoints || []).join("\n")} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ rubric: { ...(question.rubric || {}), keyPoints: e.target.value.split(/\r?\n/).map((item) => item.trim()).filter(Boolean) } })} /></label>
         </div>
       );
     }
@@ -358,22 +356,22 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       const patchProgramming = (patch) => onPatch({ programming: { ...programming, ...patch } });
       return (
         <div className="grid gap-2 md:grid-cols-3">
-          <select className="rounded border px-3 py-2" value={programming.language || "JavaScript"} onChange={(e) => patchProgramming({ language: e.target.value })}>
+          <label className="label">Programming language<select aria-label="Programming language" className="field" value={programming.language || "JavaScript"} onChange={(e) => patchProgramming({ language: e.target.value })}>
             <option value="Java">Java</option>
             <option value="Python">Python</option>
             <option value="JavaScript">JavaScript</option>
             <option value="C++">C++</option>
             <option value="C#">C#</option>
-          </select>
-          <input className="rounded border px-3 py-2" min="1" type="number" value={programming.timeLimitSeconds || 2} onChange={(e) => patchProgramming({ timeLimitSeconds: Number(e.target.value) })} placeholder="Time limit seconds" />
-          <input className="rounded border px-3 py-2" value={programming.expectedOutput || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ expectedOutput: e.target.value })} placeholder="Expected output" />
-          <textarea className="rounded border px-3 py-2 md:col-span-3" rows="3" value={programming.starterCode || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ starterCode: e.target.value })} placeholder="Starter code" />
-          <textarea className="rounded border px-3 py-2" rows="2" value={programming.sampleInput || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ sampleInput: e.target.value })} placeholder="Sample input" />
-          <textarea className="rounded border px-3 py-2" rows="2" value={programming.sampleOutput || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ sampleOutput: e.target.value })} placeholder="Sample output" />
+          </select></label>
+          <label className="label">Time limit (seconds)<input className="field" min="1" type="number" value={programming.timeLimitSeconds || 2} onChange={(e) => patchProgramming({ timeLimitSeconds: Number(e.target.value) })} /></label>
+          <label className="label">Expected output<input className="field" value={programming.expectedOutput || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ expectedOutput: e.target.value })} /></label>
+          <label className="label md:col-span-3">Starter code<textarea className="field" rows="3" value={programming.starterCode || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ starterCode: e.target.value })} /></label>
+          <label className="label">Sample input<textarea className="field" rows="2" value={programming.sampleInput || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ sampleInput: e.target.value })} /></label>
+          <label className="label">Sample output<textarea className="field" rows="2" value={programming.sampleOutput || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => patchProgramming({ sampleOutput: e.target.value })} /></label>
         </div>
       );
     }
-    return <input className="rounded border px-3 py-2" value={question.answerKey || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ answerKey: e.target.value })} placeholder="Expected answer" />;
+    return <label className="label">Expected answer<input className="field" value={question.answerKey || ""} onKeyDown={keepTextEntryLocal} onChange={(e) => onPatch({ answerKey: e.target.value })} /></label>;
   }
 
   function moveQuestion(index, direction) {
@@ -431,18 +429,18 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
     </>;
   };
   const actionModal = action && (
-    <dialog ref={actionDialog} aria-labelledby="assessment-action-title" className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl bg-white p-6 shadow-xl backdrop:bg-slate-950/40"
-      onCancel={(event) => { event.preventDefault(); if (!actionBusy) setAction(null); }}>
+    <ModalDialog aria-labelledby="assessment-action-title" aria-describedby={actionCopy[action.kind].description ? "assessment-action-description" : undefined} fallbackFocusRef={assessmentPage}
+      onDismiss={() => { if (!actionBusy) setAction(null); }}>
       <form className="space-y-4" onSubmit={confirmAction}>
         <h2 id="assessment-action-title" className="text-lg font-black text-slate-950">{actionCopy[action.kind].title}</h2>
         <p className="break-words text-sm font-semibold text-slate-900">{action.item.title}</p>
-        {actionCopy[action.kind].description && <p className="text-sm text-slate-600">{actionCopy[action.kind].description}</p>}
+        {actionCopy[action.kind].description && <p className="text-sm text-slate-600" id="assessment-action-description">{actionCopy[action.kind].description}</p>}
         {action.kind === "reopen" && <fieldset disabled={actionBusy} className="space-y-3">
+          <legend className="mb-2 text-sm font-semibold">Students allowed one submission during this reopening</legend>
           <label className="label">New submission deadline
-            <input required type="datetime-local" className="field" value={action.deadline}
+            <input required type="datetime-local" className="field" data-dialog-initial-focus value={action.deadline}
               onChange={(event) => setAction({ ...action, deadline: event.target.value })} />
           </label>
-          <legend className="mb-2 text-sm font-semibold">Students allowed one submission during this reopening</legend>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={action.allowFirstAttempt}
             onChange={(event) => setAction({ ...action, allowFirstAttempt: event.target.checked })} /> Students who have not submitted</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={action.allowRetake}
@@ -450,21 +448,21 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
         </fieldset>}
         {actionError && <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">{actionError}</p>}
         <div className="flex flex-wrap justify-end gap-2">
-          <button className="btn-neutral px-4 py-2 text-sm" disabled={actionBusy} onClick={() => setAction(null)} type="button">Cancel</button>
+          <button className="btn-neutral px-4 py-2 text-sm" data-dialog-initial-focus={action.kind !== "reopen" ? "" : undefined} disabled={actionBusy} onClick={() => setAction(null)} type="button">Cancel</button>
           <button className="btn-primary px-4 py-2 text-sm" disabled={actionBusy || (action.kind === "reopen" && !action.allowFirstAttempt && !action.allowRetake)} type="submit">{actionBusy ? "Saving…" : actionCopy[action.kind].title}</button>
         </div>
       </form>
-    </dialog>
+    </ModalDialog>
   );
   const feedback = <>
     {notice && <p role="status" className="mb-4 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-800">{notice}</p>}
     {message && <p role="alert" className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{message}</p>}
   </>;
 
-  if (reviewLoading) return <LoadingState label="Loading assessment questions" />;
+  if (reviewLoading) return <LoadingState pageTitle="Assessment Editor" label="Loading assessment questions" />;
   if (review) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" ref={assessmentPage} tabIndex={-1}>
       {actionModal}
       <PageHeader
         eyebrow="Assessment Builder"
@@ -484,20 +482,20 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
         {feedback}
         {adding && (
           <form className="mb-5 rounded-lg border border-[#FFE4CC] bg-[#FFF8F2] p-4" onSubmit={addQuestion}>
-            <div className="grid gap-3 md:grid-cols-4">
-              <select className="field" value={newQuestion.type} onChange={(e) => updateNewQuestion({ type: e.target.value })}>
+            <div className="grid items-end gap-3 md:grid-cols-4">
+              <label className="label">Question type<select aria-label="Question type" className="field" value={newQuestion.type} onChange={(e) => updateNewQuestion({ type: e.target.value })}>
                 <option value="multiple_choice">Multiple Choice</option>
                 <option value="true_false">True/False</option>
                 <option value="identification">Identification</option>
                 <option value="essay">Essay</option>
                 <option value="coding">Coding</option>
-              </select>
-              <input className="field" min="1" type="number" value={newQuestion.points} onChange={(e) => updateNewQuestion({ points: Number(e.target.value) })} />
-              <div className="flex gap-2">
+              </select></label>
+              <label className="label">Points<input className="field" min="1" type="number" value={newQuestion.points} onChange={(e) => updateNewQuestion({ points: Number(e.target.value) })} /></label>
+              <div className="flex flex-wrap gap-2 md:col-span-2">
                 <button className="btn-primary px-3 py-2 text-sm" type="submit">Add Question</button>
                 <button className="btn-neutral px-3 py-2 text-sm" onClick={() => setAdding(false)} type="button">Cancel</button>
               </div>
-              <textarea className="field md:col-span-4" rows="2" value={newQuestion.text} onKeyDown={keepTextEntryLocal} onChange={(e) => updateNewQuestion({ text: e.target.value })} placeholder="Question text" />
+              <label className="label md:col-span-4">Question text<textarea className="field" rows="2" value={newQuestion.text} onKeyDown={keepTextEntryLocal} onChange={(e) => updateNewQuestion({ text: e.target.value })} /></label>
               <div className="md:col-span-4">
                 {answerKeyControl(newQuestion, updateNewQuestion)}
               </div>
@@ -569,15 +567,15 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
                   </div>
                 </div>
                 <div className="grid gap-2 md:grid-cols-4">
-                  <select className="field" value={draft.type} onChange={(e) => updateQuestionDraft(question, { type: e.target.value })}>
+                  <label className="label">Question type<select aria-label="Question type" className="field" value={draft.type} onChange={(e) => updateQuestionDraft(question, { type: e.target.value })}>
                     <option value="multiple_choice">Multiple Choice</option>
                     <option value="true_false">True/False</option>
                     <option value="identification">Identification</option>
                     <option value="essay">Essay</option>
                     <option value="coding">Coding</option>
-                  </select>
-                  <input className="field" min="1" type="number" value={draft.points || 1} onChange={(e) => updateQuestionDraft(question, { points: Number(e.target.value) })} />
-                  <textarea className="field md:col-span-4" rows="2" value={draft.text} onKeyDown={keepTextEntryLocal} onChange={(e) => updateQuestionDraft(question, { text: e.target.value })} placeholder="Question text" />
+                  </select></label>
+                  <label className="label">Points<input className="field" min="1" type="number" value={draft.points || 1} onChange={(e) => updateQuestionDraft(question, { points: Number(e.target.value) })} /></label>
+                  <label className="label md:col-span-4">Question text<textarea className="field" rows="2" value={draft.text} onKeyDown={keepTextEntryLocal} onChange={(e) => updateQuestionDraft(question, { text: e.target.value })} /></label>
                   <div className="md:col-span-4">
                     {answerKeyControl(draft, (patch) => updateQuestionDraft(question, patch))}
                   </div>
@@ -592,7 +590,7 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" ref={assessmentPage} tabIndex={-1}>
     {actionModal}
     <PageHeader
       eyebrow="Assessments"
@@ -601,17 +599,17 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       actions={<StatusBadge value="AI Assisted" icon={<Sparkles size={13} />} />}
     />
     <Panel title="Create Assessment Draft" eyebrow="Manual setup">
-      {deleteCandidate && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-assessment-title">
-        <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+      {deleteCandidate && <ModalDialog aria-labelledby="delete-assessment-title" aria-describedby="delete-assessment-description" fallbackFocusRef={assessmentPage}
+        onDismiss={() => { if (!deletingId) setDeleteCandidate(null); }}>
           <h2 className="text-lg font-black text-slate-950" id="delete-assessment-title">Delete Assessment</h2>
-          <p className="mt-3 text-sm text-slate-600">Are you sure you want to delete this assessment?</p>
+          <p className="mt-3 text-sm text-slate-600" id="delete-assessment-description">Are you sure you want to delete this assessment?</p>
           <p className="mt-1 text-sm font-semibold text-slate-900">{deleteCandidate.title}</p>
-          <div className="mt-6 flex justify-end gap-2">
-            <button className="btn-neutral px-4 py-2 text-sm" disabled={!!deletingId} onClick={() => setDeleteCandidate(null)} type="button">Cancel</button>
+          {message && <p className="mt-3 text-sm text-red-700" role="alert">{message}</p>}
+          <div className="mt-6 flex flex-wrap justify-end gap-2">
+            <button className="btn-neutral px-4 py-2 text-sm" data-dialog-initial-focus disabled={!!deletingId} onClick={() => setDeleteCandidate(null)} type="button">Cancel</button>
             <button className="rounded bg-red-700 px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60" disabled={!!deletingId} onClick={deleteAssessment} type="button">{deletingId ? "Deleting..." : "Delete"}</button>
           </div>
-        </div>
-      </div>}
+      </ModalDialog>}
       <form className="mb-6 grid items-end gap-4 md:grid-cols-2 xl:grid-cols-3" onSubmit={create}>
         <label className="label">Title<input className="field" placeholder="Title" value={form.title} onKeyDown={keepTextEntryLocal} onChange={(e) => setForm({ ...form, title: e.target.value })} required /></label>
         <label className="label">Assessment Type<select className="field" value={form.assessmentType} onChange={(e) => setForm({ ...form, assessmentType: e.target.value })}>
@@ -652,10 +650,10 @@ export default function Assessments({ initialSubjectId = "", onViewSubmissions }
       <div className="mb-4 flex flex-wrap gap-2">
         {[["all", "All"], ["active", "Active"], ["draft", "Drafts"], ["closed", "Closed"], ["completed", "Completed"], ["ai_review", "AI Review"]].map(([value, label]) => <button className={`rounded-lg border px-3 py-2 text-sm font-bold ${assessmentFilter === value ? "border-[#FF6B00] bg-[#FFF3E8] text-brand-700" : "border-slate-200 text-slate-600"}`} key={value} onClick={() => { setPage(1); setAssessmentFilter(value); }} type="button">{label}</button>)}
       </div>
-      <select aria-label="Filter assessments by subject" className="field mb-4 max-w-sm" value={subjectFilter} onChange={(e) => { setPage(1); setSubjectFilter(e.target.value); }}>
+      <label className="label mb-4 max-w-sm">Filter assessments by subject<select className="field" value={subjectFilter} onChange={(e) => { setPage(1); setSubjectFilter(e.target.value); }}>
         <option value="">All subjects</option>
         {(subjects.data || []).map((subject) => <option key={subject._id} value={subject._id}>{subject.name}</option>)}
-      </select>
+      </select></label>
       {assessments.loading ? <LoadingState label="Loading assessments" /> : assessments.error ? <LoadingState error={assessments.error} /> : <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {visibleAssessments.map((row) => {
           const isAiGenerated = Boolean(row.generationId || row.originalAiVersion);

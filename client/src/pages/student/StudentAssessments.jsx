@@ -29,9 +29,9 @@ function answerInput(question, value, onChange) {
     return (
       <div className="mt-5 grid gap-3">
         {(question.choices || []).map((choice, index) => (
-          <label className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border px-4 py-3 transition ${value === choice ? "border-[#FF6B00] bg-[#FFF3E8] shadow-sm" : "border-slate-200 bg-white hover:border-[#FFE4CC] hover:bg-[#FFF3E8]/50"}`} key={choice}>
+          <label className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border px-4 py-3 transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-600 ${value === choice ? "border-brand-600 bg-brand-50 shadow-sm" : "border-slate-200 bg-white hover:border-[#FFE4CC] hover:bg-[#FFF3E8]/50"}`} key={choice}>
             <input className="sr-only" checked={value === choice} name={question._id} onChange={() => onChange(choice)} type="radio" />
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-sm font-black ${value === choice ? "border-[#FF6B00] bg-[#FF6B00] text-white" : "border-slate-200 bg-slate-50 text-slate-600"}`}>{String.fromCharCode(65 + index)}</span>
+            <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-sm font-black ${value === choice ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 bg-slate-50 text-slate-600"}`}>{String.fromCharCode(65 + index)}</span>
             <span className="text-base font-semibold text-slate-800">{choice}</span>
           </label>
         ))}
@@ -47,12 +47,13 @@ function answerInput(question, value, onChange) {
           ["B", "false", "FALSE"]
         ].map(([label, choiceValue, text]) => (
           <button
-            className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border px-4 py-3 text-left transition ${value === choiceValue ? "border-[#FF6B00] bg-[#FFF3E8] shadow-sm" : "border-slate-200 bg-white hover:border-[#FFE4CC] hover:bg-[#FFF3E8]/50"}`}
+            className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border px-4 py-3 text-left transition ${value === choiceValue ? "border-brand-600 bg-brand-50 shadow-sm" : "border-slate-200 bg-white hover:border-[#FFE4CC] hover:bg-[#FFF3E8]/50"}`}
+            aria-pressed={value === choiceValue}
             key={choiceValue}
             onClick={() => onChange(choiceValue)}
             type="button"
           >
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-sm font-black ${value === choiceValue ? "border-[#FF6B00] bg-[#FF6B00] text-white" : "border-slate-200 bg-slate-50 text-slate-600"}`}>{label}</span>
+            <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-sm font-black ${value === choiceValue ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 bg-slate-50 text-slate-600"}`}>{label}</span>
             <span className="text-base font-semibold text-slate-800">{text}</span>
           </button>
         ))}
@@ -64,15 +65,15 @@ function answerInput(question, value, onChange) {
     const codeValue = typeof value === "object" && value !== null ? value : { language: question.programming?.language || "JavaScript", code: question.programming?.starterCode || "" };
     return (
       <div className="mt-2 space-y-2">
-        <select className="field" value={codeValue.language || "JavaScript"} onChange={(event) => onChange({ ...codeValue, language: event.target.value })}>
+        <label className="label">Programming language<select className="field" value={codeValue.language || "JavaScript"} onChange={(event) => onChange({ ...codeValue, language: event.target.value })}>
           {(question.programming?.allowedLanguages || ["Java", "Python", "JavaScript", "C++", "C#"]).map((language) => <option key={language} value={language}>{language}</option>)}
-        </select>
-        <textarea
+        </select></label>
+        <label className="label">Code answer<textarea
           className="min-h-64 w-full rounded-lg border bg-slate-950 px-3 py-2 font-mono text-sm text-slate-50"
           spellCheck="false"
           value={codeValue.code || ""}
           onChange={(event) => onChange({ ...codeValue, code: event.target.value })}
-        />
+        /></label>
         <div className="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm md:grid-cols-3">
           <p><span className="text-slate-500">Sample Input:</span> {question.programming?.sampleInput || "None"}</p>
           <p><span className="text-slate-500">Sample Output:</span> {question.programming?.sampleOutput || "None"}</p>
@@ -83,16 +84,16 @@ function answerInput(question, value, onChange) {
   }
 
   return (
-    <textarea
-      className="field mt-2"
+    <label className="label mt-2">Your answer<textarea
+      className="field"
       rows={question.type === "essay" ? 6 : 3}
       value={value || ""}
       onChange={(event) => onChange(event.target.value)}
-    />
+    /></label>
   );
 }
 
-export default function StudentAssessments({ assessmentIds = null, initialAssessmentId = "", onBack, onSubmitted, embedded = false }) {
+export default function StudentAssessments({ assessmentIds = null, initialAssessmentId = "", initialSubjectId = "", subjectName = "", onBack, onSubmitted, embedded = false }) {
   const { data, setData, loading, error } = useAsyncData(api.studentAssessments, []);
   const [assessmentDetail, setAssessmentDetail] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -119,7 +120,9 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   const [warningCount, setWarningCount] = useState(0);
   const [attemptLocked, setAttemptLocked] = useState(false);
 
-  const visibleAssessments = useMemo(() => assessmentIds ? (data || []).filter((item) => assessmentIds.includes(item._id)) : (data || []), [data, assessmentIds]);
+  const visibleAssessments = useMemo(() => (data || []).filter((item) =>
+    (!assessmentIds || assessmentIds.includes(item._id)) && (!initialSubjectId || item.subjectRef === initialSubjectId)
+  ), [data, assessmentIds, initialSubjectId]);
   const selected = assessmentDetail?._id === selectedId ? assessmentDetail : null;
   const selectedAnswers = answers[selectedId] || {};
   const answeredCount = Object.values(selectedAnswers).filter(answerHasValue).length;
@@ -403,7 +406,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
   }
 
   if (result?._id) return <AssessmentResults key={result._id} submissionId={result._id} initialSubmission={result} onBack={() => { setResult(null); setSelectedId(""); onBack?.(); }} />;
-  if (detailLoading) return <LoadingState label="Loading assessment instructions" />;
+  if (detailLoading) return <LoadingState pageTitle="Assessment Instructions" label="Loading assessment instructions" />;
   if (selected && !session) return <AssessmentInstructions assessment={selected} starting={starting} message={message} onBack={backToAssessments} onStart={startAssessment} onViewPrevious={() => setResult(selected.previousSubmission)} />;
   if (selected) {
     return (
@@ -472,10 +475,10 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
     );
   }
 
-  if (loading || error) return <LoadingState label="Loading assigned assessments" error={error} />;
+  if (loading || error) return <LoadingState pageTitle="Upcoming Assessments" label="Loading assigned assessments" error={error} />;
   return (
     <div className="space-y-6">
-      {!embedded && <PageHeader eyebrow="Assessments" title="Upcoming Assessments" description="Start assigned quizzes, exams, and activities when you are ready." />}
+      {!embedded && <PageHeader eyebrow="Assessments" title="Upcoming Assessments" description={subjectName ? `Showing assessments for ${subjectName}.` : "Start assigned quizzes, exams, and activities when you are ready."} />}
       {embedded && <button className="btn-neutral flex items-center gap-2 px-3 py-2 text-sm" onClick={onBack} type="button"><ArrowLeft size={16} />Back to Subject</button>}
       {message && <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">{message}</div>}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -505,7 +508,7 @@ export default function StudentAssessments({ assessmentIds = null, initialAssess
           <span className="mt-4 block text-sm font-bold text-brand-700">{state.actionLabel}</span>
         </button>
       ); })}
-      {!visibleAssessments.length && <Panel title="No assessments yet" eyebrow="Empty state"><p className="text-sm text-slate-600">No published assessments are currently assigned.</p></Panel>}
+      {!visibleAssessments.length && <Panel title="No assessments yet" eyebrow="Empty state"><p className="text-sm text-slate-600">{initialSubjectId ? "No published assessments are assigned for this subject." : "No published assessments are currently assigned."}</p></Panel>}
       </div>
     </div>
   );

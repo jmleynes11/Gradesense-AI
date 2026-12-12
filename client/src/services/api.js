@@ -155,7 +155,7 @@ export const api = {
   submissions: (assessmentId = "") => request(`/submissions${assessmentId ? `?assessmentId=${assessmentId}` : ""}`),
   submission: (id) => request(`/submissions/${id}`),
   retryOverallFeedback: (id) => request(`/submissions/${encodeURIComponent(id)}/overall-feedback/retry`, { method: "POST" }),
-  analytics: () => request("/assessments/analytics"),
+  analytics: (filters) => request(filters ? `/assessments/analytics?${reportQuery({ ...filters, view: "detail" })}` : "/assessments/analytics"),
   generateQuiz: (formData) => request("/ai/generate-quiz", { method: "POST", body: formData }),
   studentDashboard: () => request("/student/dashboard"),
   studentAssessments: () => request("/student/assessments?view=summary"),
